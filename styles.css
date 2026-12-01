@@ -144,23 +144,33 @@ em { font-style: italic; }
     opacity: 0; transition: opacity 0.3s;
   }
   .js.has-cursor .cursor { opacity: 1; }
+  /* the pointer is a guitar pick; its tip sits on the hotspot */
   .cursor-dot {
-    position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px;
-    border-radius: 50%; background: var(--ivory);
+    position: absolute; left: 0; top: 0; width: 22px; height: 26px; margin: -25px 0 0 -11px;
+    transform-origin: 50% 96%; transform: rotate(-30deg);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
     transition: transform 0.25s var(--ease), opacity 0.25s;
   }
+  .cursor-dot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .pick-body { fill: var(--red); transition: fill 0.3s; }
+  .pick-line { fill: none; stroke: rgba(239, 228, 207, 0.72); stroke-width: 1.1; transition: stroke 0.3s; }
+  .pick-shine { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.4; stroke-linecap: round; }
   .cursor-ring {
     position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
     border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.6);
     display: grid; place-items: center;
     transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.35s, border-color 0.35s;
   }
-  .cursor-label { font-size: 11px; letter-spacing: 0.04em; color: var(--ivory); opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+  .cursor-label { font-size: 11px; letter-spacing: 0.04em; color: var(--ivory); opacity: 0; transition: opacity 0.2s, transform 0.35s var(--ease); white-space: nowrap; }
   .cursor.is-hover .cursor-ring { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: var(--red); border-color: var(--red); }
-  .cursor.is-hover .cursor-label { opacity: 1; }
-  .cursor.is-hover .cursor-dot { transform: scale(0); }
+  .cursor.is-hover .cursor-label { opacity: 1; transform: translateY(15px); }
+  .cursor.is-hover .cursor-dot { transform: rotate(-30deg) scale(0.82); }
+  .cursor.is-hover .pick-body { fill: var(--ivory); }
+  .cursor.is-hover .pick-line { stroke: rgba(201, 36, 27, 0.55); }
   .cursor.is-text .cursor-ring { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-color: transparent; }
   .cursor.is-down .cursor-ring { transform: scale(0.85); }
+  .cursor.is-down .cursor-dot { transform: rotate(-14deg) translateY(2px) scale(0.92); }
+  .cursor.is-hover.is-down .cursor-dot { transform: rotate(-14deg) translateY(2px) scale(0.76); }
   .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
   .dialog-open .cursor { opacity: 0; }
 }
@@ -706,7 +716,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 /* ---------- the player: an amp with a wah pedal ---------- */
 .amp {
   position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 95;
-  width: 392px; max-width: calc(100vw - 40px);
+  width: 424px; max-width: calc(100vw - 40px);
   display: grid; gap: 12px; padding: 14px;
   border-radius: 18px;
   background: rgba(14, 11, 10, 0.86);
@@ -720,36 +730,53 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .amp.is-closed { opacity: 0; transform: translateY(16px) scale(0.96); pointer-events: none; visibility: hidden; transition: transform 0.6s var(--ease), opacity 0.4s, visibility 0s 0.6s; }
 .amp.is-wide { width: min(960px, calc(100vw - 40px)); }
 .amp-top { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
-.pedal { position: relative; width: 92px; height: 78px; perspective: 320px; display: block; transform-style: preserve-3d; }
+/* the wah pedal, drawn like the campaign one: an oxblood wedge with the script on its face,
+   a black ribbed rubber treadle on a chrome pivot that rocks toe-down when it's pressed */
+.pedal { position: relative; width: 124px; height: 96px; perspective: 380px; display: block; transform-style: preserve-3d; }
+.pedal-floor { position: absolute; left: 6px; right: 6px; bottom: 0; height: 10px; border-radius: 50%; background: rgba(0, 0, 0, 0.7); filter: blur(4px); }
 .pedal-base {
-  position: absolute; left: 4px; right: 4px; bottom: 0; height: 36px; border-radius: 6px 6px 9px 9px;
-  background: linear-gradient(180deg, #4a241e, #1d0f0d 55%, #0b0605);
-  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+  position: absolute; left: 2px; right: 2px; bottom: 5px; height: 48px; border-radius: 5px 5px 7px 7px;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #b32a1f 0%, #8c1711 38%, #4a0e0b 100%);
+  clip-path: polygon(0 0, 100% 0, 97.5% 100%, 2.5% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
 }
-.pedal-base::before { content: ""; position: absolute; left: 5%; right: 5%; top: 0; height: 1px; background: rgba(239, 228, 207, 0.22); }
-.pedal-base::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 9px; height: 1px; background: rgba(239, 228, 207, 0.1); }
-.pedal-treadle {
-  position: absolute; left: 12px; right: 12px; top: 4px; height: 54px; border-radius: 7px;
-  background: linear-gradient(180deg, #d9382e, #a81d16 60%, #8c1711);
-  box-shadow: 0 6px 0 #5a0f0b, 0 14px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transform-origin: 50% 100%; transform: rotateX(-24deg);
-  transition: transform 0.45s var(--ease);
-  display: grid; place-items: center; overflow: hidden;
-}
-.pedal-treadle img { width: 64%; opacity: 0.95; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4)); }
-.pedal-grip { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 5px, rgba(0, 0, 0, 0.12) 5px 6px); mix-blend-mode: multiply; }
-.pedal:hover .pedal-treadle { transform: rotateX(-18deg); }
-.pedal[aria-pressed="true"] .pedal-treadle { transform: rotateX(-6deg); background: linear-gradient(180deg, #e0352a, #b7201a 60%, #8c1711); }
-.pedal:active .pedal-treadle { transform: rotateX(-2deg); transition-duration: 0.12s; }
+.pedal-base::before { content: ""; position: absolute; inset: auto 12% -1px 12%; height: 5px; border-radius: 3px 3px 0 0; background: #0a0807; }
+.pedal-base::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent); }
+.pedal-base img { width: 66%; margin-top: 4px; opacity: 0.96; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5)); }
 .pedal-led {
-  position: absolute; left: 50%; bottom: 7px; width: 7px; height: 7px; border-radius: 50%; transform: translateX(-50%);
-  background: #3a0d0b; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5); transition: background 0.3s, box-shadow 0.3s;
+  position: absolute; right: 9px; top: 11px; width: 6px; height: 6px; border-radius: 50%;
+  background: #3a0d0b; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(0, 0, 0, 0.25); transition: background 0.3s, box-shadow 0.3s;
 }
-.pedal[aria-pressed="true"] .pedal-led { background: #ff5a4c; box-shadow: 0 0 10px 2px rgba(255, 70, 50, 0.7); animation: blink 1.6s infinite; }
+.pedal-jack { position: absolute; right: -5px; bottom: 24px; width: 9px; height: 11px; border-radius: 2px; background: linear-gradient(90deg, #e8e8e8, #8a8a8a 55%, #4a4a4a); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
+.pedal-jack::after { content: ""; position: absolute; left: 100%; top: 3px; width: 10px; height: 5px; border-radius: 0 3px 3px 0; background: #1a1513; }
+.pedal-treadle {
+  position: absolute; left: 14px; right: 14px; top: 2px; height: 60px; border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, #332b27 0%, #1a1513 55%, #0d0a09 100%);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.05), inset -1px 0 0 rgba(0, 0, 0, 0.6);
+  transform-origin: 50% 100%; transform: rotateX(-30deg);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s;
+  overflow: hidden;
+}
+.pedal-grip {
+  position: absolute; inset: 7px 9px 9px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0 1px, rgba(0, 0, 0, 0) 1px 3px, rgba(0, 0, 0, 0.75) 3px 4.5px, rgba(0, 0, 0, 0) 4.5px 7px);
+  border-radius: 2px;
+}
+.pedal-lip { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(180deg, #d9d9d9, #7c7c7c 60%, #2e2e2e); }
+.pedal-pivot {
+  position: absolute; right: 7px; top: 48px; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffffff, #b5b5b5 38%, #4a4a4a 78%, #1c1c1c);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); transform: translateZ(2px);
+}
+.pedal-pivot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 1px; background: #333; transform: translate(-50%, -50%) rotate(35deg); }
+.pedal:hover .pedal-treadle { transform: rotateX(-23deg); }
+.pedal[aria-pressed="true"] .pedal-treadle { transform: rotateX(-8deg); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.9), inset 0 -10px 16px rgba(224, 53, 42, 0.22); }
+.pedal:active .pedal-treadle { transform: rotateX(-3deg); transition-duration: 0.12s; }
+.pedal[aria-pressed="true"] .pedal-led { background: #ff5a4c; box-shadow: 0 0 10px 3px rgba(255, 70, 50, 0.75), 0 0 0 2px rgba(0, 0, 0, 0.25); animation: blink 1.6s infinite; }
 .amp-meta { display: grid; gap: 2px; min-width: 0; }
 .amp-kicker { font-size: 11px; color: var(--dust); letter-spacing: 0.02em; }
-.amp-title { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.03em; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.amp-title { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: -0.03em; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
 .amp-sub { font-size: 12px; color: var(--bone); }
 .vu { display: flex; align-items: flex-end; gap: 3px; height: 14px; margin-top: 8px; }
 .vu i { flex: 1; height: 100%; background: var(--red); opacity: 0.35; transform-origin: bottom; transform: scaleY(0.12); transition: transform 0.4s var(--ease), opacity 0.3s; }
@@ -988,10 +1015,13 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
     padding: 12px; gap: 10px; border-radius: 16px; transform-origin: 50% 100%;
   }
   .amp.is-wide { width: auto; }
-  .pedal { width: 78px; height: 66px; }
-  .pedal-treadle { height: 48px; left: 8px; right: 8px; }
-  .pedal-base { height: 26px; }
-  .amp-title { font-size: 19px; }
+  .pedal { width: 100px; height: 80px; }
+  .pedal-treadle { height: 50px; left: 11px; right: 11px; }
+  .pedal-base { height: 40px; }
+  .pedal-base img { width: 64%; }
+  .pedal-pivot { top: 40px; width: 8px; height: 8px; }
+  .pedal-jack { bottom: 20px; }
+  .amp-title { font-size: 18px; }
   .vu { margin-top: 6px; height: 12px; }
   .amp-list button { padding: 8px 2px; }
   .amp-name { font-size: 15px; }

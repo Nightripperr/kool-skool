@@ -1,49 +1,26 @@
 # Kool Skool
 
-An independent, static music and campaign website.
+The site at https://nightripperr.github.io/kool-skool/ — a scroll-through experience for the
+St. Louis band Jesse Johnson took to Capitol Records in 1990.
 
-Live site: https://nightripperr.github.io/kool-skool/
-
-## Experience
-
-- A cinematic stage opening with the approved wah pedal and raised sock.
-- A record selector with music videos and the album.
-- A responsive stagewear lookbook with five campaign concepts.
-- Intentional close views of the headwear, guitar, pedal, picks, and drums.
-- An accessible artwork gallery with on-demand 4K loading, pan controls, and shareable artwork links.
-- Individual master, social, and print downloads, plus the complete social image kit.
-
-## Editing
-
-The site uses plain HTML, CSS, and JavaScript. No build process or external runtime dependency is required.
+Static files, no build step needed to deploy: GitHub Pages serves `index.html` from `main`.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Content, metadata, navigation, lookbook, campaign kit, dialogs |
-| `style.css` | Site layout, responsive styles, motion preferences |
-| `music.js` | Music selector, scrolling, gallery, downloads, share links |
-| `details.js` | Artwork scene data and close-view interactions |
-| `details.css` | Details section layout |
-| `assets/campaign/` | Supplied campaign originals and social kit |
+| `index.html` | The page (generated from `src/body.html` by `build.py`; edit either and run `python3 build.py`) |
+| `styles.css` | All styling, including the phone layout and reduced-motion fallbacks |
+| `app.js` | Scroll film (GSAP ScrollTrigger + Lenis), glass pill menu, wah-pedal player, 3D record, curtain, lookbook, gallery zoom, contact form, cursor |
+| `assets/img/` | Graded, responsive WebP cuts of the artwork (`manifest.json` holds the blur placeholders) |
+| `assets/vendor/` | GSAP 3, ScrollTrigger, Lenis — self-hosted, no CDN |
+| `assets/fonts.css` | Source Serif 4 and Source Sans 3 inlined as WOFF2 (OFL licences in `assets/fonts/`) |
+| `assets/campaign/` | The supplied 4K masters, print and social JPEGs, untouched, plus the social kit zip |
 
-Gallery links use `#campaign-sweats`, `#campaign-tees`, `#campaign-headwear`, `#campaign-guitar`, and `#campaign-drums`.
+## Things to know
 
-## Artwork
-
-The five concepts are washed sweats, women's tees, headwear, guitar and picks, and a drum kit. Lightweight WebP previews load during browsing. Original 4096 × 5120 JPEGs load only when a visitor asks for a close view or download.
-
-The supplied originals are preserved without recompression in three directories:
-
-- `assets/campaign/masters/`: 4096 × 5120 JPEGs.
-- `assets/campaign/social/`: 1080 × 1350 JPEGs.
-- `assets/campaign/print/`: 3300 × 4100 JPEGs, supplied with bleed.
-
-These are campaign concepts, not a live checkout or inventory catalog. Print settings should be confirmed with the selected printer. Public source availability does not grant rights to the band's music, name, or artwork.
-
-## Publishing
-
-GitHub Pages serves the repository's `main` branch from the root. `.nojekyll` preserves direct static delivery. Commit changes to `main` and check the Pages deployment before announcing an update. Previous versions remain in Git history.
-
-## Campaign update · December 1, 2026
-
-Integrated the supplied 4K, social, and print artwork; expanded the lookbook; added the details section, gallery zoom, per-artwork sharing, and the campaign download kit. The red, ivory, and charcoal direction and existing music choices are retained.
+- **Contact email**: set once at the top of `app.js` (`CONTACT_EMAIL`). The form opens the visitor's mail
+  app with everything filled in; the address is also shown with a copy button.
+- **Player**: the pedal player streams the songs through the YouTube player API (youtube-nocookie.com), so
+  it only works on a real web server, not from a `file://` open. If YouTube can't load, every play
+  control falls back to opening the song on YouTube.
+- **Intro**: plays once per browser session (sessionStorage).
+- **Lookbook detail zooms**: the hotspot coordinates live in `DETAILS` at the top of `app.js`.

@@ -1,0 +1,851 @@
+/* Kool Skool — scroll film, glass pill menu, wah-pedal player, lookbook, contact, cursor.
+   Needs gsap + ScrollTrigger + Lenis loaded first; degrades to a plain page without them. */
+(() => {
+  'use strict';
+
+  /* ---------- site config ---------- */
+  const CONTACT_NAME = 'Craig';
+  const CONTACT_EMAIL = 'craigdee83@gmail.com';
+  const CONTACT_PHONE = '651-260-2402';
+  const TRACKS = {
+    girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990' },
+    love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990' },
+    album: { id: 'FAB_eYTcP0Q', title: 'Kool Skool', note: 'The full album, 1990' }
+  };
+  const DETAILS = {
+    sweats: [
+      { name: 'The jacket art', copy: 'The record sleeve, printed on washed cotton.', x: 45, y: 36, zoom: 2.2 },
+      { name: 'The socks', copy: 'Knit wordmark at the cuff.', x: 27, y: 77, zoom: 2.7 },
+      { name: 'The hem script', copy: 'Small ivory script on the sweatpants.', x: 79, y: 60, zoom: 2.8 }
+    ],
+    tees: [
+      { name: 'The jacket tee', copy: 'Sleeve art across washed black.', x: 30, y: 40, zoom: 2.2 },
+      { name: 'The pedal ringer', copy: 'The loafer on the wah, on ivory.', x: 66, y: 44, zoom: 2.4 }
+    ],
+    hats: [
+      { name: 'The stitched script', copy: 'Raised red lettering across an ivory trucker.', x: 32, y: 24, zoom: 2.65 },
+      { name: 'The scarlet patch', copy: 'Big ivory letters and a stitched edge.', x: 49, y: 57, zoom: 2.25 },
+      { name: 'The quiet signature', copy: 'Small ivory script on a washed black cap.', x: 74, y: 14, zoom: 2.85 }
+    ],
+    guitar: [
+      { name: 'The guitar signature', copy: 'Ivory script across a deep red finish.', x: 49, y: 55, zoom: 2.3 },
+      { name: 'The wah pedal', copy: 'Red underfoot, black grip up top.', x: 76, y: 65, zoom: 3.1 },
+      { name: 'The picks', copy: 'Two wordmarks and a nod to the pedal grille.', x: 49, y: 83, zoom: 2.3 }
+    ],
+    drums: [
+      { name: 'The bass drum', copy: 'The full wordmark at the heart of the kit.', x: 49, y: 63, zoom: 2.05 },
+      { name: 'The red shells', copy: 'Warm sparkle finish and small signature badges.', x: 49, y: 39, zoom: 2.5 },
+      { name: 'The drumsticks', copy: 'A little Kool Skool on the smallest details.', x: 73, y: 46, zoom: 3.15 }
+    ]
+  };
+
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const plainClick = e => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+  const pill = $('#pill');
+  const pillToggle = $('#pill-toggle');
+  const pillLinks = $('#pill-links');
+  const pillNow = $('#pill-now');
+  const pillPlay = $('#pill-play');
+  const pillBrandImg = $('#pill-brand img');
+
+  if (hasGsap) { root.classList.add('js'); gsap.registerPlugin(ScrollTrigger); }
+
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (hasGsap && typeof Lenis !== 'undefined' && !reduce) {
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, wheelMultiplier: 1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  const scrollTo = (target, opts = {}) => {
+    if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4), ...opts });
+    else if (typeof target === 'number') window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  /* ---------- anchors: a red wipe crosses the screen while the page jumps underneath ---------- */
+  const wipe = $('#wipe');
+  let wiping = false;
+  function travel(target) {
+    if (!hasGsap || reduce || !wipe || wiping) { scrollTo(target); return; }
+    wiping = true;
+    lenis && lenis.stop();
+    const mark = $('.wipe-mark', wipe);
+    gsap.timeline({ onComplete: () => { wiping = false; } })
+      .set(wipe, { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)', visibility: 'visible' })
+      .set(mark, { opacity: 0, scale: 0.9 })
+      .to(wipe, { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', duration: 0.5, ease: 'power3.inOut' })
+      .to(mark, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0.25)
+      .add(() => {
+        ScrollTrigger.refresh();
+        const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY - 20;
+        if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+        ScrollTrigger.update();
+        onScroll();
+      }, 0.55)
+      .to(mark, { opacity: 0, scale: 1.05, duration: 0.3, ease: 'power2.in' }, 0.8)
+      .to(wipe, { clipPath: 'polygon(100% 0, 100% 0, 100% 100%, 100% 100%)', duration: 0.55, ease: 'power3.inOut' }, 0.85)
+      .set(wipe, { visibility: 'hidden' })
+      .add(() => { lenis && lenis.start(); });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || !plainClick(e)) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id === 'stage' ? 0 : document.getElementById(id);
+    if (target === null) return;
+    e.preventDefault();
+    if (!fine) setOpen(false);
+    travel(target);
+  });
+
+  /* ---------- glass pill menu ---------- */
+  let open = false;
+  function setOpen(next) {
+    if (!pill || open === next) return;
+    open = next;
+    pill.classList.toggle('is-open', open);
+    pillToggle.setAttribute('aria-expanded', String(open));
+  }
+  let hoverBlocked = false; // after a click closes the pill, hovering does not reopen it until the pointer leaves
+  if (pill) {
+    pillToggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); hoverBlocked = !open; });
+    document.addEventListener('click', e => { if (open && !pill.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); pillToggle.focus(); } });
+    pillLinks.addEventListener('click', e => { if (e.target.closest('a, button') && !fine) setOpen(false); });
+    pill.addEventListener('focusin', e => { if (pillLinks.contains(e.target)) setOpen(true); });
+    pill.addEventListener('focusout', e => { if (!pill.contains(e.relatedTarget)) setOpen(false); });
+    if (fine) {
+      let leaveTimer;
+      pill.addEventListener('pointerenter', () => { clearTimeout(leaveTimer); if (!hoverBlocked) setOpen(true); });
+      pill.addEventListener('pointerleave', () => { hoverBlocked = false; leaveTimer = setTimeout(() => setOpen(false), 220); });
+    }
+  }
+
+  const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Stagewear', notes: 'Liner notes', end: 'Encore' };
+  let currentSection = '';
+  function setNow(id) {
+    if (id === currentSection || !pillNow) return;
+    const first = currentSection === '';
+    currentSection = id;
+    const label = sectionNames[id] || '';
+    $$('a[data-section]', pillLinks).forEach(a => {
+      const active = a.dataset.section === id || (id === 'end' && a.dataset.section === 'stage');
+      if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    if (hasGsap && !reduce && !first) {
+      gsap.killTweensOf(pillNow);
+      gsap.timeline()
+        .to(pillNow, { yPercent: -110, duration: 0.25, ease: 'power2.in' })
+        .add(() => { pillNow.textContent = label; })
+        .fromTo(pillNow, { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: 'power3.out' });
+    } else pillNow.textContent = label;
+  }
+
+  /* ---------- page progress, section tracking, scroll velocity ---------- */
+  const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'end'].map(id => document.getElementById(id)).filter(Boolean);
+  let lastY = window.scrollY, rawVel = 0, vel = 0;
+  function onScroll() {
+    const y = window.scrollY;
+    rawVel = y - lastY; lastY = y;
+    const max = Math.max(1, root.scrollHeight - innerHeight);
+    if (pill) pill.style.setProperty('--progress', clamp(y / max).toFixed(4));
+    const line = innerHeight * 0.45;
+    let active = 'stage';
+    sectionEls.forEach(s => { if (s.getBoundingClientRect().top <= line) active = s.id; });
+    setNow(active);
+  }
+  if (lenis) lenis.on('scroll', onScroll); else window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- liquid fill buttons remember where the pointer came in ---------- */
+  document.addEventListener('pointerenter', e => {
+    const b = e.target.closest && e.target.closest('.btn-red');
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--x', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+    b.style.setProperty('--y', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+  }, true);
+
+  /* ---------- dialogs ---------- */
+  let opener = null;
+  function openDialog(d, from) {
+    if (!d || typeof d.showModal !== 'function') return false;
+    opener = from || document.activeElement;
+    d.showModal();
+    lenis && lenis.stop();
+    root.classList.add('dialog-open');
+    cursorRelease();
+    return true;
+  }
+  function closeDialog(d) { d && d.open && d.close(); }
+  $$('dialog').forEach(d => {
+    d.addEventListener('close', () => {
+      lenis && lenis.start();
+      root.classList.remove('dialog-open');
+      opener && opener.focus && opener.focus({ preventScroll: true });
+    });
+    d.addEventListener('click', e => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(d);
+    });
+  });
+
+  /* ================================================================== */
+  /* The player: an amp with a wah pedal, fed by the YouTube player API  */
+  /* ================================================================== */
+  const amp = $('#amp');
+  const ampPlay = $('#amp-play'), ampTitle = $('#amp-title'), ampSub = $('#amp-sub'), ampKicker = $('#amp-kicker');
+  const ampCur = $('#amp-cur'), ampDur = $('#amp-dur'), ampScrub = $('#amp-scrub'), ampNote = $('#amp-note'), ampDirect = $('#amp-direct');
+  const ampList = $('#amp-list');
+  let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null;
+  const noEmbed = !!window.KS_NO_EMBED;
+
+  function setCurrent(key) {
+    current = key;
+    const t = TRACKS[key];
+    ampTitle.textContent = t.title;
+    ampSub.textContent = `Kool Skool, ${t.note.toLowerCase()}`;
+    ampDirect.href = `https://www.youtube.com/watch?v=${t.id}`;
+    $$('button[data-track]', ampList).forEach(b => b.setAttribute('aria-current', String(b.dataset.track === key)));
+    $$('.track').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
+    ampScrub.style.setProperty('--p', 0);
+    ampCur.textContent = '0:00'; ampDur.textContent = '–:––';
+  }
+  function setPlaying(next) {
+    playing = next;
+    root.classList.toggle('is-playing', playing);
+    ampPlay.setAttribute('aria-pressed', String(playing));
+    ampPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    ampPlay.dataset.cursor = playing ? 'Pause' : 'Play';
+    ampKicker.textContent = playing ? 'Now playing' : (ytState === 'ready' ? 'Paused' : 'Press the pedal');
+    if (pillPlay) {
+      pillPlay.setAttribute('aria-pressed', String(playing));
+      pillPlay.setAttribute('aria-label', playing ? 'Pause' : `Play ${TRACKS[current].title}`);
+    }
+  }
+  function showNote(text) {
+    ampNote.textContent = text || 'The video player runs on the live site. Open the song on YouTube.';
+    ampNote.hidden = false;
+    ampKicker.textContent = 'Open on YouTube';
+  }
+  function openAmp(from) {
+    if (!amp) return;
+    if (amp.classList.contains('is-closed')) {
+      amp.classList.add('is-booting');
+      setTimeout(() => amp.classList.remove('is-booting'), 1000);
+    }
+    amp.classList.remove('is-closed');
+    amp.setAttribute('aria-hidden', 'false');
+    if (from) opener = from;
+  }
+  function closeAmp() {
+    if (!amp) return;
+    if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
+    amp.classList.add('is-closed');
+    amp.setAttribute('aria-hidden', 'true');
+    amp.classList.remove('is-wide');
+    $('#amp-wide') && $('#amp-wide').setAttribute('aria-pressed', 'false');
+    pillPlay && pillPlay.focus({ preventScroll: true });
+  }
+  function loadApi() {
+    if (ytState !== 'idle') return;
+    if (noEmbed) { ytState = 'failed'; showNote(); return; }
+    ytState = 'loading';
+    ampKicker.textContent = 'Warming up';
+    window.onYouTubeIframeAPIReady = createPlayer;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.async = true;
+    s.onerror = () => { ytState = 'failed'; showNote(); };
+    document.head.appendChild(s);
+    setTimeout(() => { if (ytState === 'loading') { ytState = 'failed'; showNote('The player did not load. Open the song on YouTube.'); } }, 9000);
+  }
+  function createPlayer() {
+    if (yt || typeof YT === 'undefined' || !YT.Player) return;
+    yt = new YT.Player('yt-host', {
+      host: 'https://www.youtube-nocookie.com',
+      width: '100%', height: '100%',
+      videoId: TRACKS[current].id,
+      playerVars: { rel: 0, playsinline: 1, modestbranding: 1, controls: 1, autoplay: wantPlay ? 1 : 0 },
+      events: {
+        onReady: e => {
+          ytState = 'ready';
+          ampKicker.textContent = playing ? 'Now playing' : 'Press the pedal';
+          if (wantPlay) { try { e.target.playVideo(); } catch (err) { /* autoplay blocked: the pedal still works */ } }
+          clock = setInterval(tick, 500);
+        },
+        onStateChange: e => {
+          const S = YT.PlayerState;
+          if (e.data === S.PLAYING) setPlaying(true);
+          else if (e.data === S.PAUSED || e.data === S.ENDED) setPlaying(false);
+          if (e.data === S.ENDED && current !== 'album') play(current === 'girl' ? 'love' : 'girl');
+          if (e.data === S.PLAYING) ampNote.hidden = true;
+        },
+        onError: () => showNote('This video can’t play here. Open it on YouTube.')
+      }
+    });
+  }
+  function tick() {
+    if (!yt || ytState !== 'ready' || typeof yt.getCurrentTime !== 'function') return;
+    const cur = yt.getCurrentTime() || 0, dur = yt.getDuration() || 0;
+    ampCur.textContent = fmt(cur);
+    ampDur.textContent = dur ? fmt(dur) : '–:––';
+    ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
+  }
+  function play(key, from) {
+    openAmp(from);
+    const changed = key && key !== current;
+    if (changed) setCurrent(key);
+    wantPlay = true;
+    if (ytState === 'ready' && yt) {
+      if (changed) yt.loadVideoById(TRACKS[current].id); else yt.playVideo();
+    } else loadApi();
+  }
+  function toggle(from) {
+    if (ytState === 'ready' && yt && playing) yt.pauseVideo();
+    else play(null, from);
+  }
+  if (amp) {
+    setCurrent('girl');
+    ampPlay.addEventListener('click', () => toggle(ampPlay));
+    $('#amp-close').addEventListener('click', closeAmp);
+    $('#amp-wide').addEventListener('click', e => {
+      const wide = amp.classList.toggle('is-wide');
+      e.currentTarget.setAttribute('aria-pressed', String(wide));
+    });
+    ampList.addEventListener('click', e => {
+      const b = e.target.closest('button[data-track]');
+      if (!b) return;
+      if (b.dataset.track === current && ytState === 'ready') toggle(b); else play(b.dataset.track, b);
+    });
+    ampScrub.addEventListener('click', e => {
+      if (!yt || ytState !== 'ready') return;
+      const r = ampScrub.getBoundingClientRect();
+      const dur = yt.getDuration() || 0;
+      if (dur) { yt.seekTo(clamp((e.clientX - r.left) / r.width) * dur, true); tick(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !amp.classList.contains('is-closed') && !$('dialog[open]')) closeAmp();
+    });
+    pillPlay && pillPlay.addEventListener('click', () => {
+      if (noEmbed) { openAmp(pillPlay); loadApi(); return; }
+      if (amp.classList.contains('is-closed')) play(null, pillPlay); else toggle(pillPlay);
+    });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-play]');
+      if (!a || !plainClick(e)) return;
+      if (noEmbed || ytState === 'failed') return; // the link opens YouTube
+      e.preventDefault();
+      if (a.dataset.play === current && ytState === 'ready' && playing) { openAmp(a); return; }
+      play(a.dataset.play, a);
+      if (a.id === 'pedal-hot' && hasGsap && !reduce) {
+        gsap.fromTo('#stage-sticky', { scale: 1 }, { scale: 0.985, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.inOut', clearProps: 'scale' });
+      }
+    });
+    if (noEmbed && $('#record-note')) $('#record-note').textContent = 'Opens on YouTube in the preview. The player runs on the live site.';
+    if (noEmbed) $$('a[download]').forEach(a => a.remove()); // the preview sandbox cannot hand out files
+  }
+
+  /* ---------- contact ---------- */
+  const contact = $('#contact');
+  const emailText = $('#copy-email-text');
+  if (emailText) emailText.textContent = CONTACT_EMAIL;
+  if ($('#contact-who')) $('#contact-who').textContent = `Or reach ${CONTACT_NAME} directly`;
+  if ($('#contact-tel')) { $('#contact-tel').href = `tel:+1${CONTACT_PHONE.replace(/\D/g, '')}`; $('#contact-tel-text').textContent = CONTACT_PHONE; }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-contact]');
+    if (!b) return;
+    e.preventDefault();
+    setOpen(false);
+    if (!openDialog(contact, b)) location.href = `mailto:${CONTACT_EMAIL}`;
+    else setTimeout(() => $('#c-name') && $('#c-name').focus(), 60);
+  });
+  if (contact) {
+    $('#contact-close').addEventListener('click', () => closeDialog(contact));
+    const form = $('#contact-form'), err = $('#c-error');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#c-name'), email = $('#c-email'), msg = $('#c-msg'), topic = $('#c-topic');
+      const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      let bad = false;
+      [[name, !!name.value.trim()], [email, okEmail], [msg, !!msg.value.trim()]].forEach(([el, ok]) => {
+        el.closest('.field').classList.toggle('is-bad', !ok); if (!ok) bad = true;
+      });
+      err.hidden = !bad;
+      if (bad) return;
+      const subject = `Kool Skool: ${topic.value} from ${name.value.trim()}`;
+      const body = `${msg.value.trim()}\n\n— ${name.value.trim()}\n${email.value.trim()}`;
+      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+    const copyBtn = $('#copy-email'), copyState = $('#copy-state');
+    copyBtn.addEventListener('click', () => {
+      const done = () => { copyState.textContent = 'Copied'; setTimeout(() => { copyState.textContent = ''; }, 1800); };
+      const fallback = () => {
+        const range = document.createRange(); range.selectNodeContents(emailText);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        copyState.textContent = 'Selected';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CONTACT_EMAIL).then(done, fallback);
+      else fallback();
+    });
+  }
+
+  /* ---------- gallery with a closer look ---------- */
+  const gallery = $('#gallery');
+  const galleryLinks = $$('[data-gallery]');
+  const gFig = $('#gallery-figure'), gImg = $('#gallery-image'), gTitle = $('#gallery-title'), gCap = $('#gallery-caption'), gCount = $('#gallery-count'), gDetails = $('#gallery-details');
+  let gIndex = 0, zoomed = false;
+  const hiRes = new Set();
+  function galleryKey() { return galleryLinks[gIndex].dataset.gallery; }
+  function resetZoom() {
+    zoomed = false;
+    gFig.classList.remove('is-zoomed');
+    gImg.style.transform = '';
+    $$('button', gDetails).forEach(b => b.setAttribute('aria-pressed', 'false'));
+  }
+  function zoomTo(x, y, z, btn) {
+    const key = galleryKey();
+    if (!hiRes.has(key)) {
+      hiRes.add(key);
+      const hi = new Image();
+      hi.onload = () => { if (galleryKey() === key) gImg.src = hi.src; };
+      hi.src = galleryLinks[gIndex].href;
+    }
+    zoomed = true;
+    gFig.classList.add('is-zoomed');
+    gImg.style.transformOrigin = `${x}% ${y}%`;
+    gImg.style.transform = `scale(${z})`;
+    $$('button', gDetails).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  }
+  function setGallery(i) {
+    gIndex = (i + galleryLinks.length) % galleryLinks.length;
+    const link = galleryLinks[gIndex], key = link.dataset.gallery;
+    resetZoom();
+    gImg.src = hiRes.has(key) ? link.href : link.href.replace('-2400.webp', '-1600.webp');
+    gImg.alt = link.querySelector('img').alt;
+    gTitle.textContent = link.dataset.caption;
+    gCount.textContent = `${gIndex + 1} / ${galleryLinks.length}`;
+    gCap.textContent = `${link.dataset.caption}, image ${gIndex + 1} of ${galleryLinks.length}`;
+    gDetails.replaceChildren(...(DETAILS[key] || []).map(d => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<strong></strong><span></span>`;
+      b.firstChild.textContent = d.name; b.lastChild.textContent = d.copy;
+      b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') resetZoom(); else zoomTo(d.x, d.y, d.zoom, b); });
+      return b;
+    }));
+  }
+  if (gallery && typeof gallery.showModal === 'function') {
+    galleryLinks.forEach((link, i) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', e => {
+        if (!plainClick(e)) return;
+        e.preventDefault();
+        setGallery(i);
+        openDialog(gallery, link);
+      });
+    });
+    $('#gallery-close').addEventListener('click', () => closeDialog(gallery));
+    $('#gallery-prev').addEventListener('click', () => setGallery(gIndex - 1));
+    $('#gallery-next').addEventListener('click', () => setGallery(gIndex + 1));
+    gImg.addEventListener('click', e => {
+      if (zoomed) { resetZoom(); return; }
+      const r = gImg.getBoundingClientRect();
+      zoomTo(((e.clientX - r.left) / r.width * 100).toFixed(1), ((e.clientY - r.top) / r.height * 100).toFixed(1), 2.4, null);
+    });
+    gallery.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setGallery(gIndex + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    let touch = null;
+    gImg.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    gImg.addEventListener('touchend', e => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+      if (!zoomed && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) setGallery(gIndex + (dx < 0 ? 1 : -1));
+      touch = null;
+    }, { passive: true });
+  }
+
+  /* ---------- cursor ---------- */
+  const cursor = $('#cursor');
+  const cursorLabel = $('#cursor-label');
+  let cursorLocked = false;
+  function cursorRelease() { cursorLocked = true; root.classList.remove('has-cursor'); }
+  if (hasGsap && fine && !reduce && cursor) {
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false;
+    const dot = $('.cursor-dot', cursor), ring = $('.cursor-ring', cursor);
+    const setDot = gsap.quickSetter(dot, 'css'), setRing = gsap.quickSetter(ring, 'css');
+    window.addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY;
+      if (root.classList.contains('dialog-open')) return;
+      cursorLocked = false;
+      if (!shown) { rx = x; ry = y; shown = true; }
+      root.classList.add('has-cursor');
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
+    document.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+    document.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+    gsap.ticker.add(() => {
+      if (cursorLocked) return;
+      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
+      setDot({ x, y }); setRing({ x: rx, y: ry });
+    });
+    document.addEventListener('pointerover', e => {
+      const labelled = e.target.closest('[data-cursor]');
+      const link = e.target.closest('a, button');
+      cursor.classList.toggle('is-hover', !!labelled);
+      cursor.classList.toggle('is-text', !labelled && !!link);
+      cursorLabel.textContent = labelled ? labelled.dataset.cursor : '';
+    });
+  }
+
+  /* ---------- magnetic controls ---------- */
+  function magnetic(el, strength = 0.3, reach = 70) {
+    if (!el || !hasGsap || !fine || reduce) return;
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'power3.out' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3.out' });
+    window.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const inside = Math.hypot(dx, dy) < reach + r.width / 2;
+      xTo(inside ? dx * strength : 0); yTo(inside ? dy * strength : 0);
+    }, { passive: true });
+  }
+  magnetic($('#finale-cta'), 0.28, 60);
+  magnetic($('#look-prev'), 0.4, 40);
+  magnetic($('#look-next'), 0.4, 40);
+  magnetic($('#pill-toggle'), 0.4, 24);
+  magnetic($('#pill-play'), 0.4, 24);
+  magnetic($('#pill-contact'), 0.4, 24);
+
+  if (!hasGsap) return;
+
+  /* ================================================================== */
+  /* Motion                                                              */
+  /* ================================================================== */
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  // Split display lines into letters that stand up out of the baseline.
+  function splitChars(el) {
+    const walk = (node, into) => {
+      Array.from(node.childNodes).forEach(n => {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { into.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'wd';
+            Array.from(part).forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); });
+            into.appendChild(w);
+          });
+        } else if (n.nodeType === 1) {
+          const clone = n.cloneNode(false); into.appendChild(clone); walk(n, clone);
+        }
+      });
+    };
+    const frag = document.createDocumentFragment();
+    walk(el, frag);
+    el.replaceChildren(frag);
+    return $$('.ch', el);
+  }
+  const splitSets = new Map();
+  if (!reduce) $$('.split').forEach(el => splitSets.set(el, splitChars(el)));
+
+  const reveals = $$('.reveal-mask > .reveal-in:not(.split):not(.stage-title)');
+  // y: 0 clears the pixel offset GSAP reads back from the stylesheet's translateY(110%).
+  if (!reduce) gsap.set(reveals, { yPercent: 110, y: 0 });
+  const heroLine = $$('#stage-copy .reveal-in:not(.split):not(.stage-title)');
+  const heroPlay = $$('#stage-copy .play, #stage-copy .play-label');
+  if (!reduce) gsap.set(heroPlay, { scale: 0, opacity: 0 });
+  const heroChars = splitSets.get($('#hero-title')) || [];
+  if (!reduce) gsap.set(heroChars, { yPercent: 110, rotationX: -70, opacity: 0 });
+  if (!reduce) {
+    reveals.filter(el => !heroLine.includes(el)).forEach(el => {
+      gsap.to(el, { yPercent: 0, duration: 1.15, ease: 'power4.out', scrollTrigger: { trigger: el.parentNode, start: 'top 92%', once: true } });
+    });
+    splitSets.forEach((chars, el) => {
+      if (el.id === 'hero-title') return;
+      gsap.set(chars, { yPercent: 110, rotationX: -70, opacity: 0 });
+      gsap.to(chars, {
+        yPercent: 0, rotationX: 0, opacity: 1, duration: 1.1, ease: 'power4.out', stagger: 0.024,
+        scrollTrigger: { trigger: el.closest('.reveal-mask') || el, start: 'top 90%', once: true }
+      });
+    });
+  }
+  const revealHero = () => {
+    if (reduce) return;
+    gsap.to(heroChars, { yPercent: 0, rotationX: 0, opacity: 1, duration: 1.2, ease: 'power4.out', stagger: 0.05 });
+    gsap.to(heroPlay, { scale: 1, opacity: 1, duration: 0.9, ease: 'back.out(1.7)', delay: 0.45, stagger: 0.08 });
+    gsap.to(heroLine, { yPercent: 0, duration: 1.2, ease: 'power4.out', stagger: 0.09, delay: 0.3 });
+  };
+
+  /* ---------- the stage ---------- */
+  const stageArt = $('#stage-art'), stageImg = $('#stage-img'), stageSticky = $('#stage-sticky');
+  if (fine && stageSticky && !reduce) {
+    const artX = gsap.quickTo(stageArt, 'x', { duration: 1.2, ease: 'power3.out' });
+    const artY = gsap.quickTo(stageArt, 'y', { duration: 1.2, ease: 'power3.out' });
+    stageSticky.addEventListener('pointermove', e => {
+      const r = stageSticky.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      stageSticky.style.setProperty('--spot-x', `${(px * 100).toFixed(1)}%`);
+      stageSticky.style.setProperty('--spot-y', `${(py * 100).toFixed(1)}%`);
+      artX((0.5 - px) * 22); artY((0.5 - py) * 14);
+    }, { passive: true });
+  }
+
+  /* ---------- shared velocity loop: ticker speed, vinyl spin, image skew, parallax ---------- */
+  const vinylDisc = $('#vinyl-disc');
+  const setVinyl = vinylDisc ? gsap.quickSetter(vinylDisc, 'rotation', 'deg') : null;
+  const lookImgs = $$('.look-img');
+  const setSkews = lookImgs.map(el => gsap.quickSetter(el, 'skewX', 'deg'));
+  const shifts = $$('.look-shift');
+  const setShifts = shifts.map(el => gsap.quickSetter(el, 'xPercent'));
+  const setFocus = lookImgs.map(el => gsap.quickSetter(el, 'scale'));
+  let vinylRot = 0, winVel = 0, lastWinX = 0;
+  const lookWin = $('#look-window');
+  if (!reduce) gsap.ticker.add(() => {
+    vel += (rawVel - vel) * 0.12;
+    rawVel *= 0.82;
+    if (lookWin) { const x = lookWin.scrollLeft; winVel += ((x - lastWinX) - winVel) * 0.2; lastWinX = x; }
+    const speed = Math.min(Math.abs(vel) + Math.abs(winVel), 90);
+    if (setVinyl) { vinylRot = (vinylRot + 0.5 + (playing ? 2.2 : 0) + speed * 0.22) % 360; setVinyl(vinylRot); }
+    const skew = clamp((vel + winVel) * 0.09, -7, 7);
+    setSkews.forEach(s => s(skew));
+    const vw = innerWidth;
+    shifts.forEach((el, i) => {
+      const r = el.parentNode.getBoundingClientRect();
+      if (r.right < 0 || r.left > vw) return;
+      const p = clamp((r.left + r.width / 2) / vw);
+      setShifts[i]((p - 0.5) * 9);
+      setFocus[i](1 - Math.abs(p - 0.5) * 0.09);
+    });
+  });
+
+  /* ---------- the record: a 3D jacket you can turn ---------- */
+  const recordObject = $('#record-object'), scene = $('#record-scene');
+  if (scene && !reduce) {
+    gsap.set('#vinyl', { z: -24 }); gsap.set('#inner-sleeve', { z: -12 }); gsap.set('#sleeve', { z: 0 });
+    const setRY = gsap.quickSetter(scene, 'rotationY', 'deg'), setRX = gsap.quickSetter(scene, 'rotationX', 'deg');
+    let hover = false, tx = 0, ty = 0, cx = 0, cy = 0, scrollRY = 0;
+    if (fine) {
+      recordObject.addEventListener('pointerenter', () => { hover = true; });
+      recordObject.addEventListener('pointerleave', () => { hover = false; });
+      recordObject.addEventListener('pointermove', e => {
+        const r = recordObject.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        tx = (px - 0.5) * 22; ty = (0.5 - py) * 14;
+        $('#sleeve').style.setProperty('--sheen-rot', `${((px - 0.5) * 40).toFixed(1)}deg`);
+      }, { passive: true });
+    }
+    ScrollTrigger.create({ trigger: '#record', start: 'top bottom', end: 'bottom top', onUpdate: self => { scrollRY = (self.progress - 0.5) * (fine ? 10 : 22); } });
+    gsap.ticker.add(t => {
+      const ry = hover ? tx : scrollRY + Math.sin(t * 0.6) * 4;
+      const rx = hover ? ty : Math.sin(t * 0.45 + 1) * 2.5;
+      cx += (ry - cx) * 0.08; cy += (rx - cy) * 0.08;
+      setRY(cx); setRX(cy);
+    });
+  }
+
+  const mm = gsap.matchMedia();
+
+  mm.add({ desktop: '(min-width: 768px)', phone: '(max-width: 767px)', motion: '(prefers-reduced-motion: no-preference)' }, ctx => {
+    const { desktop, motion } = ctx.conditions;
+    if (!motion) { $('#curtain') && $('#curtain').classList.add('is-open'); return; }
+
+    // Push in on the pedal while the record section slides over the stage.
+    const stageTL = gsap.timeline({ scrollTrigger: { trigger: '#stage', start: 'top top', end: 'bottom bottom', scrub: true } });
+    if (desktop) {
+      stageTL.to(stageArt, { scale: 1.24, ease: 'none', duration: 1 }, 0);
+    } else {
+      // Open on the sign, pan across the stage to the pedal.
+      const panStart = () => -Math.max(0, stageImg.clientWidth * 0.3 - stageSticky.clientWidth / 2);
+      const panEnd = () => -Math.max(0, stageImg.clientWidth - stageSticky.clientWidth);
+      gsap.set(stageImg, { x: panStart });
+      stageTL.fromTo(stageImg, { x: panStart }, { x: panEnd, ease: 'none', duration: 1 }, 0)
+        .to(stageArt, { scale: 1.08, ease: 'none', duration: 1 }, 0);
+    }
+    stageTL
+      .to('#stage-copy', { yPercent: -28, opacity: 0, ease: 'none', duration: 0.42 }, 0)
+      .to('#stage-foot', { opacity: 0, ease: 'none', duration: 0.3 }, 0)
+      .to('#stage-dim', { opacity: 0.72, ease: 'none', duration: 0.5 }, 0.5);
+
+    // The record slides out of its jacket, the paper inner sleeve following.
+    gsap.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 66, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 92%', end: 'center 38%', scrub: 0.6 } });
+    gsap.fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 88%', end: 'center 40%', scrub: 0.8 } });
+
+    // Slanted wipes: the oxblood spread and the finale each cut in over the section before them.
+    gsap.fromTo('#notes', { clipPath: 'polygon(0 14%, 100% 0, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 0%, 100% 0, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top 30%', scrub: 0.4 } });
+    gsap.fromTo('#end', { clipPath: 'polygon(0 0, 100% 16%, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 0, 100% 0%, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'top 30%', scrub: 0.4 } });
+    // Liner notes: the art wipes in, the words light up as they are read, the facts step in.
+    gsap.fromTo('#notes-art', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top 85%', end: 'top 20%', scrub: 0.5 } });
+    gsap.fromTo('#notes-img', { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'bottom top', scrub: true } });
+    const words = $$('#notes-body .w');
+    if (words.length) {
+      gsap.set(words, { opacity: 0.28 });
+      gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
+    }
+    gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
+
+    // Finale: the pedal rises, then leans with the pointer and presses when you reach the button.
+    gsap.fromTo('#finale-img', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    if (fine) {
+      const fin = $('#end'), art = $('#finale-art');
+      const ryTo = gsap.quickTo(art, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+      const rxTo = gsap.quickTo(art, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+      fin.addEventListener('pointermove', e => {
+        const r = fin.getBoundingClientRect();
+        ryTo(((e.clientX - r.left) / r.width - 0.5) * 16); rxTo((0.5 - (e.clientY - r.top) / r.height) * 10);
+      }, { passive: true });
+      fin.addEventListener('pointerleave', () => { ryTo(0); rxTo(0); });
+      const cta = $('#finale-cta');
+      cta.addEventListener('pointerenter', () => gsap.to('#finale-img', { rotationX: 9, duration: 0.5, ease: 'power2.out' }));
+      cta.addEventListener('pointerleave', () => gsap.to('#finale-img', { rotationX: 0, duration: 0.7, ease: 'power2.out' }));
+    }
+    gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+    // Lookbook: the curtain parts, then the rail scrolls sideways (pinned on desktop, swiped on phones).
+    const win = $('#look-window'), rail = $('#look-rail'), looks = $$('.look');
+    const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
+    const curtainL = $('.curtain-l'), curtainR = $('.curtain-r');
+    const setLook = p => {
+      track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
+      const i = Math.round(clamp(p) * (looks.length - 1));
+      if (idx) idx.textContent = String(i + 1).padStart(2, '0');
+      if (prev) prev.disabled = p < 0.02;
+      if (next) next.disabled = p > 0.98;
+      return i;
+    };
+    if (fine) looks.forEach(look => {
+      const a = look.firstElementChild, img = $('.look-img', look);
+      const ry = gsap.quickTo(img, 'rotationY', { duration: 0.6, ease: 'power2.out' });
+      const rx = gsap.quickTo(img, 'rotationX', { duration: 0.6, ease: 'power2.out' });
+      a.addEventListener('pointermove', e => {
+        const r = img.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        ry((px - 0.5) * 12); rx((0.5 - py) * 9);
+        img.style.setProperty('--sx', `${(px * 100).toFixed(1)}%`); img.style.setProperty('--sy', `${(py * 100).toFixed(1)}%`);
+      }, { passive: true });
+      a.addEventListener('pointerleave', () => { ry(0); rx(0); });
+    });
+    if (desktop) {
+      const dist = () => Math.max(0, rail.scrollWidth - win.clientWidth);
+      const screens = Math.max(1, dist() / innerHeight);
+      const CURTAIN = 0.45;
+      let railTween = null;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#stagewear', start: 'top top', end: () => '+=' + (dist() + innerHeight * CURTAIN), pin: true, scrub: 0.9,
+          invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: () => { if (railTween) setLook(railTween.progress()); }
+        }
+      });
+      tl.to(curtainL, { xPercent: -100, ease: 'power2.inOut', duration: CURTAIN }, 0)
+        .to(curtainR, { xPercent: 100, ease: 'power2.inOut', duration: CURTAIN }, 0)
+        .to('.curtain-title', { opacity: 0, scale: 1.1, ease: 'power2.in', duration: CURTAIN * 0.5 }, 0)
+        .fromTo('.lookbook-head', { y: 40, opacity: 0.4 }, { y: 0, opacity: 1, ease: 'power2.out', duration: CURTAIN * 0.8 }, 0.05);
+      railTween = gsap.to(rail, { x: () => -dist(), ease: 'none', duration: screens });
+      tl.add(railTween, CURTAIN * 0.7);
+      const go = dir => {
+        const st = tl.scrollTrigger;
+        const i = clamp(Math.round(railTween.progress() * (looks.length - 1)) + dir, 0, looks.length - 1);
+        const t = (CURTAIN * 0.7 + (i / (looks.length - 1)) * screens) / tl.duration();
+        scrollTo(st.start + t * (st.end - st.start), { duration: 1.1 });
+      };
+      prev && prev.addEventListener('click', () => go(-1));
+      next && next.addEventListener('click', () => go(1));
+      setLook(0);
+      if (hint) hint.textContent = 'Scroll to move through the collection';
+      return;
+    }
+    // phone / tablet: the curtain opens as the section arrives, then the rail is a native swipe
+    gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 75%', end: 'top 10%', scrub: 0.5 } })
+      .to(curtainL, { xPercent: -100, ease: 'power2.inOut' }, 0)
+      .to(curtainR, { xPercent: 100, ease: 'power2.inOut' }, 0)
+      .to('.curtain-title', { opacity: 0, ease: 'power2.in', duration: 0.5 }, 0);
+    const progress = () => win.scrollLeft / Math.max(1, win.scrollWidth - win.clientWidth);
+    win.addEventListener('scroll', () => setLook(progress()), { passive: true });
+    const goNative = dir => {
+      const i = clamp(Math.round(progress() * (looks.length - 1)) + dir, 0, looks.length - 1);
+      const look = looks[i];
+      win.scrollTo({ left: look.offsetLeft - (win.clientWidth - look.clientWidth) / 2, behavior: 'smooth' });
+    };
+    prev && prev.addEventListener('click', () => goNative(-1));
+    next && next.addEventListener('click', () => goNative(1));
+    setLook(0);
+    if (hint) hint.textContent = 'Swipe through the collection';
+  });
+
+  /* ---------- ticker: wordmark marquee, faster when you scroll ---------- */
+  const tickerRail = $('#ticker-rail');
+  if (tickerRail && !reduce) {
+    const set = tickerRail.firstElementChild;
+    const w = set.offsetWidth;
+    let guard = 0;
+    while (tickerRail.scrollWidth < innerWidth * 2 + w && guard++ < 12) tickerRail.appendChild(set.cloneNode(true));
+    const tick = gsap.to(tickerRail, { x: -w, duration: Math.max(8, w / 55), ease: 'none', repeat: -1 });
+    let boost = 1;
+    gsap.ticker.add(() => {
+      const target = 1 + Math.min(Math.abs(vel) / 8, 6);
+      boost += (target - boost) * 0.08;
+      tick.timeScale(boost);
+    });
+  }
+
+  /* ---------- intro: wordmark paints in, lights come up, mark docks into the pill ---------- */
+  const intro = $('#intro'), mark = $('#intro-mark'), line = $('#intro-line');
+  let seen = false;
+  try { seen = sessionStorage.getItem('ks-intro') === '1'; } catch (e) { /* storage blocked */ }
+  const finishBoot = () => { ScrollTrigger.refresh(); onScroll(); };
+  if (!intro || reduce || seen || window.scrollY > 40) {
+    intro && intro.remove();
+    pill && pill.classList.remove('is-hidden');
+    revealHero();
+    finishBoot();
+  } else {
+    try { sessionStorage.setItem('ks-intro', '1'); } catch (e) { /* storage blocked */ }
+    intro.classList.add('is-live');
+    pill && pill.classList.add('is-hidden');
+    lenis && lenis.stop();
+    gsap.set('#stage-dim', { opacity: 1 });
+    gsap.set(stageImg, { scale: 1.1, transformOrigin: '72% 62%' });
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.inOut' },
+      onComplete: () => { intro.remove(); lenis && lenis.start(); finishBoot(); }
+    });
+    tl.to(line, { scaleX: 1, duration: 1.2 }, 0.15)
+      .to(mark, { clipPath: 'inset(0 0% 0 0)', duration: 1.35 }, 0.2)
+      .to(line, { opacity: 0, duration: 0.35 }, 1.45)
+      .to(intro, { backgroundColor: 'rgba(10,8,7,0)', duration: 0.6, ease: 'power2.inOut' }, 1.5)
+      .to('#stage-dim', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 1.5)
+      .to(stageImg, { scale: 1, duration: 1.8, ease: 'power2.out' }, 1.5)
+      .add(() => {
+        const b = mark.getBoundingClientRect(), t = pillBrandImg.getBoundingClientRect();
+        if (!t.width) return;
+        gsap.to(mark, {
+          x: t.left + t.width / 2 - (b.left + b.width / 2),
+          y: t.top + t.height / 2 - (b.top + b.height / 2),
+          scale: t.width / b.width, duration: 1.05, ease: 'power3.inOut'
+        });
+      }, 1.75)
+      .add(() => { pill && pill.classList.remove('is-hidden'); }, 2.55)
+      .add(revealHero, 2.15)
+      .to(mark, { opacity: 0, duration: 0.25 }, 2.75);
+  }
+
+  /* ---------- refresh when layout settles ---------- */
+  const refresh = () => ScrollTrigger.refresh();
+  document.fonts && document.fonts.ready.then(refresh);
+  window.addEventListener('load', refresh, { once: true });
+  $$('img').forEach(img => { if (!img.complete) img.addEventListener('load', refresh, { once: true }); });
+})();

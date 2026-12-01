@@ -675,6 +675,8 @@
   /* ---------- shared velocity loop: ticker speed, vinyl spin, image skew, parallax ---------- */
   const vinylDisc = $('#vinyl-disc');
   const setVinyl = vinylDisc ? gsap.quickSetter(vinylDisc, 'rotation', 'deg') : null;
+  const disc2 = $('#gf-disc-face');
+  const setDisc2 = disc2 ? gsap.quickSetter(disc2, 'rotation', 'deg') : null;
   const lookImgs = $$('.look-img');
   const setSkews = lookImgs.map(el => gsap.quickSetter(el, 'skewX', 'deg'));
   const shifts = $$('.look-shift');
@@ -688,6 +690,7 @@
     if (lookWin) { const x = lookWin.scrollLeft; winVel += ((x - lastWinX) - winVel) * 0.2; lastWinX = x; }
     const speed = Math.min(Math.abs(vel) + Math.abs(winVel), 90);
     if (setVinyl) { vinylRot = (vinylRot + 0.5 + (playing ? 2.2 : 0) + speed * 0.22) % 360; setVinyl(vinylRot); }
+    if (setDisc2) setDisc2(vinylRot * 0.8);
     const skew = clamp((vel + winVel) * 0.09, -7, 7);
     setSkews.forEach(s => s(skew));
     const vw = innerWidth;
@@ -753,7 +756,7 @@
     let pulled = 0;
     const spinWithPull = self => { vinylRot = (vinylRot + (self.progress - pulled) * 300 + 360) % 360; pulled = self.progress; };
     if (desktop) {
-      const rtl = gsap.timeline({ scrollTrigger: { trigger: '#record', start: 'top top', end: '+=80%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull } });
+      const rtl = gsap.timeline({ scrollTrigger: { trigger: '#record', start: 'top top', end: '+=90%', pin: true, scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull } });
       rtl.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 66, ease: 'power2.inOut', duration: 1 }, 0.06)
         .fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'power2.inOut', duration: 0.8 }, 0.2)
         .fromTo('.slot-shade', { opacity: 0.4 }, { opacity: 1, ease: 'none', duration: 0.6 }, 0.1);
@@ -765,26 +768,27 @@
     // The finale cuts in over the liner notes on a slant.
     gsap.fromTo('#end', { clipPath: 'polygon(0 0, 100% 16%, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 0, 100% 0%, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'top 30%', scrub: 0.4 } });
 
-    // Liner notes: the album arrives closed and opens like a gatefold; the words light up as they are read.
+    // Liner notes: the album arrives closed and centred; pinned, the record comes out of the jacket, slow and spinning,
+    // while the jacket drifts off left; the disc settles as the left page and the words light up on the right.
     const gatefold = $('#gatefold'), words = $$('#notes-body .w');
     if (words.length) gsap.set(words, { opacity: 0.28 });
+    let pulled2 = 0;
+    const spinWithPull2 = self => { vinylRot = (vinylRot + (self.progress - pulled2) * 220 + 360) % 360; pulled2 = self.progress; };
     if (desktop) {
-      // closed, the album sits centred; the front cover swings open across the spine and the spread settles centred too
-      const half = () => -gatefold.getBoundingClientRect().width / 2;
-      gsap.set(gatefold, { rotationY: 180, '--open': 0 });
+      const page = () => gatefold.getBoundingClientRect().width;
       gsap.set('.notes-copy', { opacity: 0, x: 28 });
       // the album settles onto the table as the spread rises into view
-      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.4, invalidateOnRefresh: true } });
-      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=135%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true } });
-      ntl.fromTo('#gf-rig', { x: half }, { x: 0, ease: 'power2.inOut', duration: 1 }, 0)
-        .to(gatefold, { rotationY: 0, ease: 'power2.inOut', duration: 1 }, 0)
-        .to(gatefold, { '--open': 1, ease: 'none', duration: 1 }, 0)
-        .to('.notes-copy', { opacity: 1, x: 0, ease: 'power2.out', duration: 0.4 }, 0.48);
-      if (words.length) ntl.to(words, { opacity: 1, ease: 'none', stagger: 0.012, duration: 0.5 }, 0.55);
-      ntl.from('#facts > div', { y: 24, opacity: 0, ease: 'power3.out', stagger: 0.06, duration: 0.35 }, 0.78)
-        .from('.notes-actions', { y: 16, opacity: 0, ease: 'power3.out', duration: 0.3 }, 0.95);
+      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } });
+      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=190%', pin: true, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull2 } });
+      ntl.fromTo('#gf-rig', { x: () => -page() / 2 }, { x: () => -page() * 1.7, ease: 'power2.inOut', duration: 1 }, 0.1)
+        .fromTo('#gf-disc', { x: 0 }, { x: () => page() * 0.7, ease: 'power2.inOut', duration: 1 }, 0.1)
+        .fromTo('.gf-slot', { opacity: 0.45 }, { opacity: 1, ease: 'none', duration: 0.5 }, 0.2)
+        .to('.notes-copy', { opacity: 1, x: 0, ease: 'power2.out', duration: 0.5 }, 0.7);
+      if (words.length) ntl.to(words, { opacity: 1, ease: 'none', stagger: 0.012, duration: 0.5 }, 0.8);
+      ntl.from('#facts > div', { y: 24, opacity: 0, ease: 'power3.out', stagger: 0.06, duration: 0.35 }, 1.0)
+        .from('.notes-actions', { y: 16, opacity: 0, ease: 'power3.out', duration: 0.3 }, 1.15);
     } else {
-      gsap.fromTo('.gf-out', { rotationY: 0 }, { rotationY: -176, ease: 'power2.inOut', scrollTrigger: { trigger: '#notes', start: 'top 70%', end: 'top 5%', scrub: 0.5 } });
+      gsap.fromTo('#gf-disc', { yPercent: 0 }, { yPercent: 58, ease: 'power2.inOut', scrollTrigger: { trigger: '#notes', start: 'top 75%', end: 'top 0%', scrub: 1, onUpdate: spinWithPull2 } });
       if (words.length) gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
       gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
     }
@@ -855,7 +859,7 @@
       let railTween = null;
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: '#stagewear', start: 'top top', end: () => '+=' + (dist() + innerHeight * CURTAIN), pin: true, scrub: 0.9,
+          trigger: '#stagewear', start: 'top top', end: () => '+=' + (dist() + innerHeight * CURTAIN), pin: true, scrub: 1.2,
           invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: () => { if (railTween) setLook(railTween.progress()); }
         }

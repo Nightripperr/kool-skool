@@ -582,31 +582,28 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 }
 .merch-mark { height: 0.74em; width: auto; max-width: none; translate: 0 0.04em; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
 
-/* ---------- liner notes: the album opens like a gatefold ----------
-   The art panel is the inside of the front cover: closed, it lies flipped over the right-hand square showing the
-   cover; it swings open across the spine (scrubbed with the scroll, pinned on desktop) and lands as the left page,
-   with the notes on the right page. --gf is the panel: a square either side of the spine. */
+/* ---------- liner notes: the record comes out of the jacket ----------
+   The album arrives closed and centred on an oxblood table. Pinned, the record slides out of the jacket (spinning,
+   the mouth of the jacket shadowing it) while the jacket drifts off to the left, until the disc sits as the left page
+   and the notes light up on the right. --gf is a page: a square either side of the centre line. */
 .notes {
   position: relative; z-index: 3; color: var(--ivory);
   background: radial-gradient(ellipse 70% 60% at 50% 50%, #5c1511, var(--oxblood) 72%);
-  display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh;
-  perspective: 3200px; perspective-origin: 50% 50%;
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; overflow-x: clip;
   --gf: min(88svh, 50vw);
 }
-.gf-rig { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; will-change: transform; pointer-events: none; }
-.gatefold {
-  position: absolute; top: 50%; right: 50%; width: var(--gf); height: var(--gf); margin-top: calc(var(--gf) / -2);
-  transform-origin: 100% 50%; transform-style: preserve-3d; will-change: transform; --open: 1;
-}
-.gf-in, .gf-out { position: absolute; inset: 0; overflow: hidden; background-size: cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.gf-in img, .gf-out img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.gf-in img { object-position: 45% 50%; }
-.gf-in { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
-.gf-in::before { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(0.72 * (1 - var(--open))); }
-.gf-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 74%, rgba(0, 0, 0, 0.38)); }
-.gf-out { transform: rotateY(180deg); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
-.gf-out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(calc(100deg + var(--open) * 50deg), rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.28)); }
-.gf-spine { position: absolute; left: 50%; top: 50%; width: 2px; height: var(--gf); margin: calc(var(--gf) / -2) 0 0 -1px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.06)); }
+.gf-rig { position: absolute; inset: 0; z-index: 2; will-change: transform; pointer-events: none; }
+.gatefold, .gf-disc { position: absolute; top: 50%; left: 50%; width: var(--gf); height: var(--gf); margin-top: calc(var(--gf) / -2); will-change: transform; }
+.gatefold { z-index: 3; }
+.gf-out { position: absolute; inset: 0; overflow: hidden; background-size: cover; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.gf-out img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gf-out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.28)); }
+/* the mouth of the jacket: a slot of shadow the disc comes out through */
+.gf-out::before { content: ""; position: absolute; top: 0; bottom: 0; right: -1.2%; width: 1.6%; background: linear-gradient(90deg, #d8ccb6, #8d826f); box-shadow: inset 2px 0 3px rgba(0, 0, 0, 0.25); }
+.gf-disc { z-index: 1; border-radius: 50%; overflow: hidden; }   /* the spinning square inside is clipped to the disc, so the page never scrolls sideways */
+.gf-disc .vinyl-disc { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(239, 228, 207, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.gf-slot { position: absolute; top: calc(50% - var(--gf) / 2 + 1%); height: calc(var(--gf) * 0.98); left: calc(50% + var(--gf) - 2px); width: calc(var(--gf) * 0.16); z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0)); }
 .notes-copy {
   grid-column: 2; position: relative; z-index: 1;
   display: grid; align-content: center; gap: clamp(20px, 2.2vw, 30px);
@@ -977,18 +974,14 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .look figcaption span { text-align: left; }
   .look-open { opacity: 1; transform: none; }
 
-  .notes { grid-template-columns: 1fr; min-height: 0; perspective: none; }
+  .notes { grid-template-columns: 1fr; min-height: 0; }
   .finale { margin-top: -8svh; padding-top: 8svh; }
-  /* on phones the cover is a lid over the art: it swings open to the left as the page arrives */
-  .gf-rig { position: relative; inset: auto; transform: none !important; transform-style: flat; }
-  .gatefold { position: relative; top: auto; right: auto; margin: 0; width: 100%; height: auto; aspect-ratio: 1 / 0.95; transform: none !important; transform-style: flat; perspective: 1400px; perspective-origin: 0 50%; --open: 1; }
-  .gf-in { position: absolute; }
-  .gf-in img { object-position: 50% 55%; }
-  .gf-in::before { opacity: 0; }
-  .gf-in::after { background: linear-gradient(180deg, transparent 55%, var(--oxblood) 100%); }
-  .gf-out { transform: none; transform-origin: 0 50%; z-index: 2; }
-  .gf-out::after { background: linear-gradient(115deg, rgba(255, 255, 255, 0.12), transparent 40%, rgba(0, 0, 0, 0.28)); }
-  .gf-spine { display: none; }
+  /* on phones the jacket sits at the top and the record slides down out of it as the page arrives */
+  .gf-rig { position: relative; inset: auto; transform: none !important; padding-bottom: 58%; }
+  .gatefold, .gf-disc { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+  .gatefold { position: relative; transform: none !important; }
+  .gf-slot { top: auto; left: 0; width: 100%; height: 16%; bottom: 42%; background: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0)); }
+  .gf-out::before { display: none; }
   .notes-copy { grid-column: auto; }
   .notes-copy { padding: 36px var(--gutter-r) 112px var(--gutter-l); gap: 20px; }
   .notes-copy .h-display { font-size: clamp(54px, 15vw, 84px); }
@@ -1053,6 +1046,8 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .curtain { display: none; }
   .wipe { display: none; }
   .notes, .finale { clip-path: none !important; margin-top: 0; padding-top: 0; }
+  .gf-rig { transform: translateX(calc(var(--gf) * -1.2)) !important; }
+  .gf-disc { transform: translateX(70%) !important; }
   .lookbook-pin { height: auto; min-height: 0; }
   .lookbook-window { overflow-x: auto; scroll-snap-type: x mandatory; }
   .lookbook-rail { height: auto; transform: none !important; }

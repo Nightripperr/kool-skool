@@ -8,9 +8,9 @@
   const CONTACT_EMAIL = 'craigdee83@gmail.com';
   const CONTACT_PHONE = '651-260-2402';
   const TRACKS = {
-    girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990' },
-    love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990' },
-    album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes' }
+    girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
+    love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },
+    album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes', ratio: '16 / 9' }
   };
   const DETAILS = {
     sweats: [
@@ -234,6 +234,7 @@
     ampTitle.textContent = t.title;
     ampSub.textContent = `Kool Skool, ${t.note.toLowerCase()}`;
     ampDirect.href = `https://www.youtube.com/watch?v=${t.id}`;
+    const screen = $('#amp-screen'); if (screen) screen.style.setProperty('--screen', t.ratio || '16 / 9');   // no black bars: the frame fits the video
     $$('button[data-track]', ampList).forEach(b => b.setAttribute('aria-current', String(b.dataset.track === key)));
     $$('.track').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
     ampScrub.style.setProperty('--p', 0);
@@ -778,8 +779,22 @@
       gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
     }
 
-    // Finale: the pedal rises, then leans with the pointer and presses when you reach the button.
-    gsap.fromTo('#finale-img', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    // Finale: the pedal rises with the shoe hovering over it; when the Encore arrives the shoe stomps the treadle,
+    // the lamp flares and the last line steps in. The art still leans with the pointer.
+    gsap.fromTo('#stomp', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true, refreshPriority: -1 } });
+    const foot = $('#stomp-foot');
+    if (foot) {
+      gsap.set(foot, { rotation: -7 });
+      const hover = gsap.to(foot, { y: -6, duration: 1.7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      const stomp = gsap.timeline({ paused: true, onStart: () => hover.pause(), onReverseComplete: () => hover.play() });
+      stomp.to(foot, { rotation: 3.5, y: 0, duration: 0.36, ease: 'power4.in' })
+        .to(foot, { rotation: 2, duration: 0.55, ease: 'elastic.out(1, 0.45)' })
+        .to('#stomp', { y: 9, duration: 0.07, ease: 'power2.out' }, 0.36).to('#stomp', { y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' }, 0.43)
+        .to('.stomp-glow', { opacity: 1, duration: 0.1 }, 0.36).to('.stomp-glow', { opacity: 0.6, duration: 0.9, ease: 'power2.out' }, 0.5)
+        .fromTo('#fin-flash', { opacity: 0 }, { opacity: 0.3, duration: 0.05 }, 0.36).to('#fin-flash', { opacity: 0, duration: 0.55, ease: 'power2.out' }, 0.41)
+        .from('.finale-copy', { y: 28, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.44);
+      ScrollTrigger.create({ trigger: '#end', start: 'top 35%', onEnter: () => stomp.play(), onLeaveBack: () => stomp.reverse(), refreshPriority: -1 });
+    }
     if (fine) {
       const fin = $('#end'), art = $('#finale-art');
       const ryTo = gsap.quickTo(art, 'rotationY', { duration: 0.9, ease: 'power3.out' });
@@ -790,8 +805,8 @@
       }, { passive: true });
       fin.addEventListener('pointerleave', () => { ryTo(0); rxTo(0); });
       const cta = $('#finale-cta');
-      cta.addEventListener('pointerenter', () => gsap.to('#finale-img', { rotationX: 9, duration: 0.5, ease: 'power2.out' }));
-      cta.addEventListener('pointerleave', () => gsap.to('#finale-img', { rotationX: 0, duration: 0.7, ease: 'power2.out' }));
+      cta.addEventListener('pointerenter', () => foot && gsap.to(foot, { rotation: 4.5, duration: 0.25, ease: 'power3.out' }));
+      cta.addEventListener('pointerleave', () => foot && gsap.to(foot, { rotation: 2, duration: 0.6, ease: 'elastic.out(1, 0.5)' }));
     }
     gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
@@ -801,8 +816,8 @@
     const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
     const curtain = $('#curtain'), drapeL = $('.drape-l'), drapeR = $('.drape-r');
     const drawOpen = (tl, dur, at) => tl
-      .to(drapeL, { scaleX: 0.05, xPercent: -12, ease: 'power3.inOut', duration: dur }, at)
-      .to(drapeR, { scaleX: 0.05, xPercent: 12, ease: 'power3.inOut', duration: dur }, at + dur * 0.05)
+      .to(drapeL, { scaleX: 0.05, xPercent: -12, ease: 'power2.inOut', duration: dur }, at)
+      .to(drapeR, { scaleX: 0.05, xPercent: 12, ease: 'power2.inOut', duration: dur }, at + dur * 0.05)
       .to('.curtain-title', { opacity: 0, scale: 1.06, y: -12, ease: 'power2.in', duration: dur * 0.38 }, at)
       .to('.curtain-spot', { opacity: 0, ease: 'power1.inOut', duration: dur * 0.5 }, at + dur * 0.3);
     const setLook = p => {
@@ -828,7 +843,7 @@
     if (desktop) {
       const dist = () => Math.max(0, rail.scrollWidth - win.clientWidth);
       const screens = Math.max(1, dist() / innerHeight);
-      const CURTAIN = 0.45;
+      const CURTAIN = 1.15;   // viewport heights of scroll the curtain takes to draw open
       let railTween = null;
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -842,11 +857,11 @@
         .fromTo(looks, { y: 120, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, ease: 'power3.out', duration: CURTAIN * 0.8, stagger: CURTAIN * 0.07 }, CURTAIN * 0.22)
         .set(curtain, { display: 'none' }, CURTAIN);
       railTween = gsap.to(rail, { x: () => -dist(), ease: 'none', duration: screens });
-      tl.add(railTween, CURTAIN * 0.7);
+      tl.add(railTween, CURTAIN * 0.88);
       const go = dir => {
         const st = tl.scrollTrigger;
         const i = clamp(Math.round(railTween.progress() * (looks.length - 1)) + dir, 0, looks.length - 1);
-        const t = (CURTAIN * 0.7 + (i / (looks.length - 1)) * screens) / tl.duration();
+        const t = (CURTAIN * 0.88 + (i / (looks.length - 1)) * screens) / tl.duration();
         scrollTo(st.start + t * (st.end - st.start), { duration: 1.1 });
       };
       prev && prev.addEventListener('click', () => go(-1));
@@ -856,7 +871,7 @@
       return;
     }
     // phone / tablet: the drape draws open as the section arrives, then the rail is a native swipe
-    const ptl = gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 70%', end: 'top 5%', scrub: 0.5 } });
+    const ptl = gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 92%', end: 'top -5%', scrub: 0.6 } });
     drawOpen(ptl, 1, 0)
       .fromTo('.lookbook-head', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: 0.8 }, 0.15)
       .fromTo(looks, { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: 0.8, stagger: 0.08 }, 0.2)

@@ -790,8 +790,7 @@
       .to(drapeL, { scaleX: 0.05, xPercent: -12, ease: 'power3.inOut', duration: dur }, at)
       .to(drapeR, { scaleX: 0.05, xPercent: 12, ease: 'power3.inOut', duration: dur }, at + dur * 0.05)
       .to('.curtain-title', { opacity: 0, scale: 1.06, y: -12, ease: 'power2.in', duration: dur * 0.38 }, at)
-      .to('.curtain-spot', { opacity: 0, ease: 'power1.inOut', duration: dur * 0.5 }, at + dur * 0.3)
-      .to('.valance', { yPercent: -125, ease: 'power2.in', duration: dur * 0.45 }, at + dur * 0.55);
+      .to('.curtain-spot', { opacity: 0, ease: 'power1.inOut', duration: dur * 0.5 }, at + dur * 0.3);
     const setLook = p => {
       track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
       const i = Math.round(clamp(p) * (looks.length - 1));

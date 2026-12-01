@@ -32,9 +32,9 @@ start = body.index('<div class="notes-body" id="notes-body">')
 end = body.index("</div>", start)
 body = body[:start] + wrap_words(body[start:end]) + body[end:]
 
-TITLE = "Kool Skool — Music, Stagewear &amp; Liner Notes"
+TITLE = "Kool Skool — Music, Merch &amp; Liner Notes"
 DESC = ("Kool Skool, the St. Louis R&amp;B and funk band Jesse Johnson took to Capitol Records in 1990. "
-        "Play My Girl and You Can’t Buy My Love, spin the record, and walk the stagewear collection.")
+        "Play My Girl and You Can’t Buy My Love, spin the record, and see the Kool Skool merch line.")
 IMAGE = SITE_URL + "assets/img/social-1200.jpg"
 
 ld = {
@@ -45,7 +45,7 @@ ld = {
             "@id": SITE_URL + "#site",
             "url": SITE_URL,
             "name": "Kool Skool",
-            "description": "The official Kool Skool site: music, stagewear and liner notes.",
+            "description": "The official Kool Skool site: music, merch and liner notes.",
             "inLanguage": "en",
         },
         {
@@ -55,6 +55,7 @@ ld = {
             "url": SITE_URL,
             "image": IMAGE,
             "genre": ["R&B", "Funk", "New jack swing"],
+            "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr"],
             "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
             "description": "Kool Skool is a band from St. Louis, Missouri. Producer and guitarist Jesse Johnson heard them "
                            "playing local bars, wrote songs with the band in mind, and brought them to Capitol Records, "
@@ -94,7 +95,7 @@ site = f"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kool Skool">
 <meta property="og:url" content="{SITE_URL}">
-<meta property="og:title" content="Kool Skool — Music, Stagewear &amp; Liner Notes">
+<meta property="og:title" content="Kool Skool — Music, Merch &amp; Liner Notes">
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="{IMAGE}">
 <meta property="og:image:width" content="1200">
@@ -102,7 +103,7 @@ site = f"""<!doctype html>
 <meta property="og:image:alt" content="The Kool Skool stage: the banner, the drum kit and a loafer on the red wah pedal.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kool Skool — Music, Stagewear &amp; Liner Notes">
+<meta name="twitter:title" content="Kool Skool — Music, Merch &amp; Liner Notes">
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="{IMAGE}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -196,16 +197,17 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 
 - Stage: the band's wordmark and "My Girl", with a wah-pedal music player that streams the songs
 - Record: the 1990 album, the two singles and the full album
-- Stagewear: the Kool Skool clothing and instrument collection concepts (sweats, tees, headwear, guitar and picks, drum kit)
+- Merch: the Kool Skool clothing and instrument line concepts (sweats, tees, headwear, guitar and picks, drum kit)
 - Liner notes: how Jesse Johnson found the band in St. Louis bars and took them to Capitol, with a link to a 1990 Gavin Report feature
 
 ## Contact
 
-Booking, press and stagewear enquiries go to Craig through the Contact button on the site.
+Booking, press and merch enquiries go to Craig through the Contact button on the site.
 
 ## Links
 
 - Site: {SITE_URL}
+- Facebook: https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr
 - 1990 Gavin Report feature (PDF): https://www.worldradiohistory.com/Archive-All-Music/Gavin-Report/90/90/Gavin-1990-07-13.pdf#page=18
 """)
 

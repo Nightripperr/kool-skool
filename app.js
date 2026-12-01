@@ -116,21 +116,34 @@
     open = next;
     pill.classList.toggle('is-open', open);
     pillToggle.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(placeNeedle, 60);
   }
   const desktop = window.matchMedia('(min-width: 768px)');
+  let hoverBlocked = false; // after a click closes the pill, hovering does not reopen it until the pointer leaves
+  function placeNeedle() {
+    if (!pillLinks) return;
+    const a = $('a[aria-current]', pillLinks);
+    if (!a || !desktop.matches) { pillLinks.style.setProperty('--no', 0); return; }
+    pillLinks.style.setProperty('--nx', `${a.offsetLeft + 12}px`);
+    pillLinks.style.setProperty('--nw', `${Math.max(0, a.offsetWidth - 24)}px`);
+    pillLinks.style.setProperty('--no', 1);
+  }
   if (pill) {
-    pillToggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); });
+    pillToggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); hoverBlocked = !open; });
     document.addEventListener('click', e => { if (open && !pill.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); pillToggle.focus(); } });
     pillLinks.addEventListener('click', e => { if (e.target.closest('a, button') && !fine) setOpen(false); });
-    pill.addEventListener('focusin', e => { if (pillLinks.contains(e.target) && !desktop.matches) setOpen(true); });
+    pill.addEventListener('focusin', e => { if (pillLinks.contains(e.target)) setOpen(true); });
     pill.addEventListener('focusout', e => { if (!pill.contains(e.relatedTarget)) setOpen(false); });
-    // the guitar is drawn at 1000px and scaled to fit narrower desktop windows
-    const fitAxe = () => root.style.setProperty('--axe-scale', Math.min(1, (innerWidth - 24) / 1000).toFixed(4));
-    fitAxe(); window.addEventListener('resize', fitAxe);
+    if (fine) {
+      let leaveTimer;
+      pill.addEventListener('pointerenter', () => { clearTimeout(leaveTimer); if (!hoverBlocked) setOpen(true); });
+      pill.addEventListener('pointerleave', () => { hoverBlocked = false; leaveTimer = setTimeout(() => setOpen(false), 260); });
+    }
+    window.addEventListener('resize', placeNeedle);
   }
 
-  const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Stagewear', notes: 'Liner notes', end: 'Encore' };
+  const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Merch', notes: 'Liner notes', end: 'Encore' };
   let currentSection = '';
   function setNow(id) {
     if (id === currentSection) return;
@@ -141,6 +154,7 @@
       const active = a.dataset.section === id || (id === 'end' && a.dataset.section === 'stage');
       if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
+    placeNeedle();
     if (!pillNow) return;
     if (hasGsap && !reduce && !first) {
       gsap.killTweensOf(pillNow);
@@ -232,7 +246,11 @@
       pillPlay.setAttribute('aria-pressed', String(playing));
       pillPlay.setAttribute('aria-label', playing ? 'Pause' : `Play ${TRACKS[current].title}`);
     }
+    const t = $('#amp-toggle');
+    if (t) { t.setAttribute('aria-pressed', String(playing)); t.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
   }
+  const order = Object.keys(TRACKS);
+  const step = d => order[(order.indexOf(current) + d + order.length) % order.length];
   function showNote(text) {
     ampNote.textContent = text || 'The player runs on the live site. Open the song on YouTube.';
     ampNote.hidden = false;
@@ -288,7 +306,7 @@
           const S = YT.PlayerState;
           if (e.data === S.PLAYING) setPlaying(true);
           else if (e.data === S.PAUSED || e.data === S.ENDED) setPlaying(false);
-          if (e.data === S.ENDED && current !== 'album') play(current === 'girl' ? 'love' : 'girl');
+          if (e.data === S.ENDED) play(step(1));
           if (e.data === S.PLAYING) ampNote.hidden = true;
         },
         onError: () => showNote('This song can’t play here. Open it on YouTube.')
@@ -318,6 +336,13 @@
   if (amp) {
     setCurrent('girl');
     ampPlay.addEventListener('click', () => toggle(ampPlay));
+    $('#amp-toggle').addEventListener('click', e => toggle(e.currentTarget));
+    $('#amp-prev').addEventListener('click', e => play(step(-1), e.currentTarget));
+    $('#amp-next').addEventListener('click', e => play(step(1), e.currentTarget));
+    $('#amp-stop').addEventListener('click', () => {
+      if (yt && ytState === 'ready') { try { yt.pauseVideo(); yt.seekTo(0, true); } catch (e) { /* player gone */ } }
+      setPlaying(false); ampScrub.style.setProperty('--p', 0); ampCur.textContent = '0:00';
+    });
     $('#amp-close').addEventListener('click', closeAmp);
     $('#amp-wide').addEventListener('click', e => {
       const wide = amp.classList.toggle('is-wide');
@@ -711,10 +736,10 @@
     }
     gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
-    // Lookbook: the curtain parts, then the rail scrolls sideways (pinned on desktop, swiped on phones).
+    // Merch: the house lights come up and the looks rise, then the rail scrolls sideways (pinned on desktop, swiped on phones).
     const win = $('#look-window'), rail = $('#look-rail'), looks = $$('.look');
     const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
-    const curtainL = $('.curtain-l'), curtainR = $('.curtain-r');
+    const lights = $('#curtain');
     const setLook = p => {
       track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
       const i = Math.round(clamp(p) * (looks.length - 1));
@@ -747,10 +772,10 @@
           onUpdate: () => { if (railTween) setLook(railTween.progress()); }
         }
       });
-      tl.to(curtainL, { xPercent: -100, ease: 'power2.inOut', duration: CURTAIN }, 0)
-        .to(curtainR, { xPercent: 100, ease: 'power2.inOut', duration: CURTAIN }, 0)
-        .to('.curtain-title', { opacity: 0, scale: 1.1, ease: 'power2.in', duration: CURTAIN * 0.5 }, 0)
-        .fromTo('.lookbook-head', { y: 40, opacity: 0.4 }, { y: 0, opacity: 1, ease: 'power2.out', duration: CURTAIN * 0.8 }, 0.05);
+      tl.to(lights, { opacity: 0, ease: 'power2.inOut', duration: CURTAIN }, 0)
+        .fromTo('.lookbook-head', { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: CURTAIN * 0.8 }, 0.02)
+        .fromTo(looks, { y: 120, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, ease: 'power3.out', duration: CURTAIN * 0.9, stagger: CURTAIN * 0.08 }, 0.04)
+        .set(lights, { display: 'none' }, CURTAIN);
       railTween = gsap.to(rail, { x: () => -dist(), ease: 'none', duration: screens });
       tl.add(railTween, CURTAIN * 0.7);
       const go = dir => {
@@ -765,11 +790,12 @@
       if (hint) hint.textContent = 'Scroll to move through the collection';
       return;
     }
-    // phone / tablet: the curtain opens as the section arrives, then the rail is a native swipe
-    gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 75%', end: 'top 10%', scrub: 0.5 } })
-      .to(curtainL, { xPercent: -100, ease: 'power2.inOut' }, 0)
-      .to(curtainR, { xPercent: 100, ease: 'power2.inOut' }, 0)
-      .to('.curtain-title', { opacity: 0, ease: 'power2.in', duration: 0.5 }, 0);
+    // phone / tablet: the lights come up as the section arrives, then the rail is a native swipe
+    gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 75%', end: 'top 15%', scrub: 0.5 } })
+      .to(lights, { opacity: 0, ease: 'power2.inOut' }, 0)
+      .fromTo('.lookbook-head', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out' }, 0)
+      .fromTo(looks, { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', stagger: 0.08 }, 0.1)
+      .set(lights, { display: 'none' });
     const progress = () => win.scrollLeft / Math.max(1, win.scrollWidth - win.clientWidth);
     win.addEventListener('scroll', () => setLook(progress()), { passive: true });
     const goNative = dir => {

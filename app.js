@@ -66,8 +66,9 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  const navClear = () => parseFloat(getComputedStyle(root).getPropertyValue('--nav-clear')) || 20;
   const scrollTo = (target, opts = {}) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4), ...opts });
+    if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4), offset: typeof target === 'number' ? 0 : -navClear(), ...opts });
     else if (typeof target === 'number') window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
     else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
@@ -87,7 +88,7 @@
       .to(mark, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0.25)
       .add(() => {
         ScrollTrigger.refresh();
-        const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY - 20;
+        const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY - navClear();
         if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
         ScrollTrigger.update();
         onScroll();
@@ -116,19 +117,17 @@
     pill.classList.toggle('is-open', open);
     pillToggle.setAttribute('aria-expanded', String(open));
   }
-  let hoverBlocked = false; // after a click closes the pill, hovering does not reopen it until the pointer leaves
+  const desktop = window.matchMedia('(min-width: 768px)');
   if (pill) {
-    pillToggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); hoverBlocked = !open; });
+    pillToggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); });
     document.addEventListener('click', e => { if (open && !pill.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); pillToggle.focus(); } });
     pillLinks.addEventListener('click', e => { if (e.target.closest('a, button') && !fine) setOpen(false); });
-    pill.addEventListener('focusin', e => { if (pillLinks.contains(e.target)) setOpen(true); });
+    pill.addEventListener('focusin', e => { if (pillLinks.contains(e.target) && !desktop.matches) setOpen(true); });
     pill.addEventListener('focusout', e => { if (!pill.contains(e.relatedTarget)) setOpen(false); });
-    if (fine) {
-      let leaveTimer;
-      pill.addEventListener('pointerenter', () => { clearTimeout(leaveTimer); if (!hoverBlocked) setOpen(true); });
-      pill.addEventListener('pointerleave', () => { hoverBlocked = false; leaveTimer = setTimeout(() => setOpen(false), 220); });
-    }
+    // the guitar is drawn at 1000px and scaled to fit narrower desktop windows
+    const fitAxe = () => root.style.setProperty('--axe-scale', Math.min(1, (innerWidth - 24) / 1000).toFixed(4));
+    fitAxe(); window.addEventListener('resize', fitAxe);
   }
 
   const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Stagewear', notes: 'Liner notes', end: 'Encore' };
@@ -480,18 +479,17 @@
 
   /* ---------- cursor ---------- */
   const cursor = $('#cursor');
-  const cursorLabel = $('#cursor-label');
   let cursorLocked = false;
   function cursorRelease() { cursorLocked = true; root.classList.remove('has-cursor'); }
   if (hasGsap && fine && !reduce && cursor) {
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false;
+    let x = innerWidth / 2, y = innerHeight / 2, shown = false;
     const dot = $('.cursor-dot', cursor);
-    const setDot = gsap.quickSetter(dot, 'css'), setLabel = gsap.quickSetter(cursorLabel, 'css');
+    const setDot = gsap.quickSetter(dot, 'css');
     window.addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
       if (root.classList.contains('dialog-open')) return;
       cursorLocked = false;
-      if (!shown) { rx = x; ry = y; shown = true; }
+      shown = true;
       root.classList.add('has-cursor');
     }, { passive: true });
     document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
@@ -499,15 +497,13 @@
     document.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
     gsap.ticker.add(() => {
       if (cursorLocked) return;
-      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
-      setDot({ x, y }); setLabel({ x: rx, y: ry });
+      setDot({ x, y });
     });
     document.addEventListener('pointerover', e => {
       const labelled = e.target.closest('[data-cursor]');
       const link = e.target.closest('a, button');
       cursor.classList.toggle('is-hover', !!labelled);
       cursor.classList.toggle('is-text', !labelled && !!link);
-      cursorLabel.textContent = labelled ? labelled.dataset.cursor : '';
     });
   }
 

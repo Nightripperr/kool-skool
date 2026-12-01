@@ -140,7 +140,11 @@
       pill.addEventListener('pointerenter', () => { clearTimeout(leaveTimer); if (!hoverBlocked) setOpen(true); });
       pill.addEventListener('pointerleave', () => { hoverBlocked = false; leaveTimer = setTimeout(() => setOpen(false), 260); });
     }
-    window.addEventListener('resize', placeNeedle);
+    // the desktop pill opens to exactly the width of its links
+    const fitLinks = () => { if (desktop.matches) pill.style.setProperty('--links-w', `${pillLinks.scrollWidth}px`); };
+    fitLinks();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLinks);
+    window.addEventListener('resize', () => { fitLinks(); placeNeedle(); });
   }
 
   const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Merch', notes: 'Liner notes', end: 'Encore' };

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120f0c">
+<title>Kool Skool — Music, Stagewear &amp; Liner Notes</title>
+<meta name="description" content="Step into Kool Skool. Watch My Girl, explore the music and discover a stagewear collection built around the sound.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="music.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page-progress" aria-hidden="true"></div>
+<header class="header" id="header">
+  <a class="brand" href="#top" aria-label="Kool Skool home"><img src="assets/on-the-one-ivory-wordmark.webp" width="1201" height="444" alt="Kool Skool"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
+  <nav class="navigation" id="navigation" aria-label="Main navigation"><a href="#record">Music</a><a href="#stagewear">Stagewear</a><a href="#notes">Liner notes</a></nav>
+  <a class="header-watch" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener">Watch My Girl <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <section class="stage-scene" id="stage" aria-label="Kool Skool on stage">
+    <div class="stage-sticky">
+      <div class="stage-art"><img src="assets/stage.webp" width="1536" height="694" alt="A two-tone loafer and pulled-up black sock press a red Kool Skool wah pedal on a warmly lit stage." fetchpriority="high"></div>
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="stage-spotlight" aria-hidden="true"></div>
+      <a class="pedal-hit" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener" aria-label="Press the wah pedal to watch My Girl"><span class="pedal-hint">Play My Girl <span aria-hidden="true">↗</span></span></a>
+      <h1 class="sr-only">Kool Skool</h1>
+      <div class="hero-copy">
+        <span class="eyebrow">The music video</span>
+        <a class="hero-film" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener"><em>My Girl</em><span class="play-button" aria-hidden="true"><i class="play"></i></span><span class="sr-only"> — watch on YouTube</span></a>
+      </div>
+      <a class="scroll-cue" href="#record">Step inside <span aria-hidden="true">↓</span></a>
+      <span class="stage-caption" aria-hidden="true">Kool Skool / St. Louis</span>
+    </div>
+  </section>
+
+  <section class="record-section" id="record" aria-labelledby="record-heading">
+    <div class="section-heading"><h2 id="record-heading">On <em>record.</em></h2><span class="small-caption">The 1990 debut</span></div>
+    <div class="record-layout">
+      <div class="record-object" aria-hidden="true">
+        <div class="vinyl"><div class="vinyl-label"><img src="assets/on-the-one-ivory-wordmark.webp" width="1201" height="444" alt=""><span class="spindle"></span></div></div>
+        <img class="record-sleeve" src="assets/sleeve.webp" width="448" height="328" alt="" loading="lazy">
+        <span class="record-shadow"></span>
+      </div>
+      <div class="record-selector">
+        <p class="record-intro">Kool Skool <span>Capitol Records · 1990</span></p>
+        <div class="track-options" role="group" aria-label="Choose a video or album">
+          <button class="track-choice active" type="button" data-track="girl" aria-pressed="true"><span>My Girl</span><span class="track-kind">Music video</span><span class="track-arrow" aria-hidden="true">↗</span></button>
+          <button class="track-choice" type="button" data-track="love" aria-pressed="false"><span>You Can’t Buy<br class="desktop-break"> My Love</span><span class="track-kind">Music video</span><span class="track-arrow" aria-hidden="true">↗</span></button>
+          <button class="track-choice" type="button" data-track="album" aria-pressed="false"><span>Kool Skool</span><span class="track-kind">Full album</span><span class="track-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="record-action"><a id="selected-track" class="solid-button" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener"><span id="selected-label">Watch My Girl</span><span aria-hidden="true">↗</span></a><span id="selection-note" aria-live="polite">Opens on YouTube</span></div>
+        <noscript><p><a href="https://www.youtube.com/watch?v=3DAnB2kenC4" target="_blank" rel="noopener">Watch You Can’t Buy My Love</a> · <a href="https://www.youtube.com/watch?v=FAB_eYTcP0Q" target="_blank" rel="noopener">Hear the full album</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="lookbook-scene" id="stagewear" aria-labelledby="wear-heading">
+    <div class="lookbook-sticky">
+      <div class="lookbook-heading"><div><span class="eyebrow">The collection</span><h2 id="wear-heading">Stage<em>wear.</em></h2></div><p>Washed cotton. Stitched lettering.<br>From the wardrobe to the stage.</p><div class="lookbook-navigation"><button type="button" id="lookbook-prev" aria-label="Previous collection image"><span aria-hidden="true">←</span></button><button type="button" id="lookbook-next" aria-label="Next collection image"><span aria-hidden="true">→</span></button></div></div>
+      <div class="lookbook-window"><div class="lookbook-rail">
+        <figure class="look"><a data-gallery data-caption="Washed sweats" href="assets/sweats-large.webp" aria-label="Open washed sweats photograph"><img src="assets/sweats-large.webp" width="1122" height="1402" alt="Washed charcoal Kool Skool hoodie and sweatpants with branded knit socks." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Washed sweats</span><span>Hoodie / Sweatpants / Socks</span></figcaption></figure>
+        <figure class="look"><a data-gallery data-caption="Women’s tees" href="assets/tees-large.webp" aria-label="Open women’s tees photograph"><img src="assets/tees-large.webp" width="1122" height="1402" alt="A black Kool Skool jacket-art tee and ivory pedal ringer tee." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Women’s tees</span><span>Washed tee / Ringer tee</span></figcaption></figure>
+        <figure class="look"><a data-gallery data-caption="Headwear" href="assets/hats-large.webp" aria-label="Open headwear photograph"><img src="assets/hats-large.webp" width="1122" height="1402" alt="Scarlet patch trucker hat and embroidered Kool Skool caps." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Headwear</span><span>Trucker / Stitched caps</span></figcaption></figure>
+        <figure class="look"><a data-gallery data-caption="Guitar &amp; picks" href="assets/guitar-large.webp" aria-label="Open guitar and picks photograph"><img src="assets/guitar-large.webp" width="1120" height="1400" alt="Kool Skool branded guitar, wah pedal and guitar picks in warm stage lighting." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Guitar &amp; picks</span><span>The instrument collection</span></figcaption></figure>
+        <figure class="look"><a data-gallery data-caption="The drum kit" href="assets/drums-large.webp" aria-label="Open drum kit photograph"><img src="assets/drums-large.webp" width="1120" height="1400" alt="A complete red Kool Skool drum kit with branded bass drum and drumsticks." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>The drum kit</span><span>Drums / Sticks</span></figcaption></figure>
+      </div></div>
+      <div class="lookbook-bottom"><span>Collection concepts</span><span class="lookbook-track" aria-hidden="true"><i></i></span><span class="lookbook-instruction">Scroll to explore <span aria-hidden="true">→</span></span></div>
+    </div>
+  </section>
+
+  <section class="notes-section" id="notes" aria-labelledby="notes-heading">
+    <div class="notes-art"><img src="assets/on-the-one-oxblood.webp" width="1254" height="1254" alt="Bass strings cross the Kool Skool wordmark in warm ivory and deep red." loading="lazy"></div>
+    <div class="notes-copy"><span class="eyebrow">Liner notes</span><h2 id="notes-heading">From<br>St. Louis<br><em>to Capitol.</em></h2><div class="notes-body"><p>Jesse Johnson first heard Kool Skool playing local bars. He came back to St. Louis, wrote songs with the band in mind, and took them to Capitol Records.</p><p>“My Girl” was the first single from the 1990 debut, produced by Johnson and Keith Lewis.</p><a class="underlined-link" href="https://www.worldradiohistory.com/Archive-All-Music/Gavin-Report/90/90/Gavin-1990-07-13.pdf#page=21" target="_blank" rel="noopener">Read the 1990 interview <span class="format">(PDF)</span> <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+</main>
+<footer class="footer"><div class="footer-top"><span>St. Louis, Missouri</span><a href="#top">Back to the stage <span aria-hidden="true">↑</span></a></div><a class="footer-wordmark" href="#top" aria-label="Kool Skool, back to top"><img src="assets/on-the-one-ivory-wordmark.webp" width="1201" height="444" alt="Kool Skool" loading="lazy"></a></footer>
+
+<dialog id="player" aria-labelledby="player-title"><div class="dialog-head"><h2 id="player-title">Kool Skool</h2><button type="button" id="player-close" aria-label="Close player" autofocus>Close <span aria-hidden="true">×</span></button></div><div class="screen" id="screen"></div><a class="direct" id="direct" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener">Open on YouTube <span aria-hidden="true">↗</span></a></dialog>
+<dialog id="gallery" class="gallery" aria-labelledby="gallery-title"><div class="dialog-head"><h2 id="gallery-title">Washed sweats</h2><button type="button" id="gallery-close" aria-label="Close gallery" autofocus>Close <span aria-hidden="true">×</span></button></div><figure class="gallery-figure"><img id="gallery-image" width="1120" height="1400" alt=""><figcaption id="gallery-caption" class="sr-only" aria-live="polite" aria-atomic="true"></figcaption></figure><div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="Previous collection image">← <span>Previous</span></button><span id="gallery-count">1 / 5</span><button type="button" id="gallery-next" aria-label="Next collection image"><span>Next</span> →</button></div></dialog>
+</body>
+</html>

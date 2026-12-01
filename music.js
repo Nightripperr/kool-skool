@@ -78,7 +78,7 @@
       nextLook.disabled = travel - position <= 1;
     }
     let activeId = '';
-    [record, lookbook, notes].forEach(section => { if (section.getBoundingClientRect().top < height * .45) activeId = section.id; });
+    [record, lookbook, document.getElementById('details'), notes, document.getElementById('campaign-kit')].filter(Boolean).forEach(section => { if (section.getBoundingClientRect().top < height * .45) activeId = section.id; });
     navigation.querySelectorAll('a').forEach(link => {
       if (link.hash === `#${activeId}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -177,47 +177,251 @@
   const gallery = document.getElementById('gallery');
   const galleryLinks = [...document.querySelectorAll('[data-gallery]')];
   const galleryImage = document.getElementById('gallery-image');
+  const galleryViewport = document.getElementById('gallery-viewport');
   const galleryTitle = document.getElementById('gallery-title');
   const galleryCaption = document.getElementById('gallery-caption');
   const galleryCount = document.getElementById('gallery-count');
+  const zoomButton = document.getElementById('gallery-zoom');
+  const galleryStatus = document.getElementById('gallery-status');
+  const shareButton = document.getElementById('gallery-share');
+  const shareStatus = document.getElementById('gallery-share-status');
+  const campaign = galleryLinks.map(link => ({
+    key: link.dataset.gallery,
+    title: link.dataset.caption,
+    pieces: link.dataset.pieces,
+    story: link.dataset.story,
+    preview: link.href,
+    alt: link.querySelector('img').alt,
+    master: `assets/campaign/masters/${link.dataset.gallery}.jpg`,
+    social: `assets/campaign/social/${link.dataset.gallery}.jpg`,
+    print: `assets/campaign/print/${link.dataset.gallery}.jpg`
+  }));
   let galleryIndex = 0;
-  let galleryOpener;
-  function setGallery(index) {
-    galleryIndex = (index + galleryLinks.length) % galleryLinks.length;
-    const link = galleryLinks[galleryIndex];
-    galleryImage.src = link.href;
-    galleryImage.alt = link.querySelector('img').alt;
-    galleryTitle.textContent = link.dataset.caption;
-    galleryCount.textContent = `${galleryIndex + 1} / ${galleryLinks.length}`;
-    galleryCaption.textContent = `${link.dataset.caption}, image ${galleryIndex + 1} of ${galleryLinks.length}`;
+  let galleryOpener = null;
+  let galleryReturnHash = '#stagewear';
+  let restoreHashOnClose = true;
+  let originalRequest = 0;
+  let masterReady = false;
+  let drag = null;
+  let dragged = false;
+  const campaignIndex = hash => campaign.findIndex(item => hash === `#campaign-${item.key}`);
+
+  function setDownloadLinks(prefix, item) {
+    ['master', 'social', 'print'].forEach(format => {
+      const link = document.getElementById(`${prefix}-${format}`);
+      link.href = item[format];
+      link.download = `Kool-Skool-${item.key}-${format === 'master' ? '4K' : format}.jpg`;
+    });
   }
-  if (typeof gallery.showModal === 'function') galleryLinks.forEach((link, index) => {
+  function revealGalleryArt(focusArtwork = false) {
+    if (!window.matchMedia('(max-width:767px)').matches || !gallery.open) return;
+    requestAnimationFrame(() => {
+      if (!gallery.open) return;
+      if (focusArtwork) galleryViewport.focus({ preventScroll: true });
+      gallery.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    });
+  }
+  function resetZoom() {
+    gallery.classList.remove('is-zoomed', 'is-dragging');
+    gallery.style.removeProperty('--zoom-width');
+    gallery.style.removeProperty('--zoom-height');
+    galleryViewport.scrollLeft = 0;
+    galleryViewport.scrollTop = 0;
+    zoomButton.setAttribute('aria-pressed', 'false');
+    zoomButton.innerHTML = 'Zoom detail <span aria-hidden="true">+</span>';
+    galleryViewport.setAttribute('aria-label', 'Campaign image. Use Zoom detail for the full-resolution view.');
+    drag = null;
+  }
+  function zoomIn() {
+    const fit = Math.min(galleryViewport.clientWidth / 4096, galleryViewport.clientHeight / 5120);
+    const zoomWidth = Math.min(4096, Math.max(4096 * fit * 2.7, galleryViewport.clientWidth * 1.35));
+    gallery.style.setProperty('--zoom-width', `${zoomWidth}px`);
+    gallery.style.setProperty('--zoom-height', `${zoomWidth * 1.25}px`);
+    gallery.classList.add('is-zoomed');
+    zoomButton.setAttribute('aria-pressed', 'true');
+    zoomButton.innerHTML = 'Fit full image <span aria-hidden="true">−</span>';
+    galleryViewport.setAttribute('aria-label', 'Zoomed 4K artwork. Drag or swipe to pan. Arrow keys move the view.');
+    galleryStatus.textContent = 'Drag or swipe to explore. Arrow keys move the view.';
+    requestAnimationFrame(() => {
+      galleryViewport.scrollLeft = (galleryViewport.scrollWidth - galleryViewport.clientWidth) / 2;
+      galleryViewport.scrollTop = (galleryViewport.scrollHeight - galleryViewport.clientHeight) / 2;
+    });
+    revealGalleryArt(true);
+  }
+  function toggleZoom() {
+    if (gallery.classList.contains('is-zoomed')) {
+      resetZoom();
+      galleryStatus.textContent = '4K artwork loaded. Zoom in to explore the finish.';
+      revealGalleryArt(true);
+      return;
+    }
+    if (masterReady) return zoomIn();
+    const request = ++originalRequest;
+    const item = campaign[galleryIndex];
+    const original = new Image();
+    zoomButton.disabled = true;
+    galleryViewport.setAttribute('aria-busy', 'true');
+    galleryStatus.textContent = 'Loading the full 4K artwork…';
+    original.onload = () => {
+      if (request !== originalRequest || !gallery.open) return;
+      galleryImage.src = item.master;
+      masterReady = true;
+      zoomButton.disabled = false;
+      galleryViewport.removeAttribute('aria-busy');
+      zoomIn();
+    };
+    original.onerror = () => {
+      if (request !== originalRequest) return;
+      zoomButton.disabled = false;
+      galleryViewport.removeAttribute('aria-busy');
+      galleryStatus.textContent = 'The full image could not load. Try again or use a download below.';
+    };
+    original.src = item.master;
+  }
+  function setGallery(index, updateHash = true) {
+    originalRequest++;
+    galleryIndex = (index + campaign.length) % campaign.length;
+    const item = campaign[galleryIndex];
+    masterReady = false;
+    resetZoom();
+    zoomButton.disabled = false;
+    galleryViewport.removeAttribute('aria-busy');
+    galleryImage.src = item.preview;
+    galleryImage.alt = item.alt;
+    galleryTitle.textContent = item.title;
+    galleryCount.textContent = `${galleryIndex + 1} / ${campaign.length}`;
+    galleryCaption.textContent = `${item.title}, image ${galleryIndex + 1} of ${campaign.length}`;
+    document.getElementById('gallery-pieces').textContent = item.pieces;
+    document.getElementById('gallery-story').textContent = item.story;
+    galleryStatus.textContent = 'Explore the full 4K artwork.';
+    shareStatus.textContent = '';
+    shareButton.textContent = 'Copy artwork link';
+    document.getElementById('gallery-share-fallback').hidden = true;
+    setDownloadLinks('gallery', item);
+    if (updateHash && gallery.open) history.replaceState(null, '', `#campaign-${item.key}`);
+    revealGalleryArt();
+  }
+  function openGallery(index, opener, writeHistory = true) {
+    if (typeof gallery.showModal !== 'function' || index < 0) return false;
+    if (!gallery.open) {
+      galleryOpener = opener || (document.activeElement !== document.body ? document.activeElement : null);
+      galleryReturnHash = campaignIndex(location.hash) < 0 ? location.hash : '#stagewear';
+      restoreHashOnClose = true;
+    }
+    setGallery(index, false);
+    if (!gallery.open) gallery.showModal();
+    revealGalleryArt();
+    if (writeHistory) history.pushState(null, '', `#campaign-${campaign[index].key}`);
+    return true;
+  }
+  galleryLinks.forEach((link, index) => {
+    if (typeof gallery.showModal !== 'function') return;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (!plainClick(event)) return;
-      event.preventDefault();
-      galleryOpener = link;
-      setGallery(index);
-      gallery.showModal();
+      if (openGallery(index, link)) event.preventDefault();
     });
+  });
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#campaign-"]');
+    if (!link || !plainClick(event)) return;
+    const index = campaignIndex(link.hash);
+    if (index >= 0 && openGallery(index, link)) event.preventDefault();
+  });
+  window.addEventListener('hashchange', () => {
+    const index = campaignIndex(location.hash);
+    if (index >= 0) openGallery(index, document.activeElement, false);
+    else if (gallery.open) { restoreHashOnClose = false; gallery.close(); }
   });
   document.getElementById('gallery-close').addEventListener('click', () => gallery.close());
   document.getElementById('gallery-prev').addEventListener('click', () => setGallery(galleryIndex - 1));
   document.getElementById('gallery-next').addEventListener('click', () => setGallery(galleryIndex + 1));
+  zoomButton.addEventListener('click', toggleZoom);
+  galleryImage.addEventListener('click', () => {
+    if (!dragged && !gallery.classList.contains('is-zoomed') && !zoomButton.disabled) toggleZoom();
+    dragged = false;
+  });
+  galleryViewport.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !gallery.classList.contains('is-zoomed')) return;
+    dragged = false;
+    drag = { x: event.clientX, y: event.clientY, left: galleryViewport.scrollLeft, top: galleryViewport.scrollTop, id: event.pointerId };
+    galleryViewport.setPointerCapture(event.pointerId);
+    gallery.classList.add('is-dragging');
+    event.preventDefault();
+  });
+  galleryViewport.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
+    galleryViewport.scrollLeft = drag.left - dx;
+    galleryViewport.scrollTop = drag.top - dy;
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => galleryViewport.addEventListener(type, () => {
+    drag = null;
+    gallery.classList.remove('is-dragging');
+  }));
   gallery.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); setGallery(galleryIndex + (event.key === 'ArrowRight' ? 1 : -1)); }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, textarea, select')) return;
+    if (gallery.classList.contains('is-zoomed') && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+      galleryViewport.scrollBy({ left: event.key === 'ArrowLeft' ? -100 : event.key === 'ArrowRight' ? 100 : 0, top: event.key === 'ArrowUp' ? -100 : event.key === 'ArrowDown' ? 100 : 0, behavior: 'instant' });
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      setGallery(galleryIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
   });
   let touchStart = null;
-  galleryImage.addEventListener('touchstart', event => { touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null; }, { passive: true });
+  galleryImage.addEventListener('touchstart', event => {
+    touchStart = !gallery.classList.contains('is-zoomed') && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  }, { passive: true });
   galleryImage.addEventListener('touchend', event => {
     if (!touchStart) return;
     const dx = event.changedTouches[0].clientX - touchStart.x;
     const dy = event.changedTouches[0].clientY - touchStart.y;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) setGallery(galleryIndex + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      dragged = true;
+      setGallery(galleryIndex + (dx < 0 ? 1 : -1));
+      setTimeout(() => { dragged = false; }, 350);
+    }
     touchStart = null;
   }, { passive: true });
-  gallery.addEventListener('close', () => galleryOpener?.focus({ preventScroll: true }));
+  gallery.addEventListener('close', () => {
+    originalRequest++;
+    resetZoom();
+    if (restoreHashOnClose && campaignIndex(location.hash) >= 0) history.replaceState(null, '', galleryReturnHash || location.pathname + location.search);
+    if (galleryOpener?.isConnected) galleryOpener.focus({ preventScroll: true });
+    galleryOpener = null;
+  });
+  shareButton.addEventListener('click', async () => {
+    const url = new URL(document.querySelector('link[rel="canonical"]').href);
+    url.hash = `campaign-${campaign[galleryIndex].key}`;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(url.href);
+      shareButton.textContent = 'Artwork link copied';
+      shareStatus.textContent = 'The direct link to this artwork was copied.';
+    } catch {
+      const fallback = document.getElementById('gallery-share-fallback');
+      const input = document.getElementById('gallery-share-url');
+      fallback.hidden = false;
+      input.value = url.href;
+      input.focus();
+      input.select();
+      shareStatus.textContent = 'Select and copy the artwork link below.';
+    }
+  });
+
+  document.querySelectorAll('[data-kit]').forEach(button => button.addEventListener('click', () => {
+    const item = campaign.find(entry => entry.key === button.dataset.kit);
+    if (!item) return;
+    document.querySelectorAll('[data-kit]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    document.getElementById('kit-title').textContent = item.title;
+    document.getElementById('kit-view').href = `#campaign-${item.key}`;
+    setDownloadLinks('kit', item);
+  }));
+  const initialCampaign = campaignIndex(location.hash);
+  if (initialCampaign >= 0) requestAnimationFrame(() => openGallery(initialCampaign, null, false));
   [player, gallery].forEach(dialog => dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();

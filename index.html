@@ -4,12 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#120f0c">
-<title>Kool Skool — Music, Stagewear &amp; Liner Notes</title>
-<meta name="description" content="Step into Kool Skool. Watch My Girl, explore the music and discover a stagewear collection built around the sound.">
+<title>Kool Skool — Music, Stagewear &amp; Campaign</title>
+<meta name="description" content="Step into Kool Skool. Watch My Girl, explore the collection up close, and take the campaign artwork with you.">
+<link rel="canonical" href="https://nightripperr.github.io/kool-skool/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kool Skool">
+<meta property="og:title" content="Kool Skool — Wear the sound.">
+<meta property="og:description" content="The music. The stagewear. The details. Step inside the Kool Skool campaign.">
+<meta property="og:url" content="https://nightripperr.github.io/kool-skool/">
+<meta property="og:image" content="https://nightripperr.github.io/kool-skool/assets/social-preview.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="Embroidered Kool Skool caps in scarlet and charcoal on deep red theater seats.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kool Skool — Wear the sound.">
+<meta name="twitter:description" content="Step inside the music and campaign. Explore every detail and download the artwork.">
+<meta name="twitter:image" content="https://nightripperr.github.io/kool-skool/assets/social-preview.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="details.css">
 <script src="music.js" defer></script>
+<script src="details.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -17,7 +33,7 @@
 <header class="header" id="header">
   <a class="brand" href="#top" aria-label="Kool Skool home"><img src="assets/on-the-one-ivory-wordmark.webp" width="1201" height="444" alt="Kool Skool"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
-  <nav class="navigation" id="navigation" aria-label="Main navigation"><a href="#record">Music</a><a href="#stagewear">Stagewear</a><a href="#notes">Liner notes</a></nav>
+  <nav class="navigation" id="navigation" aria-label="Main navigation"><a href="#record">Music</a><a href="#stagewear">Stagewear</a><a href="#details">Details</a><a href="#notes">Liner notes</a><a href="#campaign-kit">Campaign kit</a></nav>
   <a class="header-watch" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener">Watch My Girl <span aria-hidden="true">↗</span></a>
 </header>
 <main id="main">
@@ -60,26 +76,76 @@
 
   <section class="lookbook-scene" id="stagewear" aria-labelledby="wear-heading">
     <div class="lookbook-sticky">
-      <div class="lookbook-heading"><div><span class="eyebrow">The collection</span><h2 id="wear-heading">Stage<em>wear.</em></h2></div><p>Washed cotton. Stitched lettering.<br>From the wardrobe to the stage.</p><div class="lookbook-navigation"><button type="button" id="lookbook-prev" aria-label="Previous collection image"><span aria-hidden="true">←</span></button><button type="button" id="lookbook-next" aria-label="Next collection image"><span aria-hidden="true">→</span></button></div></div>
+      <div class="lookbook-heading"><div><span class="eyebrow">Wear the sound</span><h2 id="wear-heading">Stage<em>wear.</em></h2></div><p>From the wardrobe to the backline.<br>Five concepts. Every detail in the mix.</p><div class="lookbook-navigation"><button type="button" id="lookbook-prev" aria-label="Previous collection image"><span aria-hidden="true">←</span></button><button type="button" id="lookbook-next" aria-label="Next collection image"><span aria-hidden="true">→</span></button></div></div>
       <div class="lookbook-window"><div class="lookbook-rail">
-        <figure class="look"><a data-gallery data-caption="Washed sweats" href="assets/sweats-large.webp" aria-label="Open washed sweats photograph"><img src="assets/sweats-large.webp" width="1122" height="1402" alt="Washed charcoal Kool Skool hoodie and sweatpants with branded knit socks." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Washed sweats</span><span>Hoodie / Sweatpants / Socks</span></figcaption></figure>
-        <figure class="look"><a data-gallery data-caption="Women’s tees" href="assets/tees-large.webp" aria-label="Open women’s tees photograph"><img src="assets/tees-large.webp" width="1122" height="1402" alt="A black Kool Skool jacket-art tee and ivory pedal ringer tee." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Women’s tees</span><span>Washed tee / Ringer tee</span></figcaption></figure>
-        <figure class="look"><a data-gallery data-caption="Headwear" href="assets/hats-large.webp" aria-label="Open headwear photograph"><img src="assets/hats-large.webp" width="1122" height="1402" alt="Scarlet patch trucker hat and embroidered Kool Skool caps." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Headwear</span><span>Trucker / Stitched caps</span></figcaption></figure>
-        <figure class="look"><a data-gallery data-caption="Guitar &amp; picks" href="assets/guitar-large.webp" aria-label="Open guitar and picks photograph"><img src="assets/guitar-large.webp" width="1120" height="1400" alt="Kool Skool branded guitar, wah pedal and guitar picks in warm stage lighting." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>Guitar &amp; picks</span><span>The instrument collection</span></figcaption></figure>
-        <figure class="look"><a data-gallery data-caption="The drum kit" href="assets/drums-large.webp" aria-label="Open drum kit photograph"><img src="assets/drums-large.webp" width="1120" height="1400" alt="A complete red Kool Skool drum kit with branded bass drum and drumsticks." loading="lazy"><span class="image-open" aria-hidden="true">↗</span></a><figcaption><span>The drum kit</span><span>Drums / Sticks</span></figcaption></figure>
+        <figure class="look" data-look="sweats"><a data-gallery="sweats" data-caption="Washed sweats" data-pieces="Hoodie / Sweatpants / Socks" data-story="Soft wear. Loud presence. The red jacket artwork carries from the hoodie to the branded socks." href="assets/sweats-large.webp" aria-label="Open washed sweats photograph"><img src="assets/sweats-large.webp" width="1120" height="1400" alt="Washed charcoal Kool Skool hoodie and sweatpants with branded knit socks." loading="lazy" decoding="async"><span class="image-open" aria-hidden="true">+</span></a><figcaption><span class="look-title">Washed sweats</span><span class="look-pieces">Hoodie / Sweatpants / Socks</span><p class="look-story">Soft wear. Loud presence. The red jacket artwork carries from the hoodie to the branded socks.</p><a class="look-detail" href="#campaign-sweats">Explore the artwork</a></figcaption></figure>
+        <figure class="look" data-look="tees"><a data-gallery="tees" data-caption="Women’s tees" data-pieces="Washed tee / Ringer tee" data-story="Two signatures, one collection. The satin jacket and wah pedal take the front of the stage." href="assets/tees-large.webp" aria-label="Open women’s tees photograph"><img src="assets/tees-large.webp" width="1120" height="1400" alt="A black Kool Skool jacket-art tee and ivory pedal ringer tee." loading="lazy" decoding="async"><span class="image-open" aria-hidden="true">+</span></a><figcaption><span class="look-title">Women’s tees</span><span class="look-pieces">Washed tee / Ringer tee</span><p class="look-story">Two signatures, one collection. The satin jacket and wah pedal take the front of the stage.</p><a class="look-detail" href="#campaign-tees">Explore the artwork</a></figcaption></figure>
+        <figure class="look" data-look="headwear"><a data-gallery="headwear" data-caption="Headwear" data-pieces="Trucker / Stitched caps" data-story="Raised stitching, a scarlet bill, and the wordmark up front. Come closer to the finish." href="assets/hats-large.webp" aria-label="Open headwear photograph"><img src="assets/hats-large.webp" width="1120" height="1400" alt="Scarlet patch trucker hat and embroidered Kool Skool caps." loading="lazy" decoding="async"><span class="image-open" aria-hidden="true">+</span></a><figcaption><span class="look-title">Headwear</span><span class="look-pieces">Trucker / Stitched caps</span><p class="look-story">Raised stitching, a scarlet bill, and the wordmark up front. Come closer to the finish.</p><a class="look-detail" href="#campaign-headwear">Explore the artwork</a></figcaption></figure>
+        <figure class="look" data-look="guitar"><a data-gallery="guitar" data-caption="Guitar &amp; picks" data-pieces="Guitar / Wah pedal / Picks" data-story="Candy apple red from the guitar to the pedal. Small details carry the same attitude." href="assets/guitar-large.webp" aria-label="Open guitar and picks photograph"><img src="assets/guitar-large.webp" width="1120" height="1400" alt="Kool Skool branded guitar, wah pedal and guitar picks in warm stage lighting." loading="lazy" decoding="async"><span class="image-open" aria-hidden="true">+</span></a><figcaption><span class="look-title">Guitar &amp; picks</span><span class="look-pieces">Guitar / Wah pedal / Picks</span><p class="look-story">Candy apple red from the guitar to the pedal. Small details carry the same attitude.</p><a class="look-detail" href="#campaign-guitar">Explore the artwork</a></figcaption></figure>
+        <figure class="look" data-look="drums"><a data-gallery="drums" data-caption="The drum kit" data-pieces="Drums / Branded sticks" data-story="A complete red backline. The bass drum puts the name right where the room can see it." href="assets/drums-large.webp" aria-label="Open drum kit photograph"><img src="assets/drums-large.webp" width="1120" height="1400" alt="A complete red Kool Skool drum kit with branded bass drum and drumsticks." loading="lazy" decoding="async"><span class="image-open" aria-hidden="true">+</span></a><figcaption><span class="look-title">The drum kit</span><span class="look-pieces">Drums / Branded sticks</span><p class="look-story">A complete red backline. The bass drum puts the name right where the room can see it.</p><a class="look-detail" href="#campaign-drums">Explore the artwork</a></figcaption></figure>
       </div></div>
-      <div class="lookbook-bottom"><span>Collection concepts</span><span class="lookbook-track" aria-hidden="true"><i></i></span><span class="lookbook-instruction">Scroll to explore <span aria-hidden="true">→</span></span></div>
+      <div class="lookbook-bottom"><span>Campaign concepts</span><span class="lookbook-track" aria-hidden="true"><i></i></span><span class="lookbook-instruction">Scroll to explore <span aria-hidden="true">→</span></span></div>
     </div>
   </section>
+
+  <section id="details" class="detail-studio" aria-label="Inside the details"></section>
+  <noscript><p class="details-fallback"><a href="#stagewear">Explore the campaign artwork</a></p></noscript>
 
   <section class="notes-section" id="notes" aria-labelledby="notes-heading">
     <div class="notes-art"><img src="assets/on-the-one-oxblood.webp" width="1254" height="1254" alt="Bass strings cross the Kool Skool wordmark in warm ivory and deep red." loading="lazy"></div>
     <div class="notes-copy"><span class="eyebrow">Liner notes</span><h2 id="notes-heading">From<br>St. Louis<br><em>to Capitol.</em></h2><div class="notes-body"><p>Jesse Johnson first heard Kool Skool playing local bars. He came back to St. Louis, wrote songs with the band in mind, and took them to Capitol Records.</p><p>“My Girl” was the first single from the 1990 debut, produced by Johnson and Keith Lewis.</p><a class="underlined-link" href="https://www.worldradiohistory.com/Archive-All-Music/Gavin-Report/90/90/Gavin-1990-07-13.pdf#page=21" target="_blank" rel="noopener">Read the 1990 interview <span class="format">(PDF)</span> <span aria-hidden="true">↗</span></a></div></div>
   </section>
+
+  <section class="campaign-kit" id="campaign-kit" aria-labelledby="kit-heading">
+    <div class="kit-copy">
+      <span class="eyebrow">The campaign kit</span>
+      <h2 id="kit-heading">Take it<br><em>with you.</em></h2>
+      <p>Five concepts, ready for the next conversation. Download the social collection, or choose an image and its format.</p>
+      <a class="kit-zip" href="assets/campaign/kool-skool-social-kit.zip" download="Kool-Skool-Social-Kit.zip"><span>Download the social kit</span><span>5 images · 1080 × 1350 · ZIP</span></a>
+    </div>
+    <div class="kit-library">
+      <h3>Choose your artwork</h3>
+      <div class="kit-selector" role="group" aria-label="Choose campaign artwork">
+        <button type="button" data-kit="sweats" aria-pressed="true" aria-label="Select washed sweats"><img src="assets/sweats.webp" width="640" height="800" alt="" loading="lazy"><span>Sweats</span></button>
+        <button type="button" data-kit="tees" aria-pressed="false" aria-label="Select women’s tees"><img src="assets/tees.webp" width="640" height="800" alt="" loading="lazy"><span>Tees</span></button>
+        <button type="button" data-kit="headwear" aria-pressed="false" aria-label="Select headwear"><img src="assets/hats.webp" width="640" height="800" alt="" loading="lazy"><span>Hats</span></button>
+        <button type="button" data-kit="guitar" aria-pressed="false" aria-label="Select guitar and picks"><img src="assets/guitar-large.webp" width="1120" height="1400" alt="" loading="lazy"><span>Guitar</span></button>
+        <button type="button" data-kit="drums" aria-pressed="false" aria-label="Select drum kit"><img src="assets/drums-large.webp" width="1120" height="1400" alt="" loading="lazy"><span>Drums</span></button>
+      </div>
+      <div class="kit-selection-title"><h4 id="kit-title" aria-live="polite">Washed sweats</h4><a id="kit-view" href="#campaign-sweats">View artwork</a></div>
+      <div class="kit-downloads">
+        <a id="kit-master" href="assets/campaign/masters/sweats.jpg" download="Kool-Skool-Sweats-4K.jpg"><span>4K master</span><span>4096 × 5120 · JPG</span><span class="download-mark" aria-hidden="true"></span></a>
+        <a id="kit-social" href="assets/campaign/social/sweats.jpg" download="Kool-Skool-Sweats-Social.jpg"><span>Social image</span><span>1080 × 1350 · JPG</span><span class="download-mark" aria-hidden="true"></span></a>
+        <a id="kit-print" href="assets/campaign/print/sweats.jpg" download="Kool-Skool-Sweats-Print.jpg"><span>Print image</span><span>3300 × 4100 · JPG</span><span class="download-mark" aria-hidden="true"></span></a>
+      </div>
+      <p class="kit-note">Campaign concepts. Print images are supplied with bleed; confirm the final output with your printer.</p>
+    </div>
+  </section>
 </main>
 <footer class="footer"><div class="footer-top"><span>St. Louis, Missouri</span><a href="#top">Back to the stage <span aria-hidden="true">↑</span></a></div><a class="footer-wordmark" href="#top" aria-label="Kool Skool, back to top"><img src="assets/on-the-one-ivory-wordmark.webp" width="1201" height="444" alt="Kool Skool" loading="lazy"></a></footer>
 
 <dialog id="player" aria-labelledby="player-title"><div class="dialog-head"><h2 id="player-title">Kool Skool</h2><button type="button" id="player-close" aria-label="Close player" autofocus>Close <span aria-hidden="true">×</span></button></div><div class="screen" id="screen"></div><a class="direct" id="direct" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener">Open on YouTube <span aria-hidden="true">↗</span></a></dialog>
-<dialog id="gallery" class="gallery" aria-labelledby="gallery-title"><div class="dialog-head"><h2 id="gallery-title">Washed sweats</h2><button type="button" id="gallery-close" aria-label="Close gallery" autofocus>Close <span aria-hidden="true">×</span></button></div><figure class="gallery-figure"><img id="gallery-image" width="1120" height="1400" alt=""><figcaption id="gallery-caption" class="sr-only" aria-live="polite" aria-atomic="true"></figcaption></figure><div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="Previous collection image">← <span>Previous</span></button><span id="gallery-count">1 / 5</span><button type="button" id="gallery-next" aria-label="Next collection image"><span>Next</span> →</button></div></dialog>
+<dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
+  <div class="dialog-head"><h2 id="gallery-title">Washed sweats</h2><button type="button" id="gallery-close" aria-label="Close gallery" autofocus>Close <span aria-hidden="true">×</span></button></div>
+  <div class="gallery-body">
+    <figure class="gallery-figure" id="gallery-viewport" tabindex="0" aria-label="Campaign image. Use Zoom detail for the full-resolution view."><img id="gallery-image" width="1120" height="1400" alt="" draggable="false"><figcaption id="gallery-caption" class="sr-only" aria-live="polite" aria-atomic="true"></figcaption></figure>
+    <div class="gallery-sidebar">
+      <span class="eyebrow">Campaign concept</span>
+      <p class="gallery-pieces" id="gallery-pieces">Hoodie / Sweatpants / Socks</p>
+      <p class="gallery-story" id="gallery-story"></p>
+      <button type="button" id="gallery-zoom" class="gallery-zoom" aria-pressed="false">Zoom detail <span aria-hidden="true">+</span></button>
+      <p class="gallery-status" id="gallery-status" role="status">Explore the full 4K artwork.</p>
+      <div class="gallery-downloads" aria-label="Download this artwork">
+        <a id="gallery-master" href="assets/campaign/masters/sweats.jpg" download="Kool-Skool-Sweats-4K.jpg"><span>4K master</span><span>4096 × 5120</span></a>
+        <a id="gallery-social" href="assets/campaign/social/sweats.jpg" download="Kool-Skool-Sweats-Social.jpg"><span>Social image</span><span>1080 × 1350</span></a>
+        <a id="gallery-print" href="assets/campaign/print/sweats.jpg" download="Kool-Skool-Sweats-Print.jpg"><span>Print image</span><span>3300 × 4100</span></a>
+      </div>
+      <button type="button" id="gallery-share" class="gallery-share">Copy artwork link</button>
+      <p id="gallery-share-status" class="sr-only" role="status"></p>
+      <div id="gallery-share-fallback" class="share-fallback" hidden><label for="gallery-share-url">Artwork link</label><input id="gallery-share-url" type="url" readonly></div>
+    </div>
+  </div>
+  <div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="Previous collection image"><span>Previous</span></button><span id="gallery-count">1 / 5</span><button type="button" id="gallery-next" aria-label="Next collection image"><span>Next</span></button></div>
+</dialog>
 </body>
 </html>

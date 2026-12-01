@@ -61,7 +61,7 @@
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (hasGsap && typeof Lenis !== 'undefined' && !reduce) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, wheelMultiplier: 1 });
+    lenis = new Lenis({ duration: 1.3, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, syncTouch: false, wheelMultiplier: 0.95 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -764,8 +764,8 @@
       gsap.set(gatefold, { rotationY: 180, '--open': 0 });
       gsap.set('.notes-copy', { opacity: 0, x: 28 });
       // the album settles onto the table as the spread rises into view
-      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.4, refreshPriority: -1, invalidateOnRefresh: true } });
-      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=115%', pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: -1, invalidateOnRefresh: true } });
+      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.4, invalidateOnRefresh: true } });
+      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=135%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true } });
       ntl.fromTo('#gf-rig', { x: half }, { x: 0, ease: 'power2.inOut', duration: 1 }, 0)
         .to(gatefold, { rotationY: 0, ease: 'power2.inOut', duration: 1 }, 0)
         .to(gatefold, { '--open': 1, ease: 'none', duration: 1 }, 0)
@@ -781,19 +781,17 @@
 
     // Finale: the pedal rises with the shoe hovering over it; when the Encore arrives the shoe stomps the treadle,
     // the lamp flares and the last line steps in. The art still leans with the pointer.
-    gsap.fromTo('#stomp', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true, refreshPriority: -1 } });
+    gsap.fromTo('#stomp', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     const foot = $('#stomp-foot');
     if (foot) {
       gsap.set(foot, { rotation: -7 });
-      const hover = gsap.to(foot, { y: -6, duration: 1.7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      const hover = gsap.to(foot, { y: -4, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
       const stomp = gsap.timeline({ paused: true, onStart: () => hover.pause(), onReverseComplete: () => hover.play() });
-      stomp.to(foot, { rotation: 3.5, y: 0, duration: 0.36, ease: 'power4.in' })
-        .to(foot, { rotation: 2, duration: 0.55, ease: 'elastic.out(1, 0.45)' })
-        .to('#stomp', { y: 9, duration: 0.07, ease: 'power2.out' }, 0.36).to('#stomp', { y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' }, 0.43)
-        .to('.stomp-glow', { opacity: 1, duration: 0.1 }, 0.36).to('.stomp-glow', { opacity: 0.6, duration: 0.9, ease: 'power2.out' }, 0.5)
-        .fromTo('#fin-flash', { opacity: 0 }, { opacity: 0.3, duration: 0.05 }, 0.36).to('#fin-flash', { opacity: 0, duration: 0.55, ease: 'power2.out' }, 0.41)
-        .from('.finale-copy', { y: 28, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.44);
-      ScrollTrigger.create({ trigger: '#end', start: 'top 35%', onEnter: () => stomp.play(), onLeaveBack: () => stomp.reverse(), refreshPriority: -1 });
+      stomp.to(foot, { rotation: 3, y: 0, duration: 1.1, ease: 'power2.inOut' })
+        .to(foot, { rotation: 2.2, duration: 0.6, ease: 'sine.inOut' })
+        .to('.stomp-glow', { opacity: 0.7, duration: 1.1, ease: 'sine.inOut' }, 0.5)
+        .from('.finale-copy', { y: 24, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.7);
+      ScrollTrigger.create({ trigger: '#end', start: 'top 30%', onEnter: () => stomp.play(), onLeaveBack: () => stomp.reverse() });
     }
     if (fine) {
       const fin = $('#end'), art = $('#finale-art');
@@ -805,8 +803,8 @@
       }, { passive: true });
       fin.addEventListener('pointerleave', () => { ryTo(0); rxTo(0); });
       const cta = $('#finale-cta');
-      cta.addEventListener('pointerenter', () => foot && gsap.to(foot, { rotation: 4.5, duration: 0.25, ease: 'power3.out' }));
-      cta.addEventListener('pointerleave', () => foot && gsap.to(foot, { rotation: 2, duration: 0.6, ease: 'elastic.out(1, 0.5)' }));
+      cta.addEventListener('pointerenter', () => foot && gsap.to(foot, { rotation: 3.4, duration: 0.45, ease: 'power2.out' }));
+      cta.addEventListener('pointerleave', () => foot && gsap.to(foot, { rotation: 2.2, duration: 0.7, ease: 'sine.inOut' }));
     }
     gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 

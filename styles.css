@@ -565,9 +565,15 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   font-family: var(--display); font-weight: 500; font-size: clamp(40px, 7vw, 120px); letter-spacing: -0.045em; color: var(--ivory);
   text-shadow: 0 12px 40px rgba(0, 0, 0, 0.7); will-change: transform, opacity;
 }
-.curtain-title em { font-style: italic; }
 .curtain-title .merch-mark { filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6)); }
-.merch-h .reveal-in { display: flex; align-items: baseline; gap: 0.22em; flex-wrap: wrap; }
+.merch-h .reveal-in { display: flex; align-items: baseline; gap: 0.26em; flex-wrap: wrap; }
+/* the word next to the wordmark is brush-lettered to match it, in the same ivory-to-gold */
+.merch-h em, .curtain-title em {
+  font-family: "KS Brush", var(--display); font-style: normal; font-weight: 400; font-size: 1.06em; letter-spacing: 0; line-height: 1;
+  background: linear-gradient(178deg, #f6ecd8 18%, #e3cf9f 56%, #c9a65c 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 0.012em rgba(246, 236, 216, 0.55); padding-right: 0.08em; translate: 0 0.02em;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+}
 .merch-mark { height: 0.74em; width: auto; max-width: none; translate: 0 0.04em; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
 
 /* ---------- liner notes: the album opens like a gatefold ----------
@@ -622,7 +628,6 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .stomp-foot { clip-path: polygon(0 0, 100% 0, 100.0% 59.6%, 88.9% 59.6%, 84.4% 59.1%, 75.6% 57.9%, 66.7% 56.9%, 57.8% 56.1%, 48.9% 55.3%, 40.0% 54.4%, 33.3% 53.8%, 26.7% 52.9%, 15.6% 51.3%, 0.0% 52.0%); transform-origin: 31.7% 55%; }
 .stomp-glow { position: absolute; left: 6%; right: 6%; bottom: 4%; height: 36%; border-radius: 50%; opacity: 0; pointer-events: none;
   background: radial-gradient(ellipse at 50% 60%, rgba(224, 53, 42, 0.6), rgba(201, 36, 27, 0.18) 45%, transparent 68%); filter: blur(16px); }
-.fin-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--red); mix-blend-mode: screen; opacity: 0; }
 .finale-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0%, transparent 25%, transparent 60%, var(--ink) 100%); }
 .finale-copy {
   position: relative; z-index: 2;

@@ -10,13 +10,12 @@
 <div class="wipe" id="wipe" aria-hidden="true"><img class="wipe-mark" src="assets/img/wordmark-640.webp" width="640" height="234" alt=""></div>
 
 <div class="cursor" id="cursor" aria-hidden="true">
-  <span class="cursor-ring"><span class="cursor-label" id="cursor-label"></span></span>
-  <span class="cursor-dot"><svg viewBox="0 0 24 28"><path class="pick-body" d="M12 27C4.6 20.2 0 13.6 0 8.4 0 3.4 5 .5 12 .5s12 2.9 12 7.9c0 5.2-4.6 11.8-12 18.6Z"/><path class="pick-line" d="M12 23.2C6.8 18 3.3 12.9 3.3 8.6 3.3 5.6 7 3.8 12 3.8s8.7 1.8 8.7 4.8c0 4.3-3.5 9.4-8.7 14.6Z"/><path class="pick-shine" d="M5.2 6.2c1.6-1.4 4-2.1 6.8-2.1" /></svg></span>
+  <span class="cursor-dot"><img src="assets/img/pick.png" width="128" height="120" alt="" draggable="false"></span>
+  <span class="cursor-label" id="cursor-label"></span>
 </div>
 
 <nav class="pill is-hidden" id="pill" aria-label="Site menu">
   <a class="pill-brand" id="pill-brand" href="#stage" aria-label="Kool Skool, back to the stage"><img src="assets/img/wordmark-320.webp" width="320" height="117" alt="Kool Skool"></a>
-  <span class="pill-now" aria-hidden="true"><span class="pill-now-text" id="pill-now">Stage</span></span>
   <div class="pill-wrap">
     <div class="pill-links" id="pill-links">
       <a href="#stage" data-section="stage"><span class="roll"><span>Stage</span><span aria-hidden="true">Stage</span></span></a>
@@ -136,7 +135,7 @@
       <h2 id="notes-h" class="h-display reveal-mask"><span class="reveal-in split">From St. Louis <em>to Capitol.</em></span></h2>
       <div class="notes-body" id="notes-body">
         <p>Jesse Johnson first heard Kool Skool playing local bars. He came back to St. Louis, wrote songs with the band in mind, and took them to Capitol Records.</p>
-        <p>“My Girl” was the first single from the 1990 debut, produced by Johnson and Keith Lewis.</p>
+        <p>“My Girl” was the first single from the 1990 debut, produced by Johnson and Keith Lewis. That summer it climbed into the top 20 of the Gavin Report’s Urban Contemporary chart and BRE’s singles chart.</p>
       </div>
       <dl class="facts" id="facts">
         <div><dt>Label</dt><dd>Capitol Records</dd></div>
@@ -184,11 +183,9 @@
 <aside class="amp is-closed" id="amp" aria-label="Music player" aria-hidden="true">
   <div class="amp-top">
     <button type="button" class="pedal" id="amp-play" aria-pressed="false" aria-label="Play" data-cursor="Play">
+      <span class="pedal-glow" aria-hidden="true"></span>
       <span class="pedal-floor" aria-hidden="true"></span>
-      <span class="pedal-base" aria-hidden="true"><img src="assets/img/wordmark-320.webp" width="320" height="117" alt=""><i class="pedal-led"></i></span>
-      <span class="pedal-jack" aria-hidden="true"></span>
-      <span class="pedal-treadle" aria-hidden="true"><i class="pedal-grip"></i><i class="pedal-lip"></i></span>
-      <span class="pedal-pivot" aria-hidden="true"></span>
+      <img class="pedal-art" src="assets/img/pedal-foot.webp" width="360" height="354" alt="" draggable="false">
     </button>
     <div class="amp-meta">
       <span class="amp-kicker" id="amp-kicker">Press the pedal</span>

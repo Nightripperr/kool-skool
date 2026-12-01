@@ -317,6 +317,47 @@
       }
     });
   }
+  /* the level meter: the embed gives us no audio to analyse, so this is a performance. Fourteen columns
+     from lows (left) to highs (right): a four-on-the-floor kick in the lows, a backbeat snare in the mids,
+     eighth-note hats up top, a slow swell under it all, and peak ticks that fall away */
+  const vuBars = $$('#vu i');
+  const vuN = vuBars.length, vuLevel = new Float32Array(vuN), vuPeak = new Float32Array(vuN);
+  const vuShape = Array.from({ length: vuN }, (_, i) => {
+    const f = vuN > 1 ? i / (vuN - 1) : 0;
+    return { lows: Math.exp(-f * 2.6), mids: Math.exp(-Math.pow((f - 0.45) / 0.22, 2)), highs: f * f };
+  });
+  let vuT = 0;
+  function vuFrame(dt) {
+    dt = Math.min(dt, 0.1);
+    vuT += dt;
+    const beats = vuT * 104 / 60;                                   // ~104 bpm
+    const beat = beats % 1;
+    const kick = Math.pow(1 - beat, 5);
+    const snare = (Math.floor(beats) % 2) ? Math.pow(1 - beat, 4) : 0;   // on the 2 and the 4
+    const hat = Math.pow(1 - ((beats * 2) % 1), 3);
+    const swell = 0.5 + 0.5 * Math.sin(vuT * 0.45) * Math.sin(vuT * 0.13 + 1);
+    const up = 1 - Math.exp(-dt * 40), down = 1 - Math.exp(-dt * 11);
+    for (let i = 0; i < vuN; i++) {
+      const { lows, mids, highs } = vuShape[i];
+      let target = 0.1;
+      if (playing) {
+        target = 0.08 + 0.22 * swell * (0.4 + 0.6 * lows + 0.3 * mids)
+          + 0.72 * kick * lows + 0.58 * snare * mids + 0.46 * hat * highs
+          + 0.12 * Math.random() * (0.5 + highs);
+        if (target > 1) target = 1;
+      }
+      vuLevel[i] += (target - vuLevel[i]) * (target > vuLevel[i] ? up : down);
+      if (vuLevel[i] >= vuPeak[i]) vuPeak[i] = vuLevel[i];
+      else vuPeak[i] = Math.max(playing ? 0.06 : 0, vuPeak[i] - dt * 0.45);
+      const st = vuBars[i].style;
+      st.setProperty('--l', vuLevel[i].toFixed(3));
+      st.setProperty('--pk', vuPeak[i].toFixed(3));
+    }
+  }
+  if (vuN) {
+    if (hasGsap) gsap.ticker.add((t, delta) => vuFrame(delta / 1000));
+    else { let last = performance.now(); setInterval(() => { const n = performance.now(); vuFrame((n - last) / 1000); last = n; }, 60); }
+  }
   function tick() {
     if (!yt || ytState !== 'ready' || typeof yt.getCurrentTime !== 'function') return;
     const cur = yt.getCurrentTime() || 0, dur = yt.getDuration() || 0;

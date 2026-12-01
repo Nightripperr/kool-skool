@@ -579,7 +579,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   background: radial-gradient(ellipse 70% 60% at 50% 50%, #5c1511, var(--oxblood) 72%);
   display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh;
   perspective: 3200px; perspective-origin: 50% 50%;
-  --gf: min(100svh, 50vw);
+  --gf: min(88svh, 50vw);
 }
 .gf-rig { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; will-change: transform; pointer-events: none; }
 .gatefold {

@@ -10,7 +10,7 @@
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990' },
-    album: { id: 'FAB_eYTcP0Q', title: 'Kool Skool', note: 'The full album, 1990' }
+    album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes' }
   };
   const DETAILS = {
     sweats: [
@@ -134,7 +134,7 @@
   const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Stagewear', notes: 'Liner notes', end: 'Encore' };
   let currentSection = '';
   function setNow(id) {
-    if (id === currentSection || !pillNow) return;
+    if (id === currentSection) return;
     const first = currentSection === '';
     currentSection = id;
     const label = sectionNames[id] || '';
@@ -142,6 +142,7 @@
       const active = a.dataset.section === id || (id === 'end' && a.dataset.section === 'stage');
       if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
+    if (!pillNow) return;
     if (hasGsap && !reduce && !first) {
       gsap.killTweensOf(pillNow);
       gsap.timeline()
@@ -234,7 +235,7 @@
     }
   }
   function showNote(text) {
-    ampNote.textContent = text || 'The video player runs on the live site. Open the song on YouTube.';
+    ampNote.textContent = text || 'The player runs on the live site. Open the song on YouTube.';
     ampNote.hidden = false;
     ampKicker.textContent = 'Open on YouTube';
   }
@@ -291,7 +292,7 @@
           if (e.data === S.ENDED && current !== 'album') play(current === 'girl' ? 'love' : 'girl');
           if (e.data === S.PLAYING) ampNote.hidden = true;
         },
-        onError: () => showNote('This video can’t play here. Open it on YouTube.')
+        onError: () => showNote('This song can’t play here. Open it on YouTube.')
       }
     });
   }
@@ -484,8 +485,8 @@
   function cursorRelease() { cursorLocked = true; root.classList.remove('has-cursor'); }
   if (hasGsap && fine && !reduce && cursor) {
     let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false;
-    const dot = $('.cursor-dot', cursor), ring = $('.cursor-ring', cursor);
-    const setDot = gsap.quickSetter(dot, 'css'), setRing = gsap.quickSetter(ring, 'css');
+    const dot = $('.cursor-dot', cursor);
+    const setDot = gsap.quickSetter(dot, 'css'), setLabel = gsap.quickSetter(cursorLabel, 'css');
     window.addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
       if (root.classList.contains('dialog-open')) return;
@@ -499,7 +500,7 @@
     gsap.ticker.add(() => {
       if (cursorLocked) return;
       rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
-      setDot({ x, y }); setRing({ x: rx, y: ry });
+      setDot({ x, y }); setLabel({ x: rx, y: ry });
     });
     document.addEventListener('pointerover', e => {
       const labelled = e.target.closest('[data-cursor]');

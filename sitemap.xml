@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nightripperr.github.io/kool-skool/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://nightripperr.github.io/kool-skool/assets/img/social-1200.jpg</image:loc><image:title>Kool Skool on stage</image:title></image:image>
+    <image:image><image:loc>https://nightripperr.github.io/kool-skool/assets/img/cover-600.webp</image:loc><image:title>Kool Skool, the 1990 album</image:title></image:image>
+  </url>
+</urlset>

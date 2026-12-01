@@ -25,6 +25,18 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
   --pill-h: 46px;
+  /* finishes from the campaign photo */
+  --flake:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.34) 0 0.3px, transparent 0.9px) 0 0 / 4px 4px,
+    radial-gradient(circle at 70% 60%, rgba(255, 230, 225, 0.3) 0 0.3px, transparent 0.9px) 1px 2px / 5px 5px,
+    radial-gradient(circle at 20% 70%, rgba(255, 255, 255, 0.22) 0 0.35px, transparent 1px) 3px 1px / 7px 7px;
+  --pearl:
+    radial-gradient(ellipse 60% 45% at 22% 30%, rgba(255, 255, 255, 0.78), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 72%, rgba(255, 250, 236, 0.6), transparent 70%),
+    radial-gradient(ellipse 36% 30% at 56% 24%, rgba(226, 210, 184, 0.6), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 88% 32%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 36% 82%, rgba(222, 204, 176, 0.55), transparent 70%);
+  --knurl: repeating-conic-gradient(from 0deg, #44393300 0 2deg, rgba(255, 255, 255, 0.16) 2deg 4deg, rgba(0, 0, 0, 0.5) 4deg 7deg);
   color-scheme: dark;
 }
 
@@ -136,7 +148,7 @@ em { font-style: italic; }
   height: 1px; background: var(--red); transform: translateX(-50%) scaleX(0); transform-origin: left;
 }
 
-/* ---------- cursor ---------- */
+/* ---------- cursor: a Kool Skool pick, tip on the hotspot ---------- */
 .cursor { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .js .cursor {
@@ -144,33 +156,25 @@ em { font-style: italic; }
     opacity: 0; transition: opacity 0.3s;
   }
   .js.has-cursor .cursor { opacity: 1; }
-  /* the pointer is a guitar pick; its tip sits on the hotspot */
   .cursor-dot {
-    position: absolute; left: 0; top: 0; width: 22px; height: 26px; margin: -25px 0 0 -11px;
-    transform-origin: 50% 96%; transform: rotate(-30deg);
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-    transition: transform 0.25s var(--ease), opacity 0.25s;
+    position: absolute; left: 0; top: 0; width: 34px; height: 32px; margin: -31.5px 0 0 -22.6px;
+    transform-origin: 66.4% 99%; transform: rotate(22deg);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+    transition: transform 0.28s var(--ease);
   }
-  .cursor-dot svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .pick-body { fill: var(--red); transition: fill 0.3s; }
-  .pick-line { fill: none; stroke: rgba(239, 228, 207, 0.72); stroke-width: 1.1; transition: stroke 0.3s; }
-  .pick-shine { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.4; stroke-linecap: round; }
-  .cursor-ring {
-    position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
-    border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.6);
-    display: grid; place-items: center;
-    transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.35s, border-color 0.35s;
+  .cursor-dot img { display: block; width: 100%; height: 100%; }
+  .cursor-label {
+    position: absolute; left: 0; top: 0; transform: translate(14px, 8px) scale(0.9);
+    padding: 5px 10px 6px; border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.04em; line-height: 1; color: var(--ivory); background: var(--red);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    opacity: 0; transition: opacity 0.2s, transform 0.35s var(--ease); white-space: nowrap;
   }
-  .cursor-label { font-size: 11px; letter-spacing: 0.04em; color: var(--ivory); opacity: 0; transition: opacity 0.2s, transform 0.35s var(--ease); white-space: nowrap; }
-  .cursor.is-hover .cursor-ring { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: var(--red); border-color: var(--red); }
-  .cursor.is-hover .cursor-label { opacity: 1; transform: translateY(15px); }
-  .cursor.is-hover .cursor-dot { transform: rotate(-30deg) scale(0.82); }
-  .cursor.is-hover .pick-body { fill: var(--ivory); }
-  .cursor.is-hover .pick-line { stroke: rgba(201, 36, 27, 0.55); }
-  .cursor.is-text .cursor-ring { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-color: transparent; }
-  .cursor.is-down .cursor-ring { transform: scale(0.85); }
-  .cursor.is-down .cursor-dot { transform: rotate(-14deg) translateY(2px) scale(0.92); }
-  .cursor.is-hover.is-down .cursor-dot { transform: rotate(-14deg) translateY(2px) scale(0.76); }
+  .cursor.is-hover .cursor-label { opacity: 1; transform: translate(16px, 10px) scale(1); }
+  .cursor.is-hover .cursor-dot { transform: rotate(8deg) scale(1.22); }
+  .cursor.is-text .cursor-dot { transform: rotate(14deg) scale(1.1); }
+  .cursor.is-down .cursor-dot { transform: rotate(0deg) translateY(2px) scale(1.08); }
+  .cursor.is-hover.is-down .cursor-dot { transform: rotate(0deg) translateY(2px) scale(1.14); }
   .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
   .dialog-open .cursor { opacity: 0; }
 }
@@ -195,14 +199,7 @@ em { font-style: italic; }
 .pill.is-open { background: rgba(10, 8, 7, 0.86); border-color: var(--line-strong); }
 .pill-brand { display: block; width: 64px; flex: none; padding: 6px 0; }
 .pill-brand img { width: 100%; }
-.pill-now {
-  position: relative; display: block; width: 92px; height: 20px; overflow: hidden; flex: none;
-  font-size: 12px; line-height: 20px; color: var(--bone); padding-left: 12px;
-  border-left: 1px solid var(--line); margin-left: 10px;
-  transition: opacity 0.3s, width 0.45s var(--ease), margin 0.45s var(--ease), padding 0.45s var(--ease);
-}
-.pill-now-text { display: block; }
-.pill.is-open .pill-now { width: 0; padding-left: 0; margin-left: 0; opacity: 0; border-color: transparent; }
+.pill-brand { margin-right: 10px; }
 .pill-wrap { display: grid; grid-template-columns: 0fr; align-items: center; transition: grid-template-columns 0.55s var(--ease); }
 .pill.is-open .pill-wrap { grid-template-columns: 1fr; }
 .pill-links {
@@ -232,7 +229,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   margin-left: 6px; color: var(--ivory) !important;
   font-family: var(--display); font-style: italic; font-size: 15px !important; letter-spacing: -0.01em;
   padding: 8px 14px 9px !important; border-radius: 7px !important;
-  background: linear-gradient(180deg, #dc3b30, #b8211a 60%, #8f1811);
+  background: var(--flake), linear-gradient(180deg, #dc3b30, #b8211a 60%, #8f1811);
   box-shadow: 0 3px 0 #4e0d0a, inset 0 1px 0 rgba(255, 255, 255, 0.28);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
   translate: 0 0; transition: translate 0.12s ease, filter 0.3s;
@@ -243,11 +240,11 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .pill-play {
   position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; margin-left: 4px;
   border: 1px solid rgba(239, 228, 207, 0.32); display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 32%, #2a2320, #110d0c 70%);
+  background: radial-gradient(circle at 50% 32%, #332b27, #130f0e 58%, #0b0908 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%);
   box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.5);
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
-.pill-play:hover { background: radial-gradient(circle at 50% 30%, #e0352a, #8f1811 75%); border-color: #e0352a; }
+.pill-play:hover { background: radial-gradient(circle at 50% 30%, #e0352a, #a31c15 58%, #6d120d 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%); border-color: #e0352a; }
 .pill-play-icon i {
   display: block; width: 0; height: 0; margin-left: 2px;
   border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ivory);
@@ -256,14 +253,14 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .pill-play-bars i { width: 2px; height: 100%; background: var(--ivory); transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
 .pill-play-bars i:nth-child(2) { animation-delay: -0.3s; }
 .pill-play-bars i:nth-child(3) { animation-delay: -0.6s; }
-.is-playing .pill-play { background: radial-gradient(circle at 50% 30%, #e0352a, #8f1811 75%); border-color: #e0352a; box-shadow: 0 2px 0 #4e0d0a, 0 0 18px rgba(224, 53, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.is-playing .pill-play { background: radial-gradient(circle at 50% 30%, #e0352a, #a31c15 58%, #6d120d 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%); border-color: #e0352a; box-shadow: 0 2px 0 #4e0d0a, 0 0 18px rgba(224, 53, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .is-playing .pill-play-icon { display: none; }
 .is-playing .pill-play-bars { display: flex; }
 @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
 .pill-contact {
   position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; margin-left: 4px;
   display: grid; place-items: center; color: var(--red-deep);
-  background: linear-gradient(180deg, #f6ecd8, #d9cbb0 70%, #c9b899);
+  background: var(--pearl), linear-gradient(180deg, #f6ecd8, #d9cbb0 70%, #c9b899);
   border: 1px solid rgba(239, 228, 207, 0.5);
   box-shadow: 0 2px 0 #6f6354, inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
   translate: 0 0; transition: translate 0.12s ease, filter 0.3s, box-shadow 0.3s;
@@ -339,7 +336,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .play {
   flex: none; width: clamp(60px, 5.4vw, 84px); height: clamp(60px, 5.4vw, 84px);
   border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.5);
-  background: radial-gradient(circle at 50% 30%, rgba(60, 48, 42, 0.9), rgba(14, 10, 9, 0.92) 72%);
+  background: radial-gradient(circle at 50% 30%, rgba(62, 50, 44, 0.96), rgba(16, 12, 11, 0.96) 60%, rgba(10, 8, 7, 0.9) 68%, transparent 69%), var(--knurl), radial-gradient(circle, rgba(42, 35, 32, 0.9), rgba(12, 10, 9, 0.9) 75%);
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.9), 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -3px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 5px rgba(239, 228, 207, 0.06);
   display: grid; place-items: center;
   transition: background 0.35s, border-color 0.35s, transform 0.5s var(--ease), box-shadow 0.3s;
@@ -348,7 +345,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   display: block; width: 0; height: 0; margin-left: 4px;
   border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 15px solid var(--ivory);
 }
-.stage-title:hover .play { background: radial-gradient(circle at 50% 30%, #e0352a, #8f1811 75%); border-color: #e0352a; transform: scale(1.06); box-shadow: 0 4px 0 #4e0d0a, 0 18px 44px rgba(201, 36, 27, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.35); }
+.stage-title:hover .play { background: radial-gradient(circle at 50% 30%, #e0352a, #a31c15 60%, #6d120d 68%, transparent 69%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%); border-color: #e0352a; transform: scale(1.06); box-shadow: 0 4px 0 #4e0d0a, 0 18px 44px rgba(201, 36, 27, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.35); }
 .stage-title:active .play { transform: scale(1.06) translateY(3px); box-shadow: 0 1px 0 #4e0d0a, 0 8px 20px rgba(201, 36, 27, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 .play-label { display: none; font-size: 13px; color: var(--ivory); }
 .stage-sub { font-size: 14px; color: var(--bone); max-width: 38ch; margin-top: -4px; }
@@ -476,7 +473,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .is-playing .track.is-current .track-eq i:nth-child(4) { animation-delay: -0.35s; }
 .track-go {
   grid-column: 3; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.32);
-  background: radial-gradient(circle at 50% 32%, #2a2320, #110d0c 70%);
+  background: radial-gradient(circle at 50% 32%, #332b27, #130f0e 58%, #0b0908 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%);
   box-shadow: 0 3px 0 #000, 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.5);
   display: grid; place-items: center; transition: background 0.3s, border-color 0.3s, transform 0.45s var(--ease), box-shadow 0.3s;
 }
@@ -484,7 +481,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .track::before { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--red); transition: width 0.45s var(--ease); }
 .track:hover { padding-left: 26px; }
 .track:hover::before { width: 14px; }
-.track:hover .track-go { background: radial-gradient(circle at 50% 30%, #e0352a, #8f1811 75%); border-color: #e0352a; transform: scale(1.06); box-shadow: 0 3px 0 #4e0d0a, 0 12px 30px rgba(201, 36, 27, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.35); }
+.track:hover .track-go { background: radial-gradient(circle at 50% 30%, #e0352a, #a31c15 58%, #6d120d 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%); border-color: #e0352a; transform: scale(1.06); box-shadow: 0 3px 0 #4e0d0a, 0 12px 30px rgba(201, 36, 27, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.35); }
 .track:active .track-go { transform: scale(1.06) translateY(2px); box-shadow: 0 1px 0 #4e0d0a, inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 .record-note { font-size: 12px; color: var(--dust); }
 
@@ -509,11 +506,11 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .lookbook-arrows { display: flex; gap: 8px; }
 .lookbook-arrows button {
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.32);
-  background: radial-gradient(circle at 50% 32%, #2a2320, #110d0c 70%);
+  background: radial-gradient(circle at 50% 32%, #332b27, #130f0e 58%, #0b0908 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%);
   box-shadow: 0 3px 0 #000, 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.5);
   display: grid; place-items: center; transition: background 0.3s, border-color 0.3s, opacity 0.3s, box-shadow 0.3s;
 }
-.lookbook-arrows button:hover { background: radial-gradient(circle at 50% 30%, #e0352a, #8f1811 75%); border-color: #e0352a; box-shadow: 0 3px 0 #4e0d0a, 0 12px 30px rgba(201, 36, 27, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.35); }
+.lookbook-arrows button:hover { background: radial-gradient(circle at 50% 30%, #e0352a, #a31c15 58%, #6d120d 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%); border-color: #e0352a; box-shadow: 0 3px 0 #4e0d0a, 0 12px 30px rgba(201, 36, 27, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.35); }
 .lookbook-arrows button:disabled { opacity: 0.3; pointer-events: none; }
 .lookbook-arrows svg { width: 16px; height: 16px; stroke: var(--ivory); fill: none; stroke-width: 1.5; }
 .lookbook-window { min-height: 0; overflow: hidden; }
@@ -628,7 +625,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .btn-red {
   overflow: hidden;
   color: var(--ivory);
-  background: linear-gradient(180deg, #dc3b30 0%, #b8211a 55%, #8f1811 100%);
+  background: var(--flake), linear-gradient(180deg, #dc3b30 0%, #b8211a 55%, #8f1811 100%);
   box-shadow: 0 5px 0 #4e0d0a, 0 16px 40px rgba(201, 36, 27, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
@@ -638,7 +635,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 }
 .btn-red::before {
   content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%); width: 0; height: 0; border-radius: 50%;
-  background: #e8463b; transform: translate(-50%, -50%);
+  background: var(--flake), #e8463b; transform: translate(-50%, -50%);
   transition: width 0.6s var(--ease), height 0.6s var(--ease);
 }
 .btn-red:hover::before { width: 320%; height: 1000%; }
@@ -647,7 +644,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .btn-red i { width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid var(--ivory); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)); }
 .btn-ghost {
   color: var(--red-deep);
-  background: linear-gradient(180deg, #f6ecd8 0%, #e6d8bf 60%, #d4c4a8 100%);
+  background: var(--pearl), linear-gradient(180deg, #f6ecd8 0%, #e6d8bf 60%, #d4c4a8 100%);
   box-shadow: 0 5px 0 #7d7160, 0 14px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
@@ -673,7 +670,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 /* round hardware: dials and footswitches */
 .dial {
   border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.32);
-  background: radial-gradient(circle at 50% 32%, #2a2320, #110d0c 70%);
+  background: radial-gradient(circle at 50% 32%, #332b27, #130f0e 58%, #0b0908 63%, transparent 64%), var(--knurl), radial-gradient(circle, #2a2320, #0c0a09 75%);
   box-shadow: 0 3px 0 #000, 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.5);
   translate: 0 0; transition: translate 0.12s ease, background 0.3s, border-color 0.3s, box-shadow 0.25s;
 }
@@ -730,50 +727,22 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .amp.is-closed { opacity: 0; transform: translateY(16px) scale(0.96); pointer-events: none; visibility: hidden; transition: transform 0.6s var(--ease), opacity 0.4s, visibility 0s 0.6s; }
 .amp.is-wide { width: min(960px, calc(100vw - 40px)); }
 .amp-top { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
-/* the wah pedal, drawn like the campaign one: an oxblood wedge with the script on its face,
-   a black ribbed rubber treadle on a chrome pivot that rocks toe-down when it's pressed */
-.pedal { position: relative; width: 124px; height: 96px; perspective: 380px; display: block; transform-style: preserve-3d; }
-.pedal-floor { position: absolute; left: 6px; right: 6px; bottom: 0; height: 10px; border-radius: 50%; background: rgba(0, 0, 0, 0.7); filter: blur(4px); }
-.pedal-base {
-  position: absolute; left: 2px; right: 2px; bottom: 5px; height: 48px; border-radius: 5px 5px 7px 7px;
-  display: grid; place-items: center;
-  background: linear-gradient(180deg, #b32a1f 0%, #8c1711 38%, #4a0e0b 100%);
-  clip-path: polygon(0 0, 100% 0, 97.5% 100%, 2.5% 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+/* the wah pedal is the campaign artwork: the loafer, socks and trousers on the red pedal.
+   Pressing it (and playing) pushes the foot down; the LED under the heel lights up. */
+.pedal { position: relative; width: 132px; height: 128px; display: block; }
+.pedal-art {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  transform-origin: 48% 92%; transform: translateY(0) rotate(0deg);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+  transition: transform 0.45s var(--ease), filter 0.45s;
 }
-.pedal-base::before { content: ""; position: absolute; inset: auto 12% -1px 12%; height: 5px; border-radius: 3px 3px 0 0; background: #0a0807; }
-.pedal-base::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent); }
-.pedal-base img { width: 66%; margin-top: 4px; opacity: 0.96; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5)); }
-.pedal-led {
-  position: absolute; right: 9px; top: 11px; width: 6px; height: 6px; border-radius: 50%;
-  background: #3a0d0b; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(0, 0, 0, 0.25); transition: background 0.3s, box-shadow 0.3s;
-}
-.pedal-jack { position: absolute; right: -5px; bottom: 24px; width: 9px; height: 11px; border-radius: 2px; background: linear-gradient(90deg, #e8e8e8, #8a8a8a 55%, #4a4a4a); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
-.pedal-jack::after { content: ""; position: absolute; left: 100%; top: 3px; width: 10px; height: 5px; border-radius: 0 3px 3px 0; background: #1a1513; }
-.pedal-treadle {
-  position: absolute; left: 14px; right: 14px; top: 2px; height: 60px; border-radius: 6px 6px 3px 3px;
-  background: linear-gradient(180deg, #332b27 0%, #1a1513 55%, #0d0a09 100%);
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.9), inset 1px 0 0 rgba(255, 255, 255, 0.05), inset -1px 0 0 rgba(0, 0, 0, 0.6);
-  transform-origin: 50% 100%; transform: rotateX(-30deg);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s;
-  overflow: hidden;
-}
-.pedal-grip {
-  position: absolute; inset: 7px 9px 9px;
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0 1px, rgba(0, 0, 0, 0) 1px 3px, rgba(0, 0, 0, 0.75) 3px 4.5px, rgba(0, 0, 0, 0) 4.5px 7px);
-  border-radius: 2px;
-}
-.pedal-lip { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(180deg, #d9d9d9, #7c7c7c 60%, #2e2e2e); }
-.pedal-pivot {
-  position: absolute; right: 7px; top: 48px; width: 10px; height: 10px; border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, #ffffff, #b5b5b5 38%, #4a4a4a 78%, #1c1c1c);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); transform: translateZ(2px);
-}
-.pedal-pivot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 1px; background: #333; transform: translate(-50%, -50%) rotate(35deg); }
-.pedal:hover .pedal-treadle { transform: rotateX(-23deg); }
-.pedal[aria-pressed="true"] .pedal-treadle { transform: rotateX(-8deg); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.9), inset 0 -10px 16px rgba(224, 53, 42, 0.22); }
-.pedal:active .pedal-treadle { transform: rotateX(-3deg); transition-duration: 0.12s; }
-.pedal[aria-pressed="true"] .pedal-led { background: #ff5a4c; box-shadow: 0 0 10px 3px rgba(255, 70, 50, 0.75), 0 0 0 2px rgba(0, 0, 0, 0.25); animation: blink 1.6s infinite; }
+.pedal-floor { position: absolute; left: 10px; right: 14px; bottom: 2px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, 0.75); filter: blur(5px); transition: transform 0.45s var(--ease), opacity 0.45s; }
+.pedal-glow { position: absolute; left: 6px; right: 8px; bottom: -2px; height: 44px; border-radius: 50%; background: radial-gradient(ellipse at 50% 100%, rgba(224, 53, 42, 0.55), transparent 70%); opacity: 0; transition: opacity 0.5s; }
+.pedal:hover .pedal-art { transform: translateY(-2px) rotate(-1.2deg); }
+.pedal[aria-pressed="true"] .pedal-art { transform: translateY(3px) rotate(2.2deg); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); }
+.pedal[aria-pressed="true"] .pedal-floor { transform: scaleX(1.06); }
+.pedal[aria-pressed="true"] .pedal-glow { opacity: 1; }
+.pedal:active .pedal-art { transform: translateY(5px) rotate(3deg); transition-duration: 0.12s; }
 .amp-meta { display: grid; gap: 2px; min-width: 0; }
 .amp-kicker { font-size: 11px; color: var(--dust); letter-spacing: 0.02em; }
 .amp-title { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: -0.03em; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
@@ -783,7 +752,7 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .amp.is-booting .vu i { animation: vuboot 0.7s ease-out both; opacity: 0.9; }
 .amp.is-booting .vu i:nth-child(n) { animation-delay: calc(var(--i, 0) * 0.04s); }
 @keyframes vuboot { 0% { transform: scaleY(0.12); } 45% { transform: scaleY(1); } 100% { transform: scaleY(0.12); } }
-.amp.is-booting .pedal-led { background: #ff5a4c; box-shadow: 0 0 10px 2px rgba(255, 70, 50, 0.7); }
+.amp.is-booting .pedal-glow { opacity: 1; }
 .is-playing .vu i { opacity: 0.9; animation: vu 1.1s ease-in-out infinite; }
 .is-playing .vu i:nth-child(2n) { animation-duration: 0.8s; }
 .is-playing .vu i:nth-child(3n) { animation-duration: 1.35s; }
@@ -920,8 +889,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
     border-radius: 28px;
   }
   .pill-brand { width: 70px; padding: 9px 0; }
-  .pill-now { flex: 1; width: auto; }
-  .pill.is-open .pill-now { width: auto; flex: 1; opacity: 1; padding-left: 12px; margin-left: 10px; border-color: var(--line); }
+  .pill-brand { margin-right: auto; }
   .pill-play { width: 42px; height: 42px; }
   .pill-contact { width: 42px; height: 42px; }
   .pill-toggle { width: 44px; height: 44px; }
@@ -1015,12 +983,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
     padding: 12px; gap: 10px; border-radius: 16px; transform-origin: 50% 100%;
   }
   .amp.is-wide { width: auto; }
-  .pedal { width: 100px; height: 80px; }
-  .pedal-treadle { height: 50px; left: 11px; right: 11px; }
-  .pedal-base { height: 40px; }
-  .pedal-base img { width: 64%; }
-  .pedal-pivot { top: 40px; width: 8px; height: 8px; }
-  .pedal-jack { bottom: 20px; }
+  .pedal { width: 104px; height: 100px; }
   .amp-title { font-size: 18px; }
   .vu { margin-top: 6px; height: 12px; }
   .amp-list button { padding: 8px 2px; }

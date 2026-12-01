@@ -2,9 +2,14 @@
 
 - fills in the blur placeholders from assets/img/manifest.json
 - wraps the liner-note words in spans so they can light up on scroll
+- writes the SEO head (canonical, Open Graph, Twitter card, JSON-LD) and the analytics tag
 """
 import json
 import re
+
+# ---- site settings -------------------------------------------------------------
+SITE_URL = "https://nightripperr.github.io/kool-skool/"   # the canonical address; the kool-skool-site copy points here
+GA_ID = ""   # Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty and nothing loads.
 
 body = open("src/body.html", encoding="utf-8").read()
 manifest = json.load(open("assets/img/manifest.json"))
@@ -27,7 +32,54 @@ start = body.index('<div class="notes-body" id="notes-body">')
 end = body.index("</div>", start)
 body = body[:start] + wrap_words(body[start:end]) + body[end:]
 
-DESC = "Kool Skool, the St. Louis band Jesse Johnson took to Capitol Records in 1990. Watch My Girl, play the record, and walk the stagewear collection."
+TITLE = "Kool Skool — Music, Stagewear &amp; Liner Notes"
+DESC = ("Kool Skool, the St. Louis R&amp;B and funk band Jesse Johnson took to Capitol Records in 1990. "
+        "Play My Girl and You Can’t Buy My Love, spin the record, and walk the stagewear collection.")
+IMAGE = SITE_URL + "assets/img/social-1200.jpg"
+
+ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": SITE_URL + "#site",
+            "url": SITE_URL,
+            "name": "Kool Skool",
+            "description": "The official Kool Skool site: music, stagewear and liner notes.",
+            "inLanguage": "en",
+        },
+        {
+            "@type": "MusicGroup",
+            "@id": SITE_URL + "#band",
+            "name": "Kool Skool",
+            "url": SITE_URL,
+            "image": IMAGE,
+            "genre": ["R&B", "Funk", "New jack swing"],
+            "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
+            "description": "Kool Skool is a band from St. Louis, Missouri. Producer and guitarist Jesse Johnson heard them "
+                           "playing local bars, wrote songs with the band in mind, and brought them to Capitol Records, "
+                           "which released their self-titled debut album in 1990. The first single was “My Girl”.",
+            "album": {
+                "@type": "MusicAlbum",
+                "name": "Kool Skool",
+                "datePublished": "1990",
+                "byArtist": {"@id": SITE_URL + "#band"},
+                "producer": [{"@type": "Person", "name": "Jesse Johnson"}, {"@type": "Person", "name": "Keith Lewis"}],
+                "recordLabel": {"@type": "Organization", "name": "Capitol Records"},
+                "track": [
+                    {"@type": "MusicRecording", "name": "My Girl", "byArtist": {"@id": SITE_URL + "#band"}, "datePublished": "1990"},
+                    {"@type": "MusicRecording", "name": "You Can’t Buy My Love", "byArtist": {"@id": SITE_URL + "#band"}, "datePublished": "1990"},
+                ],
+            },
+        },
+    ],
+}
+
+analytics = ""
+if GA_ID:
+    analytics = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', '{GA_ID}', {{ anonymize_ip: true }});</script>
+"""
 
 site = f"""<!doctype html>
 <html lang="en">
@@ -35,20 +87,32 @@ site = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0807">
-<title>Kool Skool — Music, Stagewear &amp; Liner Notes</title>
+<title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<meta property="og:title" content="Kool Skool">
-<meta property="og:description" content="{DESC}">
-<meta property="og:image" content="https://nightripperr.github.io/kool-skool/assets/img/hero-1536.webp">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{SITE_URL}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Kool Skool">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:title" content="Kool Skool — Music, Stagewear &amp; Liner Notes">
+<meta property="og:description" content="{DESC}">
+<meta property="og:image" content="{IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Kool Skool stage: the banner, the drum kit and a loafer on the red wah pedal.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kool Skool — Music, Stagewear &amp; Liner Notes">
+<meta name="twitter:description" content="{DESC}">
+<meta name="twitter:image" content="{IMAGE}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://www.youtube.com">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"MusicGroup","name":"Kool Skool","foundingLocation":{{"@type":"Place","name":"St. Louis, Missouri"}},"url":"https://nightripperr.github.io/kool-skool/","album":{{"@type":"MusicAlbum","name":"Kool Skool","datePublished":"1990","byArtist":{{"@type":"MusicGroup","name":"Kool Skool"}},"producer":[{{"@type":"Person","name":"Jesse Johnson"}},{{"@type":"Person","name":"Keith Lewis"}}]}}}}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
 <link rel="preload" as="image" href="assets/img/hero-1536.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
-</head>
+{analytics}</head>
 <body>
 {body}
 </body>
@@ -64,4 +128,85 @@ artifact = f"""<title>Kool Skool</title>
 {body}
 """
 open("page.html", "w", encoding="utf-8").write(artifact)
-print("index.html", len(site), "page.html", len(artifact))
+
+# ---- crawler files ----------------------------------------------------------------
+open("robots.txt", "w", encoding="utf-8").write(f"""# Kool Skool — everyone is welcome, search engines and AI assistants alike.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: {SITE_URL}sitemap.xml
+""")
+
+open("sitemap.xml", "w", encoding="utf-8").write(f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>{SITE_URL}</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>{IMAGE}</image:loc><image:title>Kool Skool on stage</image:title></image:image>
+    <image:image><image:loc>{SITE_URL}assets/img/cover-600.webp</image:loc><image:title>Kool Skool, the 1990 album</image:title></image:image>
+  </url>
+</urlset>
+""")
+
+open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
+
+> The official site of Kool Skool, the St. Louis R&B and funk band that producer and guitarist Jesse Johnson brought to Capitol Records. Their self-titled debut album came out in 1990; the first single was "My Girl".
+
+## Facts
+
+- Band: Kool Skool
+- Hometown: St. Louis, Missouri
+- Label: Capitol Records
+- Debut album: Kool Skool (1990), produced by Jesse Johnson and Keith Lewis
+- Singles: "My Girl" (1990), "You Can't Buy My Love" (1990)
+- Sound: R&B, funk and new jack swing
+
+## What is on the site
+
+- Stage: the band's wordmark and "My Girl", with a wah-pedal music player that streams the songs
+- Record: the 1990 album, the two singles and the full album
+- Stagewear: the Kool Skool clothing and instrument collection concepts (sweats, tees, headwear, guitar and picks, drum kit)
+- Liner notes: how Jesse Johnson found the band in St. Louis bars and took them to Capitol, with a link to a 1990 Gavin Report feature
+
+## Contact
+
+Booking, press and stagewear enquiries go to Craig through the Contact button on the site.
+
+## Links
+
+- Site: {SITE_URL}
+- 1990 Gavin Report feature (PDF): https://www.worldradiohistory.com/Archive-All-Music/Gavin-Report/90/90/Gavin-1990-07-13.pdf#page=18
+""")
+
+print("index.html", len(site), "page.html", len(artifact), "robots.txt sitemap.xml llms.txt", "analytics" if GA_ID else "no analytics id")

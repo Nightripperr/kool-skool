@@ -748,9 +748,19 @@
       .to('#stage-foot', { opacity: 0, ease: 'none', duration: 0.3 }, 0)
       .to('#stage-dim', { opacity: 0.72, ease: 'none', duration: 0.5 }, 0.5);
 
-    // The record slides out of its jacket, the paper inner sleeve following.
-    gsap.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 66, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 92%', end: 'center 38%', scrub: 0.6 } });
-    gsap.fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 88%', end: 'center 40%', scrub: 0.8 } });
+    // The record comes out of its jacket. On desktop the section holds while the disc slides out, spinning as it goes
+    // and the paper sleeve following; on phones it slides out as the record arrives.
+    let pulled = 0;
+    const spinWithPull = self => { vinylRot = (vinylRot + (self.progress - pulled) * 300 + 360) % 360; pulled = self.progress; };
+    if (desktop) {
+      const rtl = gsap.timeline({ scrollTrigger: { trigger: '#record', start: 'top top', end: '+=80%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull } });
+      rtl.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 66, ease: 'power2.inOut', duration: 1 }, 0.06)
+        .fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'power2.inOut', duration: 0.8 }, 0.2)
+        .fromTo('.slot-shade', { opacity: 0.4 }, { opacity: 1, ease: 'none', duration: 0.6 }, 0.1);
+    } else {
+      gsap.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 62, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 88%', end: 'top 12%', scrub: 0.6, onUpdate: spinWithPull } });
+      gsap.fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 85%', end: 'top 15%', scrub: 0.8 } });
+    }
 
     // The finale cuts in over the liner notes on a slant.
     gsap.fromTo('#end', { clipPath: 'polygon(0 0, 100% 16%, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 0, 100% 0%, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'top 30%', scrub: 0.4 } });

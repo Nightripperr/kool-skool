@@ -570,22 +570,39 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
 .merch-h .reveal-in { display: flex; align-items: baseline; gap: 0.22em; flex-wrap: wrap; }
 .merch-mark { height: 0.74em; width: auto; max-width: none; translate: 0 0.04em; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
 
-/* ---------- liner notes ---------- */
+/* ---------- liner notes: the album opens like a gatefold ----------
+   The art panel is the inside of the front cover: closed, it lies flipped over the right-hand square showing the
+   cover; it swings open across the spine (scrubbed with the scroll, pinned on desktop) and lands as the left page,
+   with the notes on the right page. --gf is the panel: a square either side of the spine. */
 .notes {
-  position: relative; z-index: 3; background: var(--oxblood); color: var(--ivory);
-  display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; overflow: hidden;
-  margin-top: -14svh; padding-top: 14svh;
+  position: relative; z-index: 3; color: var(--ivory);
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, #5c1511, var(--oxblood) 72%);
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh;
+  perspective: 3200px; perspective-origin: 50% 50%;
+  --gf: min(100svh, 50vw);
 }
-.notes-art { position: relative; overflow: hidden; min-height: 100svh; will-change: clip-path; }
-.notes-art img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; object-position: 45% 50%; will-change: transform; }
-.notes-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, var(--oxblood) 100%); }
+.gf-rig { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; will-change: transform; pointer-events: none; }
+.gatefold {
+  position: absolute; top: 50%; right: 50%; width: var(--gf); height: var(--gf); margin-top: calc(var(--gf) / -2);
+  transform-origin: 100% 50%; transform-style: preserve-3d; will-change: transform; --open: 1;
+}
+.gf-in, .gf-out { position: absolute; inset: 0; overflow: hidden; background-size: cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gf-in img, .gf-out img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gf-in img { object-position: 45% 50%; }
+.gf-in { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+.gf-in::before { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(0.72 * (1 - var(--open))); }
+.gf-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 74%, rgba(0, 0, 0, 0.38)); }
+.gf-out { transform: rotateY(180deg); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.gf-out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(calc(100deg + var(--open) * 50deg), rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.28)); }
+.gf-spine { position: absolute; left: 50%; top: 50%; width: 2px; height: var(--gf); margin: calc(var(--gf) / -2) 0 0 -1px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.06)); }
 .notes-copy {
-  display: grid; align-content: center; gap: clamp(22px, 2.4vw, 34px);
-  padding-block: clamp(90px, 12vh, 160px) clamp(130px, 20vh, 220px);
+  grid-column: 2; position: relative; z-index: 1;
+  display: grid; align-content: center; gap: clamp(20px, 2.2vw, 30px);
+  padding-block: clamp(70px, 10vh, 140px) max(110px, 20svh);
   padding-left: clamp(30px, 4vw, 80px); padding-right: var(--gutter-r);
 }
 .notes-copy .kicker { color: #e2b7a3; }
-.notes-copy .h-display { font-size: clamp(52px, 6.4vw, 118px); }
+.notes-copy .h-display { font-size: clamp(48px, 5.6vw, 104px); }
 .notes-body { display: grid; gap: 16px; max-width: 46ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.65; color: #efd5c3; }
 .notes-body p { text-wrap: pretty; }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; max-width: 520px; padding-top: 6px; }
@@ -941,11 +958,19 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .look figcaption span { text-align: left; }
   .look-open { opacity: 1; transform: none; }
 
-  .notes { grid-template-columns: 1fr; min-height: 0; margin-top: -8svh; padding-top: 8svh; }
+  .notes { grid-template-columns: 1fr; min-height: 0; perspective: none; }
   .finale { margin-top: -8svh; padding-top: 8svh; }
-  .notes-art { min-height: 0; aspect-ratio: 1 / 0.95; }
-  .notes-art img { inset: -8% 0; height: 116%; object-position: 50% 55%; }
-  .notes-art::after { background: linear-gradient(180deg, transparent 50%, var(--oxblood) 100%); }
+  /* on phones the cover is a lid over the art: it swings open to the left as the page arrives */
+  .gf-rig { position: relative; inset: auto; transform: none !important; transform-style: flat; }
+  .gatefold { position: relative; top: auto; right: auto; margin: 0; width: 100%; height: auto; aspect-ratio: 1 / 0.95; transform: none !important; transform-style: flat; perspective: 1400px; perspective-origin: 0 50%; --open: 1; }
+  .gf-in { position: absolute; }
+  .gf-in img { object-position: 50% 55%; }
+  .gf-in::before { opacity: 0; }
+  .gf-in::after { background: linear-gradient(180deg, transparent 55%, var(--oxblood) 100%); }
+  .gf-out { transform: none; transform-origin: 0 50%; z-index: 2; }
+  .gf-out::after { background: linear-gradient(115deg, rgba(255, 255, 255, 0.12), transparent 40%, rgba(0, 0, 0, 0.28)); }
+  .gf-spine { display: none; }
+  .notes-copy { grid-column: auto; }
   .notes-copy { padding: 36px var(--gutter-r) 112px var(--gutter-l); gap: 20px; }
   .notes-copy .h-display { font-size: clamp(54px, 15vw, 84px); }
   .notes-body { font-size: 16px; }

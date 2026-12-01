@@ -751,18 +751,32 @@
     gsap.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 66, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 92%', end: 'center 38%', scrub: 0.6 } });
     gsap.fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: '#record-object', start: 'top 88%', end: 'center 40%', scrub: 0.8 } });
 
-    // Slanted wipes: the oxblood spread and the finale each cut in over the section before them.
-    gsap.fromTo('#notes', { clipPath: 'polygon(0 14%, 100% 0, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 0%, 100% 0, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top 30%', scrub: 0.4 } });
+    // The finale cuts in over the liner notes on a slant.
     gsap.fromTo('#end', { clipPath: 'polygon(0 0, 100% 16%, 100% 100%, 0 100%)' }, { clipPath: 'polygon(0 0, 100% 0%, 100% 100%, 0 100%)', ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'top 30%', scrub: 0.4 } });
-    // Liner notes: the art wipes in, the words light up as they are read, the facts step in.
-    gsap.fromTo('#notes-art', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top 85%', end: 'top 20%', scrub: 0.5 } });
-    gsap.fromTo('#notes-img', { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'bottom top', scrub: true } });
-    const words = $$('#notes-body .w');
-    if (words.length) {
-      gsap.set(words, { opacity: 0.28 });
-      gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
+
+    // Liner notes: the album arrives closed and opens like a gatefold; the words light up as they are read.
+    const gatefold = $('#gatefold'), words = $$('#notes-body .w');
+    if (words.length) gsap.set(words, { opacity: 0.28 });
+    if (desktop) {
+      // closed, the album sits centred; the front cover swings open across the spine and the spread settles centred too
+      const half = () => -gatefold.getBoundingClientRect().width / 2;
+      gsap.set(gatefold, { rotationY: 180, '--open': 0 });
+      gsap.set('.notes-copy', { opacity: 0, x: 28 });
+      // the album settles onto the table as the spread rises into view
+      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.4, refreshPriority: -1, invalidateOnRefresh: true } });
+      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=115%', pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: -1, invalidateOnRefresh: true } });
+      ntl.fromTo('#gf-rig', { x: half }, { x: 0, ease: 'power2.inOut', duration: 1 }, 0)
+        .to(gatefold, { rotationY: 0, ease: 'power2.inOut', duration: 1 }, 0)
+        .to(gatefold, { '--open': 1, ease: 'none', duration: 1 }, 0)
+        .to('.notes-copy', { opacity: 1, x: 0, ease: 'power2.out', duration: 0.4 }, 0.48);
+      if (words.length) ntl.to(words, { opacity: 1, ease: 'none', stagger: 0.012, duration: 0.5 }, 0.55);
+      ntl.from('#facts > div', { y: 24, opacity: 0, ease: 'power3.out', stagger: 0.06, duration: 0.35 }, 0.78)
+        .from('.notes-actions', { y: 16, opacity: 0, ease: 'power3.out', duration: 0.3 }, 0.95);
+    } else {
+      gsap.fromTo('.gf-out', { rotationY: 0 }, { rotationY: -176, ease: 'power2.inOut', scrollTrigger: { trigger: '#notes', start: 'top 70%', end: 'top 5%', scrub: 0.5 } });
+      if (words.length) gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
+      gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
     }
-    gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
 
     // Finale: the pedal rises, then leans with the pointer and presses when you reach the button.
     gsap.fromTo('#finale-img', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: true } });
@@ -859,6 +873,8 @@
     setLook(0);
     if (hint) hint.textContent = 'Swipe through the collection';
   });
+  // the merch pin is created after the triggers below it, so refresh in page order or their starts miss its spacing
+  if (hasGsap) ScrollTrigger.sort();
 
   /* ---------- ticker: wordmark marquee, faster when you scroll ---------- */
   const tickerRail = $('#ticker-rail');

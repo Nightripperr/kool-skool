@@ -543,9 +543,50 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   padding-left: var(--gutter-l); padding-right: var(--gutter-r); font-size: 12px; color: var(--dust);
   display: flex; justify-content: space-between; gap: 20px;
 }
-/* the house lights come up as the collection arrives */
-.lights { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 50% 110%, rgba(201, 36, 27, 0.28), transparent 70%), var(--ink); }
-.lights.is-open { display: none; }
+/* the grand drape: two velvet halves under a swagged valance; they gather to the wings as the collection arrives */
+.curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.curtain.is-open { display: none; }
+.drape {
+  position: absolute; top: 0; bottom: 0; width: 51%; display: block; will-change: transform; backface-visibility: hidden;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") 0 0 / 260px 260px,
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0, rgba(255, 196, 150, 0.14) 16px, rgba(0, 0, 0, 0.14) 40px, rgba(0, 0, 0, 0.04) 66px, rgba(255, 196, 150, 0.17) 102px, rgba(0, 0, 0, 0.6) 126px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.26) 0, rgba(0, 0, 0, 0) 70px, rgba(255, 210, 170, 0.07) 112px, rgba(0, 0, 0, 0) 150px, rgba(0, 0, 0, 0.26) 214px),
+    linear-gradient(180deg, #4b0906 0%, #871a11 14%, #7d170e 46%, #5f0e08 78%, #2c0402 100%);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: inset 0 -70px 90px rgba(0, 0, 0, 0.55);
+}
+.drape-l { left: 0; transform-origin: 0 50%; }
+.drape-r { right: 0; transform-origin: 100% 50%; }
+/* the leading edge: a lit selvedge, and the shadow the drape throws on the stage */
+.drape::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22px; }
+.drape-l::after { right: 0; background: linear-gradient(90deg, transparent, rgba(255, 214, 170, 0.1) 70%, rgba(255, 224, 190, 0.3)); box-shadow: 10px 0 36px rgba(0, 0, 0, 0.7); }
+.drape-r::after { left: 0; background: linear-gradient(270deg, transparent, rgba(255, 214, 170, 0.1) 70%, rgba(255, 224, 190, 0.3)); box-shadow: -10px 0 36px rgba(0, 0, 0, 0.7); }
+/* a follow spot sits on the title until the house lights come up */
+.curtain-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 30% 44% at 50% 50%, rgba(255, 214, 160, 0.3), rgba(255, 190, 130, 0.08) 55%, transparent 72%); mix-blend-mode: screen; }
+/* the valance: swags masked out of the same velvet, hung over a brass fringe */
+.valance { position: absolute; left: -1%; right: -1%; top: 0; height: 12%; min-height: 72px; z-index: 2; filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.6)); will-change: transform; }
+.valance-fringe, .valance-cloth {
+  position: absolute; inset: 0; display: block;
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 58% no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent 100%) 0 58% / 180px 42% repeat-x;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 58% no-repeat, radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent 100%) 0 58% / 180px 42% repeat-x;
+}
+.valance-fringe { top: 13px; background: repeating-linear-gradient(90deg, #f3dca3 0 1px, rgba(243, 220, 163, 0.3) 1px 2px, rgba(243, 220, 163, 0.8) 2px 3px, rgba(243, 220, 163, 0.15) 3px 4px); }
+.valance-cloth {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") 0 0 / 260px 260px,
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0, rgba(255, 196, 150, 0.12) 12px, rgba(0, 0, 0, 0.1) 34px, rgba(255, 196, 150, 0.14) 74px, rgba(0, 0, 0, 0.5) 90px),
+    linear-gradient(180deg, #5a0f0b, #8a2017 45%, #5a0f0b);
+  background-blend-mode: soft-light, normal, normal;
+}
+.curtain-title {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  display: flex; align-items: baseline; gap: 0.22em; white-space: nowrap;
+  font-family: var(--display); font-weight: 500; font-size: clamp(40px, 7vw, 120px); letter-spacing: -0.045em; color: var(--ivory);
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.7); will-change: transform, opacity;
+}
+.curtain-title em { font-style: italic; }
+.curtain-title .merch-mark { filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6)); }
 .merch-h .reveal-in { display: flex; align-items: baseline; gap: 0.22em; flex-wrap: wrap; }
 .merch-mark { height: 0.74em; width: auto; max-width: none; translate: 0 0.04em; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
 
@@ -985,7 +1026,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .intro { display: none !important; }
   .vinyl { transform: translateX(48%) !important; }
   .inner-sleeve { transform: translateX(16%) !important; }
-  .lights { display: none; }
+  .curtain { display: none; }
   .wipe { display: none; }
   .notes, .finale { clip-path: none !important; margin-top: 0; padding-top: 0; }
   .lookbook-pin { height: auto; min-height: 0; }

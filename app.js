@@ -781,10 +781,17 @@
     }
     gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
-    // Merch: the house lights come up and the looks rise, then the rail scrolls sideways (pinned on desktop, swiped on phones).
+    // Merch: the grand drape gathers to the wings, the house lights come up and the looks rise, then the rail scrolls sideways
+    // (pinned on desktop, swiped on phones).
     const win = $('#look-window'), rail = $('#look-rail'), looks = $$('.look');
     const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
-    const lights = $('#curtain');
+    const curtain = $('#curtain'), drapeL = $('.drape-l'), drapeR = $('.drape-r');
+    const drawOpen = (tl, dur, at) => tl
+      .to(drapeL, { scaleX: 0.05, xPercent: -12, ease: 'power3.inOut', duration: dur }, at)
+      .to(drapeR, { scaleX: 0.05, xPercent: 12, ease: 'power3.inOut', duration: dur }, at + dur * 0.05)
+      .to('.curtain-title', { opacity: 0, scale: 1.06, y: -12, ease: 'power2.in', duration: dur * 0.38 }, at)
+      .to('.curtain-spot', { opacity: 0, ease: 'power1.inOut', duration: dur * 0.5 }, at + dur * 0.3)
+      .to('.valance', { yPercent: -125, ease: 'power2.in', duration: dur * 0.45 }, at + dur * 0.55);
     const setLook = p => {
       track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
       const i = Math.round(clamp(p) * (looks.length - 1));
@@ -817,10 +824,10 @@
           onUpdate: () => { if (railTween) setLook(railTween.progress()); }
         }
       });
-      tl.to(lights, { opacity: 0, ease: 'power2.inOut', duration: CURTAIN }, 0)
-        .fromTo('.lookbook-head', { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: CURTAIN * 0.8 }, 0.02)
-        .fromTo(looks, { y: 120, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, ease: 'power3.out', duration: CURTAIN * 0.9, stagger: CURTAIN * 0.08 }, 0.04)
-        .set(lights, { display: 'none' }, CURTAIN);
+      drawOpen(tl, CURTAIN * 0.92, 0)
+        .fromTo('.lookbook-head', { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: CURTAIN * 0.55 }, CURTAIN * 0.42)
+        .fromTo(looks, { y: 120, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, ease: 'power3.out', duration: CURTAIN * 0.8, stagger: CURTAIN * 0.07 }, CURTAIN * 0.22)
+        .set(curtain, { display: 'none' }, CURTAIN);
       railTween = gsap.to(rail, { x: () => -dist(), ease: 'none', duration: screens });
       tl.add(railTween, CURTAIN * 0.7);
       const go = dir => {
@@ -835,12 +842,12 @@
       if (hint) hint.textContent = 'Scroll to move through the collection';
       return;
     }
-    // phone / tablet: the lights come up as the section arrives, then the rail is a native swipe
-    gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 75%', end: 'top 15%', scrub: 0.5 } })
-      .to(lights, { opacity: 0, ease: 'power2.inOut' }, 0)
-      .fromTo('.lookbook-head', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out' }, 0)
-      .fromTo(looks, { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', stagger: 0.08 }, 0.1)
-      .set(lights, { display: 'none' });
+    // phone / tablet: the drape draws open as the section arrives, then the rail is a native swipe
+    const ptl = gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 70%', end: 'top 5%', scrub: 0.5 } });
+    drawOpen(ptl, 1, 0)
+      .fromTo('.lookbook-head', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: 0.8 }, 0.15)
+      .fromTo(looks, { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: 0.8, stagger: 0.08 }, 0.2)
+      .set(curtain, { display: 'none' });
     const progress = () => win.scrollLeft / Math.max(1, win.scrollWidth - win.clientWidth);
     win.addEventListener('scroll', () => setLook(progress()), { passive: true });
     const goNative = dir => {

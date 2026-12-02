@@ -45,7 +45,7 @@ ld = {
             "@id": SITE_URL + "#site",
             "url": SITE_URL,
             "name": "Kool Skool",
-            "description": "The official Kool Skool site: music, merch and liner notes.",
+            "description": "The official Kool Skool site: music, merch, liner notes, and the 2027–2028 return.",
             "inLanguage": "en",
         },
         {
@@ -56,6 +56,8 @@ ld = {
             "image": IMAGE,
             "genre": ["R&B", "Funk", "New jack swing"],
             "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr"],
+            "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": "Dizzle"}, {"@type": "Person", "name": "DD"},
+                       {"@type": "Person", "name": "Gabriel Estevan Acevedo"}, {"@type": "Person", "name": "Cameron Dion"}],
             "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
             "description": "Kool Skool is a band from St. Louis, Missouri. Producer and guitarist Jesse Johnson heard them "
                            "playing local bars, wrote songs with the band in mind, and brought them to Capitol Records, "
@@ -199,6 +201,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Record: the 1990 album, the two singles and the full album
 - Merch: the Kool Skool clothing and instrument line concepts (sweats, tees, headwear, guitar and picks, drum kit)
 - Liner notes: how Jesse Johnson found the band in St. Louis bars and took them to Capitol, with a link to a 1990 Gavin Report feature
+- 2027: the band's announced return for 2027–2028 (show dates, original music, new music), with the lineup: Craig "Dizzle" Dion, DD, Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
 
 ## Contact
 

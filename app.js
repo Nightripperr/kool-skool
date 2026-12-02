@@ -147,7 +147,7 @@
     window.addEventListener('resize', () => { fitLinks(); placeNeedle(); });
   }
 
-  const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Merch', notes: 'Liner notes', end: 'Encore' };
+  const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Merch', notes: 'Liner notes', next: '2027', end: 'Encore' };
   let currentSection = '';
   function setNow(id) {
     if (id === currentSection) return;
@@ -170,7 +170,7 @@
   }
 
   /* ---------- page progress, section tracking, scroll velocity ---------- */
-  const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'end'].map(id => document.getElementById(id)).filter(Boolean);
+  const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'next', 'end'].map(id => document.getElementById(id)).filter(Boolean);
   let lastY = window.scrollY, rawVel = 0, vel = 0;
   function onScroll() {
     const y = window.scrollY;
@@ -439,7 +439,10 @@
     e.preventDefault();
     setOpen(false);
     if (!openDialog(contact, b)) location.href = `mailto:${CONTACT_EMAIL}`;
-    else setTimeout(() => $('#c-name') && $('#c-name').focus(), 60);
+    else {
+      if (b.dataset.topic && $('#c-topic')) $('#c-topic').value = b.dataset.topic;
+      setTimeout(() => $('#c-name') && $('#c-name').focus(), 60);
+    }
   });
   if (contact) {
     $('#contact-close').addEventListener('click', () => closeDialog(contact));
@@ -799,6 +802,10 @@
       if (words.length) gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
       gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
     }
+
+    // The bill steps in, name by name.
+    gsap.from('#bill li', { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#bill', start: 'top 88%', once: true } });
+    gsap.from('.tags span', { y: 10, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.04, scrollTrigger: { trigger: '.tags', start: 'top 94%', once: true } });
 
     // Finale: the pedal rises with the shoe hovering over it; when the Encore arrives the shoe stomps the treadle,
     // the lamp flares and the last line steps in. The art still leans with the pointer.

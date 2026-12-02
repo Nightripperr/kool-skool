@@ -36,6 +36,11 @@ TITLE = "Kool Skool — Music, Merch &amp; Liner Notes"
 DESC = ("Kool Skool, the St. Louis R&amp;B and funk band Jesse Johnson took to Capitol Records in 1990. "
         "Play My Girl and You Can’t Buy My Love, spin the record, and see the Kool Skool merch line.")
 IMAGE = SITE_URL + "assets/img/social-1200.jpg"
+# The band's tags. They are not printed on the page: they ride in the head (meta keywords, the JSON-LD) and in llms.txt.
+TAGS = ["#KoolSkool", "#CraigDion", "#Dizzle", "#MyGirl", "#YouCantBuyMyLove", "#TheLegacyContinues", "#Coming2027", "#Coming2028"]
+TOPICS = ["Kool Skool", "Craig Dion", "Dizzle", "My Girl", "You Can’t Buy My Love", "The Legacy Continues", "Coming 2027", "Coming 2028",
+          "St. Louis", "Capitol Records", "Jesse Johnson", "R&B", "funk", "new jack swing"]
+KEYWORDS = ", ".join(TOPICS + TAGS)
 
 ld = {
     "@context": "https://schema.org",
@@ -47,6 +52,7 @@ ld = {
             "name": "Kool Skool",
             "description": "The official Kool Skool site: music, merch, liner notes, and the 2027–2028 return.",
             "inLanguage": "en",
+            "keywords": KEYWORDS,
         },
         {
             "@type": "MusicGroup",
@@ -55,6 +61,7 @@ ld = {
             "url": SITE_URL,
             "image": IMAGE,
             "genre": ["R&B", "Funk", "New jack swing"],
+            "keywords": KEYWORDS,
             "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr"],
             "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": "Dizzle"}, {"@type": "Person", "name": "DD"},
                        {"@type": "Person", "name": "Gabriel Estevan Acevedo"}, {"@type": "Person", "name": "Cameron Dion"}],
@@ -92,6 +99,7 @@ site = f"""<!doctype html>
 <meta name="theme-color" content="#0a0807">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
+<meta name="keywords" content="{KEYWORDS.replace('&', '&amp;')}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{SITE_URL}">
 <meta property="og:type" content="website">
@@ -113,6 +121,7 @@ site = f"""<!doctype html>
 <link rel="preconnect" href="https://www.youtube.com">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
 <link rel="preload" as="image" href="assets/img/hero-1536.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/mygirl-900.webp" imagesrcset="assets/img/mygirl-900.webp 900w, assets/img/mygirl-1600.webp 1600w" imagesizes="(max-width: 767px) 88vw, 46vw">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
 {analytics}</head>
@@ -202,6 +211,10 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Merch: the Kool Skool clothing and instrument line concepts (sweats, tees, headwear, guitar and picks, drum kit)
 - Liner notes: how Jesse Johnson found the band in St. Louis bars and took them to Capitol, with a link to a 1990 Gavin Report feature
 - 2027: the band's announced return for 2027–2028 (show dates, original music, new music), with the lineup: Craig "Dizzle" Dion, DD, Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
+
+## Tags
+
+{" ".join(TAGS)}
 
 ## Contact
 

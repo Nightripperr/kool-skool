@@ -129,6 +129,7 @@ artifact = f"""<title>Kool Skool</title>
 <link rel="stylesheet" href="styles.css">
 <script>window.KS_NO_EMBED = true;</script>
 {body}
+<a class="ks-preview" href="https://nightripperr.github.io/kool-skool/" target="_blank" rel="noopener" style="position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:200;font:600 12px/1 'KS Sans',system-ui,sans-serif;letter-spacing:.02em;color:#efe4cf;background:rgba(12,10,9,.84);border:1px solid rgba(239,228,207,.28);border-radius:999px;padding:11px 15px;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)">Preview inside Claude &middot; the video player runs on the live site &middot; open it</a>
 """
 open("page.html", "w", encoding="utf-8").write(artifact)
 

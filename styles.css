@@ -321,22 +321,19 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   transition: transform 0.5s var(--spring);
 }
 .knob { width: 100%; height: 100%; display: block; overflow: visible; }
-.knob-ticks line { stroke: rgba(239, 228, 207, 0.6); stroke-width: 1.4; stroke-linecap: round; transition: stroke 0.3s; }
-.knob-ticks .knob-tick-max { stroke: var(--red-hot); stroke-width: 2; }
-.knob-num { font: 500 6.5px var(--sans); fill: rgba(239, 228, 207, 0.85); text-anchor: middle; dominant-baseline: central; letter-spacing: 0.02em; }
-.knob-num.max { fill: var(--red-hot); font-weight: 600; }
-.knob-skirt { fill: url(#kBrass); stroke: rgba(40, 24, 6, 0.9); stroke-width: 0.8; }
-.knob-knurl { fill: none; stroke: rgba(60, 36, 8, 0.55); stroke-width: 2.6; stroke-dasharray: 1.1 1.55; }
-.knob-cap { fill: url(#kCap); stroke: rgba(243, 220, 163, 0.35); stroke-width: 0.9; transition: fill 0.4s; }
+/* a black guitar control knob: ribbed skirt, domed top, one ivory pointer, the play mark in the middle */
+.knob-skirt { fill: url(#kSkirt); stroke: #000; stroke-width: 0.6; }
+.knob-knurl { fill: none; stroke: rgba(255, 255, 255, 0.11); stroke-width: 4.6; stroke-dasharray: 1.2 1.9; }
+.knob-rim { fill: url(#kRim); }
+.knob-cap { fill: url(#kTop); }
 .knob-gloss { fill: url(#kGloss); pointer-events: none; }
 .knob-pointer { transform-origin: 50px 50px; transform: rotate(-135deg); transition: transform 1.1s var(--spring); }
-.knob-pointer line { stroke: var(--ivory); stroke-width: 2.6; stroke-linecap: round; }
-.knob-pointer circle { fill: var(--ivory); }
-.knob-play { fill: var(--ivory); opacity: 0.95; transition: opacity 0.3s; }
+.knob-pointer line { stroke: var(--ivory); stroke-width: 2.4; stroke-linecap: round; }
+.knob-play { fill: var(--ivory); opacity: 0.95; transition: fill 0.3s, opacity 0.3s; }
 .stage-title:hover .play { transform: scale(1.05); }
 .stage-title:hover .knob-pointer, .is-playing .stage-title .knob-pointer { transform: rotate(135deg); }
-.stage-title:hover .knob-cap, .is-playing .stage-title .knob-cap { fill: url(#kCapHot); }
-.stage-title:hover .knob-ticks line { stroke: rgba(239, 228, 207, 0.95); }
+.stage-title:hover .knob-play, .is-playing .stage-title .knob-play { fill: var(--red-hot); }
+.stage-title:hover .knob-pointer line, .is-playing .stage-title .knob-pointer line { stroke: var(--red-hot); }
 .stage-title:active .play { transform: scale(0.98); }
 .play-label { display: none; font-size: 13px; color: var(--ivory); }
 .stage-sub { font-size: 14px; color: var(--bone); max-width: 38ch; margin-top: -4px; }
@@ -1082,9 +1079,9 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .curtain { display: none; }
   .wipe { display: none; }
   .notes, .finale { clip-path: none !important; margin-top: 0; padding-top: 0; }
-  .gf-rig { transform: translateX(calc(var(--gf) * -1.92)) !important; }
-  .gf-sleeve { transform: translateX(36%) !important; }
-  .gf-disc { transform: translateX(92%) !important; }
+  .gf-rig { transform: translateX(calc(var(--gf) * -1.7)) !important; }
+  .gf-sleeve { transform: translateX(10%) !important; }
+  .gf-disc { transform: translateX(70%) !important; }
   .lookbook-pin { height: auto; min-height: 0; }
   .lookbook-window { overflow-x: auto; scroll-snap-type: x mandatory; }
   .lookbook-rail { height: auto; transform: none !important; }

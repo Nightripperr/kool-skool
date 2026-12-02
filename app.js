@@ -774,21 +774,28 @@
     if (words.length) gsap.set(words, { opacity: 0.28 });
     let pulled2 = 0;
     const spinWithPull2 = self => { vinylRot = (vinylRot + (self.progress - pulled2) * 220 + 360) % 360; pulled2 = self.progress; };
+    // three moves, all to the right: the paper sleeve slips out of the jacket with the record inside it, then the
+    // record slides out of the sleeve; the jacket drifts off left so the record settles as the left page
+    const page = () => gatefold.getBoundingClientRect().width;
+    const unpack = (tl, at, dur) => tl
+      .fromTo('#gf-sleeve', { x: 0 }, { x: () => page() * 0.36, ease: 'power2.inOut', duration: dur * 0.42 }, at)
+      .fromTo('#gf-disc', { x: 0 }, { x: () => page() * 0.36, ease: 'power2.inOut', duration: dur * 0.42 }, at)
+      .to('#gf-disc', { x: () => page() * 0.92, ease: 'power2.inOut', duration: dur * 0.5 }, at + dur * 0.5)
+      .fromTo('.gf-slot', { opacity: 0.45 }, { opacity: 1, ease: 'none', duration: dur * 0.3 }, at + dur * 0.1);
     if (desktop) {
-      const page = () => gatefold.getBoundingClientRect().width;
       gsap.set('.notes-copy', { opacity: 0, x: 28 });
       // the album settles onto the table as the spread rises into view
       gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } });
-      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=190%', pin: true, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull2 } });
-      ntl.fromTo('#gf-rig', { x: () => -page() / 2 }, { x: () => -page() * 1.7, ease: 'power2.inOut', duration: 1 }, 0.1)
-        .fromTo('#gf-disc', { x: 0 }, { x: () => page() * 0.7, ease: 'power2.inOut', duration: 1 }, 0.1)
-        .fromTo('.gf-slot', { opacity: 0.45 }, { opacity: 1, ease: 'none', duration: 0.5 }, 0.2)
-        .to('.notes-copy', { opacity: 1, x: 0, ease: 'power2.out', duration: 0.5 }, 0.7);
-      if (words.length) ntl.to(words, { opacity: 1, ease: 'none', stagger: 0.012, duration: 0.5 }, 0.8);
-      ntl.from('#facts > div', { y: 24, opacity: 0, ease: 'power3.out', stagger: 0.06, duration: 0.35 }, 1.0)
-        .from('.notes-actions', { y: 16, opacity: 0, ease: 'power3.out', duration: 0.3 }, 1.15);
+      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=240%', pin: true, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull2 } });
+      ntl.fromTo('#gf-rig', { x: () => -page() / 2 }, { x: () => -page() * 1.92, ease: 'power1.inOut', duration: 1.1 }, 0.08);
+      unpack(ntl, 0.08, 1.1);
+      ntl.to('.notes-copy', { opacity: 1, x: 0, ease: 'power2.out', duration: 0.5 }, 1.0);
+      if (words.length) ntl.to(words, { opacity: 1, ease: 'none', stagger: 0.012, duration: 0.5 }, 1.1);
+      ntl.from('#facts > div', { y: 24, opacity: 0, ease: 'power3.out', stagger: 0.06, duration: 0.35 }, 1.3)
+        .from('.notes-actions', { y: 16, opacity: 0, ease: 'power3.out', duration: 0.3 }, 1.45);
     } else {
-      gsap.fromTo('#gf-disc', { yPercent: 0 }, { yPercent: 58, ease: 'power2.inOut', scrollTrigger: { trigger: '#notes', start: 'top 75%', end: 'top 0%', scrub: 1, onUpdate: spinWithPull2 } });
+      const ptl2 = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top 85%', end: 'top -10%', scrub: 1, onUpdate: spinWithPull2 } });
+      unpack(ptl2, 0, 1);
       if (words.length) gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
       gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
     }

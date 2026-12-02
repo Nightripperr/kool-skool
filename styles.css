@@ -593,8 +593,14 @@ a:hover .roll span, button:hover .roll span { transform: translateY(-100%); }
   --gf: min(88svh, 50vw);
 }
 .gf-rig { position: absolute; inset: 0; z-index: 2; will-change: transform; pointer-events: none; }
-.gatefold, .gf-disc { position: absolute; top: 50%; left: 50%; width: var(--gf); height: var(--gf); margin-top: calc(var(--gf) / -2); will-change: transform; }
+.gatefold, .gf-sleeve, .gf-disc { position: absolute; top: 50%; left: 50%; width: var(--gf); height: var(--gf); margin-top: calc(var(--gf) / -2); will-change: transform; }
 .gatefold { z-index: 3; }
+/* the paper inner sleeve: it comes out of the jacket first, the record comes out of it */
+.gf-sleeve { z-index: 2; top: calc(50% + var(--gf) * 0.012); height: calc(var(--gf) * 0.976); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5); }
+.gf-paper { position: absolute; inset: 0; background: linear-gradient(180deg, #efe4cf, #dccfb4 60%, #cfc0a4); -webkit-mask: radial-gradient(circle at 50% 50%, transparent 15.6%, #000 16.1%); mask: radial-gradient(circle at 50% 50%, transparent 15.6%, #000 16.1%); }
+.gf-paper::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.1) 15%, transparent 30%); }
+.gf-paper::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset -14px 0 24px rgba(0, 0, 0, 0.08); }
+.gf-sleeve::after { content: ""; position: absolute; top: 1%; bottom: 1%; left: 100%; width: 16%; background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2) 45%, rgba(0, 0, 0, 0)); }
 .gf-out { position: absolute; inset: 0; overflow: hidden; background-size: cover; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .gf-out img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gf-out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 40%, rgba(0, 0, 0, 0.28)); }
@@ -977,10 +983,11 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .notes { grid-template-columns: 1fr; min-height: 0; }
   .finale { margin-top: -8svh; padding-top: 8svh; }
   /* on phones the jacket sits at the top and the record slides down out of it as the page arrives */
-  .gf-rig { position: relative; inset: auto; transform: none !important; padding-bottom: 58%; }
-  .gatefold, .gf-disc { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
-  .gatefold { position: relative; transform: none !important; }
-  .gf-slot { top: auto; left: 0; width: 100%; height: 16%; bottom: 42%; background: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0)); }
+  .notes { --gf: 48vw; }
+  .gf-rig { position: relative; inset: auto; transform: none !important; height: calc(var(--gf) + 40px); margin-top: 8px; }
+  .gatefold, .gf-sleeve, .gf-disc { top: 20px; left: var(--gutter-l); margin-top: 0; }
+  .gf-sleeve { top: calc(20px + var(--gf) * 0.012); }
+  .gf-slot { top: calc(20px + var(--gf) * 0.01); left: calc(var(--gutter-l) + var(--gf) - 2px); }
   .gf-out::before { display: none; }
   .notes-copy { grid-column: auto; }
   .notes-copy { padding: 36px var(--gutter-r) 112px var(--gutter-l); gap: 20px; }
@@ -1046,8 +1053,9 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .curtain { display: none; }
   .wipe { display: none; }
   .notes, .finale { clip-path: none !important; margin-top: 0; padding-top: 0; }
-  .gf-rig { transform: translateX(calc(var(--gf) * -1.2)) !important; }
-  .gf-disc { transform: translateX(70%) !important; }
+  .gf-rig { transform: translateX(calc(var(--gf) * -1.92)) !important; }
+  .gf-sleeve { transform: translateX(36%) !important; }
+  .gf-disc { transform: translateX(92%) !important; }
   .lookbook-pin { height: auto; min-height: 0; }
   .lookbook-window { overflow-x: auto; scroll-snap-type: x mandatory; }
   .lookbook-rail { height: auto; transform: none !important; }

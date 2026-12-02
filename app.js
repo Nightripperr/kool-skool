@@ -61,11 +61,27 @@
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (hasGsap && typeof Lenis !== 'undefined' && !reduce) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, wheelMultiplier: 1 });
+    lenis = new Lenis({ duration: 1.3, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, syncTouch: false, wheelMultiplier: 0.95 });
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.add(t => lenis && lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  // Frame heartbeat. The glide and the pick cursor both ride the frame loop. If frames stop arriving while the page is
+  // on screen (an embedded preview being throttled, a busy host app), hand the scroll and the pointer back to the
+  // browser so the page can never sit there locked.
+  let lastFrame = performance.now();
+  if (hasGsap) gsap.ticker.add(() => { lastFrame = performance.now(); });
+  const framesStalled = () => !document.hidden && performance.now() - lastFrame > 400;
+  let stallTimer = 0;
+  if (lenis) window.addEventListener('wheel', () => {
+    if (!lenis || stallTimer || !framesStalled()) return;
+    stallTimer = setTimeout(() => {
+      stallTimer = 0;
+      if (!lenis || !framesStalled()) return;
+      lenis.destroy(); lenis = null;
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }, 250);
+  }, { passive: true, capture: true });
   const navClear = () => parseFloat(getComputedStyle(root).getPropertyValue('--nav-clear')) || 20;
   const scrollTo = (target, opts = {}) => {
     if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4), offset: typeof target === 'number' ? 0 : -navClear(), ...opts });
@@ -257,7 +273,7 @@
   const order = Object.keys(TRACKS);
   const step = d => order[(order.indexOf(current) + d + order.length) % order.length];
   function showNote(text) {
-    ampNote.textContent = text || 'The player runs on the live site. Open the song on YouTube.';
+    ampNote.textContent = text || 'This preview inside Claude cannot play video. On the live site the song plays right here.';
     ampNote.hidden = false;
     ampKicker.textContent = 'Open on YouTube';
   }
@@ -415,15 +431,16 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-play]');
       if (!a || !plainClick(e)) return;
-      if (noEmbed || ytState === 'failed') return; // the link opens YouTube
+      if (ytState === 'failed' && !noEmbed) return; // the link opens YouTube
       e.preventDefault();
+      if (noEmbed) { openAmp(a); loadApi(); return; } // the preview cannot embed video: show the player and say so
       if (a.dataset.play === current && ytState === 'ready' && playing) { openAmp(a); return; }
       play(a.dataset.play, a);
       if (a.id === 'pedal-hot' && hasGsap && !reduce) {
         gsap.fromTo('#stage-sticky', { scale: 1 }, { scale: 0.985, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.inOut', clearProps: 'scale' });
       }
     });
-    if (noEmbed && $('#record-note')) $('#record-note').textContent = 'Opens on YouTube in the preview. The player runs on the live site.';
+    if (noEmbed && $('#record-note')) $('#record-note').textContent = 'The video player runs on the live site.';
     if (noEmbed) $$('a[download]').forEach(a => a.remove()); // the preview sandbox cannot hand out files
   }
 
@@ -556,7 +573,7 @@
   let cursorLocked = false;
   function cursorRelease() { cursorLocked = true; root.classList.remove('has-cursor'); }
   if (hasGsap && fine && !reduce && cursor) {
-    let x = innerWidth / 2, y = innerHeight / 2, shown = false;
+    let x = innerWidth / 2, y = innerHeight / 2, shown = false, stallCheck = 0;
     const dot = $('.cursor-dot', cursor);
     const setDot = gsap.quickSetter(dot, 'css');
     window.addEventListener('pointermove', e => {
@@ -565,6 +582,11 @@
       cursorLocked = false;
       shown = true;
       setDot({ x, y }); // follow the pointer directly as well, so the pick never waits on a frame
+      if (framesStalled()) {
+        // no frames to draw the pick with: the browser's own pointer comes back until they return
+        if (!stallCheck) stallCheck = setTimeout(() => { stallCheck = 0; if (framesStalled()) root.classList.remove('has-cursor'); }, 150);
+        return;
+      }
       root.classList.add('has-cursor');
     }, { passive: true });
     document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
@@ -579,6 +601,7 @@
       const link = e.target.closest('a, button');
       cursor.classList.toggle('is-hover', !!labelled);
       cursor.classList.toggle('is-text', !labelled && !!link);
+      cursor.classList.toggle('is-away', e.target.tagName === 'IFRAME'); // inside the video the browser's pointer takes over
     });
   }
 
@@ -760,7 +783,7 @@
     let pulled = 0;
     const spinWithPull = self => { vinylRot = (vinylRot + (self.progress - pulled) * 300 + 360) % 360; pulled = self.progress; };
     if (desktop) {
-      const rtl = gsap.timeline({ scrollTrigger: { trigger: '#record', start: 'top top', end: '+=80%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull } });
+      const rtl = gsap.timeline({ scrollTrigger: { trigger: '#record', start: 'top top', end: '+=90%', pin: true, scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull } });
       rtl.fromTo('#vinyl', { xPercent: 0 }, { xPercent: 66, ease: 'power2.inOut', duration: 1 }, 0.06)
         .fromTo('#inner-sleeve', { xPercent: 0 }, { xPercent: 7, ease: 'power2.inOut', duration: 0.8 }, 0.2)
         .fromTo('.slot-shade', { opacity: 0.4 }, { opacity: 1, ease: 'none', duration: 0.6 }, 0.1);
@@ -790,8 +813,8 @@
     if (desktop) {
       gsap.set('.notes-copy', { opacity: 0, x: 28 });
       // the album settles onto the table as the spread rises into view
-      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.4, invalidateOnRefresh: true } });
-      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=150%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull2 } });
+      gsap.fromTo('#gf-rig', { y: () => innerHeight * 0.1, scale: 0.92 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } });
+      const ntl = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top top', end: '+=200%', pin: true, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: spinWithPull2 } });
       ntl.fromTo('#gf-rig', { x: () => -page() / 2 }, { x: () => -page() * 1.7, ease: 'power1.inOut', duration: 1.1 }, 0.08);
       unpack(ntl, 0.08, 1.1);
       ntl.to('.notes-copy', { opacity: 1, x: 0, ease: 'power2.out', duration: 0.5 }, 1.0);
@@ -799,7 +822,7 @@
       ntl.from('#facts > div', { y: 24, opacity: 0, ease: 'power3.out', stagger: 0.06, duration: 0.35 }, 1.3)
         .from('.notes-actions', { y: 16, opacity: 0, ease: 'power3.out', duration: 0.3 }, 1.45);
     } else {
-      const ptl2 = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top 85%', end: 'top -10%', scrub: 0.8, onUpdate: spinWithPull2 } });
+      const ptl2 = gsap.timeline({ scrollTrigger: { trigger: '#notes', start: 'top 85%', end: 'top -10%', scrub: 1, onUpdate: spinWithPull2 } });
       unpack(ptl2, 0, 1);
       if (words.length) gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.02, scrollTrigger: { trigger: '#notes-body', start: 'top 78%', end: 'bottom 42%', scrub: 0.4 } });
       gsap.from('#facts > div', { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '#facts', start: 'top 88%', once: true } });
@@ -875,7 +898,7 @@
       let railTween = null;
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: '#stagewear', start: 'top top', end: () => '+=' + (dist() + innerHeight * CURTAIN), pin: true, scrub: 0.9,
+          trigger: '#stagewear', start: 'top top', end: () => '+=' + (dist() + innerHeight * CURTAIN), pin: true, scrub: 1.2,
           invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: () => { if (railTween) setLook(railTween.progress()); }
         }

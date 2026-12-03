@@ -687,8 +687,8 @@
   const heroLine = $$('#stage-copy .reveal-in:not(.split):not(.stage-title)');
   const heroPlay = $$('#stage-copy .play, #stage-copy .play-label');
   if (!reduce) gsap.set(heroPlay, { scale: 0, opacity: 0 });
-  const heroTuned = $('#tuned');
-  if (!reduce && heroTuned) gsap.set(heroTuned, { autoAlpha: 0, y: -14 });
+  const heroHype = $('#hype .hype-drop');
+  if (!reduce && heroHype) gsap.set(heroHype, { opacity: 0 });
   const heroTitle = $('#hero-title');
   if (!reduce && heroTitle) gsap.set(heroTitle, { clipPath: 'inset(-12% 100% -12% -4%)' });
   if (!reduce) {
@@ -709,8 +709,11 @@
     if (heroTitle) gsap.to(heroTitle, { clipPath: 'inset(-12% -6% -12% -4%)', duration: 1.25, ease: 'power2.inOut', clearProps: 'clipPath' });
     gsap.to(heroPlay, { scale: 1, opacity: 1, duration: 0.9, ease: 'back.out(1.7)', delay: 0.8, stagger: 0.08 });
     gsap.to(heroLine, { yPercent: 0, duration: 1.2, ease: 'power4.out', stagger: 0.09, delay: 0.3 });
-    // "stay tuned" comes down from the top once the title is up
-    if (heroTuned) gsap.to(heroTuned, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', delay: 1.5, clearProps: 'transform' });
+    // the hype sticker goes on last: it comes at the glass, lands and settles
+    if (heroHype) gsap.timeline({ delay: 1.75 })
+      .fromTo(heroHype, { scale: 1.55, rotation: -16, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: 'power3.in' })
+      .to(heroHype, { scale: 0.95, duration: 0.07, ease: 'power1.out' })
+      .to(heroHype, { scale: 1, duration: 0.55, ease: 'elastic.out(1, 0.45)', clearProps: 'transform' });
   };
 
   /* ---------- the stage ---------- */
@@ -806,7 +809,7 @@
     stageTL
       .to('#stage-copy', { yPercent: -28, opacity: 0, ease: 'none', duration: 0.42 }, 0)
       .to('#stage-foot', { opacity: 0, ease: 'none', duration: 0.3 }, 0)
-      .to('#tuned-slot', { yPercent: -60, autoAlpha: 0, ease: 'none', duration: 0.3 }, 0)   // autoAlpha: once it has faded it cannot be clicked
+      .to('#hype', { yPercent: -34, autoAlpha: 0, ease: 'none', duration: 0.42 }, 0)   // autoAlpha: once it has faded it cannot be clicked
       .to('#stage-dim', { opacity: 0.72, ease: 'none', duration: 0.5 }, 0.5);
 
     // The record comes out of its jacket. On desktop the section holds while the disc slides out, turning as it goes;

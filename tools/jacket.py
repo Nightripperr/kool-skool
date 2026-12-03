@@ -65,19 +65,65 @@ left = ndi.gaussian_filter1d(left, 0.8)
 
 xs = np.arange(W)[None, :]
 yy = ys[:, None]
-jacket = ((xs < left[:, None]) & (yy >= 60)) | hand
-# the lapel flap, folded back over the top of the lining (traced from the art, in 600-px cover units)
-FLAP_TOP = ((283, 10), (408, 69))          # its upper edge
-FLAP_SIDE = ((408, 69), (392, 98))         # its short right-hand edge
-k_top = (FLAP_TOP[1][0] - FLAP_TOP[0][0]) / (FLAP_TOP[1][1] - FLAP_TOP[0][1])
-k_side = (FLAP_SIDE[1][0] - FLAP_SIDE[0][0]) / (FLAP_SIDE[1][1] - FLAP_SIDE[0][1])
-jacket |= (yy < 10) & (xs < 283)
-jacket |= (yy >= 10) & (yy < 69) & (xs < 283 + (yy - 10) * k_top)
-jacket |= (yy >= 69) & (yy < 99) & (xs < 408 + (yy - 69) * k_side) & ~cloth
-jacket = ndi.binary_opening(jacket, iterations=1)
 
-alpha = ndi.gaussian_filter(jacket.astype(np.float32), 0.75)
-alpha = np.clip((alpha - 0.3) / 0.4, 0, 1)
+# ---- a clean edge. The art outlines the jacket in white and its edge pixels are half lining; against a black
+# record both read as a pale line round the cut-out. So the cut-out stops just short of them: its edge runs
+# through leather (or skin) only. Where the lining is underneath nothing changes, because the cover below shows
+# the same pixels; where the record is underneath it meets clean dark leather.
+skin = (hue > 0.036) & (hue < 0.13) & (sv > 0.4) & (val > 0.25) & (val < 0.86) & ndi.binary_dilation(hand, iterations=1)
+leather = (val < 0.30) & ~((sv > 0.5) & (val > 0.16) & ((hue < 0.03) | (hue > 0.94)))
+keep = leather | skin
+
+# the body: on every row, step left from the lining until three pixels in a row are leather or skin
+edge = left.copy()
+for y in range(H):
+    x, n = int(round(left[y])) - 1, 0
+    while x > 3 and n < 12 and not (keep[y, x] and keep[y, x - 1] and keep[y, x - 2]):
+        x -= 1; n += 1
+    edge[y] = x + 1
+edge = ndi.minimum_filter1d(edge, 5)       # one clean row does not pull the edge back toward the lining
+edge = ndi.median_filter(edge, 9)
+edge = ndi.gaussian_filter1d(edge, 2.2) - 0.6
+
+# the lapel flap, folded back over the top of the lining: four corners traced from the art (600-px cover units).
+# Its top and right sides carry the drawn white outline, so the cut-out stays inside it; the lower side meets the
+# lining with no outline, so it only steps back far enough to shed the mixed pixels (and keeps the two stitches).
+F_TL, F_TR, F_BR, F_BL = (283.0, 10.0), (408.0, 69.0), (392.0, 98.0), (333.0, 71.0)
+
+
+def side(p, q):
+    """signed distance of every pixel from the line p→q, positive on the right of the direction of travel"""
+    (x1, y1), (x2, y2) = p, q
+    return ((xs - x1) * (y2 - y1) - (yy - y1) * (x2 - x1)) / np.hypot(x2 - x1, y2 - y1)
+
+
+below_top = -side(F_TL, F_TR) > 3.2
+flap = below_top & (-side(F_TR, F_BR) > 3.2) & (side(F_BL, F_BR) > 1.4) & (xs >= F_BL[0] - 4)
+upper = (yy < F_BL[1] + 1) & (xs < F_BL[0]) & below_top
+body = (xs < edge[:, None]) & (yy >= F_BL[1] - 2)
+
+# the hand keeps its own outline, rounded so the knuckles have no steps
+hand2 = ndi.gaussian_filter(ndi.binary_closing(skin, iterations=2).astype(np.float32), 1.2) > 0.6
+lab, n = ndi.label(hand2)
+hand2 = ndi.binary_fill_holes(lab == (1 + int(np.argmax(ndi.sum(hand2, lab, range(1, n + 1))))))
+
+jacket = body | upper | flap | hand2
+jacket = ndi.binary_fill_holes(jacket)
+# anything still on the rim that is lining red or lighter than leather comes off, away from the ruled flap edges
+ruled = ndi.binary_dilation(flap, iterations=3) & ~ndi.binary_erosion(flap, iterations=3)
+for _ in range(4):
+    rim = jacket & ~ndi.binary_erosion(jacket, structure=np.ones((3, 3), bool))
+    off = rim & ~keep & ~ruled
+    if not off.any():
+        break
+    jacket &= ~off
+jacket = ndi.gaussian_filter(jacket.astype(np.float32), 1.0) > 0.52      # round what the peeling left
+lab, n = ndi.label(jacket)
+jacket = ndi.binary_fill_holes(lab == (1 + int(np.argmax(ndi.sum(jacket, lab, range(1, n + 1))))))
+
+# the matte: opaque a pixel inside the outline, clear on it, so nothing beyond the outline is ever drawn
+alpha = ndi.gaussian_filter(jacket.astype(np.float32), 0.8)
+alpha = np.clip((alpha - 0.45) / 0.45, 0, 1)
 out = np.dstack([a, alpha])
 Image.fromarray((out * 255 + 0.5).astype(np.uint8), 'RGBA').save('assets/img/cover-jacket.webp', 'WEBP', quality=92, method=6)
 

@@ -66,7 +66,9 @@ ld = {
             "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr", "https://www.instagram.com/koolskool27/"],
             "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": ["Dizzle", "Craig Dizzle"],
                         "description": "Minneapolis bred. Writing and producing Kool Skool’s new music."},
-                       {"@type": "Person", "name": "DD"},
+                       {"@type": "Person", "name": "Dee Dee James", "alternateName": "DD", "jobTitle": "Lead guitarist",
+                        "description": "Lead guitarist from St. Louis, Missouri. A member of Da Krash, the band that became Kool Skool. "
+                                       "After Kool Skool he toured with Bootsy Collins, George Clinton, Color Me Badd and Paula Abdul."},
                        {"@type": "Person", "name": "Gabriel Estevan Acevedo"}, {"@type": "Person", "name": "Cameron Dion"}],
             "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
             "description": "Kool Skool is a band from St. Louis, Missouri. Producer and guitarist Jesse Johnson heard them "
@@ -209,6 +211,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Sound: R&B, funk and new jack swing
 - Coming up: a new single, a video and more. Stay tuned.
 - Craig "Dizzle" Dion is Minneapolis bred; the band is from St. Louis
+- Before it was Kool Skool, the band was Da Krash
 
 ## What is on the site
 
@@ -216,7 +219,12 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Record: the 1990 album, the two singles and the full album
 - Merch: the Kool Skool clothing and instrument line concepts (sweats, tees, headwear, guitar and picks, drum kit)
 - Liner notes: how Jesse Johnson found the band in St. Louis bars and took them to Capitol, with a link to a 1990 Gavin Report feature
-- 2027: the band's announced return for 2027–2028 (show dates, original music, new music; stay tuned for the new single, video and more), with the lineup: Minneapolis-bred Craig "Dizzle" Dion, DD, Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
+- 2027: the band's announced return for 2027–2028 (show dates, original music, new music; stay tuned for the new single, video and more), with the lineup: Minneapolis-bred Craig "Dizzle" Dion, Dee Dee James (DD, lead guitar), Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
+
+## The band
+
+- Craig "Dizzle" Dion: Minneapolis bred. Writing and producing the band's new music.
+- Dee Dee James (DD): lead guitarist, from St. Louis, Missouri. A member of Da Krash, the band that became Kool Skool. After Kool Skool he took his guitar chops on the road, including tours with Rock and Roll Hall of Famers Bootsy Collins and George Clinton, and with Color Me Badd and Paula Abdul.
 
 ## Tags
 

@@ -669,7 +669,7 @@ em { font-style: italic; }
 .next-actions { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 6px; }
 /* the bill: who is on it, set like a poster */
 .bill { padding-top: clamp(8px, 1.2vw, 18px); }
-.bill-kicker { font-size: 13px; color: var(--bone); letter-spacing: 0.02em; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.bill-kicker { font-size: 16px; color: var(--bone); letter-spacing: 0.02em; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .bill-list { list-style: none; margin: 0; padding: 0; }
 .bill-list li { padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.4vw, 38px); letter-spacing: -0.03em; line-height: 1.05; }
 .bill-new { color: var(--bone); font-style: italic; }

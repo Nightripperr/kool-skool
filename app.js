@@ -7,7 +7,7 @@
   const CONTACT_NAME = 'Craig';
   const CONTACT_EMAIL = 'craigdee83@gmail.com';
   const CONTACT_PHONE = '651-260-2402';
-  const LIVE_URL = 'https://nightripperr.github.io/kool-skool/';
+  const LIVE_URL = 'https://koolskoolmusic.com/';
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },

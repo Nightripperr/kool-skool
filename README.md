@@ -1,6 +1,6 @@
 # Kool Skool
 
-The site at https://nightripperr.github.io/kool-skool/ — a scroll-through experience for the
+The site at https://koolskoolmusic.com/ — a scroll-through experience for the
 St. Louis band Jesse Johnson took to Capitol Records in 1990.
 
 Static files, no build step needed to deploy: GitHub Pages serves `index.html` from `main`.
@@ -21,8 +21,13 @@ Static files, no build step needed to deploy: GitHub Pages serves `index.html` f
 - **Google Analytics**: paste the GA4 measurement ID (`G-…`) into `GA_ID` at the top of `build.py` and run
   `python3 build.py`; the tag is only written into `index.html` when an ID is set.
 - **SEO**: `build.py` writes the canonical link, Open Graph and Twitter cards (`assets/img/social-1200.jpg`)
-  and the JSON-LD for the band and the album. Both GitHub Pages copies declare
-  `https://nightripperr.github.io/kool-skool/` as canonical so search engines count them as one site.
+  and the JSON-LD for the band and the album, all pointing at `https://koolskoolmusic.com/`.
+- **Domain**: koolskoolmusic.com is registered at GoDaddy (the band's account) and served by GitHub Pages from
+  this repo. The `CNAME` file at the root is what tells GitHub Pages the domain: keep it. DNS at GoDaddy: an `A`
+  record for `@` pointing to 185.199.108.153 (GitHub Pages), with `www` a `CNAME` to the domain itself. GitHub
+  recommends adding its other three addresses as `A` records as well (185.199.109.153, 185.199.110.153,
+  185.199.111.153) and pointing `www` at `nightripperr.github.io`; every save at GoDaddy needs a code emailed to
+  the account owner. The old address, nightripperr.github.io/kool-skool, redirects to the domain.
 
 - **Contact email**: set once at the top of `app.js` (`CONTACT_EMAIL`). The form opens the visitor's mail
   app with everything filled in; the address is also shown with a copy button.

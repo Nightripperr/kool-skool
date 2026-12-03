@@ -32,4 +32,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://nightripperr.github.io/kool-skool/sitemap.xml
+Sitemap: https://koolskoolmusic.com/sitemap.xml

@@ -8,7 +8,7 @@ import json
 import re
 
 # ---- site settings -------------------------------------------------------------
-SITE_URL = "https://nightripperr.github.io/kool-skool/"   # the canonical address; the kool-skool-site copy points here
+SITE_URL = "https://koolskoolmusic.com/"   # the canonical address: the band's own domain (its DNS at GoDaddy points at GitHub Pages)
 GA_ID = ""   # Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty and nothing loads.
 
 body = open("src/body.html", encoding="utf-8").read()

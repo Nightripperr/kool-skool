@@ -500,7 +500,7 @@ em { font-style: italic; }
   padding-top: clamp(80px, 11vh, 120px); padding-bottom: clamp(20px, 3.5vh, 36px);
 }
 .lookbook-head {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: clamp(24px, 4vw, 64px);
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: clamp(24px, 4vw, 64px);   /* the title on the left, the counter and arrows on the right */
   padding-left: var(--gutter-l); padding-right: var(--gutter-r);
 }
 .lookbook-head .h-display { font-size: clamp(54px, 7vw, 124px); }

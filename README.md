@@ -24,10 +24,12 @@ Static files, no build step needed to deploy: GitHub Pages serves `index.html` f
   and the JSON-LD for the band and the album, all pointing at `https://koolskoolmusic.com/`.
 - **Domain**: koolskoolmusic.com is registered at GoDaddy (the band's account) and served by GitHub Pages from
   this repo. The `CNAME` file at the root is what tells GitHub Pages the domain: keep it. DNS at GoDaddy: an `A`
-  record for `@` pointing to 185.199.108.153 (GitHub Pages), with `www` a `CNAME` to the domain itself. GitHub
-  recommends adding its other three addresses as `A` records as well (185.199.109.153, 185.199.110.153,
-  185.199.111.153) and pointing `www` at `nightripperr.github.io`; every save at GoDaddy needs a code emailed to
-  the account owner. The old address, nightripperr.github.io/kool-skool, redirects to the domain.
+  record for `@` pointing to 185.199.108.153 (GitHub Pages) and a `CNAME` for `www` pointing to
+  `nightripperr.github.io`, which is what lets GitHub issue the certificate for both names. "Enforce HTTPS" is on
+  in the repo's Pages settings, and www redirects to the bare domain. GitHub recommends adding its other three
+  addresses as `A` records as well (185.199.109.153, 185.199.110.153, 185.199.111.153); every save at GoDaddy
+  needs a code emailed to the account owner. The old address, nightripperr.github.io/kool-skool, redirects to
+  the domain.
 
 - **Contact email**: set once at the top of `app.js` (`CONTACT_EMAIL`). The form opens the visitor's mail
   app with everything filled in; the address is also shown with a copy button.

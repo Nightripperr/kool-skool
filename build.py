@@ -65,7 +65,9 @@ ld = {
             "keywords": KEYWORDS,
             "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr", "https://www.instagram.com/koolskool27/"],
             "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": ["Dizzle", "Craig Dizzle"],
-                        "description": "Minneapolis bred. Writing and producing Kool Skool’s new music."},
+                        "jobTitle": "Vocalist, drummer and songwriter",
+                        "description": "Minneapolis bred. A soulful vocalist, drummer, songwriter and entertainer whose sound blends R&B, soul, "
+                                       "funk and gospel with a contemporary edge. Writing and producing Kool Skool’s new music."},
                        {"@type": "Person", "name": "Dee Dee James", "alternateName": "DD", "jobTitle": "Lead guitarist",
                         "description": "Lead guitarist from St. Louis, Missouri. A member of Da Krash, the band that became Kool Skool. "
                                        "After Kool Skool he toured with Bootsy Collins, George Clinton, Color Me Badd and Paula Abdul."},
@@ -223,7 +225,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 
 ## The band
 
-- Craig "Dizzle" Dion: Minneapolis bred. Writing and producing the band's new music.
+- Craig "Dizzle" Dion: Minneapolis bred. A soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, he brings passion and authenticity to every performance. With years of experience in the music industry, he continues to evolve as an artist and band member. Writing and producing the band's new music.
 - Dee Dee James (DD): lead guitarist, from St. Louis, Missouri. A member of Da Krash, the band that became Kool Skool. After Kool Skool he took his guitar chops on the road, including tours with Rock and Roll Hall of Famers Bootsy Collins and George Clinton, and with Color Me Badd and Paula Abdul.
 
 ## Tags

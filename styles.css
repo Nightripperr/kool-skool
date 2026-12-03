@@ -667,6 +667,7 @@ em { font-style: italic; }
 .bill-from { font-family: var(--sans); font-weight: 400; font-size: 13px; letter-spacing: 0.01em; color: var(--bone); white-space: nowrap; margin-left: 0.7em; }
 /* a member's bio sits under the name, in the site's reading type */
 .bill-bio { margin-top: 12px; font-family: var(--sans); font-weight: 400; font-size: 15px; line-height: 1.6; letter-spacing: 0; color: var(--bone); max-width: 52ch; text-wrap: pretty; }
+.bill-bio + .bill-bio { margin-top: 10px; }
 .bill-note { margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--bone); max-width: 44ch; text-wrap: pretty; }
 .bill-note b { color: var(--ivory); font-weight: 500; }
 a.song { color: var(--ivory); background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 1px no-repeat; transition: color 0.3s, background-size 0.4s var(--ease); }

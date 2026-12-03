@@ -332,46 +332,46 @@ em { font-style: italic; }
 .stage-title { display: inline-flex; align-items: center; gap: clamp(18px, 3vw, 44px); width: max-content; max-width: 100%; }
 .title-art { display: block; flex: none; width: clamp(280px, 38vw, 680px); margin: 0 0 4px -1%; }
 .title-art img { display: block; width: 100%; height: auto; }
-/* the play control beside the title: a red Kool Skool pick laid on its side, so the pick itself is the play arrow
-   (tools/pickplay.py). It leans with the lettering and flicks when you reach for it. */
+/* the play control beside the title: the band's own red pick, cut from the guitar photograph (tools/pickreal.py).
+   It leans so its lettering climbs with the title's, straightens when you reach for it, and says what it does. */
 .play {
-  flex: none; display: block; width: clamp(96px, 8.4vw, 138px);
+  position: relative; flex: none; display: block; width: clamp(88px, 7.8vw, 128px);
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
   transition: filter 0.4s;
 }
-.play img { display: block; width: 100%; height: auto; transform: rotate(-5deg); transform-origin: 28% 50%; transition: transform 0.55s var(--spring); }
-.stage-title:hover .play img, .stage-title:focus-visible .play img { transform: rotate(-13deg) translateX(7%) scale(1.07); }
-.stage-title:active .play img { transform: rotate(-2deg) scale(0.96); transition-duration: 0.12s; }
+.play img { display: block; width: 100%; height: auto; transform: rotate(11deg); transform-origin: 50% 58%; transition: transform 0.55s var(--spring); }
+.stage-title:hover .play img, .stage-title:focus-visible .play img { transform: rotate(-2deg) translateY(-5%) scale(1.08); }
+.stage-title:active .play img { transform: rotate(13deg) scale(0.95); transition-duration: 0.12s; }
 .is-playing .stage-title .play { filter: drop-shadow(0 0 16px rgba(255, 70, 44, 0.6)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)); }
+.play-cap {
+  position: absolute; left: 50%; top: calc(100% + 9px); transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 0.02em; color: var(--ivory); white-space: nowrap;
+}
+.play-cap i { display: block; width: 0; height: 0; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; border-left: 7px solid var(--red-hot); }
 .play-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stage-sub { font-size: 14px; color: var(--bone); max-width: 38ch; margin-top: -4px; }
-/* the hype sticker: the kind a label puts on a record's shrink-wrap to say what is new. It carries Craig's
-   "stay tuned for the new single, video & more", once on the stage (a link down to the 2027 section) and once on
-   the 1990 sleeve. .hype holds the place and fades with the stage copy, .hype-drop is the moment it is slapped on
-   (app.js), .hype-disc is the paper: its tilt, its light and the hover. The print is live SVG text in the site's faces. */
-.hype {
-  position: absolute; z-index: 5; top: clamp(70px, 13vh, 140px); right: var(--gutter-r);
-  width: min(clamp(156px, 13.2vw, 216px), max(118px, 23vh)); aspect-ratio: 1; display: block; border-radius: 50%;
+/* Craig's line on the stage, "stay tuned": the same dark glass as the menu, with a live light. The slot holds the
+   place and fades with the stage copy as the page scrolls; the link inside it is the glass, and leads to 2027. */
+.tuned-slot {
+  position: absolute; z-index: 5; left: 0; right: 0; top: calc(14px + env(safe-area-inset-top, 0px));
+  display: flex; justify-content: flex-end; padding: 0 var(--gutter-r) 0 var(--gutter-l); pointer-events: none;
 }
-.hype-drop { display: block; width: 100%; height: 100%; }
-.hype-disc {
-  position: relative; display: block; width: 100%; height: 100%; border-radius: 50%;
-  background: radial-gradient(circle at 32% 24%, #fdf6e6, #f1e6d0 56%, #dfcfb0);
-  box-shadow: 0 0 0 1px rgba(64, 40, 18, 0.28), 0 2px 5px rgba(0, 0, 0, 0.55), 0 18px 36px rgba(0, 0, 0, 0.42);
-  transform: rotate(-9deg); transition: transform 0.55s var(--spring);
+.tuned {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; height: var(--pill-h); padding: 0 18px 0 17px;
+  border-radius: 999px; color: var(--ivory); white-space: nowrap;
+  background: var(--glass); border: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(239, 228, 207, 0.06);
+  -webkit-backdrop-filter: saturate(140%) blur(18px); backdrop-filter: saturate(140%) blur(18px);
+  transition: border-color 0.4s, background 0.4s;
 }
-.hype-disc::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 32%, rgba(0, 0, 0, 0) 64%, rgba(70, 36, 10, 0.14));
-}
-.hype-disc svg { display: block; width: 100%; height: 100%; }
-.hype-disc text { text-anchor: middle; }
-.hype-ring { fill: none; stroke: var(--red); stroke-width: 1.6; opacity: 0.85; }
-.hype-top { font-family: var(--sans); font-weight: 600; font-size: 18.5px; fill: #1d1512; }
-.hype-big { font-family: "KS Brush", var(--display); font-size: 38px; fill: var(--red); }
-.hype-sub { font-family: var(--display); font-style: italic; font-size: 21px; fill: #1d1512; }
-.hype:hover .hype-disc, .hype:focus-visible .hype-disc { transform: rotate(-3deg) scale(1.06); }
-.hype:active .hype-disc { transform: rotate(-7deg) scale(0.97); transition-duration: 0.12s; }
+.tuned b { font-weight: 500; font-size: 13px; letter-spacing: 0.01em; }
+.tuned-what { font-family: var(--display); font-style: italic; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em; padding-left: 12px; border-left: 1px solid var(--line-strong); }
+.tuned svg { flex: none; width: 13px; height: 13px; stroke: var(--bone); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.4s var(--spring), stroke 0.3s; }
+.tuned-dot { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 10px rgba(224, 53, 42, 0.9); }
+.tuned-dot::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--red-hot); animation: tuned 2.2s var(--ease) infinite; }
+@keyframes tuned { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.6); opacity: 0; } }
+.tuned:hover, .tuned:focus-visible { border-color: var(--line-strong); background: rgba(10, 8, 7, 0.76); }
+.tuned:hover svg, .tuned:focus-visible svg { transform: translateY(2px); stroke: var(--ivory); }
 .stage-foot {
   position: absolute; left: var(--gutter-l); right: var(--gutter-r); z-index: 4;
   bottom: clamp(22px, 4vh, 40px);
@@ -423,8 +423,6 @@ em { font-style: italic; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(239, 228, 207, 0.08);
 }
 .sleeve img { width: 100%; height: 100%; object-fit: cover; }
-.sleeve-hype { position: absolute; top: 4.5%; right: 4.5%; width: 30%; aspect-ratio: 1; display: block; pointer-events: none; }
-.sleeve-hype .hype-disc { transform: rotate(8deg); box-shadow: 0 0 0 1px rgba(64, 40, 18, 0.3), 0 1px 3px rgba(0, 0, 0, 0.6); }
 .sleeve::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(calc(115deg + var(--sheen-rot, 0deg)), rgba(255, 255, 255, 0.1), transparent 40%, rgba(0, 0, 0, 0.2));
@@ -742,22 +740,22 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 .dial {
   border-radius: 50%; border: 3px solid transparent; color: var(--ivory);
   background: radial-gradient(circle at 50% 35%, #2e2622, #0e0b0a 72%) padding-box,
-              conic-gradient(from 20deg, #f3dca3, #b8873a 18%, #ecd08c 34%, #7d5418 50%, #f0d498 66%, #a9792e 82%, #f3dca3) border-box;
+              conic-gradient(from 20deg, #ea4a3d, #a81d16 18%, #d93026 34%, #7f140f 50%, #dc3328 66%, #9c1a14 82%, #ea4a3d) border-box;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
   transition: background 0.3s, box-shadow 0.3s, transform 0.4s var(--spring);
 }
 .dial:hover {
   background: radial-gradient(circle at 50% 35%, #e0352a, #a31c15 72%) padding-box,
-              conic-gradient(from 20deg, #f3dca3, #b8873a 18%, #ecd08c 34%, #7d5418 50%, #f0d498 66%, #a9792e 82%, #f3dca3) border-box;
-  box-shadow: 0 2px 14px rgba(224, 53, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); transform: rotate(18deg);
+              conic-gradient(from 20deg, #ea4a3d, #a81d16 18%, #d93026 34%, #7f140f 50%, #dc3328 66%, #9c1a14 82%, #ea4a3d) border-box;
+  box-shadow: 0 2px 14px rgba(224, 53, 42, 0.45), inset 0 0 0 1.5px rgba(10, 8, 7, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.2); transform: rotate(18deg);
 }
 .dial:hover > * { transform: rotate(-18deg); }
 .dial > * { transition: transform 0.4s var(--spring); }
 .dial:active { transform: rotate(18deg) scale(0.94); }
 .dial[aria-pressed="true"] {
   background: radial-gradient(circle at 50% 35%, #e0352a, #a31c15 72%) padding-box,
-              conic-gradient(from 20deg, #f3dca3, #b8873a 18%, #ecd08c 34%, #7d5418 50%, #f0d498 66%, #a9792e 82%, #f3dca3) border-box;
-  box-shadow: 0 0 18px rgba(224, 53, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+              conic-gradient(from 20deg, #ea4a3d, #a81d16 18%, #d93026 34%, #7f140f 50%, #dc3328 66%, #9c1a14 82%, #ea4a3d) border-box;
+  box-shadow: 0 0 18px rgba(224, 53, 42, 0.5), inset 0 0 0 1.5px rgba(10, 8, 7, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.2);
 }
 
 /* ---------- footer ---------- */
@@ -948,6 +946,10 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 }
 
 /* ---------- tablet ---------- */
+@media (max-width: 1179px) {
+  .tuned-slot { justify-content: center; top: calc(24px + var(--pill-h) + env(safe-area-inset-top, 0px)); }
+  .tuned { height: 40px; }
+}
 @media (max-width: 1100px) {
   .record-inner { gap: 40px; }
   .lookbook-head { grid-template-columns: 1fr auto; }
@@ -997,9 +999,14 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .stage-copy { bottom: 128px; gap: 10px; }
   .stage-title { flex-wrap: wrap; gap: 6px 14px; }
   .title-art { width: min(88vw, 440px); margin-left: -2%; }
-  .play { width: 104px; }
+  .play { width: 84px; }
+  .play-cap { left: calc(100% + 14px); top: 50%; transform: translateY(-50%); font-size: 13px; }
   .stage-sub { font-size: 13px; }
-  .hype { top: auto; bottom: 194px; width: 118px; }
+  /* on a phone the menu is at the thumb, so the chip takes the top */
+  .tuned-slot { top: calc(12px + env(safe-area-inset-top, 0px)); padding: 0 12px; }
+  .tuned { height: 40px; gap: 10px; padding: 0 15px 0 14px; }
+  .tuned b { font-size: 12.5px; }
+  .tuned-what { font-size: 15px; padding-left: 10px; }
   .stage-foot { bottom: 96px; }
 
   .ticker { padding: 11px 0; margin-bottom: 56px; }
@@ -1089,6 +1096,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 @media (max-width: 380px) {
   :root { --gutter: 16px; }
   .title-art { width: 88vw; }
+  .tuned svg { display: none; }
   .pill-toggle-label { display: none; }
   .pill-toggle { padding: 0 13px; }
   .set-note { display: none; }

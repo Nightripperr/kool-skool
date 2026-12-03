@@ -693,32 +693,26 @@ em { font-style: italic; }
 .bill-bio + .bill-bio { margin-top: 10px; }
 .bill-note { margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--bone); max-width: 44ch; text-wrap: pretty; }
 .bill-note b { color: var(--ivory); font-weight: 500; }
-/* "bubbl'n": the note sits in champagne. Fine chains of gold beads string up from the bottom of it, rounder bubbles drift
-   between them and a few more come off the word itself. They are behind the words, they rest while the note is off
-   screen (app.js sets .is-still) and they are left out under reduced motion. Each <i> is a track as tall as the field
-   with its bubble at the foot, so a rise of -100% is one field height whatever the note's size. */
+/* "bubbl'n": faint gold bubbles drift up through Craig's note, and a few more rise from the word itself. They sit
+   behind the words, rest while the note is off screen (app.js sets .is-still) and are left out under reduced motion. */
 .bill-note { position: relative; isolation: isolate; }
-.fizz { position: absolute; z-index: -1; inset: -26px -12px -16px; pointer-events: none; }
+.fizz { position: absolute; z-index: -1; inset: -8px -6px -14px; pointer-events: none; }
 .fizz i {
-  position: absolute; left: var(--x); bottom: var(--y, 0%); width: var(--s); height: 100%; opacity: 0;
-  transform-origin: 50% 100%; animation: fizz-rise var(--d) linear var(--t) infinite; will-change: transform, opacity;
+  position: absolute; left: var(--x); bottom: var(--y, 0%); width: var(--s); height: var(--s); opacity: 0;
+  animation: fizz-rise var(--d) cubic-bezier(0.33, 0.12, 0.42, 1) var(--t) infinite; will-change: transform, opacity;
 }
-.fizz i::before {   /* a bead: solid gold with a point of light */
-  content: ""; position: absolute; left: 0; bottom: 0; width: var(--s); height: var(--s); border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #fff9e2 0%, #f6dc95 38%, #d8a94c 78%, #b9852f 100%);
-  box-shadow: 0 0 5px rgba(246, 214, 136, 0.6);
-}
-.fizz i.b::before {   /* a round bubble: clear, gold at the rim, the light caught at the top */
-  border: 1px solid rgba(250, 226, 160, 0.95);
-  background: radial-gradient(circle at 32% 27%, #fffbe8 0%, rgba(250, 224, 150, 0.8) 22%, rgba(226, 180, 86, 0.36) 55%, rgba(238, 192, 98, 0.62) 100%);
-  box-shadow: 0 0 10px rgba(246, 210, 128, 0.55), inset 0 0 3px rgba(255, 244, 210, 0.6);
-  animation: fizz-sway calc(var(--d) * 0.37) ease-in-out var(--t) infinite alternate;
+.fizz i::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(243, 220, 163, 0.95);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 247, 222, 0.95), rgba(236, 208, 140, 0.3) 42%, rgba(184, 135, 58, 0.1) 74%);
+  box-shadow: 0 0 8px rgba(236, 208, 140, 0.4), inset 0 0 2px rgba(255, 244, 214, 0.5);
+  animation: fizz-sway calc(var(--d) * 0.42) ease-in-out var(--t) infinite alternate;
 }
 @keyframes fizz-rise {
-  0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
-  10% { opacity: var(--o, 0.7); }
-  86% { opacity: var(--o, 0.7); }
-  100% { transform: translate3d(0, calc(var(--rf, 1) * -100%), 0) scale(1.15); opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+  16% { opacity: var(--o, 0.45); }
+  70% { opacity: var(--o, 0.45); }
+  100% { transform: translate3d(0, calc(-1 * var(--r, 50px)), 0) scale(1); opacity: 0; }
 }
 @keyframes fizz-sway { from { transform: translateX(calc(-1 * var(--w, 3px))); } to { transform: translateX(var(--w, 3px)); } }
 .bubbln { position: relative; display: inline-block; }

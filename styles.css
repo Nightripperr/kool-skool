@@ -949,8 +949,8 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .set-name { font-size: clamp(32px, 9.6vw, 42px); }
   .set-note { font-size: 12px; }
   .set-peek { display: none; }
-  .set-foot { padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
-  .set-foot .btn-sm { flex: 1 1 auto; justify-content: center; }
+  .set-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
+  .set-foot .btn-sm { justify-content: center; }
   .set-fb { margin-left: 0; }
   .pill-progress { left: 20px; right: 20px; }
 

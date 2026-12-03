@@ -62,7 +62,7 @@ ld = {
             "image": IMAGE,
             "genre": ["R&B", "Funk", "New jack swing"],
             "keywords": KEYWORDS,
-            "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr"],
+            "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr", "https://www.instagram.com/koolskool27/"],
             "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": "Dizzle"}, {"@type": "Person", "name": "DD"},
                        {"@type": "Person", "name": "Gabriel Estevan Acevedo"}, {"@type": "Person", "name": "Cameron Dion"}],
             "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
@@ -224,6 +224,7 @@ Booking, press and merch enquiries go to Craig through the Contact button on the
 
 - Site: {SITE_URL}
 - Facebook: https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr
+- Instagram: https://www.instagram.com/koolskool27/
 - 1990 Gavin Report feature (PDF): https://www.worldradiohistory.com/Archive-All-Music/Gavin-Report/90/90/Gavin-1990-07-13.pdf#page=18
 """)
 

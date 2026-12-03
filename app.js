@@ -4,9 +4,8 @@
   'use strict';
 
   /* ---------- site config ---------- */
-  const CONTACT_NAME = 'Craig';
-  const CONTACT_EMAIL = 'craigdee83@gmail.com';
-  const CONTACT_PHONE = '651-260-2402';
+  const CONTACT_NAME = 'Kool Skool';
+  const CONTACT_EMAIL = 'koolskoolmusic@gmail.com';
   const LIVE_URL = 'https://koolskoolmusic.com/';
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
@@ -475,8 +474,7 @@
   const contact = $('#contact');
   const emailText = $('#copy-email-text');
   if (emailText) emailText.textContent = CONTACT_EMAIL;
-  if ($('#contact-who')) $('#contact-who').textContent = `Or reach ${CONTACT_NAME} directly`;
-  if ($('#contact-tel')) { $('#contact-tel').href = `tel:+1${CONTACT_PHONE.replace(/\D/g, '')}`; $('#contact-tel-text').textContent = CONTACT_PHONE; }
+  if ($('#contact-who')) $('#contact-who').textContent = `Or reach ${CONTACT_NAME}`;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-contact]');
     if (!b) return;

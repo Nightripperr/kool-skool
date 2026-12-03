@@ -33,13 +33,13 @@ end = body.index("</div>", start)
 body = body[:start] + wrap_words(body[start:end]) + body[end:]
 
 TITLE = "Kool Skool — Music, Merch &amp; Liner Notes"
-DESC = ("Kool Skool, the St. Louis R&amp;B and funk band Jesse Johnson discovered in Minneapolis and took to Capitol Records in 1990. "
+DESC = ("Kool Skool, the Minneapolis R&amp;B and funk band Jesse Johnson took to Capitol Records in 1990. "
         "Stay tuned for the new single, video and more. Play My Girl, spin the record and see the merch.")
 IMAGE = SITE_URL + "assets/img/social-1200.jpg"
 # The band's tags. They are not printed on the page: they ride in the head (meta keywords, the JSON-LD) and in llms.txt.
 TAGS = ["#KoolSkool", "#CraigDion", "#Dizzle", "#MyGirl", "#YouCantBuyMyLove", "#TheLegacyContinues", "#Coming2027", "#Coming2028"]
 TOPICS = ["Kool Skool", "Craig Dion", "Dizzle", "My Girl", "You Can’t Buy My Love", "The Legacy Continues", "Coming 2027", "Coming 2028",
-          "St. Louis", "Minneapolis", "Minneapolis Sound", "Da Krash", "Capitol Records", "Jesse Johnson", "Keith Lewis", "R&B", "funk", "new jack swing", "new single", "new video"]
+          "Minneapolis", "Minneapolis Sound", "Da Krash", "Capitol Records", "Jesse Johnson", "Keith Lewis", "R&B", "funk", "new jack swing", "new single", "new video"]
 KEYWORDS = ", ".join(TOPICS + TAGS)
 
 ld = {
@@ -72,9 +72,9 @@ ld = {
                         "description": "Lead guitarist from St. Louis, Missouri. A member of Da Krash, the band that became Kool Skool. "
                                        "After Kool Skool he toured with Bootsy Collins, George Clinton, Color Me Badd and Paula Abdul."},
                        {"@type": "Person", "name": "Gabriel Estevan Acevedo"}, {"@type": "Person", "name": "Cameron Dion"}],
-            "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
-            "description": "Kool Skool, formerly Da Krash, is a band from St. Louis, Missouri. Producer and guitarist Jesse Johnson, "
-                           "a major figure of the Minneapolis Sound, discovered them in Minneapolis, wrote songs with the band "
+            "foundingLocation": {"@type": "Place", "name": "Minneapolis, Minnesota"},
+            "description": "Kool Skool, formerly Da Krash, is a Minneapolis band. Producer and guitarist Jesse Johnson, "
+                           "a major figure of the Minneapolis Sound, discovered them there, wrote songs with the band "
                            "in mind, and brought them to Capitol Records, "
                            "which released their self-titled debut album in 1990. The first single was “My Girl”. "
                            "The band returns in 2027–2028: stay tuned for the new single, video and more.",
@@ -202,19 +202,19 @@ open("sitemap.xml", "w", encoding="utf-8").write(f"""<?xml version="1.0" encodin
 
 open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 
-> The official site of Kool Skool, the St. Louis R&B and funk band that producer and guitarist Jesse Johnson discovered in Minneapolis and brought to Capitol Records. Their self-titled debut album came out in 1990; the first single was "My Girl".
+> The official site of Kool Skool, the Minneapolis R&B and funk band that producer and guitarist Jesse Johnson discovered and brought to Capitol Records. Their self-titled debut album came out in 1990; the first single was "My Girl".
 
 ## Facts
 
 - Band: Kool Skool
-- Hometown: St. Louis, Missouri
+- Hometown: Minneapolis, Minnesota
 - Label: Capitol Records
 - Debut album: Kool Skool (1990), produced by Jesse Johnson and Keith Lewis
 - Discovered in Minneapolis by Jesse Johnson, a major figure of the Minneapolis Sound; co-producer Keith Lewis is from Minneapolis
 - Singles: "My Girl" (1990), "You Can't Buy My Love" (1990)
 - Sound: R&B, funk and new jack swing
 - Coming up: a new single, a video and more. Stay tuned.
-- Craig "Dizzle" Dion is Minneapolis bred; the band is from St. Louis
+- Kool Skool is a Minneapolis band; Craig "Dizzle" Dion is Minneapolis bred
 - Before it was Kool Skool, the band was Da Krash
 
 ## What is on the site
@@ -236,7 +236,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 
 ## Contact
 
-Booking, press and merch enquiries go to Craig through the Contact button on the site.
+Booking, press and merch enquiries go to the band: use the Contact button on the site, or write to koolskoolmusic@gmail.com.
 
 ## Links
 

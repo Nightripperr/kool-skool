@@ -1,7 +1,7 @@
 # Kool Skool
 
 The site at https://koolskoolmusic.com/ — a scroll-through experience for the
-St. Louis band Jesse Johnson took to Capitol Records in 1990.
+Minneapolis band Jesse Johnson took to Capitol Records in 1990.
 
 Static files, no build step needed to deploy: GitHub Pages serves `index.html` from `main`.
 

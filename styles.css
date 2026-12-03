@@ -975,6 +975,8 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .js .reveal-mask > .reveal-in { display: block; transform: translateY(110%); }
 .js .reveal-mask > .reveal-in.split { transform: none; }
 .js .reveal-mask > a.stage-title { display: inline-flex; transform: none; }
+/* the pick leans past the edges of its line, and nothing in the title's line slides in from below: no mask, so it is never cut */
+.js .title-mask { overflow: visible; min-width: 0; }   /* min-width: it must still shrink to the column, as it did when it clipped */
 
 /* ---------- wide ---------- */
 @media (min-width: 1700px) {

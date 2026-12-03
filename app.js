@@ -877,7 +877,9 @@
     const press = { p: 0, lean: 0 };
     if (foot) {
       if (foot._off) foot._off();   // this block runs again when the window crosses the phone width: drop the last run's listeners
-      const UP = -9, DOWN = 4;      // degrees about the hinge: toe lifted, toe down on the base
+      // degrees about the hinge. UP: the toe lifted. DOWN: the treadle resting on the base, where the artwork draws it.
+      // Any further and it sinks into the metal, so the foot is never let past it.
+      const UP = -9, DOWN = 0.5;
       const setFoot = gsap.quickSetter(foot, 'rotation', 'deg');
       const setGlow = stompGlow ? gsap.quickSetter(stompGlow, 'opacity') : null;
       gsap.set(foot, { rotation: UP });
@@ -899,7 +901,7 @@
         if (!settled) phase = 0;
         else if (press.p >= 1) phase += Math.min(delta, 100) / 1000 * (playing ? Math.PI * 2 * 104 / 120 : Math.PI * 2 * 0.3);
         const lift = settled * settled * (0.5 - 0.5 * Math.cos(phase));       // 0 toe down .. 1 eased back
-        setFoot(UP + (DOWN - UP) * press.p - 2.3 * lift + press.lean);
+        setFoot(Math.min(DOWN, UP + (DOWN - UP) * press.p - 2.3 * lift + press.lean));   // the base is a hard stop
         if (setGlow) setGlow(0.72 * press.p * (1 - 0.3 * lift));
       };
       gsap.ticker.add(tick);

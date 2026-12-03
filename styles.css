@@ -583,7 +583,7 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 500; font-size: clamp(40px, 7vw, 120px); letter-spacing: -0.045em; color: var(--ivory);
   text-shadow: 0 12px 40px rgba(0, 0, 0, 0.7); will-change: transform, opacity;
 }
-.curtain-title .merch-mark { filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6)); }
+.curtain-title .merch-mark { filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6)); translate: 0 0.26em; }   /* its K and S stand on the same line as the word beside it; the swash hangs below */
 .merch-h .reveal-in { display: flex; align-items: baseline; gap: 0.26em; flex-wrap: wrap; }
 /* the word next to the wordmark is brush-lettered to match it, in the same ivory-to-gold */
 .merch-h em, .curtain-title em {
@@ -592,7 +592,10 @@ em { font-style: italic; }
   -webkit-text-stroke: 0.012em rgba(246, 236, 216, 0.55); padding-right: 0.08em; translate: 0 0.02em;
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
 }
-.merch-mark { height: 0.74em; width: auto; max-width: none; translate: 0 0.04em; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
+/* the band name leads its own title: its letters are the size of the word beside it, so the name is the wider of the two */
+.merch-mark { height: 1.32em; width: auto; max-width: none; translate: 0 0.04em; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
+/* on the pinned desktop head the taller name grows upward into the room above it, so the pictures below keep their size */
+@media (min-width: 900px) { .lookbook-head .merch-h { margin-top: -0.58em; } }
 
 /* ---------- liner notes: the record comes out of the man's jacket ----------
    The album sits on an oxblood table; --gf is the cover's edge. The record lies over the art and under a cut-out of

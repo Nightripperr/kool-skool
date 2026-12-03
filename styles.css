@@ -677,6 +677,32 @@ em { font-style: italic; }
 .bill-bio + .bill-bio { margin-top: 10px; }
 .bill-note { margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--bone); max-width: 44ch; text-wrap: pretty; }
 .bill-note b { color: var(--ivory); font-weight: 500; }
+/* "bubbl'n": faint gold bubbles drift up through Craig's note, and a few more rise from the word itself. They sit
+   behind the words, rest while the note is off screen (app.js sets .is-still) and are left out under reduced motion. */
+.bill-note { position: relative; isolation: isolate; }
+.fizz { position: absolute; z-index: -1; inset: -8px -6px -14px; pointer-events: none; }
+.fizz i {
+  position: absolute; left: var(--x); bottom: var(--y, 0%); width: var(--s); height: var(--s); opacity: 0;
+  animation: fizz-rise var(--d) cubic-bezier(0.33, 0.12, 0.42, 1) var(--t) infinite; will-change: transform, opacity;
+}
+.fizz i::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(243, 220, 163, 0.95);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 247, 222, 0.95), rgba(236, 208, 140, 0.3) 42%, rgba(184, 135, 58, 0.1) 74%);
+  box-shadow: 0 0 8px rgba(236, 208, 140, 0.4), inset 0 0 2px rgba(255, 244, 214, 0.5);
+  animation: fizz-sway calc(var(--d) * 0.42) ease-in-out var(--t) infinite alternate;
+}
+@keyframes fizz-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+  16% { opacity: var(--o, 0.45); }
+  70% { opacity: var(--o, 0.45); }
+  100% { transform: translate3d(0, calc(-1 * var(--r, 50px)), 0) scale(1); opacity: 0; }
+}
+@keyframes fizz-sway { from { transform: translateX(calc(-1 * var(--w, 3px))); } to { transform: translateX(var(--w, 3px)); } }
+.bubbln { position: relative; display: inline-block; }
+.fizz-word { inset: 0; }
+.fizz-word i { bottom: 45%; }
+.bill-note.is-still .fizz i, .bill-note.is-still .fizz i::before { animation-play-state: paused; }
 a.song { color: var(--ivory); background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 1px no-repeat; transition: color 0.3s, background-size 0.4s var(--ease); }
 a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 .ticker-set a { transition: color 0.3s; }
@@ -1056,7 +1082,10 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .notes-body { font-size: 16px; }
   .facts { gap: 14px 20px; }
 
-  .finale { min-height: 92svh; }
+  /* on a phone the pedal stands in its own room above the last line, so "Press play." never sits on the artwork */
+  .finale { min-height: 92svh; grid-template-rows: 1fr auto; }
+  .finale-art { position: relative; inset: auto; place-items: end center; padding-top: 10svh; margin-bottom: -8px; }
+  .finale-art::after { background: linear-gradient(180deg, var(--ink) 0%, transparent 24%, transparent 80%, rgba(10, 8, 7, 0.3) 100%); }
   .stomp { width: min(92vw, 70vh); }
   .finale-copy { padding-bottom: 110px; gap: 22px; }
   .finale-line { font-size: clamp(46px, 13vw, 76px); }

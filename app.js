@@ -871,22 +871,30 @@
     // The bill steps in, name by name.
     gsap.from('#bill li', { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#bill', start: 'top 88%', once: true } });
 
-    // Finale: the pedal rises and, once the last screen has arrived, his foot comes down on the treadle in one smooth,
-    // timed press (and lifts again if you scroll back up). Once it is down he keeps working the wah: slowly, or in time
-    // when a song is on.
+    // Finale: the pedal rises with his foot held over the treadle, toe up. Once you have arrived (the page has come to
+    // rest with the pedal on screen) the foot comes down in one smooth, timed press; it lifts again if you go back up
+    // the page. Once it is down he keeps working the wah: slowly, or in time when a song is on.
     gsap.fromTo('#stomp', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
     const foot = $('#stomp-foot'), stompGlow = $('.stomp-glow');
     const press = { p: 0, lean: 0 };
     if (foot) {
-      const UP = -7, DOWN = 3;      // degrees about the hinge: toe lifted, toe down
+      if (foot._off) foot._off();   // this block runs again when the window crosses the phone width: drop the last run's listeners
+      const UP = -9, DOWN = 4;      // degrees about the hinge: toe lifted, toe down on the base
       const setFoot = gsap.quickSetter(foot, 'rotation', 'deg');
       const setGlow = stompGlow ? gsap.quickSetter(stompGlow, 'opacity') : null;
       gsap.set(foot, { rotation: UP });
-      const pressDown = gsap.to(press, { p: 1, duration: 1.1, ease: 'power2.inOut', paused: true });
-      ScrollTrigger.create({ trigger: '#end', start: 'top 30%', onEnter: () => pressDown.play(), onLeaveBack: () => pressDown.reverse() });
+      const pressDown = gsap.to(press, { p: 1, duration: 1.25, ease: 'power2.inOut', paused: true });
+      // the press waits for you: it plays once scrolling has stopped with most of the pedal on screen, so it is seen whole
+      const pedal = $('#stomp');
+      const pedalOnScreen = () => { const r = pedal.getBoundingClientRect(); return (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / (r.height || 1); };
+      const arrive = gsap.delayedCall(0.18, () => { if (pedalOnScreen() > 0.75) pressDown.play(); }).pause();
+      const onScroll = () => arrive.restart(true);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      ScrollTrigger.create({ trigger: '#end', start: 'top 62%', onLeaveBack: () => pressDown.reverse() });
+      arrive.restart(true);   // the page may have loaded already there
       gsap.from('.finale-copy', { y: 24, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: '#end', start: 'top 34%', end: 'bottom bottom', scrub: 0.6 } });
       let phase = 0;
-      gsap.ticker.add((time, delta) => {
+      const tick = (time, delta) => {
         if (press.p <= 0.001 && press.lean === 0) { setFoot(UP); if (setGlow) setGlow(0); return; }
         // the rock waits until the press has landed, then starts from the bottom of it
         const settled = clamp((press.p - 0.86) / 0.14);
@@ -895,7 +903,9 @@
         const lift = settled * settled * (0.5 - 0.5 * Math.cos(phase));       // 0 toe down .. 1 eased back
         setFoot(UP + (DOWN - UP) * press.p - 2.3 * lift + press.lean);
         if (setGlow) setGlow(0.72 * press.p * (1 - 0.3 * lift));
-      });
+      };
+      gsap.ticker.add(tick);
+      foot._off = () => { window.removeEventListener('scroll', onScroll); gsap.ticker.remove(tick); };
     }
     if (fine) {
       const fin = $('#end'), art = $('#finale-art');
@@ -992,6 +1002,12 @@
   });
   // the merch pin is created after the triggers below it, so refresh in page order or their starts miss its spacing
   if (hasGsap) ScrollTrigger.sort();
+
+  /* ---------- "bubbl'n": the gold bubbles in Craig's note rest while the note is off screen ---------- */
+  const fizzNote = $('.bill-note');
+  if (fizzNote && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => fizzNote.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzNote);
+  }
 
   /* ---------- ticker: wordmark marquee, faster when you scroll ---------- */
   const tickerRail = $('#ticker-rail');

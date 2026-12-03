@@ -868,8 +868,9 @@
     // The bill steps in, name by name.
     gsap.from('#bill li', { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#bill', start: 'top 88%', once: true } });
 
-    // Finale: the pedal rises and, as the last screen arrives, his foot comes down on the treadle in one slow, even
-    // press that follows the scroll. Once it is down he keeps working the wah: slowly, or in time when a song is on.
+    // Finale: the pedal rises and, once the last screen has arrived, his foot comes down on the treadle in one smooth,
+    // timed press (and lifts again if you scroll back up). Once it is down he keeps working the wah: slowly, or in time
+    // when a song is on.
     gsap.fromTo('#stomp', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
     const foot = $('#stomp-foot'), stompGlow = $('.stomp-glow');
     const press = { p: 0, lean: 0 };
@@ -878,14 +879,16 @@
       const setFoot = gsap.quickSetter(foot, 'rotation', 'deg');
       const setGlow = stompGlow ? gsap.quickSetter(stompGlow, 'opacity') : null;
       gsap.set(foot, { rotation: UP });
-      gsap.to(press, { p: 1, ease: 'sine.inOut', scrollTrigger: { trigger: '#end', start: 'top 66%', end: 'bottom bottom', scrub: 0.9 } });
+      const pressDown = gsap.to(press, { p: 1, duration: 1.1, ease: 'power2.inOut', paused: true });
+      ScrollTrigger.create({ trigger: '#end', start: 'top 30%', onEnter: () => pressDown.play(), onLeaveBack: () => pressDown.reverse() });
       gsap.from('.finale-copy', { y: 24, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: '#end', start: 'top 34%', end: 'bottom bottom', scrub: 0.6 } });
       let phase = 0;
       gsap.ticker.add((time, delta) => {
         if (press.p <= 0.001 && press.lean === 0) { setFoot(UP); if (setGlow) setGlow(0); return; }
-        // the rock only starts once the foot is nearly down, and rides on top of the press
+        // the rock waits until the press has landed, then starts from the bottom of it
         const settled = clamp((press.p - 0.86) / 0.14);
-        phase += Math.min(delta, 100) / 1000 * (playing ? Math.PI * 2 * 104 / 120 : Math.PI * 2 * 0.3);
+        if (!settled) phase = 0;
+        else if (press.p >= 1) phase += Math.min(delta, 100) / 1000 * (playing ? Math.PI * 2 * 104 / 120 : Math.PI * 2 * 0.3);
         const lift = settled * settled * (0.5 - 0.5 * Math.cos(phase));       // 0 toe down .. 1 eased back
         setFoot(UP + (DOWN - UP) * press.p - 2.3 * lift + press.lean);
         if (setGlow) setGlow(0.72 * press.p * (1 - 0.3 * lift));

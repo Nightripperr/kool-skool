@@ -866,8 +866,8 @@
       }
     }
 
-    // The bill steps in, name by name.
-    gsap.from('#bill li', { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#bill', start: 'top 88%', once: true } });
+    // The bill steps in, name by name, and the gold on each name catches the light as it lands (.is-lit starts the glint).
+    gsap.from('#bill li', { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#bill', start: 'top 88%', once: true, onEnter: () => $('#bill').classList.add('is-lit') } });
 
     // Finale: the pedal rises with his foot held over the treadle, toe up. Once you have arrived (the page has come to
     // rest with the pedal on screen) the foot comes down in one smooth, timed press; it lifts again if you go back up
@@ -877,9 +877,9 @@
     const press = { p: 0, lean: 0 };
     if (foot) {
       if (foot._off) foot._off();   // this block runs again when the window crosses the phone width: drop the last run's listeners
-      // degrees about the hinge. UP: the toe lifted. DOWN: the treadle resting on the base, where the artwork draws it.
-      // Any further and it sinks into the metal, so the foot is never let past it.
-      const UP = -9, DOWN = 0.5;
+      // degrees about the hinge. UP: the toe lifted. DOWN: exactly as the artwork draws it, the treadle resting on top of the
+      // base, just above the L of the name. Any further and it sinks into the metal, so the foot is never let past it.
+      const UP = -9, DOWN = 0;
       const setFoot = gsap.quickSetter(foot, 'rotation', 'deg');
       const setGlow = stompGlow ? gsap.quickSetter(stompGlow, 'opacity') : null;
       gsap.set(foot, { rotation: UP });

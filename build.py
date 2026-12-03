@@ -4,6 +4,7 @@
 - wraps the liner-note words in spans so they can light up on scroll
 - writes the SEO head (canonical, Open Graph, Twitter card, JSON-LD) and the analytics tag
 """
+import hashlib
 import json
 import re
 
@@ -12,6 +13,12 @@ SITE_URL = "https://koolskoolmusic.com/"   # the canonical address: the band's o
 GA_ID = ""   # Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty and nothing loads.
 
 body = open("src/body.html", encoding="utf-8").read()
+
+
+def stamp(path):
+    """The first 8 characters of the file's hash. On the live site the stylesheet and the script are asked for with it
+    (styles.css?v=...), so their address changes whenever they do and no browser goes on showing an old copy."""
+    return hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
 manifest = json.load(open("assets/img/manifest.json"))
 
 body = re.sub(r"\{\{lqip:(\w+)\}\}", lambda m: manifest[m.group(1)]["lqip"], body)
@@ -100,6 +107,8 @@ if GA_ID:
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', '{GA_ID}', {{ anonymize_ip: true }});</script>
 """
 
+site_body = body.replace('<script src="app.js"></script>', f'<script src="app.js?v={stamp("app.js")}"></script>')
+assert site_body != body, "app.js script tag not found"
 site = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -132,10 +141,10 @@ site = f"""<!doctype html>
 <link rel="preload" as="image" href="assets/img/hero-1536.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/mygirl-900.webp" imagesrcset="assets/img/mygirl-900.webp 900w, assets/img/mygirl-1600.webp 1600w" imagesizes="(max-width: 767px) 88vw, 46vw">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={stamp('styles.css')}">
 {analytics}</head>
 <body>
-{body}
+{site_body}
 </body>
 </html>
 """

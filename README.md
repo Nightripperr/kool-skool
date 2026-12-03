@@ -31,6 +31,9 @@ Static files, no build step needed to deploy: GitHub Pages serves `index.html` f
   needs a code emailed to the account owner. The old address, nightripperr.github.io/kool-skool, redirects to
   the domain.
 
+- **Fresh files**: `index.html` asks for `styles.css` and `app.js` by a stamp of their contents (`styles.css?v=…`),
+  so a refresh always shows the latest and no browser keeps an old copy. Run `python3 build.py` after changing
+  either file so the stamps update.
 - **Contact email**: set once at the top of `app.js` (`CONTACT_EMAIL`). The form opens the visitor's mail
   app with everything filled in; the address is also shown with a copy button.
 - **Player**: the pedal player streams the songs through the YouTube player API (youtube-nocookie.com), so

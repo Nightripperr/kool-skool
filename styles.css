@@ -345,6 +345,33 @@ em { font-style: italic; }
 .is-playing .stage-title .play { filter: drop-shadow(0 0 16px rgba(255, 70, 44, 0.6)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)); }
 .play-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stage-sub { font-size: 14px; color: var(--bone); max-width: 38ch; margin-top: -4px; }
+/* the hype sticker: the kind a label puts on a record's shrink-wrap to say what is new. It carries Craig's
+   "stay tuned for the new single, video & more", once on the stage (a link down to the 2027 section) and once on
+   the 1990 sleeve. .hype holds the place and fades with the stage copy, .hype-drop is the moment it is slapped on
+   (app.js), .hype-disc is the paper: its tilt, its light and the hover. The print is live SVG text in the site's faces. */
+.hype {
+  position: absolute; z-index: 5; top: clamp(70px, 13vh, 140px); right: var(--gutter-r);
+  width: min(clamp(156px, 13.2vw, 216px), max(118px, 23vh)); aspect-ratio: 1; display: block; border-radius: 50%;
+}
+.hype-drop { display: block; width: 100%; height: 100%; }
+.hype-disc {
+  position: relative; display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #fdf6e6, #f1e6d0 56%, #dfcfb0);
+  box-shadow: 0 0 0 1px rgba(64, 40, 18, 0.28), 0 2px 5px rgba(0, 0, 0, 0.55), 0 18px 36px rgba(0, 0, 0, 0.42);
+  transform: rotate(-9deg); transition: transform 0.55s var(--spring);
+}
+.hype-disc::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 32%, rgba(0, 0, 0, 0) 64%, rgba(70, 36, 10, 0.14));
+}
+.hype-disc svg { display: block; width: 100%; height: 100%; }
+.hype-disc text { text-anchor: middle; }
+.hype-ring { fill: none; stroke: var(--red); stroke-width: 1.6; opacity: 0.85; }
+.hype-top { font-family: var(--sans); font-weight: 600; font-size: 18.5px; fill: #1d1512; }
+.hype-big { font-family: "KS Brush", var(--display); font-size: 38px; fill: var(--red); }
+.hype-sub { font-family: var(--display); font-style: italic; font-size: 21px; fill: #1d1512; }
+.hype:hover .hype-disc, .hype:focus-visible .hype-disc { transform: rotate(-3deg) scale(1.06); }
+.hype:active .hype-disc { transform: rotate(-7deg) scale(0.97); transition-duration: 0.12s; }
 .stage-foot {
   position: absolute; left: var(--gutter-l); right: var(--gutter-r); z-index: 4;
   bottom: clamp(22px, 4vh, 40px);
@@ -396,6 +423,8 @@ em { font-style: italic; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(239, 228, 207, 0.08);
 }
 .sleeve img { width: 100%; height: 100%; object-fit: cover; }
+.sleeve-hype { position: absolute; top: 4.5%; right: 4.5%; width: 30%; aspect-ratio: 1; display: block; pointer-events: none; }
+.sleeve-hype .hype-disc { transform: rotate(8deg); box-shadow: 0 0 0 1px rgba(64, 40, 18, 0.3), 0 1px 3px rgba(0, 0, 0, 0.6); }
 .sleeve::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(calc(115deg + var(--sheen-rot, 0deg)), rgba(255, 255, 255, 0.1), transparent 40%, rgba(0, 0, 0, 0.2));
@@ -626,6 +655,10 @@ em { font-style: italic; }
 .next-head { display: grid; gap: clamp(20px, 2.2vw, 30px); }
 .next-head .h-display { font-size: clamp(54px, 7vw, 124px); }
 .next-head .lede { max-width: 46ch; }
+/* Craig's line, said in words: the news comes before the history */
+.next-tuned { display: flex; align-items: baseline; gap: 0.5em; font-family: var(--display); font-style: italic; font-size: clamp(25px, 2.5vw, 40px); line-height: 1.14; letter-spacing: -0.02em; color: var(--ivory); }
+.next-tuned i { flex: none; width: 0.26em; height: 0.26em; border-radius: 50%; background: var(--red-hot); transform: translateY(-0.2em); animation: blink 1.4s infinite; }
+.next-tuned span { max-width: 20ch; text-wrap: balance; }
 .next-actions { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 6px; }
 /* the bill: who is on it, set like a poster */
 .bill { padding-top: clamp(8px, 1.2vw, 18px); }
@@ -633,6 +666,7 @@ em { font-style: italic; }
 .bill-list { list-style: none; margin: 0; padding: 0; }
 .bill-list li { padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.4vw, 38px); letter-spacing: -0.03em; line-height: 1.05; }
 .bill-new { color: var(--bone); font-style: italic; }
+.bill-from { font-family: var(--sans); font-weight: 400; font-size: 13px; letter-spacing: 0.01em; color: var(--bone); white-space: nowrap; margin-left: 0.7em; }
 .bill-note { margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--bone); max-width: 44ch; text-wrap: pretty; }
 .bill-note b { color: var(--ivory); font-weight: 500; }
 a.song { color: var(--ivory); background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 1px no-repeat; transition: color 0.3s, background-size 0.4s var(--ease); }
@@ -965,6 +999,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .title-art { width: min(88vw, 440px); margin-left: -2%; }
   .play { width: 104px; }
   .stage-sub { font-size: 13px; }
+  .hype { top: auto; bottom: 194px; width: 118px; }
   .stage-foot { bottom: 96px; }
 
   .ticker { padding: 11px 0; margin-bottom: 56px; }

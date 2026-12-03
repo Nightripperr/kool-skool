@@ -34,12 +34,12 @@ body = body[:start] + wrap_words(body[start:end]) + body[end:]
 
 TITLE = "Kool Skool — Music, Merch &amp; Liner Notes"
 DESC = ("Kool Skool, the St. Louis R&amp;B and funk band Jesse Johnson took to Capitol Records in 1990. "
-        "Play My Girl and You Can’t Buy My Love, spin the record, and see the Kool Skool merch line.")
+        "Stay tuned for the new single, video and more. Play My Girl, spin the record and see the merch.")
 IMAGE = SITE_URL + "assets/img/social-1200.jpg"
 # The band's tags. They are not printed on the page: they ride in the head (meta keywords, the JSON-LD) and in llms.txt.
 TAGS = ["#KoolSkool", "#CraigDion", "#Dizzle", "#MyGirl", "#YouCantBuyMyLove", "#TheLegacyContinues", "#Coming2027", "#Coming2028"]
 TOPICS = ["Kool Skool", "Craig Dion", "Dizzle", "My Girl", "You Can’t Buy My Love", "The Legacy Continues", "Coming 2027", "Coming 2028",
-          "St. Louis", "Capitol Records", "Jesse Johnson", "R&B", "funk", "new jack swing"]
+          "St. Louis", "Minneapolis", "Capitol Records", "Jesse Johnson", "R&B", "funk", "new jack swing", "new single", "new video"]
 KEYWORDS = ", ".join(TOPICS + TAGS)
 
 ld = {
@@ -50,7 +50,8 @@ ld = {
             "@id": SITE_URL + "#site",
             "url": SITE_URL,
             "name": "Kool Skool",
-            "description": "The official Kool Skool site: music, merch, liner notes, and the 2027–2028 return.",
+            "description": "The official Kool Skool site: music, merch, liner notes, and the 2027–2028 return. "
+                           "Stay tuned for the new single, video and more.",
             "inLanguage": "en",
             "keywords": KEYWORDS,
         },
@@ -63,12 +64,15 @@ ld = {
             "genre": ["R&B", "Funk", "New jack swing"],
             "keywords": KEYWORDS,
             "sameAs": ["https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr", "https://www.instagram.com/koolskool27/"],
-            "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": "Dizzle"}, {"@type": "Person", "name": "DD"},
+            "member": [{"@type": "Person", "name": "Craig Dion", "alternateName": ["Dizzle", "Craig Dizzle"],
+                        "description": "Minneapolis bred. Writing and producing Kool Skool’s new music."},
+                       {"@type": "Person", "name": "DD"},
                        {"@type": "Person", "name": "Gabriel Estevan Acevedo"}, {"@type": "Person", "name": "Cameron Dion"}],
             "foundingLocation": {"@type": "Place", "name": "St. Louis, Missouri"},
             "description": "Kool Skool is a band from St. Louis, Missouri. Producer and guitarist Jesse Johnson heard them "
                            "playing local bars, wrote songs with the band in mind, and brought them to Capitol Records, "
-                           "which released their self-titled debut album in 1990. The first single was “My Girl”.",
+                           "which released their self-titled debut album in 1990. The first single was “My Girl”. "
+                           "The band returns in 2027–2028: stay tuned for the new single, video and more.",
             "album": {
                 "@type": "MusicAlbum",
                 "name": "Kool Skool",
@@ -203,6 +207,8 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Debut album: Kool Skool (1990), produced by Jesse Johnson and Keith Lewis
 - Singles: "My Girl" (1990), "You Can't Buy My Love" (1990)
 - Sound: R&B, funk and new jack swing
+- Coming up: a new single, a video and more. Stay tuned.
+- Craig "Dizzle" Dion is Minneapolis bred; the band is from St. Louis
 
 ## What is on the site
 
@@ -210,7 +216,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Record: the 1990 album, the two singles and the full album
 - Merch: the Kool Skool clothing and instrument line concepts (sweats, tees, headwear, guitar and picks, drum kit)
 - Liner notes: how Jesse Johnson found the band in St. Louis bars and took them to Capitol, with a link to a 1990 Gavin Report feature
-- 2027: the band's announced return for 2027–2028 (show dates, original music, new music), with the lineup: Craig "Dizzle" Dion, DD, Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
+- 2027: the band's announced return for 2027–2028 (show dates, original music, new music; stay tuned for the new single, video and more), with the lineup: Minneapolis-bred Craig "Dizzle" Dion, DD, Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
 
 ## Tags
 

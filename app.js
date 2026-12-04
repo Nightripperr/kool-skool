@@ -12,7 +12,7 @@
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },
     album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes', ratio: '16 / 9' },
     // the pre-release is a sound file on this site, not a YouTube video: it plays through an <audio> element
-    ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam, Deezy & C Dizzle', dur: 237, ratio: '16 / 7' }
+    ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam Deezy & C Dizzle', dur: 237, ratio: '16 / 7' }
   };
   const DETAILS = {
     sweats: [

@@ -10,7 +10,9 @@
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },
-    album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes', ratio: '16 / 9' }
+    album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes', ratio: '16 / 9' },
+    // the pre-release is a sound file on this site, not a YouTube video: it plays through an <audio> element
+    ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam, Deezy & C Dizzle', dur: 237, ratio: '16 / 7' }
   };
   const DETAILS = {
     sweats: [
@@ -248,20 +250,28 @@
   const ampPlay = $('#amp-play'), ampTitle = $('#amp-title'), ampSub = $('#amp-sub'), ampKicker = $('#amp-kicker');
   const ampCur = $('#amp-cur'), ampDur = $('#amp-dur'), ampScrub = $('#amp-scrub'), ampNote = $('#amp-note'), ampDirect = $('#amp-direct');
   const ampList = $('#amp-list');
-  let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null;
+  let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
+  const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
   const noEmbed = !!window.KS_NO_EMBED;
 
   function setCurrent(key) {
+    const fromSound = isSound();
     current = key;
     const t = TRACKS[key];
     ampTitle.textContent = t.title;
-    ampSub.textContent = `Kool Skool, ${t.note.toLowerCase()}`;
-    ampDirect.href = `https://www.youtube.com/watch?v=${t.id}`;
+    ampSub.textContent = t.by || `Kool Skool, ${t.note.toLowerCase()}`;
+    amp.classList.toggle('is-sound', !!t.src);            // the pre-release has no video: the screen shows its own gold card
+    ampDirect.hidden = !!t.src;
+    if (t.src) ampNote.hidden = true;
+    else {
+      ampDirect.href = `https://www.youtube.com/watch?v=${t.id}`;
+      if (fromSound && ytState === 'failed') { ampNote.hidden = false; ampKicker.textContent = 'Open on YouTube'; }
+    }
     const screen = $('#amp-screen'); if (screen) screen.style.setProperty('--screen', t.ratio || '16 / 9');   // no black bars: the frame fits the video
     $$('button[data-track]', ampList).forEach(b => b.setAttribute('aria-current', String(b.dataset.track === key)));
-    $$('.track').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
+    $$('.track, .pre').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
     ampScrub.style.setProperty('--p', 0);
-    ampCur.textContent = '0:00'; ampDur.textContent = '–:––';
+    ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
   }
   function setPlaying(next) {
     playing = next;
@@ -269,7 +279,8 @@
     ampPlay.setAttribute('aria-pressed', String(playing));
     ampPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     ampPlay.dataset.cursor = playing ? 'Pause' : 'Play';
-    ampKicker.textContent = playing ? 'Now playing' : (ytState === 'ready' ? 'Paused' : 'Press the pedal');
+    const begun = isSound() ? !!(sound && sound.currentTime > 0) : ytState === 'ready';
+    ampKicker.textContent = playing ? 'Now playing' : (begun ? 'Paused' : 'Press the pedal');
     if (pillPlay) {
       pillPlay.setAttribute('aria-pressed', String(playing));
       pillPlay.setAttribute('aria-label', playing ? 'Pause' : `Play ${TRACKS[current].title}`);
@@ -281,6 +292,7 @@
   const step = d => order[(order.indexOf(current) + d + order.length) % order.length];
   function showNote(text) {
     ampNote.textContent = text || 'This preview inside Claude cannot play video. On the live site the song plays right here.';
+    if (isSound()) return;                                // the pre-release is on: the note waits for the next video
     ampNote.hidden = false;
     ampKicker.textContent = 'Open on YouTube';
   }
@@ -297,6 +309,7 @@
   function closeAmp() {
     if (!amp) return;
     if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
+    if (sound) sound.pause();
     if (noEmbed) setPlaying(false);
     amp.classList.add('is-closed');
     amp.setAttribute('aria-hidden', 'true');
@@ -322,16 +335,17 @@
     yt = new YT.Player('yt-host', {
       host: 'https://www.youtube-nocookie.com',
       width: '100%', height: '100%',
-      videoId: TRACKS[current].id,
+      videoId: TRACKS[current].id || TRACKS.girl.id,
       playerVars: { rel: 0, playsinline: 1, modestbranding: 1, controls: 1, autoplay: wantPlay ? 1 : 0 },
       events: {
         onReady: e => {
           ytState = 'ready';
-          ampKicker.textContent = playing ? 'Now playing' : 'Press the pedal';
-          if (wantPlay) { try { e.target.playVideo(); } catch (err) { /* autoplay blocked: the pedal still works */ } }
+          if (!isSound()) ampKicker.textContent = playing ? 'Now playing' : 'Press the pedal';
+          if (wantPlay && !isSound()) { try { e.target.playVideo(); } catch (err) { /* autoplay blocked: the pedal still works */ } }
           clock = setInterval(tick, 500);
         },
         onStateChange: e => {
+          if (isSound()) return;                          // the pre-release is on: a video pausing underneath changes nothing
           const S = YT.PlayerState;
           if (e.data === S.PLAYING) setPlaying(true);
           else if (e.data === S.PAUSED || e.data === S.ENDED) setPlaying(false);
@@ -384,8 +398,15 @@
     else { let last = performance.now(); setInterval(() => { const n = performance.now(); vuFrame((n - last) / 1000); last = n; }, 60); }
   }
   function tick() {
-    if (!yt || ytState !== 'ready' || typeof yt.getCurrentTime !== 'function') return;
-    const cur = yt.getCurrentTime() || 0, dur = yt.getDuration() || 0;
+    let cur, dur;
+    if (isSound()) {
+      if (!sound) return;
+      cur = sound.currentTime || 0;
+      dur = sound.duration > 0 && isFinite(sound.duration) ? sound.duration : (TRACKS[current].dur || 0);
+    } else {
+      if (!yt || ytState !== 'ready' || typeof yt.getCurrentTime !== 'function') return;
+      cur = yt.getCurrentTime() || 0; dur = yt.getDuration() || 0;
+    }
     ampCur.textContent = fmt(cur);
     ampDur.textContent = dur ? fmt(dur) : '–:––';
     ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
@@ -405,10 +426,40 @@
     setPlaying(true);
     ampKicker.textContent = PREVIEW_KICKER;
   }
+  /* The pre-release plays from a sound file on this site through one <audio> element. The same pedal, buttons, list
+     and clock drive it; the file is only fetched when someone presses play. */
+  function soundEl() {
+    if (sound) return sound;
+    sound = new Audio();
+    sound.preload = 'none';
+    sound.addEventListener('playing', () => { if (isSound()) setPlaying(true); });
+    sound.addEventListener('pause', () => { if (isSound()) setPlaying(false); });
+    sound.addEventListener('ended', () => { if (isSound()) { setPlaying(false); play(step(1)); } });
+    sound.addEventListener('timeupdate', tick);
+    sound.addEventListener('durationchange', tick);
+    sound.addEventListener('error', () => { if (isSound()) { setPlaying(false); ampKicker.textContent = 'This song can’t play here'; } });
+    return sound;
+  }
+  function playSound(key, from) {
+    openAmp(from);
+    if (key && key !== current) {
+      if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
+      setPlaying(false);
+      setCurrent(key);
+    }
+    wantPlay = false;                                     // a video that finishes loading now must not start under the song
+    const el = soundEl();
+    if (el.dataset.key !== current) { el.src = TRACKS[current].src; el.dataset.key = current; }
+    if (el.paused) ampKicker.textContent = 'Warming up';
+    const started = el.play();
+    if (started && started.catch) started.catch(() => { if (isSound() && el.paused) setPlaying(false); });
+  }
   function play(key, from) {
     if (noEmbed) { previewPlay(key, from); return; }
+    if (TRACKS[key || current].src) { playSound(key, from); return; }
     openAmp(from);
     const changed = key && key !== current;
+    if (sound && !sound.paused) { sound.pause(); setPlaying(false); }
     if (changed) setCurrent(key);
     wantPlay = true;
     if (ytState === 'ready' && yt) {
@@ -417,6 +468,7 @@
   }
   function toggle(from) {
     if (noEmbed) { if (playing) { setPlaying(false); ampKicker.textContent = PREVIEW_KICKER; } else previewPlay(null, from); return; }
+    if (isSound()) { if (sound && !sound.paused) sound.pause(); else play(null, from); return; }
     if (ytState === 'ready' && yt && playing) yt.pauseVideo();
     else play(null, from);
   }
@@ -427,7 +479,8 @@
     $('#amp-prev').addEventListener('click', e => play(step(-1), e.currentTarget));
     $('#amp-next').addEventListener('click', e => play(step(1), e.currentTarget));
     $('#amp-stop').addEventListener('click', () => {
-      if (yt && ytState === 'ready') { try { yt.pauseVideo(); yt.seekTo(0, true); } catch (e) { /* player gone */ } }
+      if (isSound()) { if (sound) { sound.pause(); try { sound.currentTime = 0; } catch (e) { /* not loaded yet */ } } }
+      else if (yt && ytState === 'ready') { try { yt.pauseVideo(); yt.seekTo(0, true); } catch (e) { /* player gone */ } }
       setPlaying(false); ampScrub.style.setProperty('--p', 0); ampCur.textContent = '0:00';
     });
     $('#amp-close').addEventListener('click', closeAmp);
@@ -438,11 +491,15 @@
     ampList.addEventListener('click', e => {
       const b = e.target.closest('button[data-track]');
       if (!b) return;
-      if (b.dataset.track === current && ytState === 'ready') toggle(b); else play(b.dataset.track, b);
+      if (b.dataset.track === current && (isSound() || ytState === 'ready')) toggle(b); else play(b.dataset.track, b);
     });
     ampScrub.addEventListener('click', e => {
-      if (!yt || ytState !== 'ready') return;
       const r = ampScrub.getBoundingClientRect();
+      if (isSound()) {
+        if (sound && sound.duration > 0 && isFinite(sound.duration)) { sound.currentTime = clamp((e.clientX - r.left) / r.width) * sound.duration; tick(); }
+        return;
+      }
+      if (!yt || ytState !== 'ready') return;
       const dur = yt.getDuration() || 0;
       if (dur) { yt.seekTo(clamp((e.clientX - r.left) / r.width) * dur, true); tick(); }
     });
@@ -457,10 +514,10 @@
       const a = e.target.closest('[data-play]');
       if (!a || !plainClick(e)) return;
       if (pill && pill.contains(a)) setOpen(false);
-      if (ytState === 'failed' && !noEmbed) return; // the link opens YouTube
+      if (ytState === 'failed' && !noEmbed && !TRACKS[a.dataset.play].src) return; // the link opens YouTube
       e.preventDefault();
       if (noEmbed) { previewPlay(a.dataset.play, a); return; } // the preview cannot embed video: the player opens and says so
-      if (a.dataset.play === current && ytState === 'ready' && playing) { openAmp(a); return; }
+      if (a.dataset.play === current && playing && (isSound() || ytState === 'ready')) { openAmp(a); return; }
       play(a.dataset.play, a);
       if (a.id === 'pedal-hot' && hasGsap && !reduce) {
         gsap.fromTo('#stage-sticky', { scale: 1 }, { scale: 0.985, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.inOut', clearProps: 'scale' });
@@ -1007,6 +1064,10 @@
   const fizzNote = $('.bill-note');
   if (fizzNote && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => fizzNote.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzNote);
+  }
+  const fizzPre = $('.pre');
+  if (fizzPre && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => fizzPre.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzPre);
   }
 
   /* ---------- ticker: wordmark marquee, faster when you scroll ---------- */

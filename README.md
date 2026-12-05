@@ -41,14 +41,3 @@ Static files, no build step needed to deploy: GitHub Pages serves `index.html` f
   control falls back to opening the song on YouTube.
 - **Intro**: plays once per browser session (sessionStorage).
 - **Lookbook detail zooms**: the hotspot coordinates live in `DETAILS` at the top of `app.js`.
-
-## Play counts
-
-Each song in the player's list has a small tape counter: how many times that song has been played on this site.
-
-- The numbers are kept in a Supabase project called `kool-skool-plays` (free plan, in Brandon's Supabase account), in the table `song_plays`: one row per song (`girl`, `love`, `album`, `ntsg`).
-- The site can only do two things, through the functions `get_plays` (read every count) and `count_play` (add one play to a song that already has a row). The table itself is closed to the public. The address and the publishable key are at the top of `app.js`.
-- A play is counted once a song has really played for five seconds. Pausing and carrying on is the same play. As a brake, the database counts at most 30 plays per song per minute.
-- To count a new song, add a row for it in `song_plays` and give its list button a `<span class="tally" data-tally="KEY" hidden></span>`.
-- To change or reset a number, edit the `plays` column in the Supabase table editor.
-- Free Supabase projects pause when there is almost no activity for a week. Nothing is lost: the counters hide themselves while it is paused and come back once the project is resumed from the Supabase dashboard.

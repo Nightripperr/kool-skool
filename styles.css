@@ -801,17 +801,17 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
   padding: 3px 5px 2px; border-radius: 3px; border: 1px solid currentColor; opacity: 0.7;
 }
 
-/* round controls are dials: a brushed chrome rim around a dark cap, red when live */
+/* round controls are dials: a light gold rim, the gold of the logo, around a dark cap that turns red when live */
 .dial {
   border-radius: 50%; border: 3px solid transparent; color: var(--ivory);
   background: radial-gradient(circle at 50% 35%, #2e2622, #0e0b0a 72%) padding-box,
-              conic-gradient(from 20deg, #ea4a3d, #a81d16 18%, #d93026 34%, #7f140f 50%, #dc3328 66%, #9c1a14 82%, #ea4a3d) border-box;
+              conic-gradient(from 20deg, #fff5d6, #d2b064 18%, #f6e3a6 34%, #c3a057 50%, #f4dd9d 66%, #cfac60 82%, #fff5d6) border-box;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
   transition: background 0.3s, box-shadow 0.3s, transform 0.4s var(--spring);
 }
 .dial:hover {
   background: radial-gradient(circle at 50% 35%, #e0352a, #a31c15 72%) padding-box,
-              conic-gradient(from 20deg, #ea4a3d, #a81d16 18%, #d93026 34%, #7f140f 50%, #dc3328 66%, #9c1a14 82%, #ea4a3d) border-box;
+              conic-gradient(from 20deg, #fff5d6, #d2b064 18%, #f6e3a6 34%, #c3a057 50%, #f4dd9d 66%, #cfac60 82%, #fff5d6) border-box;
   box-shadow: 0 2px 14px rgba(224, 53, 42, 0.45), inset 0 0 0 1.5px rgba(10, 8, 7, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.2); transform: rotate(18deg);
 }
 .dial:hover > * { transform: rotate(-18deg); }
@@ -819,7 +819,7 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 .dial:active { transform: rotate(18deg) scale(0.94); }
 .dial[aria-pressed="true"] {
   background: radial-gradient(circle at 50% 35%, #e0352a, #a31c15 72%) padding-box,
-              conic-gradient(from 20deg, #ea4a3d, #a81d16 18%, #d93026 34%, #7f140f 50%, #dc3328 66%, #9c1a14 82%, #ea4a3d) border-box;
+              conic-gradient(from 20deg, #fff5d6, #d2b064 18%, #f6e3a6 34%, #c3a057 50%, #f4dd9d 66%, #cfac60 82%, #fff5d6) border-box;
   box-shadow: 0 0 18px rgba(224, 53, 42, 0.5), inset 0 0 0 1.5px rgba(10, 8, 7, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.2);
 }
 
@@ -1275,35 +1275,3 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .amp-pre-tag { font-size: 16px; }
   .amp-pre-line { font-size: 18px; }
 }
-
-/* ---------- play counts: a tape counter on every song in the player's list ----------
-   Small drums that roll to the number, like the counter on a tape deck. Hidden until the numbers arrive. */
-.amp.has-plays .amp-list button { grid-template-columns: 22px 1fr auto auto; }
-.tally { --th: 17px; display: inline-flex; align-items: center; gap: 5px; }
-.tally-word { font-size: 11px; color: var(--dust); transition: color 0.3s; }
-.tally-win {
-  position: relative; display: inline-flex; height: var(--th); padding: 0 2px; border-radius: 4px; overflow: hidden; background: #070505;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-/* the drums curve away at the top and the bottom */
-.tally-win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.8)); }
-.tally-d { width: 9px; height: var(--th); overflow: hidden; text-align: center; }
-.tally-d + .tally-d { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.07); }
-.tally-s {
-  display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; line-height: var(--th); font-variant-numeric: tabular-nums; color: var(--ivory);
-  transform: translateY(calc(var(--d, 0) * var(--th) * -1)); transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--i, 0) * 70ms);
-}
-.tally-d.is-lead .tally-s { color: rgba(239, 228, 207, 0.3); }
-.tally.is-zero .tally-s { transition: none; transform: translateY(0); }
-.amp-list button[aria-current="true"] .tally-word { color: var(--bone); }
-/* the moment a play is counted: the window lights up while the last drum rolls */
-.tally.is-tick .tally-win { animation: tally-tick 1.3s ease-out; }
-@keyframes tally-tick {
-  0%, 12% { box-shadow: inset 0 0 0 1px rgba(255, 128, 104, 0.95), inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(232, 64, 48, 0.75); }
-  100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.05); }
-}
-/* the pre-release keeps its gold */
-.amp-new .tally { padding-bottom: 1px; }
-.amp-new .tally-s { color: #ecd391; }
-.amp-new .tally-d.is-lead .tally-s { color: rgba(236, 211, 145, 0.32); }
-.amp-new .tally-word, .amp-new button[aria-current="true"] .tally-word { color: rgba(236, 211, 145, 0.72); }

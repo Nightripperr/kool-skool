@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0a0807">
+<title>Kool Skool — Backstage</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<!-- Backstage: the band's private page of site numbers. It is not linked from anywhere and search engines are asked
+     to stay away; anyone who has this address can open it. The numbers come from the same small database the site
+     writes to (see README, "Backstage numbers"). Site and numbers by Nightripper Studios. -->
+<style>
+  :root {
+    --ink: #0a0807; --ink-2: #131010; --ivory: #efe4cf; --bone: #b9ab96; --dust: #7c6f60; --red: #c9241b; --red-hot: #e0352a;
+    --line: rgba(239, 228, 207, 0.14); --gold: #e6cd8e;
+    --display: "KS Display", "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "KS Sans", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ivory); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+    background: radial-gradient(120% 60% at 12% -8%, rgba(201, 36, 27, 0.34), transparent 62%), radial-gradient(90% 50% at 100% 0%, rgba(230, 205, 142, 0.08), transparent 60%), var(--ink);
+    background-attachment: fixed; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) max(20px, env(safe-area-inset-right, 0px)) 56px max(20px, env(safe-area-inset-left, 0px)); }
+  h1, h2, p { margin: 0; }
+  .brush {
+    font-family: "KS Brush", var(--display); font-weight: 400; line-height: 1.3; letter-spacing: 0.01em; color: var(--gold);
+    background: linear-gradient(180deg, #fff5d6 12%, #f4dd9d 46%, #e0bd6b 80%, #cba050 100%) 0 0 / 100% 1.3em repeat-y;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  /* top */
+  .top { position: relative; isolation: isolate; display: grid; gap: 10px; padding-bottom: clamp(26px, 4vw, 40px); }
+  .top img { width: clamp(150px, 22vw, 210px); height: auto; margin-bottom: clamp(14px, 2.4vw, 26px); filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)); }
+  .top .brush { font-size: clamp(24px, 2.6vw, 30px); }
+  h1 { font-family: var(--display); font-weight: 500; font-size: clamp(44px, 7.4vw, 86px); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
+  .lede { max-width: 44ch; color: var(--bone); font-size: clamp(15px, 1.5vw, 17px); }
+  .fizz { position: absolute; z-index: -1; inset: 0 0 -10px; pointer-events: none; }
+  .fizz i { position: absolute; left: var(--x); bottom: var(--y, 0%); width: var(--s); height: var(--s); opacity: 0; animation: rise var(--d) cubic-bezier(0.33, 0.12, 0.42, 1) var(--t) infinite; }
+  .fizz i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 250, 230, 0.95), rgba(240, 214, 150, 0.3) 46%, rgba(240, 214, 150, 0.06) 72%); box-shadow: inset 0 0 0 1px rgba(243, 220, 163, 0.55), 0 0 8px rgba(240, 214, 150, 0.22); }
+  @keyframes rise { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 14% { opacity: var(--o, 0.6); } 78% { opacity: var(--o, 0.6); } 100% { transform: translateY(calc(var(--r) * -1)) scale(1.05); opacity: 0; } }
+  /* the four big numbers */
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile, .card { border-radius: 16px; background: linear-gradient(180deg, rgba(239, 228, 207, 0.06), rgba(239, 228, 207, 0.02)); box-shadow: inset 0 0 0 1px var(--line); }
+  .tile { padding: 16px 18px 18px; display: grid; gap: 2px; min-width: 0; }
+  .tile.is-now { background: linear-gradient(180deg, rgba(224, 53, 42, 0.26), rgba(224, 53, 42, 0.07)); box-shadow: inset 0 0 0 1px rgba(224, 53, 42, 0.5); }
+  .tile-when { font-size: 13px; color: var(--bone); }
+  .tile-n { font-family: var(--display); font-weight: 500; font-size: clamp(46px, 8vw, 78px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .tile-what { font-size: 13px; color: var(--bone); }
+  .tile-more { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--bone); }
+  .tile-more b { color: var(--ivory); font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* cards */
+  .cards { display: grid; gap: 12px; margin-top: 12px; }
+  .card { padding: 20px 20px 22px; min-width: 0; }
+  .card h2 { font-size: clamp(22px, 2.2vw, 26px); margin-bottom: 2px; }
+  .card-note { font-size: 13px; color: var(--dust); margin-bottom: 16px; }
+  /* 30 days */
+  .days { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); align-items: end; gap: clamp(2px, 0.5vw, 5px); height: 150px; }
+  .day { position: relative; height: 100%; display: flex; align-items: flex-end; border: 0; padding: 0; background: none; cursor: default; }
+  .day i { display: block; width: 100%; min-height: 2px; height: calc(var(--h, 0) * 100%); border-radius: 3px 3px 1px 1px; background: rgba(239, 228, 207, 0.3); transition: height 0.9s var(--ease) calc(var(--i) * 14ms), background 0.2s; }
+  .day.is-today i { background: var(--red-hot); }
+  .day:hover i, .day:focus-visible i, .day.is-on i { background: var(--gold); }
+  .day:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+  .days-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 13px; color: var(--dust); }
+  .days-say { color: var(--ivory); min-height: 1.5em; margin-top: 8px; font-size: 14px; }
+  /* bar lists */
+  .rows { display: grid; gap: 12px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+  .row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row-name small { color: var(--dust); font-size: 13px; }
+  @media (max-width: 759px) { .row-name small { display: block; overflow: hidden; text-overflow: ellipsis; } }
+  .row-n { font-family: var(--display); font-size: 20px; font-variant-numeric: tabular-nums; }
+  .row-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: rgba(239, 228, 207, 0.1); overflow: hidden; }
+  .row-bar i { display: block; height: 100%; width: calc(var(--w, 0) * 100%); border-radius: 2px; background: linear-gradient(90deg, var(--red), var(--red-hot)); transition: width 0.9s var(--ease); }
+  .row.is-gold .row-bar i { background: linear-gradient(90deg, #cba050, #f4dd9d); }
+  .row.is-gold .row-name { color: var(--gold); }
+  .empty { color: var(--dust); font-size: 14px; }
+  /* bottom */
+  .foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 13px; color: var(--dust); }
+  .foot strong { color: var(--bone); font-weight: 600; }
+  .foot .by { color: var(--bone); }
+  .foot .by b { color: var(--ivory); font-weight: 600; }
+  @media (min-width: 760px) {
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card.is-wide { grid-column: 1 / -1; }
+    .days { height: 190px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <span class="fizz" aria-hidden="true">
+      <i style="--x:4%;--y:6%;--s:8px;--d:6.4s;--t:-0.8s;--r:90px;--o:0.6"></i><i style="--x:15%;--y:30%;--s:5px;--d:5.2s;--t:-3.1s;--r:70px;--o:0.7"></i><i style="--x:27%;--y:0%;--s:11px;--d:7.6s;--t:-5s;--r:110px;--o:0.5"></i><i style="--x:41%;--y:22%;--s:6px;--d:5.8s;--t:-1.9s;--r:74px;--o:0.66"></i><i style="--x:55%;--y:4%;--s:9px;--d:7s;--t:-2.6s;--r:100px;--o:0.55"></i><i style="--x:68%;--y:34%;--s:5px;--d:4.9s;--t:-4.2s;--r:66px;--o:0.7"></i><i style="--x:79%;--y:8%;--s:12px;--d:8.2s;--t:-6.1s;--r:116px;--o:0.46"></i><i style="--x:90%;--y:24%;--s:6px;--d:5.4s;--t:-1.2s;--r:80px;--o:0.66"></i><i style="--x:97%;--y:0%;--s:8px;--d:6.1s;--t:-3.8s;--r:94px;--o:0.6"></i>
+    </span>
+    <img src="assets/img/wordmark-320.webp" width="320" height="117" alt="Kool Skool">
+    <p class="brush">Backstage</p>
+    <h1>Who’s been by the site.</h1>
+    <p class="lede">Views, where people came from and what they played on koolskoolmusic.com. It keeps itself up to date.</p>
+  </header>
+
+  <section class="tiles" aria-label="Views">
+    <div class="tile is-now"><span class="tile-when">Today</span><span class="tile-n" data-n="views.today">–</span><span class="tile-what">views</span><span class="tile-more"><b data-n="visits.today">–</b> visits · <b data-n="plays.today">–</b> songs played</span></div>
+    <div class="tile"><span class="tile-when">Last 7 days</span><span class="tile-n" data-n="views.week">–</span><span class="tile-what">views</span><span class="tile-more"><b data-n="visits.week">–</b> visits · <b data-n="plays.week">–</b> songs played</span></div>
+    <div class="tile"><span class="tile-when">Last 30 days</span><span class="tile-n" data-n="views.month">–</span><span class="tile-what">views</span><span class="tile-more"><b data-n="visits.month">–</b> visits · <b data-n="plays.month">–</b> songs played</span></div>
+    <div class="tile"><span class="tile-when" id="since">All time</span><span class="tile-n" data-n="views.all">–</span><span class="tile-what">views</span><span class="tile-more"><b data-n="visits.all">–</b> visits · <b data-n="plays.all">–</b> songs played</span></div>
+  </section>
+
+  <section class="cards">
+    <div class="card is-wide">
+      <h2 class="brush">The last 30 days</h2>
+      <p class="card-note">Views each day. Today is the red one. Tap a day to see it.</p>
+      <div class="days" id="days" role="list"></div>
+      <div class="days-foot"><span id="day-first"></span><span>Today</span></div>
+      <p class="days-say" id="day-say" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2 class="brush">Where they came from</h2>
+      <p class="card-note">Visits in the last 30 days.</p>
+      <div class="rows" id="sources"></div>
+    </div>
+    <div class="card">
+      <h2 class="brush">What they played</h2>
+      <p class="card-note">Songs played on the site, all time. A song counts once it has played five seconds.</p>
+      <div class="rows" id="songs"></div>
+    </div>
+    <div class="card">
+      <h2 class="brush">Phone or computer</h2>
+      <p class="card-note">Visits in the last 30 days.</p>
+      <div class="rows" id="devices"></div>
+    </div>
+    <div class="card" id="countries-card">
+      <h2 class="brush">Countries</h2>
+      <p class="card-note">Visits in the last 30 days.</p>
+      <div class="rows" id="countries"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>A view</strong> is one time the site was opened. <strong>A visit</strong> is one person stopping by, however many times they look around.</p>
+    <p id="updated">Getting the numbers…</p>
+    <p>This page is private. It is not linked from the site, and only people who have this address can open it.</p>
+    <p class="by">Site and numbers by <b>Nightripper Studios</b></p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const API = 'https://rwqhoytrcguehzykgivy.supabase.co/rest/v1/rpc/get_stats';
+  const API_KEY = 'sb_publishable_HMGv_4YOxNzOZ91iZBnszA_w604Qwsz';   // publishable: made to be public
+  const PAGE_KEY = '3e61f1f806d04677aacf0cdb02b1ccb9';                 // what lets this page, and only this page, read the totals
+  const SONGS = { girl: 'My Girl', love: 'You Can’t Buy My Love', album: 'The 1990 album', ntsg: 'NTSG' };
+  const SOURCE_HINT = { Direct: 'typed the address or tapped a link in a message' };
+  const $ = s => document.querySelector(s);
+  const num = n => Number(n || 0).toLocaleString('en-US');
+  const dayName = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shown = new Map();
+
+  function countTo(el, to) {                                // numbers roll up to their value
+    const from = shown.get(el) || 0; shown.set(el, to);
+    if (still || from === to) { el.textContent = num(to); return; }
+    const t0 = performance.now(), ms = 900;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = num(Math.round(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function rows(el, list, empty, opts) {
+    opts = opts || {};
+    if (!list.length) { el.innerHTML = `<p class="empty">${empty}</p>`; return; }
+    const top = Math.max(1, ...list.map(x => x.n));
+    el.textContent = '';
+    list.forEach(x => {
+      const row = document.createElement('div'); row.className = 'row' + (x.gold ? ' is-gold' : '');
+      const name = document.createElement('span'); name.className = 'row-name'; name.textContent = x.name;
+      if (x.hint) { const s = document.createElement('small'); s.textContent = ' ' + x.hint; name.appendChild(s); }
+      const n = document.createElement('span'); n.className = 'row-n'; n.textContent = opts.percent ? Math.round(x.n / opts.total * 100) + '%' : num(x.n);
+      const bar = document.createElement('span'); bar.className = 'row-bar'; const fill = document.createElement('i'); bar.appendChild(fill);
+      row.append(name, n, bar); el.appendChild(row);
+      requestAnimationFrame(() => requestAnimationFrame(() => fill.style.setProperty('--w', (x.n / top).toFixed(4))));
+    });
+  }
+  function draw(s) {
+    document.querySelectorAll('[data-n]').forEach(el => { const [a, b] = el.dataset.n.split('.'); countTo(el, Number((s[a] || {})[b] || 0)); });
+    if (s.since) $('#since').textContent = 'Since ' + dayName(s.since);
+    // the 30 days
+    const days = s.days || [], top = Math.max(1, ...days.map(d => d.views)), box = $('#days'), say = $('#day-say');
+    const tell = (d, i, pick) => { say.textContent = `${i === days.length - 1 ? 'Today' : dayName(d.d)}: ${num(d.views)} ${d.views === 1 ? 'view' : 'views'}, ${num(d.visits)} ${d.visits === 1 ? 'visit' : 'visits'}, ${num(d.plays)} ${d.plays === 1 ? 'song played' : 'songs played'}`; box.querySelectorAll('.is-on').forEach(b => b.classList.remove('is-on')); if (pick !== false) box.children[i].classList.add('is-on'); };
+    if (box.children.length !== days.length) {
+      box.textContent = '';
+      days.forEach((d, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'day' + (i === days.length - 1 ? ' is-today' : ''); b.style.setProperty('--i', i); b.setAttribute('role', 'listitem');
+        b.appendChild(document.createElement('i'));
+        b.addEventListener('click', () => tell(days[i], i)); b.addEventListener('mouseenter', () => tell(days[i], i)); b.addEventListener('focus', () => tell(days[i], i));
+        box.appendChild(b);
+      });
+    }
+    days.forEach((d, i) => { const b = box.children[i]; b.setAttribute('aria-label', `${dayName(d.d)}: ${d.views} views`); requestAnimationFrame(() => requestAnimationFrame(() => b.style.setProperty('--h', (d.views / top).toFixed(4)))); });
+    if (days.length) { $('#day-first').textContent = dayName(days[0].d); const on = [...box.children].findIndex(b => b.classList.contains('is-on')); if (on >= 0) tell(days[on], on); else tell(days[days.length - 1], days.length - 1, false); }
+    // lists
+    rows($('#sources'), (s.sources || []).map(x => ({ name: x.name === 'Direct' ? 'Straight to the site' : x.name, hint: SOURCE_HINT[x.name], n: x.n })), 'No visits counted yet.');
+    const plays = Object.keys(SONGS).map(k => { const hit = (s.songs || []).find(x => x.song === k); return { name: SONGS[k], n: hit ? hit.all : 0, gold: k === 'ntsg', hint: k === 'ntsg' ? 'pre-release' : '' }; }).sort((a, b) => b.n - a.n);
+    rows($('#songs'), plays, 'No songs played yet.');
+    const devs = s.devices || [], total = devs.reduce((a, x) => a + x.n, 0);
+    rows($('#devices'), devs, 'No visits counted yet.', { percent: true, total: total || 1 });
+    let names = null; try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { /* older browser: show the code */ }
+    const lands = (s.countries || []).map(x => { let name = x.name; try { name = names ? names.of(x.name) : x.name; } catch (e) { /* unknown code */ } return { name, n: x.n }; });
+    $('#countries-card').hidden = !lands.length;
+    rows($('#countries'), lands, '');
+    $('#updated').textContent = 'Updated ' + new Date(s.updated || Date.now()).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '. It refreshes every minute while this page is open.';
+  }
+  let busy = false;
+  function load() {
+    if (busy) return; busy = true;
+    fetch(API, { method: 'POST', headers: { apikey: API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_key: PAGE_KEY }) })
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then(s => { if (!s) throw new Error('no numbers'); draw(s); })
+      .catch(() => { $('#updated').textContent = 'The numbers can’t be reached right now. This page will try again in a minute.'; })
+      .then(() => { busy = false; });
+  }
+  load();
+  setInterval(load, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

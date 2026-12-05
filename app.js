@@ -7,6 +7,11 @@
   const CONTACT_NAME = 'Kool Skool';
   const CONTACT_EMAIL = 'koolskoolmusic@gmail.com';
   const LIVE_URL = 'https://koolskoolmusic.com/';
+  // Quiet numbers for the band's private stats page: page views, where visitors came from and songs played, kept in
+  // a small database (the Supabase project "kool-skool-plays"). Nothing personal is sent or kept. The key is a
+  // publishable one, made to be public: it can only add an event.
+  const STATS_API = 'https://rwqhoytrcguehzykgivy.supabase.co/rest/v1/rpc/log_event';
+  const STATS_KEY = 'sb_publishable_HMGv_4YOxNzOZ91iZBnszA_w604Qwsz';
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },
@@ -50,6 +55,40 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const plainClick = e => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+  /* ---------- quiet numbers ----------
+     One line to the database when the page opens and when a song has really played. Left out: the preview inside
+     Claude, automated browsers, and any device that has opened the site once with ?nostats in the address. */
+  let statsOff = !!window.KS_NO_EMBED || !window.fetch || navigator.webdriver;
+  try {
+    if (/[?&]nostats\b/.test(location.search)) localStorage.setItem('ks-nostats', '1');
+    if (localStorage.getItem('ks-nostats')) statsOff = true;
+  } catch (e) { /* storage blocked: carry on counting */ }
+  function logEvent(kind, more) {
+    if (statsOff) return;
+    try {
+      fetch(STATS_API, { method: 'POST', keepalive: true, headers: { apikey: STATS_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ p_kind: kind }, more)) }).catch(() => {});
+    } catch (e) { /* never in the way of the page */ }
+  }
+  function visitSource() {                                // where this visitor came from, in plain words
+    const q = new URLSearchParams(location.search), tagged = q.get('utm_source') || q.get('ref');
+    if (tagged) return tagged.slice(0, 40);
+    let host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) { /* no referrer */ }
+    if (!host || host === location.hostname.replace(/^www\./, '')) return 'Direct';
+    const known = [[/(^|\.)google\./, 'Google'], [/facebook\.|(^|\.)fb\.(me|com)$/, 'Facebook'], [/instagram\./, 'Instagram'], [/youtube\.|youtu\.be/, 'YouTube'],
+      [/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/, 'X'], [/tiktok\./, 'TikTok'], [/(^|\.)bing\./, 'Bing'], [/duckduckgo\./, 'DuckDuckGo'], [/yahoo\./, 'Yahoo'],
+      [/linkedin\.|lnkd\.in/, 'LinkedIn'], [/reddit\./, 'Reddit'], [/chatgpt\.|openai\./, 'ChatGPT'], [/perplexity\./, 'Perplexity'], [/claude\.ai$/, 'Claude'],
+      [/gemini\.google\./, 'Gemini'], [/copilot\.microsoft\./, 'Copilot']];
+    const hit = known.find(([re]) => re.test(host));
+    return hit ? hit[1] : host.slice(0, 40);
+  }
+  {
+    let fresh = true;
+    try { fresh = !sessionStorage.getItem('ks-visit'); sessionStorage.setItem('ks-visit', '1'); } catch (e) { /* private window: each view is a visit */ }
+    const touch = matchMedia('(pointer: coarse)').matches, narrow = Math.min(screen.width, screen.height) < 600;
+    logEvent('view', { p_source: visitSource(), p_device: touch ? (narrow ? 'Phone' : 'Tablet') : 'Computer', p_new_visit: fresh });
+  }
 
   const pill = $('#pill');
   const pillToggle = $('#pill-toggle');
@@ -252,6 +291,7 @@
   const ampList = $('#amp-list');
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
+  let heard = 0, lastAt = 0, counted = false;           // seconds of the song on the amp really played, and whether this play is counted
   const noEmbed = !!window.KS_NO_EMBED;
 
   function setCurrent(key) {
@@ -272,6 +312,7 @@
     $$('.track, .pre').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
     ampScrub.style.setProperty('--p', 0);
     ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
+    heard = 0; lastAt = 0; counted = false;
   }
   function setPlaying(next) {
     playing = next;
@@ -410,6 +451,15 @@
     ampCur.textContent = fmt(cur);
     ampDur.textContent = dur ? fmt(dur) : '–:––';
     ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
+    // a song counts as played once five seconds of it have really played (jumping along the bar adds nothing).
+    // The play goes to the band's stats page and to Google Analytics; nothing on the page shows it.
+    const moved = cur - lastAt; lastAt = cur;
+    if (playing && moved > 0 && moved < 1.5) heard += moved;
+    if (!counted && heard >= 5) {
+      counted = true;
+      logEvent('play', { p_song: current });
+      if (!statsOff && typeof window.gtag === 'function') window.gtag('event', 'song_play', { song: TRACKS[current].title });
+    }
   }
   // Inside Claude's preview no video can be embedded, so the player shows what it does without the sound: the right
   // song comes up, the meter runs, the record turns, and the screen says where to hear it.
@@ -482,6 +532,7 @@
       if (isSound()) { if (sound) { sound.pause(); try { sound.currentTime = 0; } catch (e) { /* not loaded yet */ } } }
       else if (yt && ytState === 'ready') { try { yt.pauseVideo(); yt.seekTo(0, true); } catch (e) { /* player gone */ } }
       setPlaying(false); ampScrub.style.setProperty('--p', 0); ampCur.textContent = '0:00';
+      heard = 0; lastAt = 0; counted = false;
     });
     $('#amp-close').addEventListener('click', closeAmp);
     $('#amp-wide').addEventListener('click', e => {

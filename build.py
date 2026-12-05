@@ -4,13 +4,15 @@
 - wraps the liner-note words in spans so they can light up on scroll
 - writes the SEO head (canonical, Open Graph, Twitter card, JSON-LD) and the analytics tag
 """
+import datetime
 import hashlib
 import json
 import re
 
 # ---- site settings -------------------------------------------------------------
 SITE_URL = "https://koolskoolmusic.com/"   # the canonical address: the band's own domain (its DNS at GoDaddy points at GitHub Pages)
-GA_ID = ""   # Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty and nothing loads.
+GA_ID = "G-YY31HC004P"       # Google Analytics measurement ID of the property "Kool Skool" (account "Nightripper Studios", b@nightripper.ai)
+GTAG_ID = "GTM-PWMLHF9G"     # the Google tag that carries it, as Analytics gave it. Empty this and no Google code loads.
 
 body = open("src/body.html", encoding="utf-8").read()
 
@@ -102,9 +104,14 @@ ld = {
 }
 
 analytics = ""
-if GA_ID:
-    analytics = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date()); gtag('config', '{GA_ID}', {{ anonymize_ip: true }});</script>
+if GTAG_ID:
+    # copied from Analytics > Data streams > Kool Skool website > View tag instructions > Install manually
+    analytics = f"""<script async src="https://www.googletagmanager.com/gtm.js?id={GTAG_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 """
 
 site_body = body.replace('<script src="app.js"></script>', f'<script src="app.js?v={stamp("app.js")}"></script>')
@@ -114,7 +121,7 @@ site = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0807">
+{analytics}<meta name="theme-color" content="#0a0807">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
 <meta name="keywords" content="{KEYWORDS.replace('&', '&amp;')}">
@@ -142,7 +149,7 @@ site = f"""<!doctype html>
 <link rel="preload" as="image" href="assets/img/mygirl-900.webp" imagesrcset="assets/img/mygirl-900.webp 900w, assets/img/mygirl-1600.webp 1600w" imagesizes="(max-width: 767px) 88vw, 46vw">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css?v={stamp('styles.css')}">
-{analytics}</head>
+</head>
 <body>
 {site_body}
 </body>
@@ -201,6 +208,7 @@ open("sitemap.xml", "w", encoding="utf-8").write(f"""<?xml version="1.0" encodin
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>{SITE_URL}</loc>
+    <lastmod>{datetime.date.today().isoformat()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>{IMAGE}</image:loc><image:title>Kool Skool on stage</image:title></image:image>
@@ -255,4 +263,4 @@ Booking, press and merch enquiries go to the band: use the Contact button on the
 - 1990 Gavin Report feature (PDF): https://www.worldradiohistory.com/Archive-All-Music/Gavin-Report/90/90/Gavin-1990-07-13.pdf#page=18
 """)
 
-print("index.html", len(site), "page.html", len(artifact), "robots.txt sitemap.xml llms.txt", "analytics" if GA_ID else "no analytics id")
+print("index.html", len(site), "page.html", len(artifact), "robots.txt sitemap.xml llms.txt", "Google tag " + GTAG_ID if GTAG_ID else "no analytics id")

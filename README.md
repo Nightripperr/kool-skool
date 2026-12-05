@@ -41,3 +41,11 @@ Static files, no build step needed to deploy: GitHub Pages serves `index.html` f
   control falls back to opening the song on YouTube.
 - **Intro**: plays once per browser session (sessionStorage).
 - **Lookbook detail zooms**: the hotspot coordinates live in `DETAILS` at the top of `app.js`.
+
+## Google and the numbers
+
+- **Google Analytics.** The site carries the Google tag `GTM-PWMLHF9G` for the Analytics property "Kool Skool" (measurement ID `G-YY31HC004P`), in the account "Nightripper Studios" under b@nightripper.ai. Both IDs are at the top of `build.py`; empty `GTAG_ID` and no Google code loads. A song that has really played for five seconds is sent as the event `song_play`.
+- **Google Search Console.** The property `https://koolskoolmusic.com/` is owned by the same Google account. The file `google5bd82eb3b2714916.html` proves ownership: leave it in place. The sitemap is `sitemap.xml`.
+- **Backstage numbers.** The site also writes one small line to a database when the page opens and when a song has played (the Supabase project `kool-skool-plays`, table `site_events`): the kind of event, where the visitor came from, phone or computer, the country and the song. No names, no internet addresses, no cookies. The band reads the totals on a private page that is not linked from the site; Brandon has its address.
+- **Keeping your own visits out.** Open `https://koolskoolmusic.com/?nostats` once on a device and that device is left out of the backstage numbers from then on.
+

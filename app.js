@@ -7,6 +7,10 @@
   const CONTACT_NAME = 'Kool Skool';
   const CONTACT_EMAIL = 'koolskoolmusic@gmail.com';
   const LIVE_URL = 'https://koolskoolmusic.com/';
+  // Play counts live in a small database (the Supabase project "kool-skool-plays"). The key below is a publishable
+  // one, made to be public: it can only read the counts and add one play to a song the database already knows.
+  const PLAYS_API = 'https://rwqhoytrcguehzykgivy.supabase.co/rest/v1/rpc/';
+  const PLAYS_KEY = 'sb_publishable_HMGv_4YOxNzOZ91iZBnszA_w604Qwsz';
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },
@@ -252,6 +256,8 @@
   const ampList = $('#amp-list');
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
+  const tallies = $$('[data-tally]');                   // the play counter on each song in the list
+  let heard = 0, lastAt = 0, counted = false;           // seconds of the song on the amp really played, and whether this play is counted
   const noEmbed = !!window.KS_NO_EMBED;
 
   function setCurrent(key) {
@@ -272,6 +278,7 @@
     $$('.track, .pre').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
     ampScrub.style.setProperty('--p', 0);
     ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
+    heard = 0; lastAt = 0; counted = false;
   }
   function setPlaying(next) {
     playing = next;
@@ -301,6 +308,7 @@
     if (amp.classList.contains('is-closed')) {
       amp.classList.add('is-booting');
       setTimeout(() => amp.classList.remove('is-booting'), 1000);
+      rollTallies();
     }
     amp.classList.remove('is-closed');
     amp.setAttribute('aria-hidden', 'false');
@@ -410,6 +418,60 @@
     ampCur.textContent = fmt(cur);
     ampDur.textContent = dur ? fmt(dur) : '–:––';
     ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
+    // a play counts once five seconds of the song have really played: jumping along the bar or a stalled video adds nothing
+    const moved = cur - lastAt; lastAt = cur;
+    if (playing && moved > 0 && moved < 1.5) heard += moved;
+    if (!counted && heard >= 5) countPlay(current);
+  }
+
+  /* ---------- play counts: a tape counter on every song in the list ----------
+     The numbers are shared by every visitor and kept in a small database. Pausing and carrying on is the same play;
+     stopping, or coming back to the song later, starts a new one. If the database cannot be reached the counters
+     simply stay hidden and the player works as before. */
+  function callPlays(fn, body) {
+    return fetch(PLAYS_API + fn, body
+      ? { method: 'POST', headers: { apikey: PLAYS_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }
+      : { headers: { apikey: PLAYS_KEY } }).then(r => (r.ok ? r.json() : Promise.reject(new Error('play counts ' + r.status))));
+  }
+  function drawTally(el, n) {
+    const text = String(n), digits = text.padStart(4, '0');
+    if ($$('.tally-d', el).length !== digits.length) {     // one drum per digit: a strip of 0 to 9 that slides to the digit
+      el.innerHTML = '<i class="tally-mark" aria-hidden="true"></i><span class="tally-win" aria-hidden="true">' +
+        Array.from(digits, (_, i) => `<span class="tally-d" style="--i:${digits.length - 1 - i}"><span class="tally-s">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>`).join('') + '</span>';
+      void el.offsetWidth;                                  // the drums start at zero, so the first number rolls in
+    }
+    $$('.tally-d', el).forEach((d, i) => {
+      d.style.setProperty('--d', digits[i]);
+      d.classList.toggle('is-lead', i < digits.length - text.length);
+    });
+    const label = `${n.toLocaleString('en-US')} ${n === 1 ? 'play' : 'plays'}`;
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); el.title = `${label} on this site`;
+  }
+  function showPlays(counts, justCounted) {
+    if (!amp || !counts || typeof counts !== 'object') return;
+    tallies.forEach(el => {
+      const n = Math.floor(Number(counts[el.dataset.tally]));
+      if (!(n >= 0)) return;
+      el.hidden = false;
+      drawTally(el, n);
+      if (el.dataset.tally === justCounted) { el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick'); }
+    });
+    amp.classList.add('has-plays');
+  }
+  function rollTallies() {                                  // spin the counters up from zero, each time the player opens
+    tallies.forEach(el => { if (el.hidden) return; el.classList.add('is-zero'); void el.offsetWidth; el.classList.remove('is-zero'); });
+  }
+  function countPlay(key) {
+    counted = true;
+    if (noEmbed || !window.fetch) return;
+    callPlays('count_play', { p_song: key }).then(c => showPlays(c, key)).catch(() => { /* not counted: the player carries on */ });
+  }
+  function loadPlays() {
+    if (!tallies.length) return;
+    if (noEmbed) { showPlays(Object.fromEntries(Object.keys(TRACKS).map(k => [k, 0]))); return; }   // the preview cannot reach the database: the counters show at zero
+    if (!window.fetch) return;
+    const go = () => callPlays('get_plays').then(c => showPlays(c)).catch(() => { /* no counts: the counters stay hidden */ });
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   }
   // Inside Claude's preview no video can be embedded, so the player shows what it does without the sound: the right
   // song comes up, the meter runs, the record turns, and the screen says where to hear it.
@@ -474,6 +536,7 @@
   }
   if (amp) {
     setCurrent('girl');
+    loadPlays();
     ampPlay.addEventListener('click', () => toggle(ampPlay));
     $('#amp-toggle').addEventListener('click', e => toggle(e.currentTarget));
     $('#amp-prev').addEventListener('click', e => play(step(-1), e.currentTarget));
@@ -482,6 +545,7 @@
       if (isSound()) { if (sound) { sound.pause(); try { sound.currentTime = 0; } catch (e) { /* not loaded yet */ } } }
       else if (yt && ytState === 'ready') { try { yt.pauseVideo(); yt.seekTo(0, true); } catch (e) { /* player gone */ } }
       setPlaying(false); ampScrub.style.setProperty('--p', 0); ampCur.textContent = '0:00';
+      heard = 0; lastAt = 0; counted = false;
     });
     $('#amp-close').addEventListener('click', closeAmp);
     $('#amp-wide').addEventListener('click', e => {

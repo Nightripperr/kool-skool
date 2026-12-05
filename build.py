@@ -11,7 +11,7 @@ import re
 
 # ---- site settings -------------------------------------------------------------
 SITE_URL = "https://koolskoolmusic.com/"   # the canonical address: the band's own domain (its DNS at GoDaddy points at GitHub Pages)
-GA_ID = "G-YY31HC004P"       # Google Analytics measurement ID of the property "Kool Skool" (account "Nightripper Studios", b@nightripper.ai)
+GA_ID = "G-YY31HC004P"       # Google Analytics measurement ID of the property "Kool Skool" (Analytics account "Nightripper Studios")
 GTAG_ID = "GTM-PWMLHF9G"     # the Google tag that carries it, as Analytics gave it. Empty this and no Google code loads.
 
 body = open("src/body.html", encoding="utf-8").read()

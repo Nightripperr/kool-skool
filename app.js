@@ -9,8 +9,8 @@
   const LIVE_URL = 'https://koolskoolmusic.com/';
   // Quiet numbers for the band's private stats page: page views, where visitors came from and songs played, kept in
   // a small database (the Supabase project "kool-skool-plays"). Nothing personal is sent or kept. The key is a
-  // publishable one, made to be public: it can only add an event.
-  const STATS_API = 'https://rwqhoytrcguehzykgivy.supabase.co/rest/v1/rpc/log_event';
+  // publishable one, made to be public: it can only add an event and read the play count of each song.
+  const STATS_API = 'https://rwqhoytrcguehzykgivy.supabase.co/rest/v1/rpc/';
   const STATS_KEY = 'sb_publishable_HMGv_4YOxNzOZ91iZBnszA_w604Qwsz';
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
@@ -67,7 +67,7 @@
   function logEvent(kind, more) {
     if (statsOff) return;
     try {
-      fetch(STATS_API, { method: 'POST', keepalive: true, headers: { apikey: STATS_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ p_kind: kind }, more)) }).catch(() => {});
+      fetch(STATS_API + 'log_event', { method: 'POST', keepalive: true, headers: { apikey: STATS_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ p_kind: kind }, more)) }).catch(() => {});
     } catch (e) { /* never in the way of the page */ }
   }
   function visitSource() {                                // where this visitor came from, in plain words
@@ -292,6 +292,7 @@
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
   let heard = 0, lastAt = 0, counted = false;           // seconds of the song on the amp really played, and whether this play is counted
+  const tallies = $$('[data-tally]');                   // the play counter on each song in the list
   const noEmbed = !!window.KS_NO_EMBED;
 
   function setCurrent(key) {
@@ -342,6 +343,7 @@
     if (amp.classList.contains('is-closed')) {
       amp.classList.add('is-booting');
       setTimeout(() => amp.classList.remove('is-booting'), 1000);
+      rollTallies();
     }
     amp.classList.remove('is-closed');
     amp.setAttribute('aria-hidden', 'false');
@@ -452,14 +454,65 @@
     ampDur.textContent = dur ? fmt(dur) : '–:––';
     ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
     // a song counts as played once five seconds of it have really played (jumping along the bar adds nothing).
-    // The play goes to the band's stats page and to Google Analytics; nothing on the page shows it.
+    // The play goes to the counter on the song, the band's stats page and Google Analytics.
     const moved = cur - lastAt; lastAt = cur;
     if (playing && moved > 0 && moved < 1.5) heard += moved;
     if (!counted && heard >= 5) {
       counted = true;
-      logEvent('play', { p_song: current });
+      countPlay(current);
       if (!statsOff && typeof window.gtag === 'function') window.gtag('event', 'song_play', { song: TRACKS[current].title });
     }
+  }
+
+  /* ---------- play counts: a tape counter on every song in the list ----------
+     The numbers are shared by every visitor and kept in the same small database as the quiet numbers: a counted play
+     is one line there, and the counters and the band's stats page both count those lines. Pausing and carrying on is
+     the same play; stopping, or coming back to the song later, starts a new one. If the database cannot be reached
+     the counters simply stay hidden and the player works as before. */
+  function callPlays(fn, body) {
+    return fetch(STATS_API + fn, body
+      ? { method: 'POST', headers: { apikey: STATS_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }
+      : { headers: { apikey: STATS_KEY } }).then(r => (r.ok ? r.json() : Promise.reject(new Error('play counts ' + r.status))));
+  }
+  function drawTally(el, n) {
+    const text = String(n), digits = text.padStart(4, '0');
+    if ($$('.tally-d', el).length !== digits.length) {     // one drum per digit: a strip of 0 to 9 that slides to the digit
+      el.innerHTML = '<span class="tally-win" aria-hidden="true">' +
+        Array.from(digits, (_, i) => `<span class="tally-d" style="--i:${digits.length - 1 - i}"><span class="tally-s">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>`).join('') +
+        '</span><span class="tally-word" aria-hidden="true">Plays</span>';
+      void el.offsetWidth;                                  // the drums start at zero, so the first number rolls in
+    }
+    $$('.tally-d', el).forEach((d, i) => {
+      d.style.setProperty('--d', digits[i]);
+      d.classList.toggle('is-lead', i < digits.length - text.length);
+    });
+    const label = `${n.toLocaleString('en-US')} ${n === 1 ? 'play' : 'plays'}`;
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); el.title = `${label} on this site`;
+  }
+  function showPlays(counts, justCounted) {
+    if (!amp || !counts || typeof counts !== 'object') return;
+    tallies.forEach(el => {
+      const n = Math.floor(Number(counts[el.dataset.tally]));
+      if (!(n >= 0)) return;
+      el.hidden = false;
+      drawTally(el, n);
+      if (el.dataset.tally === justCounted) { el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick'); }
+    });
+    amp.classList.add('has-plays');
+  }
+  function rollTallies() {                                  // spin the counters up from zero, each time the player opens
+    tallies.forEach(el => { if (el.hidden) return; el.classList.add('is-zero'); void el.offsetWidth; el.classList.remove('is-zero'); });
+  }
+  function countPlay(key) {
+    if (statsOff) return;                                 // the preview, automated browsers and ?nostats devices: shown, not counted
+    callPlays('count_play', { p_song: key }).then(c => showPlays(c, key)).catch(() => { /* not counted: the player carries on */ });
+  }
+  function loadPlays() {
+    if (!tallies.length) return;
+    if (noEmbed) { showPlays(Object.fromEntries(Object.keys(TRACKS).map(k => [k, 0]))); return; }   // the preview cannot reach the database: the counters show at zero
+    if (!window.fetch) return;
+    const go = () => callPlays('get_plays').then(c => showPlays(c)).catch(() => { /* no counts: the counters stay hidden */ });
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   }
   // Inside Claude's preview no video can be embedded, so the player shows what it does without the sound: the right
   // song comes up, the meter runs, the record turns, and the screen says where to hear it.
@@ -524,6 +577,7 @@
   }
   if (amp) {
     setCurrent('girl');
+    loadPlays();
     ampPlay.addEventListener('click', () => toggle(ampPlay));
     $('#amp-toggle').addEventListener('click', e => toggle(e.currentTarget));
     $('#amp-prev').addEventListener('click', e => play(step(-1), e.currentTarget));

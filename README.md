@@ -49,3 +49,12 @@ Static files, no build step needed to deploy: GitHub Pages serves `index.html` f
 - **Backstage numbers.** The site also writes one small line to a database when the page opens and when a song has played (the Supabase project `kool-skool-plays`, table `site_events`): the kind of event, where the visitor came from, phone or computer, the country and the song. No names, no internet addresses, no cookies. The band reads the totals on a private page that is not linked from the site; Brandon has its address.
 - **Keeping your own visits out.** Open `https://koolskoolmusic.com/?nostats` once on a device and that device is left out of the backstage numbers from then on.
 
+## Play counts
+
+Each song in the player's list has a small tape counter with the word Plays: how many times that song has been played on this site.
+
+- A play is one line in the table `site_events` (kind `play`) in the Supabase project `kool-skool-plays`. The counters and the backstage page both count those lines, so they always agree.
+- The site reads the counts with the function `get_plays` and adds a play with `count_play`. Only the four songs the database knows (`girl`, `love`, `album`, `ntsg`) can be counted; to count a new song, add its key to those two functions and to `log_event`, and give its list button a `<span class="tally" data-tally="KEY" hidden></span>`.
+- A play is counted once a song has really played for five seconds. Pausing and carrying on is the same play.
+- If the database cannot be reached, the counters hide themselves and the player works as before.
+

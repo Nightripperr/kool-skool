@@ -436,8 +436,9 @@
   function drawTally(el, n) {
     const text = String(n), digits = text.padStart(4, '0');
     if ($$('.tally-d', el).length !== digits.length) {     // one drum per digit: a strip of 0 to 9 that slides to the digit
-      el.innerHTML = '<i class="tally-mark" aria-hidden="true"></i><span class="tally-win" aria-hidden="true">' +
-        Array.from(digits, (_, i) => `<span class="tally-d" style="--i:${digits.length - 1 - i}"><span class="tally-s">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>`).join('') + '</span>';
+      el.innerHTML = '<span class="tally-win" aria-hidden="true">' +
+        Array.from(digits, (_, i) => `<span class="tally-d" style="--i:${digits.length - 1 - i}"><span class="tally-s">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>`).join('') +
+        '</span><span class="tally-word" aria-hidden="true">Plays</span>';
       void el.offsetWidth;                                  // the drums start at zero, so the first number rolls in
     }
     $$('.tally-d', el).forEach((d, i) => {

@@ -1280,7 +1280,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
    Small drums that roll to the number, like the counter on a tape deck. Hidden until the numbers arrive. */
 .amp.has-plays .amp-list button { grid-template-columns: 22px 1fr auto auto; }
 .tally { --th: 17px; display: inline-flex; align-items: center; gap: 5px; }
-.tally-mark { width: 0; height: 0; border-left: 5px solid var(--dust); border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; transition: border-color 0.3s; }
+.tally-word { font-size: 11px; color: var(--dust); transition: color 0.3s; }
 .tally-win {
   position: relative; display: inline-flex; height: var(--th); padding: 0 2px; border-radius: 4px; overflow: hidden; background: #070505;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -1295,7 +1295,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 }
 .tally-d.is-lead .tally-s { color: rgba(239, 228, 207, 0.3); }
 .tally.is-zero .tally-s { transition: none; transform: translateY(0); }
-.amp-list button[aria-current="true"] .tally-mark { border-left-color: var(--red); }
+.amp-list button[aria-current="true"] .tally-word { color: var(--bone); }
 /* the moment a play is counted: the window lights up while the last drum rolls */
 .tally.is-tick .tally-win { animation: tally-tick 1.3s ease-out; }
 @keyframes tally-tick {
@@ -1306,4 +1306,4 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .amp-new .tally { padding-bottom: 1px; }
 .amp-new .tally-s { color: #ecd391; }
 .amp-new .tally-d.is-lead .tally-s { color: rgba(236, 211, 145, 0.32); }
-.amp-new .tally-mark { border-left-color: #cba050; }
+.amp-new .tally-word, .amp-new button[aria-current="true"] .tally-word { color: rgba(236, 211, 145, 0.72); }

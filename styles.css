@@ -1306,7 +1306,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .amp-new .tally { padding-bottom: 1px; }
 .amp-new .tally-word, .amp-new button[aria-current="true"] .tally-word { color: rgba(236, 211, 145, 0.72); }
 
-/* ---------- the backstage clip under Craig's note: "Dizzle Backstage kook'n!" ----------
+/* ---------- the backstage clip: "Dizzle Backstage kook'n!" ----------
    A brush-gold title with the note's bubbles, and the clip in a frame ringed in the light gold of the player's controls. */
 .clip { margin: 34px 0 0; width: min(100%, 360px); }
 .clip-tag { position: relative; isolation: isolate; display: inline-block; margin-bottom: 12px; padding-right: 0.2em; }
@@ -1341,5 +1341,13 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .clip-sound:hover { box-shadow: inset 0 0 0 1px #fff5d6, 0 0 18px rgba(236, 211, 145, 0.3); }
 .clip-sound:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
 .clip.is-still .fizz i, .clip.is-still .fizz i::before { animation-play-state: paused; }
-@media (max-width: 767px) { .clip { margin-top: 28px; width: min(100%, 340px); } }
+/* on desktop the clip sits in the left column under the buttons, beside the lineup and Craig's note, so both
+   columns carry weight; on phones it follows the note, 28px below it */
+@media (min-width: 768px) {
+  .next-inner { row-gap: 0; }
+  .next-head { grid-column: 1; grid-row: 1; }
+  .bill { grid-column: 2; grid-row: 1 / span 2; }
+  .clip { grid-column: 1; grid-row: 2; margin-top: clamp(44px, 4vw, 60px); }
+}
+@media (max-width: 767px) { .clip { margin-top: -8px; width: min(100%, 340px); } }
 

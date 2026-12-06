@@ -291,6 +291,16 @@
   const ampList = $('#amp-list');
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
+  const clipBox = $('#backstage'), clip = clipBox ? $('.clip-video', clipBox) : null, clipBtn = clipBox ? $('.clip-sound', clipBox) : null;
+  function clipState() {                                // the backstage clip's sound button says what tapping it will do
+    if (!clip) return;
+    const on = !clip.muted && !clip.paused;
+    clipBtn.setAttribute('aria-pressed', String(on));
+    clipBtn.setAttribute('aria-label', on ? 'Turn the sound off' : 'Play the clip with sound');
+    clipBtn.lastElementChild.textContent = on ? 'Sound on' : (clip.paused && reduce ? 'Play with sound' : 'Tap for sound');
+    clipBox.classList.toggle('has-sound', on);
+  }
+  function quietClip() { if (clip && !clip.muted) { clip.muted = true; clipState(); } }
   let heard = 0, lastAt = 0, counted = false;           // seconds of the song on the amp really played, and whether this play is counted
   const tallies = $$('[data-tally]');                   // the play counter on each song in the list
   const noEmbed = !!window.KS_NO_EMBED;
@@ -317,6 +327,7 @@
   }
   function setPlaying(next) {
     playing = next;
+    if (next) quietClip();                              // a song on the amp quiets the backstage clip
     root.classList.toggle('is-playing', playing);
     ampPlay.setAttribute('aria-pressed', String(playing));
     ampPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
@@ -1173,6 +1184,38 @@
   const fizzPre = $('.pre');
   if (fizzPre && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => fizzPre.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzPre);
+  }
+
+  /* ---------- the backstage clip: loops quietly while it is on screen; tap it for sound ----------
+     With sound on, a song playing on the amp pauses, and starting a song quiets the clip again. Scrolling away
+     pauses it and turns the sound back off. With reduced motion it waits for a tap. */
+  if (clip) {
+    clip.removeAttribute('controls');                   // without the script the browser's own controls stay
+    let heardClip = false;
+    const soundOn = () => {
+      if (playing) {
+        if (isSound()) { if (sound) sound.pause(); }
+        else if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
+      }
+      if (!heardClip) { heardClip = true; try { clip.currentTime = 0; } catch (e) { /* not loaded yet */ } }
+      clip.muted = false;
+      const go = clip.play();
+      if (go && go.catch) go.catch(() => { clip.muted = true; clipState(); });
+      clipState();
+    };
+    const flip = () => { if (!clip.muted && !clip.paused) quietClip(); else soundOn(); };
+    clipBtn.addEventListener('click', flip);
+    clip.addEventListener('click', flip);
+    ['play', 'pause', 'volumechange'].forEach(t => clip.addEventListener(t, clipState));
+    const loopQuietly = () => { if (reduce || !clip.muted) return; const go = clip.play(); if (go && go.catch) go.catch(() => { /* low power mode: the still stays, a tap plays it */ }); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        clipBox.classList.toggle('is-still', !e.isIntersecting);
+        if (e.isIntersecting) loopQuietly();
+        else { clip.pause(); clip.muted = true; clipState(); }
+      }), { rootMargin: '80px 0px' }).observe(clipBox);
+    } else loopQuietly();
+    clipState();
   }
 
   /* ---------- ticker: wordmark marquee, faster when you scroll ---------- */

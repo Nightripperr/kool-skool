@@ -1099,7 +1099,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 
   .notes { grid-template-columns: 1fr; min-height: 0; }
   .finale { margin-top: -8svh; padding-top: 8svh; }
-  .next { padding-block: 72px 110px; }
+  .next { padding-block: 72px 64px; }                /* just clears the pedal section's overlap: no empty band after the clip */
   .next-inner { grid-template-columns: 1fr; gap: 36px; }
   .next-head .h-display { font-size: clamp(50px, 14vw, 80px); }
   .bill-list li { font-size: 26px; padding: 13px 0; }
@@ -1113,8 +1113,8 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .facts { gap: 14px 20px; }
 
   /* on a phone the pedal stands in its own room above the last line, so "Press play." never sits on the artwork */
-  .finale { min-height: 92svh; grid-template-rows: 1fr auto; }
-  .finale-art { position: relative; inset: auto; place-items: end center; padding-top: 10svh; margin-bottom: -8px; }
+  .finale { min-height: 0; grid-template-rows: auto auto; }
+  .finale-art { position: relative; inset: auto; place-items: end center; padding-top: 0; margin-bottom: -8px; }
   .finale-art::after { background: linear-gradient(180deg, var(--ink) 0%, transparent 24%, transparent 80%, rgba(10, 8, 7, 0.3) 100%); }
   .stomp { width: min(92vw, 70vh); }
   .finale-copy { padding-bottom: 110px; gap: 22px; }
@@ -1305,3 +1305,41 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 }
 .amp-new .tally { padding-bottom: 1px; }
 .amp-new .tally-word, .amp-new button[aria-current="true"] .tally-word { color: rgba(236, 211, 145, 0.72); }
+
+/* ---------- the backstage clip under Craig's note: "Dizzle Backstage kook'n!" ----------
+   A brush-gold title with the note's bubbles, and the clip in a frame ringed in the light gold of the player's controls. */
+.clip { margin: 34px 0 0; width: min(100%, 360px); }
+.clip-tag { position: relative; isolation: isolate; display: inline-block; margin-bottom: 12px; padding-right: 0.2em; }
+.clip-name {
+  font-family: "KS Brush", var(--display); font-weight: 400; font-size: clamp(25px, 2.2vw, 31px); line-height: 1.3; letter-spacing: 0.01em; color: #e6cd8e;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4));
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .clip-name {
+    background: linear-gradient(180deg, #fff5d6 12%, #f4dd9d 46%, #e0bd6b 80%, #cba050 100%) 0 0 / 100% 1.3em repeat-y;
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  }
+}
+.clip-frame {
+  position: relative; overflow: hidden; aspect-ratio: 720 / 1016; border-radius: 18px; background: #050404;
+  box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 5px rgba(10, 8, 7, 0.92), 0 0 0 6px rgba(236, 211, 145, 0.26), 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+.clip-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.62)); }
+.clip-video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.clip-sound {
+  position: absolute; z-index: 1; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px 0 12px;
+  border: 0; border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ivory); cursor: pointer;
+  background: rgba(10, 8, 7, 0.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.7); transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.clip-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.clip-sound svg path:first-child { fill: currentColor; stroke: none; }
+.clip-on { display: none; }
+.clip.has-sound .clip-on { display: block; }
+.clip.has-sound .clip-off { display: none; }
+.clip.has-sound .clip-sound { color: #1a120c; background: linear-gradient(180deg, #fff5d6, #e0bd6b); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+.clip-sound:hover { box-shadow: inset 0 0 0 1px #fff5d6, 0 0 18px rgba(236, 211, 145, 0.3); }
+.clip-sound:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
+.clip.is-still .fizz i, .clip.is-still .fizz i::before { animation-play-state: paused; }
+@media (max-width: 767px) { .clip { margin-top: 28px; width: min(100%, 340px); } }
+

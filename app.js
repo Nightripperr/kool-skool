@@ -1187,11 +1187,11 @@
   }
 
   /* ---------- Dizzle in the Lab Kook'n!: the studio clip plays like a phone story ----------
-     The gold ring beside "Featuring" loops a tiny preview while it is on screen. Tapping it opens the clip full screen
-     with sound, opening out of the ring like an iris. It closes on its own at the end, on Escape, on the X or a tap
-     beside it, back into the ring. A song on the amp pauses while it plays; starting a song turns its sound off. */
+     The card in Craig's entry loops a silent preview while it is on screen. Tapping it opens the clip full screen
+     with sound, opening out of the card like an iris. It closes on its own at the end, on Escape, on the X or a tap
+     beside it, back into the card. A song on the amp pauses while it plays; starting a song turns its sound off. */
   if (story && storyOpen && storyVid && typeof story.showModal === 'function') {
-    const ringVid = $('.story-ring-video', storyOpen), ringArt = $('.story-ring-art', storyOpen);
+    const ringVid = $('.story-card-video', storyOpen), ringArt = storyOpen;
     const glow = [$('.story-ambient', story), $('.story-fizz', story)];
     const iris = hasGsap && !reduce;
     let raf = 0, closing = false;
@@ -1200,11 +1200,11 @@
       if (storyVid.duration > 0) storyBar.style.setProperty('--p', (storyVid.currentTime / storyVid.duration).toFixed(4));
       raf = story.open ? requestAnimationFrame(progress) : 0;
     };
-    const ring = () => {                                // the ring's circle, measured from the frame's corner
+    const ring = () => {                                // the card's circle, measured from the frame's corner
       const r = ringArt.getBoundingClientRect(), f = storyFrame.getBoundingClientRect();
       const x = r.left + r.width / 2 - f.left, y = r.top + r.height / 2 - f.top;
       const far = Math.max(Math.hypot(x, y), Math.hypot(f.width - x, y), Math.hypot(x, f.height - y), Math.hypot(f.width - x, f.height - y)) + 4;
-      return { x: Math.round(x), y: Math.round(y), r: Math.round(r.width / 2), far: Math.round(far) };
+      return { x: Math.round(x), y: Math.round(y), r: Math.round(Math.min(r.width, r.height) / 2), far: Math.round(far) };
     };
     storyOpen.addEventListener('click', e => {
       if (!plainClick(e)) return;

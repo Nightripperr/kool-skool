@@ -1307,28 +1307,36 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .amp-new .tally-word, .amp-new button[aria-current="true"] .tally-word { color: rgba(236, 211, 145, 0.72); }
 
 /* ---------- Dizzle in the Lab Kook'n!: the studio clip plays like a phone story ----------
-   A gold ring beside "Featuring" loops a tiny preview; tapping it opens the clip full screen with sound. */
-.bill-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.bill-top .bill-kicker { padding-bottom: 0; border-bottom: 0; }
-.story-ring { display: inline-flex; align-items: center; gap: 10px; padding: 2px 6px 2px 2px; border-radius: 999px; color: inherit; text-decoration: none; }
-.story-ring-art { position: relative; isolation: isolate; flex: none; width: 48px; height: 48px; padding: 4px; border-radius: 50%; }
-.story-ring-art::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 50%;
-  background: conic-gradient(from 0deg, #fff5d6, #d2b064, #f6e3a6, #c3a057, #f4dd9d, #cfac60, #fff5d6); animation: story-spin 7s linear infinite;
+   A portrait card in Craig's entry, beside his bio, loops a silent preview; tapping it opens the clip full screen with sound. */
+.bill-body { display: flow-root; }
+.story-card {
+  float: right; position: relative; isolation: isolate; display: block; width: clamp(104px, 34%, 172px); aspect-ratio: 300 / 424;
+  margin: 14px 0 10px clamp(14px, 1.6vw, 22px); border-radius: 14px; overflow: hidden; background: #050404; text-decoration: none;
+  box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 18px 40px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s var(--ease), box-shadow 0.4s;
 }
-.story-ring-art::after { content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: 50%; background: var(--ink-2); }
-.story-ring-video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b0908; }
-.story-live { position: absolute; right: 1px; bottom: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 0 2.5px var(--ink-2); animation: blink 1.4s infinite; }
-.story-ring-name { font-family: "KS Brush", var(--display); font-weight: 400; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.25; letter-spacing: 0.01em; white-space: nowrap; color: #e6cd8e; }
+.story-card-video { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.78)); }
+.story-live { position: absolute; left: 9px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 0 2px rgba(10, 8, 7, 0.75), 0 0 10px rgba(224, 53, 42, 0.8); animation: blink 1.4s infinite; }
+.story-card-play {
+  position: absolute; left: 50%; top: 46%; width: 40px; height: 40px; display: grid; place-items: center; translate: -50% -50%; border-radius: 50%;
+  background: rgba(10, 8, 7, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1.5px #ecd391; transition: transform 0.4s var(--ease), background 0.3s;
+}
+.story-card-play i { width: 0; height: 0; margin-left: 3px; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid #ecd391; }
+.story-card-name {
+  position: absolute; left: 10px; right: 8px; bottom: 9px; font-family: "KS Brush", var(--display); font-weight: 400; font-style: normal;
+  font-size: clamp(14px, 1.15vw, 17px); line-height: 1.12; letter-spacing: 0.01em; color: #e6cd8e; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .story-ring-name, .story-title {
-    background: linear-gradient(180deg, #fff5d6 12%, #f4dd9d 46%, #e0bd6b 80%, #cba050 100%) 0 0 / 100% 1.25em repeat-y;
+  .story-card-name, .story-title {
+    background: linear-gradient(180deg, #fff5d6 12%, #f4dd9d 46%, #e0bd6b 80%, #cba050 100%) 0 0 / 100% 1.15em repeat-y;
     -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   }
 }
-.story-ring:hover .story-ring-art::before { animation-duration: 1.6s; filter: drop-shadow(0 0 8px rgba(236, 211, 145, 0.55)); }
-.story-ring:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
-@keyframes story-spin { to { transform: rotate(1turn); } }
+.story-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1.5px #fff5d6, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.4), 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(236, 211, 145, 0.16); }
+.story-card:hover .story-card-play { transform: scale(1.12); background: rgba(10, 8, 7, 0.6); }
+.story-card:focus-visible { outline: 2px solid #ecd391; outline-offset: 6px; }
+@media (max-width: 767px) { .story-card { margin-top: 10px; border-radius: 12px; } .story-card-play { width: 34px; height: 34px; } }
 
 /* the story itself: full screen, the clip in a light-gold frame, the room around it lit by the clip and the bubbles */
 .story {
@@ -1373,10 +1381,6 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .story-pause i { width: 0; height: 0; margin-left: 6px; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 21px solid #ecd391; }
 .story.is-paused .story-pause { opacity: 1; }
 .story-close:focus-visible, .story-sound:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
-@media (max-width: 767px) {
-  .story-ring-art { width: 44px; height: 44px; }
-  .story-ring-name { font-size: 17px; }
-  .story-frame { border-radius: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { .story-ring-art::before, .story-live { animation: none; } }
+@media (max-width: 767px) { .story-frame { border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) { .story-live { animation: none; } }
 

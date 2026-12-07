@@ -1306,48 +1306,77 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .amp-new .tally { padding-bottom: 1px; }
 .amp-new .tally-word, .amp-new button[aria-current="true"] .tally-word { color: rgba(236, 211, 145, 0.72); }
 
-/* ---------- the backstage clip: "Dizzle Backstage kook'n!" ----------
-   A brush-gold title with the note's bubbles, and the clip in a frame ringed in the light gold of the player's controls. */
-.clip { margin: 34px 0 0; width: min(100%, 360px); }
-.clip-tag { position: relative; isolation: isolate; display: inline-block; margin-bottom: 12px; padding-right: 0.2em; }
-.clip-name {
-  font-family: "KS Brush", var(--display); font-weight: 400; font-size: clamp(25px, 2.2vw, 31px); line-height: 1.3; letter-spacing: 0.01em; color: #e6cd8e;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4));
+/* ---------- Dizzle in the Lab Kook'n!: the studio clip plays like a phone story ----------
+   A gold ring beside "Featuring" loops a tiny preview; tapping it opens the clip full screen with sound. */
+.bill-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.bill-top .bill-kicker { padding-bottom: 0; border-bottom: 0; }
+.story-ring { display: inline-flex; align-items: center; gap: 10px; padding: 2px 6px 2px 2px; border-radius: 999px; color: inherit; text-decoration: none; }
+.story-ring-art { position: relative; isolation: isolate; flex: none; width: 48px; height: 48px; padding: 4px; border-radius: 50%; }
+.story-ring-art::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 50%;
+  background: conic-gradient(from 0deg, #fff5d6, #d2b064, #f6e3a6, #c3a057, #f4dd9d, #cfac60, #fff5d6); animation: story-spin 7s linear infinite;
 }
+.story-ring-art::after { content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: 50%; background: var(--ink-2); }
+.story-ring-video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b0908; }
+.story-live { position: absolute; right: 1px; bottom: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 0 2.5px var(--ink-2); animation: blink 1.4s infinite; }
+.story-ring-name { font-family: "KS Brush", var(--display); font-weight: 400; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.25; letter-spacing: 0.01em; white-space: nowrap; color: #e6cd8e; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .clip-name {
-    background: linear-gradient(180deg, #fff5d6 12%, #f4dd9d 46%, #e0bd6b 80%, #cba050 100%) 0 0 / 100% 1.3em repeat-y;
+  .story-ring-name, .story-title {
+    background: linear-gradient(180deg, #fff5d6 12%, #f4dd9d 46%, #e0bd6b 80%, #cba050 100%) 0 0 / 100% 1.25em repeat-y;
     -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   }
 }
-.clip-frame {
-  position: relative; overflow: hidden; aspect-ratio: 720 / 1016; border-radius: 18px; background: #050404;
-  box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 5px rgba(10, 8, 7, 0.92), 0 0 0 6px rgba(236, 211, 145, 0.26), 0 26px 60px rgba(0, 0, 0, 0.55);
+.story-ring:hover .story-ring-art::before { animation-duration: 1.6s; filter: drop-shadow(0 0 8px rgba(236, 211, 145, 0.55)); }
+.story-ring:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
+@keyframes story-spin { to { transform: rotate(1turn); } }
+
+/* the story itself: full screen, the clip in a light-gold frame, the room around it lit by the clip and the bubbles */
+.story {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: hidden;
 }
-.clip-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.62)); }
-.clip-video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-.clip-sound {
-  position: absolute; z-index: 1; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px 0 12px;
-  border: 0; border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ivory); cursor: pointer;
-  background: rgba(10, 8, 7, 0.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.7); transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+.js .story[open] { animation: story-in 0.45s ease-out; }
+@keyframes story-in { from { opacity: 0; } }
+.story::backdrop { background: rgba(5, 4, 3, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.story-stage {
+  position: relative; isolation: isolate; width: 100%; height: 100%; display: grid; place-items: center;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
 }
-.clip-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.clip-sound svg path:first-child { fill: currentColor; stroke: none; }
-.clip-on { display: none; }
-.clip.has-sound .clip-on { display: block; }
-.clip.has-sound .clip-off { display: none; }
-.clip.has-sound .clip-sound { color: #1a120c; background: linear-gradient(180deg, #fff5d6, #e0bd6b); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
-.clip-sound:hover { box-shadow: inset 0 0 0 1px #fff5d6, 0 0 18px rgba(236, 211, 145, 0.3); }
-.clip-sound:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
-.clip.is-still .fizz i, .clip.is-still .fizz i::before { animation-play-state: paused; }
-/* on desktop the clip sits in the left column under the buttons, beside the lineup and Craig's note, so both
-   columns carry weight; on phones it follows the note, 28px below it */
-@media (min-width: 768px) {
-  .next-inner { row-gap: 0; }
-  .next-head { grid-column: 1; grid-row: 1; }
-  .bill { grid-column: 2; grid-row: 1 / span 2; }
-  .clip { grid-column: 1; grid-row: 2; margin-top: clamp(44px, 4vw, 60px); }
+.story-ambient { position: absolute; z-index: -2; left: 50%; top: 50%; width: min(140vw, 1500px); height: auto; max-width: none; translate: -50% -50%; filter: blur(70px); opacity: 0.3; pointer-events: none; }
+.story-fizz { z-index: -1; inset: 0; }
+.story-frame {
+  position: relative; margin: 0; width: min(100%, calc(min(88svh, 1016px) * 720 / 1016)); aspect-ratio: 720 / 1016; border-radius: 20px; overflow: hidden; background: #050404;
+  box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 6px rgba(10, 8, 7, 0.9), 0 0 0 7px rgba(236, 211, 145, 0.28), 0 40px 120px rgba(0, 0, 0, 0.7), 0 0 90px rgba(214, 173, 94, 0.14);
 }
-@media (max-width: 767px) { .clip { margin-top: -8px; width: min(100%, 340px); } }
+.story-video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.story-top { position: absolute; inset: 0 0 auto; padding: 12px 14px 40px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0)); pointer-events: none; }
+.story-bar { display: block; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, 0.22); }
+.story-bar i { display: block; height: 100%; background: linear-gradient(90deg, #cba050, #fff5d6); transform-origin: left center; transform: scaleX(var(--p, 0)); }
+.story-head { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-right: 46px; min-width: 0; }
+.story-avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 3.5px rgba(0, 0, 0, 0.5); }
+.story-title { font-family: "KS Brush", var(--display); font-weight: 400; font-size: clamp(21px, 2.6vh, 27px); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e6cd8e; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)); }
+.story-close { position: absolute; top: 22px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ivory); background: rgba(10, 8, 7, 0.3); transition: background 0.3s; }
+.story-close:hover { background: rgba(10, 8, 7, 0.7); }
+.story-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.story-sound {
+  position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px;
+  border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ivory); background: rgba(10, 8, 7, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.7); transition: background 0.3s, color 0.3s;
+}
+.story-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.story-sound svg path:first-child { fill: currentColor; stroke: none; }
+.story-off { display: none; }
+.story.is-muted .story-on { display: none; }
+.story.is-muted .story-off { display: block; }
+.story:not(.is-muted) .story-sound { color: #1a120c; background: linear-gradient(180deg, #fff5d6, #e0bd6b); }
+.story-pause { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; display: grid; place-items: center; translate: -50% -50%; border-radius: 50%; background: rgba(10, 8, 7, 0.5); box-shadow: inset 0 0 0 1.5px #ecd391; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.story-pause i { width: 0; height: 0; margin-left: 6px; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 21px solid #ecd391; }
+.story.is-paused .story-pause { opacity: 1; }
+.story-close:focus-visible, .story-sound:focus-visible { outline: 2px solid #ecd391; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .story-ring-art { width: 44px; height: 44px; }
+  .story-ring-name { font-size: 17px; }
+  .story-frame { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .story-ring-art::before, .story-live { animation: none; } }
 

@@ -291,16 +291,16 @@
   const ampList = $('#amp-list');
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
-  const clipBox = $('#backstage'), clip = clipBox ? $('.clip-video', clipBox) : null, clipBtn = clipBox ? $('.clip-sound', clipBox) : null;
-  function clipState() {                                // the backstage clip's sound button says what tapping it will do
-    if (!clip) return;
-    const on = !clip.muted && !clip.paused;
-    clipBtn.setAttribute('aria-pressed', String(on));
-    clipBtn.setAttribute('aria-label', on ? 'Turn the sound off' : 'Play the clip with sound');
-    clipBtn.lastElementChild.textContent = on ? 'Sound on' : (clip.paused && reduce ? 'Play with sound' : 'Tap for sound');
-    clipBox.classList.toggle('has-sound', on);
+  const story = $('#story'), storyOpen = $('#story-open');
+  const storyVid = story ? $('.story-video', story) : null, storyFrame = story ? $('.story-frame', story) : null;
+  const storySound = story ? $('.story-sound', story) : null, storyBar = story ? $('.story-bar i', story) : null;
+  function storyState() {                               // the story's sound button says what it is doing
+    if (!storyVid) return;
+    story.classList.toggle('is-muted', storyVid.muted);
+    storySound.setAttribute('aria-pressed', String(!storyVid.muted));
+    storySound.lastElementChild.textContent = storyVid.muted ? 'Sound off' : 'Sound on';
   }
-  function quietClip() { if (clip && !clip.muted) { clip.muted = true; clipState(); } }
+  function quietStory() { if (storyVid && !storyVid.muted) { storyVid.muted = true; storyState(); } }
   let heard = 0, lastAt = 0, counted = false;           // seconds of the song on the amp really played, and whether this play is counted
   const tallies = $$('[data-tally]');                   // the play counter on each song in the list
   const noEmbed = !!window.KS_NO_EMBED;
@@ -327,7 +327,7 @@
   }
   function setPlaying(next) {
     playing = next;
-    if (next) quietClip();                              // a song on the amp quiets the backstage clip
+    if (next) quietStory();                             // a song on the amp quiets the story
     root.classList.toggle('is-playing', playing);
     ampPlay.setAttribute('aria-pressed', String(playing));
     ampPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
@@ -1186,36 +1186,88 @@
     new IntersectionObserver(es => es.forEach(e => fizzPre.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzPre);
   }
 
-  /* ---------- the backstage clip: loops quietly while it is on screen; tap it for sound ----------
-     With sound on, a song playing on the amp pauses, and starting a song quiets the clip again. Scrolling away
-     pauses it and turns the sound back off. With reduced motion it waits for a tap. */
-  if (clip) {
-    clip.removeAttribute('controls');                   // without the script the browser's own controls stay
-    let heardClip = false;
-    const soundOn = () => {
+  /* ---------- Dizzle in the Lab Kook'n!: the studio clip plays like a phone story ----------
+     The gold ring beside "Featuring" loops a tiny preview while it is on screen. Tapping it opens the clip full screen
+     with sound, opening out of the ring like an iris. It closes on its own at the end, on Escape, on the X or a tap
+     beside it, back into the ring. A song on the amp pauses while it plays; starting a song turns its sound off. */
+  if (story && storyOpen && storyVid && typeof story.showModal === 'function') {
+    const ringVid = $('.story-ring-video', storyOpen), ringArt = $('.story-ring-art', storyOpen);
+    const glow = [$('.story-ambient', story), $('.story-fizz', story)];
+    const iris = hasGsap && !reduce;
+    let raf = 0, closing = false;
+    storyOpen.setAttribute('aria-haspopup', 'dialog');
+    const progress = () => {
+      if (storyVid.duration > 0) storyBar.style.setProperty('--p', (storyVid.currentTime / storyVid.duration).toFixed(4));
+      raf = story.open ? requestAnimationFrame(progress) : 0;
+    };
+    const ring = () => {                                // the ring's circle, measured from the frame's corner
+      const r = ringArt.getBoundingClientRect(), f = storyFrame.getBoundingClientRect();
+      const x = r.left + r.width / 2 - f.left, y = r.top + r.height / 2 - f.top;
+      const far = Math.max(Math.hypot(x, y), Math.hypot(f.width - x, y), Math.hypot(x, f.height - y), Math.hypot(f.width - x, f.height - y)) + 4;
+      return { x: Math.round(x), y: Math.round(y), r: Math.round(r.width / 2), far: Math.round(far) };
+    };
+    storyOpen.addEventListener('click', e => {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      if (!openDialog(story, storyOpen)) return;
+      closing = false;
+      story.classList.remove('is-paused');
+      storyBar.style.setProperty('--p', 0);
       if (playing) {
         if (isSound()) { if (sound) sound.pause(); }
-        else if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
+        else if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (err) { /* player gone */ } }
       }
-      if (!heardClip) { heardClip = true; try { clip.currentTime = 0; } catch (e) { /* not loaded yet */ } }
-      clip.muted = false;
-      const go = clip.play();
-      if (go && go.catch) go.catch(() => { clip.muted = true; clipState(); });
-      clipState();
+      if (ringVid) ringVid.pause();
+      try { storyVid.currentTime = 0; } catch (err) { /* not loaded yet */ }
+      storyVid.muted = false;
+      const go = storyVid.play();
+      if (go && go.catch) go.catch(() => { storyVid.muted = true; storyState(); const again = storyVid.play(); if (again && again.catch) again.catch(() => story.classList.add('is-paused')); });
+      storyState();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(progress);
+      if (iris) {
+        const o = ring();
+        gsap.fromTo(storyFrame, { clipPath: `circle(${o.r}px at ${o.x}px ${o.y}px)` }, { clipPath: `circle(${o.far}px at ${o.x}px ${o.y}px)`, duration: 0.85, ease: 'power3.inOut', clearProps: 'clipPath' });
+        gsap.fromTo(glow, { opacity: 0 }, { opacity: i => (i === 0 ? 0.3 : 1), duration: 0.9, ease: 'power2.out', clearProps: 'opacity' });
+      }
+    });
+    const shut = () => {
+      if (!story.open || closing) return;
+      closing = true;
+      storyVid.pause();
+      if (iris) {
+        const o = ring();
+        gsap.fromTo(storyFrame, { clipPath: `circle(${o.far}px at ${o.x}px ${o.y}px)` }, { clipPath: `circle(${o.r}px at ${o.x}px ${o.y}px)`, duration: 0.5, ease: 'power3.in', onComplete: () => closeDialog(story) });
+        gsap.to(glow, { opacity: 0, duration: 0.45, ease: 'power2.in' });
+      } else closeDialog(story);
     };
-    const flip = () => { if (!clip.muted && !clip.paused) quietClip(); else soundOn(); };
-    clipBtn.addEventListener('click', flip);
-    clip.addEventListener('click', flip);
-    ['play', 'pause', 'volumechange'].forEach(t => clip.addEventListener(t, clipState));
-    const loopQuietly = () => { if (reduce || !clip.muted) return; const go = clip.play(); if (go && go.catch) go.catch(() => { /* low power mode: the still stays, a tap plays it */ }); };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => es.forEach(e => {
-        clipBox.classList.toggle('is-still', !e.isIntersecting);
-        if (e.isIntersecting) loopQuietly();
-        else { clip.pause(); clip.muted = true; clipState(); }
-      }), { rootMargin: '80px 0px' }).observe(clipBox);
-    } else loopQuietly();
-    clipState();
+    story.addEventListener('close', () => {
+      storyVid.pause(); cancelAnimationFrame(raf); raf = 0; closing = false;
+      if (hasGsap) { gsap.killTweensOf([storyFrame, ...glow]); gsap.set([storyFrame, ...glow], { clearProps: 'clipPath,opacity' }); }
+      story.classList.remove('is-paused');
+      if (ringVid && ringVid.dataset.seen === '1' && !reduce) { const go = ringVid.play(); if (go && go.catch) go.catch(() => {}); }
+    });
+    story.addEventListener('cancel', e => { e.preventDefault(); shut(); });           // Escape closes back into the ring
+    story.addEventListener('click', e => { if (!e.target.closest('.story-frame')) shut(); });
+    $('.story-close', story).addEventListener('click', shut);
+    storyVid.addEventListener('click', () => { if (storyVid.paused) { const go = storyVid.play(); if (go && go.catch) go.catch(() => {}); } else storyVid.pause(); });
+    storyVid.addEventListener('pause', () => { if (!closing && !storyVid.ended) story.classList.add('is-paused'); });
+    storyVid.addEventListener('play', () => story.classList.remove('is-paused'));
+    storyVid.addEventListener('ended', shut);
+    storyVid.addEventListener('volumechange', storyState);
+    storySound.addEventListener('click', () => {
+      storyVid.muted = !storyVid.muted;
+      if (!storyVid.muted && playing) quietStory();
+      if (storyVid.paused) { const go = storyVid.play(); if (go && go.catch) go.catch(() => {}); }
+      storyState();
+    });
+    if (ringVid && 'IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(en => {
+        ringVid.dataset.seen = en.isIntersecting ? '1' : '0';
+        if (en.isIntersecting && !reduce && !story.open) { const go = ringVid.play(); if (go && go.catch) go.catch(() => { /* low power mode: the still stays */ }); }
+        else ringVid.pause();
+      }), { rootMargin: '60px 0px' }).observe(storyOpen);
+    }
+    storyState();
   }
 
   /* ---------- ticker: wordmark marquee, faster when you scroll ---------- */

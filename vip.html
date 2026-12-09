@@ -453,7 +453,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
 <i class="flood" aria-hidden="true"></i>
 <div class="burst" id="burst" aria-hidden="true"></div>
-<audio id="mixer" src="assets/ntsg-pre-release.mp3" preload="none" loop></audio>
+<audio id="mixer" src="assets/ntsg-pre-release.mp3" preload="auto" loop></audio>
 <noscript><p>The stage door needs JavaScript switched on.</p></noscript>
 
 <script>
@@ -506,7 +506,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
   /* ---------- sound: the song behind the door, muffled until the door opens ---------- */
   const mixer = $('#mixer'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
-  let ac = null, lp = null, vol = null, an = null, bins = null, wired = false;
+  let ac = null, hp = null, lp = null, lp2 = null, vol = null, an = null, bins = null, wired = false;
   let soundOn = true;         // the song starts with the knock, unless the sound button was turned off first
   let opened = false;         // which side of the door the listener is on
   function wire() {
@@ -516,41 +516,46 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       const AC = window.AudioContext || window.webkitAudioContext;
       ac = new AC();
       const src = ac.createMediaElementSource(mixer);
-      lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.8; lp.frequency.value = opened ? 20000 : 260;
+      // Behind the door the song loses its top (everything above 900 Hz) and its deepest bass. What is left is the middle,
+      // which a phone's small speaker can still play: with only the deep bass left, a phone played next to nothing.
+      hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.Q.value = -3; hp.frequency.value = opened ? 20 : 220;
+      lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = -3; lp.frequency.value = opened ? 20000 : 900;
+      lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.Q.value = -3; lp2.frequency.value = opened ? 20000 : 900;
       vol = ac.createGain(); vol.gain.value = opened ? 0.85 : 0.0001;
       an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.5; bins = new Uint8Array(an.frequencyBinCount);
-      src.connect(an); src.connect(lp); lp.connect(vol); vol.connect(ac.destination);
+      src.connect(an); src.connect(hp); hp.connect(lp); lp.connect(lp2); lp2.connect(vol); vol.connect(ac.destination);
     } catch (e) { ac = null; }
   }
   function thump(at, f, peak) {
     if (!ac) return;
     const o = ac.createOscillator(), g = ac.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(f * 1.7, at); o.frequency.exponentialRampToValueAtTime(f * 0.55, at + 0.1);
+    o.type = 'triangle'; o.frequency.setValueAtTime(f * 2.2, at); o.frequency.exponentialRampToValueAtTime(f * 0.7, at + 0.1);
     g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + 0.007); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.17);
     o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.2);
   }
   function knockSound(n) {
     if (!soundOn) return;
     wire(); if (!ac) return;
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state !== 'running') ac.resume();
     const t = ac.currentTime + 0.01;
-    for (let i = 0; i < n; i++) thump(t + i * 0.16, 150, 0.42);
+    for (let i = 0; i < n; i++) thump(t + i * 0.16, 240, 0.5);
   }
   function music(on) {
     if (on) {
       wire();
-      if (ac && ac.state === 'suspended') ac.resume();
+      if (ac && ac.state !== 'running') ac.resume();
       if (!ac && !opened) return;       // no way to muffle it on this browser: it starts when the door opens
       const p = mixer.play();
       if (p && p.catch) p.catch(() => {});
-      if (ac && !opened) vol.gain.setTargetAtTime(0.5, ac.currentTime, 0.4);
+      if (ac && !opened) vol.gain.setTargetAtTime(0.8, ac.currentTime, 0.15);
     } else mixer.pause();
   }
   function openUp() {
     opened = true;
     if (ac) {
       const t = ac.currentTime;
-      lp.frequency.cancelScheduledValues(t); lp.frequency.setValueAtTime(Math.max(200, lp.frequency.value), t); lp.frequency.exponentialRampToValueAtTime(20000, t + 1.9);
+      [lp, lp2].forEach(f => { f.frequency.cancelScheduledValues(t); f.frequency.setValueAtTime(Math.max(200, f.frequency.value), t); f.frequency.exponentialRampToValueAtTime(20000, t + 1.9); });
+      hp.frequency.cancelScheduledValues(t); hp.frequency.setValueAtTime(Math.max(20, hp.frequency.value), t); hp.frequency.exponentialRampToValueAtTime(20, t + 1.2);
       vol.gain.cancelScheduledValues(t); vol.gain.setTargetAtTime(0.85, t, 0.5);
     }
     if (soundOn) music(true);
@@ -620,7 +625,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     state.tries++;
     word.value = '';
     jolt(frame, 'is-no');
-    if (soundOn && ac) thump(ac.currentTime + 0.01, 70, 0.5);
+    if (soundOn && ac) thump(ac.currentTime + 0.01, 150, 0.5);
     said.textContent = v.includes(NEAR) ? 'Close. Say it the way Dizzle says it.' : NO[Math.min(state.tries, NO.length) - 1];
   });
   function letIn() {
@@ -631,7 +636,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     frame.classList.remove('is-asked');
     pass = { n: kept ? kept.n : 0, name: '', at: (kept && kept.at) || Date.now() }; save();
     issue();
-    if (soundOn && ac) { const t = ac.currentTime + 0.12; thump(t, 90, 0.5); thump(t + 0.2, 62, 0.55); }
+    if (soundOn && ac) { const t = ac.currentTime + 0.12; thump(t, 200, 0.5); thump(t + 0.2, 140, 0.55); }
     after(reduce ? 0 : 620, () => { alley.classList.add('is-open'); openUp(); fizz(); });
     after(reduce ? 60 : 1500, () => { alley.classList.add('is-through'); root.classList.add('is-through'); });
     after(reduce ? 400 : 2750, enter);
@@ -747,7 +752,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const dlg = d.dataset.room && $('#rm-' + d.dataset.room);
     if (dlg) { openRoom(d, dlg); return; }
     jolt(d, 'is-locked');
-    if (soundOn && ac) { const t = ac.currentTime + 0.01; thump(t, 120, 0.3); thump(t + 0.11, 110, 0.24); }
+    if (soundOn && ac) { const t = ac.currentTime + 0.01; thump(t, 250, 0.32); thump(t + 0.11, 220, 0.26); }
   }));
   $$('.rm').forEach(dlg => {
     $('.rm-x', dlg).addEventListener('click', () => closeRoom(dlg));

@@ -9,7 +9,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script>try { if (localStorage.getItem('ks-vip')) document.documentElement.classList.add('is-in'); } catch (e) {}</script>
 <meta name="theme-color" content="#0a0807">
 <title>Stage Door — Kool Skool</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -470,13 +469,16 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   /* ---------- the pass: kept on this device only ---------- */
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: the pass lasts for this visit */ } },
-    del(k) { try { localStorage.removeItem(k); } catch (e) { /* nothing kept */ } }
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: the pass lasts for this visit */ } }
   };
+  /* Every visit starts outside, at the door, and plays the whole way through: knock, the word, the pass, the name.
+     The only thing kept on the device is the pass number and the day it was issued, so the same phone is handed
+     the same number each time. The name is asked again every time and is never stored or sent. */
+  let kept = null;
+  try { kept = JSON.parse(store.get('ks-vip') || 'null'); } catch (e) { kept = null; }
+  if (!kept || typeof kept !== 'object' || !(kept.n > 0)) kept = null;
   let pass = null;
-  try { pass = JSON.parse(store.get('ks-vip') || 'null'); } catch (e) { pass = null; }
-  if (pass && typeof pass !== 'object') pass = null;
-  const save = () => store.set('ks-vip', JSON.stringify(pass));
+  const save = () => { if (pass) store.set('ks-vip', JSON.stringify({ n: pass.n, at: pass.at })); };
 
   /* The word. Kept out of plain sight; the hints on the door lead to it. To change it, change this line. */
   const WORDS = atob('YnViYmxufGJ1YmJsaW58YnViYmxlbg==').split('|'), NEAR = atob('YnViYg==');
@@ -505,8 +507,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   /* ---------- sound: the song behind the door, muffled until the door opens ---------- */
   const mixer = $('#mixer'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
   let ac = null, lp = null, vol = null, an = null, bins = null, wired = false;
-  let soundOn = !pass;        // a first visit plays from the knock on; coming back, it waits to be asked
-  let opened = !!pass;        // which side of the door the listener is on
+  let soundOn = true;         // the song starts with the knock, unless the sound button was turned off first
+  let opened = false;         // which side of the door the listener is on
   function wire() {
     if (wired) return; wired = true;
     try {
@@ -627,12 +629,12 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     said.textContent = 'It’s bubbl’n. Come on in.';
     cue.textContent = '';
     frame.classList.remove('is-asked');
-    pass = { n: 0, name: '', at: Date.now() }; save();
+    pass = { n: kept ? kept.n : 0, name: '', at: (kept && kept.at) || Date.now() }; save();
     issue();
     if (soundOn && ac) { const t = ac.currentTime + 0.12; thump(t, 90, 0.5); thump(t + 0.2, 62, 0.55); }
     after(reduce ? 0 : 620, () => { alley.classList.add('is-open'); openUp(); fizz(); });
     after(reduce ? 60 : 1500, () => { alley.classList.add('is-through'); root.classList.add('is-through'); });
-    after(reduce ? 400 : 2750, () => enter(true));
+    after(reduce ? 400 : 2750, enter);
   }
 
   /* ---------- inside ---------- */
@@ -650,7 +652,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     passEl.setAttribute('aria-label', 'Your backstage pass. All access.' + (pass.n ? ' Number ' + pass.n + '.' : '') + (nm ? ' Signed ' + nm + '.' : ''));
     $('#hi-mail').href = 'mailto:koolskoolmusic@gmail.com?subject=' + encodeURIComponent('Made it backstage' + (pass.n ? ', pass No. ' + pad(pass.n) : ''));
   }
-  nameIn.addEventListener('input', () => { if (!pass) return; pass.name = nameIn.value.slice(0, 24); save(); drawPass(); kick((Math.random() - 0.5) * 0.5); });
+  nameIn.addEventListener('input', () => { if (!pass) return; pass.name = nameIn.value.slice(0, 24); drawPass(); kick((Math.random() - 0.5) * 0.5); });
   $('#sign').addEventListener('submit', e => { e.preventDefault(); nameIn.blur(); });
 
   // the pass hangs: it swings when it drops, when the page moves and when it is dragged, and the foil follows
@@ -692,25 +694,19 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     addEventListener('deviceorientation', e => { if (e.gamma === null || e.beta === null) return; gy = clamp(e.gamma / 2.6, -15, 15); gx = clamp((45 - e.beta) / 4, -10, 10); }, { passive: true });
   }
 
-  function enter(first) {
+  function enter() {
     opened = true;
     root.classList.add('is-in');
     alley.classList.remove('is-open', 'is-through');
     document.title = 'Backstage — Kool Skool';
-    if (first) scrollTo({ top: 0, behavior: 'instant' });
-    nameIn.value = (pass && pass.name) || '';
-    if (!first) { $('#hero-h').innerHTML = 'Welcome <em>back.</em>'; $('#hero-p').textContent = 'Your pass still works. The band is down the hall.'; }
+    scrollTo({ top: 0, behavior: 'instant' });
+    nameIn.value = '';
     drawPass();
     mixState();
     hang();
-    if (first) {
-      after(60, () => root.classList.remove('is-through'));
-      if (!reduce && fall.animate) { fall.animate([{ transform: 'translateY(-118%)' }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'cubic-bezier(0.22, 1.2, 0.36, 1)' }); th = 0.34; om = -0.6; }
-      $('#hero-h').focus({ preventScroll: true });
-    } else {
-      th = 0.12;
-      issue();      // a pass that never got its number asks once more
-    }
+    after(60, () => root.classList.remove('is-through'));
+    if (!reduce && fall.animate) { fall.animate([{ transform: 'translateY(-118%)' }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'cubic-bezier(0.22, 1.2, 0.36, 1)' }); th = 0.34; om = -0.6; }
+    $('#hero-h').focus({ preventScroll: true });
   }
 
   // bubbles, as on the main site: once, when the word is right
@@ -762,13 +758,16 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) music(true); wasOn = false; };
   lab.addEventListener('pause', labStop); lab.addEventListener('ended', labStop);
 
-  $('#hand-back').addEventListener('click', () => { store.del('ks-vip'); location.replace(location.pathname + location.search); });
+  $('#hand-back').addEventListener('click', () => { location.replace(location.pathname + location.search); });
 
   addEventListener('pageswap', e => { if (e.viewTransition) e.viewTransition.skipTransition(); });
 
-  /* ---------- start on the right side of the door ---------- */
-  soundBtn.setAttribute('aria-pressed', String(soundOn));
-  if (pass) enter(false); else root.classList.remove('is-in');
+  /* ---------- always start outside ---------- */
+  soundBtn.setAttribute('aria-pressed', 'true');
+  root.classList.remove('is-in');
+  addEventListener('pagehide', () => { mixer.pause(); });
+  // the Back button can bring the page back exactly as it was left, inside: load it again so it starts at the door
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();
 </script>
 </body>

@@ -125,9 +125,13 @@ html:not(.is-in) .frame { view-transition-name: stage-door; }
 .frame.is-asked .slot:focus-within { box-shadow: 0 0 0 2px rgba(255, 245, 214, 0.9), 0 0 26px rgba(244, 221, 157, 0.5); }
 .door-said { position: absolute; z-index: 2; left: 9%; right: 9%; top: calc(22% + 60px); min-height: 2.8em; text-align: center; font: 500 14px/1.38 var(--sans); color: var(--ivory); text-wrap: balance; pointer-events: none; }
 .spill { position: absolute; z-index: -1; top: calc(100% - 3px); left: -45%; width: 190%; height: 64px; background: radial-gradient(50% 100% at 50% 0, rgba(244, 221, 157, calc(0.2 + var(--beat) * 0.22)), transparent 72%); filter: blur(5px); pointer-events: none; }
-.frame.is-knock { animation: knock 0.3s ease-out; }
+.frame.is-knock { animation: knock 0.38s ease-out; }
 .frame.is-no { animation: no 0.45s ease-out; }
-@keyframes knock { 0% { transform: translate(0, 0); } 18% { transform: translate(2px, 1px); } 40% { transform: translate(-2px, 0); } 62% { transform: translate(1px, 0); } 100% { transform: translate(0, 0); } }
+@keyframes knock {
+  0%, 39%, 53%, 100% { transform: translate(0, 0); }
+  9%, 64% { transform: translate(2px, 1px); }
+  20%, 77% { transform: translate(-1px, 0); }
+}
 @keyframes no { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px); } 32% { transform: translateX(6px); } 50% { transform: translateX(-4px); } 68% { transform: translateX(3px); } 84% { transform: translateX(-1px); } }
 .alley-copy { text-align: center; }
 .alley-copy h1 { font-size: clamp(30px, 7.8vw, 54px); }
@@ -282,6 +286,14 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .wall:focus-visible { outline-offset: -4px; }
 .wall li { flex: 0 0 auto; height: min(var(--h), calc(var(--w) / var(--ar))); aspect-ratio: var(--ar); scroll-snap-align: center; border-radius: 12px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1px rgba(236, 211, 145, 0.6), 0 0 0 4px rgba(10, 8, 7, 0.92), 0 0 0 5px rgba(236, 211, 145, 0.2), 0 18px 40px rgba(0, 0, 0, 0.5); }
 .wall img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+
+/* ---------- a live reel in a room: another band's own video, played from their YouTube with the sound off ---------- */
+.rm-live-in { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.rm-live-in h3 { font-size: clamp(34px, 4.6vw, 64px); }
+.live { position: relative; width: 100%; max-width: 1040px; margin-top: clamp(20px, 3vw, 34px); aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: radial-gradient(60% 80% at 50% 40%, #1a1512, #070505); box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
+.live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.live-note { max-width: 62ch; margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--bone); text-wrap: pretty; }
+.live-note a { color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(236, 211, 145, 0.6); text-underline-offset: 3px; }
 
 /* ---------- what is on in the room ---------- */
 .mix { max-width: 1280px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) var(--gutter-r) 0 var(--gutter-l); }
@@ -478,7 +490,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
 <dialog class="rm" id="rm-deedee" aria-labelledby="rm-deedee-h">
   <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  <div class="rm-in">
+  <div class="rm-in has-wall">
     <figure class="rm-media" style="--ar:0.8">
       <img src="assets/img/guitar-800.webp" width="800" height="1000" loading="lazy" decoding="async" alt="A red Kool Skool guitar on its stand, with picks in the open case.">
     </figure>
@@ -493,13 +505,24 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       </div>
     </div>
   </div>
+  <section class="rm-wall" aria-labelledby="rm-deedee-live-h">
+    <div class="rm-live-in">
+      <h3 class="h" id="rm-deedee-live-h">Dee Dee, <em>live.</em></h3>
+      <div class="live" id="dd-live" data-yt="R-U6htyoCfo">
+        <a class="btn-ghost" href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener"><span>Play the reel on YouTube</span></a>
+      </div>
+      <p class="live-note">On stage with The Dirty Muggs, his band in St. Louis. It is their reel, playing here from their YouTube with the sound off. <a href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener">Watch it with the sound on YouTube</a>.</p>
+    </div>
+  </section>
 </dialog>
 
 <i class="flood" aria-hidden="true"></i>
 <div class="burst" id="burst" aria-hidden="true"></div>
-<audio id="mixer" src="assets/ntsg-pre-release.mp3" preload="auto" loop></audio>
+<!-- Wooden Door Knock by AkiYaSuShi, CC0: https://freesound.org/s/830321/ -->
+<audio id="wood-knock" src="assets/wood-door-double-knock.mp3" preload="auto"></audio>
 <noscript><p>The stage door needs JavaScript switched on.</p></noscript>
 
+<script src="stage-audio.js"></script>
 <script>
 (() => {
   'use strict';
@@ -549,70 +572,28 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   }
 
   /* ---------- sound: the song behind the door, muffled until the door opens ---------- */
-  const mixer = $('#mixer'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
-  let ac = null, hp = null, lp = null, lp2 = null, vol = null, an = null, bins = null, wired = false;
-  let soundOn = true;         // the song starts with the knock, unless the sound button was turned off first
+  const stageDoor = window.frameElement?.stageDoor;
+  const audio = stageDoor?.audio || window.createStageAudio();
+  const { mixer } = audio;
+  const woodKnock = $('#wood-knock'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
+  let soundOn = true;
   let opened = false;         // which side of the door the listener is on
-  function wire() {
-    if (wired) return; wired = true;
-    try {
-      if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: play even with the ringer switched off
-      const AC = window.AudioContext || window.webkitAudioContext;
-      ac = new AC();
-      const src = ac.createMediaElementSource(mixer);
-      // Behind the door the song loses its top (everything above 900 Hz) and its deepest bass. What is left is the middle,
-      // which a phone's small speaker can still play: with only the deep bass left, a phone played next to nothing.
-      hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.Q.value = -3; hp.frequency.value = opened ? 20 : 220;
-      lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = -3; lp.frequency.value = opened ? 20000 : 900;
-      lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.Q.value = -3; lp2.frequency.value = opened ? 20000 : 900;
-      vol = ac.createGain(); vol.gain.value = opened ? 0.85 : 0.0001;
-      an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.5; bins = new Uint8Array(an.frequencyBinCount);
-      src.connect(an); src.connect(hp); hp.connect(lp); lp.connect(lp2); lp2.connect(vol); vol.connect(ac.destination);
-    } catch (e) { ac = null; }
-  }
-  function thump(at, f, peak) {
-    if (!ac) return;
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = 'triangle'; o.frequency.setValueAtTime(f * 2.2, at); o.frequency.exponentialRampToValueAtTime(f * 0.7, at + 0.1);
-    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + 0.007); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.17);
-    o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.2);
-  }
-  function knockSound(n) {
-    if (!soundOn) return;
-    wire(); if (!ac) return;
-    if (ac.state !== 'running') ac.resume();
-    const t = ac.currentTime + 0.01;
-    for (let i = 0; i < n; i++) thump(t + i * 0.16, 240, 0.5);
-  }
-  function music(on) {
-    if (on) {
-      wire();
-      if (ac && ac.state !== 'running') ac.resume();
-      if (!ac && !opened) return;       // no way to muffle it on this browser: it starts when the door opens
-      const p = mixer.play();
-      if (p && p.catch) p.catch(() => {});
-      if (ac && !opened) vol.gain.setTargetAtTime(0.8, ac.currentTime, 0.15);
-    } else mixer.pause();
-  }
+  audio.outside();
   function openUp() {
     opened = true;
-    if (ac) {
-      const t = ac.currentTime;
-      [lp, lp2].forEach(f => { f.frequency.cancelScheduledValues(t); f.frequency.setValueAtTime(Math.max(200, f.frequency.value), t); f.frequency.exponentialRampToValueAtTime(20000, t + 1.9); });
-      hp.frequency.cancelScheduledValues(t); hp.frequency.setValueAtTime(Math.max(20, hp.frequency.value), t); hp.frequency.exponentialRampToValueAtTime(20, t + 1.2);
-      vol.gain.cancelScheduledValues(t); vol.gain.setTargetAtTime(0.85, t, 0.5);
-    }
-    if (soundOn) music(true);
+    audio.open();
+    if (soundOn) audio.play();
   }
   function setSound(on) {
     soundOn = on;
     soundBtn.setAttribute('aria-pressed', String(on));
     soundBtn.setAttribute('aria-label', on ? 'Sound is on. Turn it off.' : 'Sound is off. Turn it on.');
-    if (!on) music(false); else if (opened || state.knocked) music(true);
+    if (on) audio.play();
+    else { mixer.pause(); woodKnock.pause(); }
   }
   soundBtn.addEventListener('click', () => setSound(!soundOn));
   // a phone can put the sound to sleep when the page goes to the background: wake it on the way back
-  const wake = () => { if (ac && ac.state !== 'running' && soundOn && !mixer.paused) { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } };
+  const wake = () => { if (soundOn && !mixer.paused) audio.wake(); };
   document.addEventListener('visibilitychange', wake); addEventListener('pointerdown', wake, { passive: true });
   mixBtn.addEventListener('click', () => setSound(mixer.paused));
   function mixState() {
@@ -632,9 +613,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let beat = 0, level = 0.6;
   function pulse() {
     if (opened) { scene.style.removeProperty('--beat'); return; }
-    if (an && !mixer.paused) {
-      an.getByteFrequencyData(bins);
-      const low = (bins[0] + bins[1] + bins[2]) / 765;
+    if (!mixer.paused) {
+      const low = audio.bass();
       level += (low - level) * 0.03;
       beat += (clamp((low - level) * 7 + 0.3, 0, 1) - beat) * 0.4;
       scene.style.setProperty('--beat', beat.toFixed(3));
@@ -648,15 +628,17 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   function jolt(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener('animationend', () => el.classList.remove(cls), { once: true }); }
   $('#knock').addEventListener('click', () => {
     if (state.opening) return;
-    knockSound(2);
+    if (soundOn) {
+      audio.play();
+      woodKnock.currentTime = 0;
+      woodKnock.play().catch(() => {});
+    }
     jolt(frame, 'is-knock');
     if (!state.knocked) {
       state.knocked = true;
       frame.classList.add('is-asked');
       cue.textContent = 'Say the word.';
       word.tabIndex = 0; $('#say').tabIndex = 0;
-      if (soundOn) music(true);
-      if (!reduce) requestAnimationFrame(pulse);
     }
     word.focus({ preventScroll: true });      // inside the tap, so a phone brings its keyboard up
   });
@@ -669,7 +651,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     state.tries++;
     word.value = '';
     jolt(frame, 'is-no');
-    if (soundOn && ac) thump(ac.currentTime + 0.01, 150, 0.5);
+    if (soundOn) audio.thump(150, 0.5);
     said.textContent = v.includes(NEAR) ? 'Close. Say it the way Dizzle says it.' : NO[Math.min(state.tries, NO.length) - 1];
   });
   function letIn() {
@@ -680,7 +662,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     frame.classList.remove('is-asked');
     pass = { n: kept ? kept.n : 0, name: '', at: (kept && kept.at) || Date.now() }; save();
     issue();
-    if (soundOn && ac) { const t = ac.currentTime + 0.12; thump(t, 200, 0.5); thump(t + 0.2, 140, 0.55); }
+    if (soundOn) { audio.thump(200, 0.5, 0.12); audio.thump(140, 0.55, 0.32); }
     after(reduce ? 0 : 620, () => { alley.classList.add('is-open'); openUp(); fizz(); });
     after(reduce ? 60 : 1500, () => { alley.classList.add('is-through'); root.classList.add('is-through'); });
     after(reduce ? 400 : 2750, enter);
@@ -748,6 +730,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     root.classList.add('is-in');
     alley.classList.remove('is-open', 'is-through');
     document.title = 'Backstage — Kool Skool';
+    if (stageDoor) stageDoor.setTitle(document.title);
     scrollTo({ top: 0, behavior: 'instant' });
     nameIn.value = '';
     drawPass();
@@ -772,6 +755,26 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let wasOn = false;
   const hole = r => `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 4px)`;
   const full = 'inset(0px 0px 0px 0px round 0px)';
+  // Dee Dee's room: The Dirty Muggs' reel, played from their own YouTube with the sound off, and only while his room is open
+  const reel = $('#dd-live');
+  let reelSeen = null;
+  function reelOn() {
+    if (!reel || $('iframe', reel)) return;
+    const id = reel.dataset.yt, f = document.createElement('iframe');
+    f.title = 'The Dirty Muggs Live, promo reel, on YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&loop=1&playlist=' + id + '&rel=0';
+    reel.appendChild(f);
+  }
+  function reelWatch() {
+    if (!reel) return;
+    if (!('IntersectionObserver' in window)) { reelOn(); return; }
+    reelSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { reelOn(); reelSeen.disconnect(); reelSeen = null; } }, { root: $('#rm-deedee'), threshold: 0.2 });
+    reelSeen.observe(reel);
+  }
+  function reelOff() { if (reelSeen) { reelSeen.disconnect(); reelSeen = null; } const f = reel && $('iframe', reel); if (f) f.remove(); }
   function openRoom(door, dlg) {
     if (dlg.open || !dlg.showModal) return;
     door.classList.add('is-ajar');
@@ -780,6 +783,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       dlg._door = door;
       dlg.showModal(); dlg.scrollTop = 0;
       $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
+      if (dlg.id === 'rm-deedee') reelWatch();
       root.classList.add('dialog-open');
       if (!reduce && dlg.animate) dlg.animate({ clipPath: [hole(r), full] }, { duration: 640, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
     });
@@ -788,7 +792,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (!dlg.open || dlg._closing) return;
     const door = dlg._door;
     if (!lab.paused) lab.pause();
-    const done = () => { dlg._closing = false; dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
+    const done = () => { dlg._closing = false; reelOff(); dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
     if (reduce || !dlg.animate || !door) { done(); return; }
     dlg._closing = true;
     dlg.animate({ clipPath: [full, hole(door.getBoundingClientRect())] }, { duration: 420, easing: 'cubic-bezier(0.6, 0, 0.4, 1)', fill: 'forwards' }).onfinish = e => { done(); e.target.cancel(); };
@@ -797,7 +801,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const dlg = d.dataset.room && $('#rm-' + d.dataset.room);
     if (dlg) { openRoom(d, dlg); return; }
     jolt(d, 'is-locked');
-    if (soundOn && ac) { const t = ac.currentTime + 0.01; thump(t, 250, 0.32); thump(t + 0.11, 220, 0.26); }
+    if (soundOn) { audio.thump(250, 0.32); audio.thump(220, 0.26, 0.12); }
   }));
   $$('.rm').forEach(dlg => {
     $('.rm-x', dlg).addEventListener('click', () => closeRoom(dlg));
@@ -805,7 +809,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   });
   $('#lab-play').addEventListener('click', () => { if (lab.paused) { const p = lab.play(); if (p && p.catch) p.catch(() => {}); } else lab.pause(); });
   lab.addEventListener('play', () => { labBox.classList.add('is-playing'); $('#lab-play').setAttribute('aria-label', 'Pause the clip'); wasOn = !mixer.paused; if (wasOn) mixer.pause(); });
-  const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) music(true); wasOn = false; };
+  const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) audio.play(); wasOn = false; };
   lab.addEventListener('pause', labStop); lab.addEventListener('ended', labStop);
 
   // the photos on Craig's wall: one row, swiped on a phone, arrows on a computer
@@ -836,13 +840,20 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   }
 
   $('#hand-back').addEventListener('click', () => { location.replace(location.pathname + location.search); });
+  if (stageDoor) $$('a[href="./"], a[href="#band"]').forEach(link => link.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (link.hash) location.replace(link.hash);
+    else stageDoor.exit();
+  }));
 
-  addEventListener('pageswap', e => { if (e.viewTransition) e.viewTransition.skipTransition(); });
+  addEventListener('pageswap', e => { const t = e.viewTransition; if (!t) return; [t.ready, t.finished, t.updateCallbackDone].forEach(x => { if (x && x.catch) x.catch(() => {}); }); t.skipTransition(); });
 
   /* ---------- always start outside ---------- */
   soundBtn.setAttribute('aria-pressed', 'true');
   root.classList.remove('is-in');
-  addEventListener('pagehide', () => { mixer.pause(); });
+  if (!reduce) requestAnimationFrame(pulse);
+  if (!stageDoor) addEventListener('pagehide', () => { mixer.pause(); });
   // the Back button can bring the page back exactly as it was left, inside: load it again so it starts at the door
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();

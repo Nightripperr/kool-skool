@@ -49,7 +49,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-h1, h2, p, figure, ul { margin: 0; }
+h1, h2, h3, p, figure, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 em { font-style: italic; }
 ::selection { background: var(--red); color: var(--ivory); }
@@ -125,13 +125,9 @@ html:not(.is-in) .frame { view-transition-name: stage-door; }
 .frame.is-asked .slot:focus-within { box-shadow: 0 0 0 2px rgba(255, 245, 214, 0.9), 0 0 26px rgba(244, 221, 157, 0.5); }
 .door-said { position: absolute; z-index: 2; left: 9%; right: 9%; top: calc(22% + 60px); min-height: 2.8em; text-align: center; font: 500 14px/1.38 var(--sans); color: var(--ivory); text-wrap: balance; pointer-events: none; }
 .spill { position: absolute; z-index: -1; top: calc(100% - 3px); left: -45%; width: 190%; height: 64px; background: radial-gradient(50% 100% at 50% 0, rgba(244, 221, 157, calc(0.2 + var(--beat) * 0.22)), transparent 72%); filter: blur(5px); pointer-events: none; }
-.frame.is-knock { animation: knock 0.38s ease-out; }
+.frame.is-knock { animation: knock 0.3s ease-out; }
 .frame.is-no { animation: no 0.45s ease-out; }
-@keyframes knock {
-  0%, 39%, 53%, 100% { transform: translate(0, 0); }
-  9%, 64% { transform: translate(2px, 1px); }
-  20%, 77% { transform: translate(-1px, 0); }
-}
+@keyframes knock { 0% { transform: translate(0, 0); } 18% { transform: translate(2px, 1px); } 40% { transform: translate(-2px, 0); } 62% { transform: translate(1px, 0); } 100% { transform: translate(0, 0); } }
 @keyframes no { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px); } 32% { transform: translateX(6px); } 50% { transform: translateX(-4px); } 68% { transform: translateX(3px); } 84% { transform: translateX(-1px); } }
 .alley-copy { text-align: center; }
 .alley-copy h1 { font-size: clamp(30px, 7.8vw, 54px); }
@@ -267,6 +263,25 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   .rm-in { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; }
   .rm-media { width: min(100%, calc(52svh * var(--ar, 0.7087))); }
 }
+
+/* ---------- photos on the wall of a room: one row to swipe through ---------- */
+.rm-in.has-wall { min-height: 0; padding-bottom: clamp(40px, 7vh, 72px); }
+.rm-wall { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+.rm-wall-head { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.rm-wall-head h3 { font-size: clamp(34px, 4.6vw, 64px); }
+.rm-wall-tools { display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
+.rm-wall-count { margin-right: 4px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--bone); }
+.rm-wall-count b { font-weight: 600; color: var(--ivory); }
+.rm-wall-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(239, 228, 207, 0.05); box-shadow: inset 0 0 0 1px rgba(239, 228, 207, 0.3); transition: box-shadow 0.3s, opacity 0.3s; }
+.rm-wall-btn:hover { box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.8); }
+.rm-wall-btn:disabled { opacity: 0.32; cursor: default; box-shadow: inset 0 0 0 1px rgba(239, 228, 207, 0.3); }
+.rm-wall-btn svg { width: 15px; height: 15px; stroke: var(--ivory); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: none) { .rm-wall-btn { display: none; } }
+.wall { --h: clamp(300px, 62svh, 600px); --w: min(82vw, 560px); --edge: max(var(--gutter), calc((100vw - 1180px) / 2 + var(--gutter))); position: relative; display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(20px, 3vw, 34px); padding: 8px var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.wall::-webkit-scrollbar { display: none; }
+.wall:focus-visible { outline-offset: -4px; }
+.wall li { flex: 0 0 auto; height: min(var(--h), calc(var(--w) / var(--ar))); aspect-ratio: var(--ar); scroll-snap-align: center; border-radius: 12px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1px rgba(236, 211, 145, 0.6), 0 0 0 4px rgba(10, 8, 7, 0.92), 0 0 0 5px rgba(236, 211, 145, 0.2), 0 18px 40px rgba(0, 0, 0, 0.5); }
+.wall img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 
 /* ---------- what is on in the room ---------- */
 .mix { max-width: 1280px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) var(--gutter-r) 0 var(--gutter-l); }
@@ -420,7 +435,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
 <dialog class="rm" id="rm-craig" aria-labelledby="rm-craig-h">
   <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  <div class="rm-in">
+  <div class="rm-in has-wall">
     <figure class="rm-media" style="--ar:0.7087">
       <video id="lab" src="assets/dizzle-backstage.mp4" poster="assets/img/dizzle-backstage-720.webp" width="720" height="1016" playsinline preload="none"></video>
       <button type="button" class="rm-play" id="lab-play" aria-label="Play the clip"><i></i></button>
@@ -434,6 +449,31 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <p class="bio">With years of experience in the music industry, Craig Dion continues to evolve as an artist and band member, marking an exciting new chapter.</p>
     </div>
   </div>
+  <section class="rm-wall" aria-labelledby="rm-craig-wall-h">
+    <header class="rm-wall-head">
+      <h3 class="h" id="rm-craig-wall-h">Dizzle, <em>up close.</em></h3>
+      <div class="rm-wall-tools">
+        <p class="rm-wall-count"><b id="wall-n">1</b> / 13</p>
+        <button type="button" class="rm-wall-btn" id="wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn" id="wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </header>
+    <ul class="wall" id="wall" tabindex="0" aria-label="Photos of Dizzle. Swipe, or use the arrow keys.">
+      <li style="--ar:0.6664"><img src="assets/img/dizzle-vip-01.webp" width="933" height="1400" loading="lazy" decoding="async" alt="Dizzle at the snare drum, sticks up, in a cap and shades."></li>
+      <li style="--ar:0.8000"><img src="assets/img/dizzle-vip-02.webp" width="768" height="960" loading="lazy" decoding="async" alt="A white high-top on the kick drum pedal."></li>
+      <li style="--ar:0.6664"><img src="assets/img/dizzle-vip-03.webp" width="933" height="1400" loading="lazy" decoding="async" alt="Dizzle playing the snare drum."></li>
+      <li style="--ar:1.0000"><img src="assets/img/dizzle-vip-04.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Looking down at a white sneaker on the kick pedal."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-05.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="At the studio desk in a leopard-print bandana, lights behind."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-06.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="A selfie in a black suit and tie, cap and shades."></li>
+      <li style="--ar:0.7343"><img src="assets/img/dizzle-vip-07.webp" width="1028" height="1400" loading="lazy" decoding="async" alt="A selfie in a leopard-print bandana and a Purple Rain shirt."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-08.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="A selfie in a cap and hoodie on a tree-lined street."></li>
+      <li style="--ar:1.0386"><img src="assets/img/dizzle-vip-09.webp" width="1400" height="1348" loading="lazy" decoding="async" alt="Dizzle with a friend, both in dark glasses."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-10.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Dizzle and a friend outdoors."></li>
+      <li style="--ar:0.8664"><img src="assets/img/dizzle-vip-11.webp" width="1213" height="1400" loading="lazy" decoding="async" alt="A selfie with a friend throwing peace signs."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-12.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Dizzle and three friends beside an outdoor stage."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-13.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Recording at the microphone, headphones on."></li>
+    </ul>
+  </section>
 </dialog>
 
 <dialog class="rm" id="rm-deedee" aria-labelledby="rm-deedee-h">
@@ -457,11 +497,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
 <i class="flood" aria-hidden="true"></i>
 <div class="burst" id="burst" aria-hidden="true"></div>
-<!-- Wooden Door Knock by AkiYaSuShi, CC0: https://freesound.org/s/830321/ -->
-<audio id="wood-knock" src="assets/wood-door-double-knock.mp3" preload="auto"></audio>
+<audio id="mixer" src="assets/ntsg-pre-release.mp3" preload="auto" loop></audio>
 <noscript><p>The stage door needs JavaScript switched on.</p></noscript>
 
-<script src="stage-audio.js"></script>
 <script>
 (() => {
   'use strict';
@@ -511,28 +549,70 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   }
 
   /* ---------- sound: the song behind the door, muffled until the door opens ---------- */
-  const stageDoor = window.frameElement?.stageDoor;
-  const audio = stageDoor?.audio || window.createStageAudio();
-  const { mixer } = audio;
-  const woodKnock = $('#wood-knock'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
-  let soundOn = true;
+  const mixer = $('#mixer'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
+  let ac = null, hp = null, lp = null, lp2 = null, vol = null, an = null, bins = null, wired = false;
+  let soundOn = true;         // the song starts with the knock, unless the sound button was turned off first
   let opened = false;         // which side of the door the listener is on
-  audio.outside();
+  function wire() {
+    if (wired) return; wired = true;
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: play even with the ringer switched off
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ac = new AC();
+      const src = ac.createMediaElementSource(mixer);
+      // Behind the door the song loses its top (everything above 900 Hz) and its deepest bass. What is left is the middle,
+      // which a phone's small speaker can still play: with only the deep bass left, a phone played next to nothing.
+      hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.Q.value = -3; hp.frequency.value = opened ? 20 : 220;
+      lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = -3; lp.frequency.value = opened ? 20000 : 900;
+      lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.Q.value = -3; lp2.frequency.value = opened ? 20000 : 900;
+      vol = ac.createGain(); vol.gain.value = opened ? 0.85 : 0.0001;
+      an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.5; bins = new Uint8Array(an.frequencyBinCount);
+      src.connect(an); src.connect(hp); hp.connect(lp); lp.connect(lp2); lp2.connect(vol); vol.connect(ac.destination);
+    } catch (e) { ac = null; }
+  }
+  function thump(at, f, peak) {
+    if (!ac) return;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f * 2.2, at); o.frequency.exponentialRampToValueAtTime(f * 0.7, at + 0.1);
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + 0.007); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.17);
+    o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.2);
+  }
+  function knockSound(n) {
+    if (!soundOn) return;
+    wire(); if (!ac) return;
+    if (ac.state !== 'running') ac.resume();
+    const t = ac.currentTime + 0.01;
+    for (let i = 0; i < n; i++) thump(t + i * 0.16, 240, 0.5);
+  }
+  function music(on) {
+    if (on) {
+      wire();
+      if (ac && ac.state !== 'running') ac.resume();
+      if (!ac && !opened) return;       // no way to muffle it on this browser: it starts when the door opens
+      const p = mixer.play();
+      if (p && p.catch) p.catch(() => {});
+      if (ac && !opened) vol.gain.setTargetAtTime(0.8, ac.currentTime, 0.15);
+    } else mixer.pause();
+  }
   function openUp() {
     opened = true;
-    audio.open();
-    if (soundOn) audio.play();
+    if (ac) {
+      const t = ac.currentTime;
+      [lp, lp2].forEach(f => { f.frequency.cancelScheduledValues(t); f.frequency.setValueAtTime(Math.max(200, f.frequency.value), t); f.frequency.exponentialRampToValueAtTime(20000, t + 1.9); });
+      hp.frequency.cancelScheduledValues(t); hp.frequency.setValueAtTime(Math.max(20, hp.frequency.value), t); hp.frequency.exponentialRampToValueAtTime(20, t + 1.2);
+      vol.gain.cancelScheduledValues(t); vol.gain.setTargetAtTime(0.85, t, 0.5);
+    }
+    if (soundOn) music(true);
   }
   function setSound(on) {
     soundOn = on;
     soundBtn.setAttribute('aria-pressed', String(on));
     soundBtn.setAttribute('aria-label', on ? 'Sound is on. Turn it off.' : 'Sound is off. Turn it on.');
-    if (on) audio.play();
-    else { mixer.pause(); woodKnock.pause(); }
+    if (!on) music(false); else if (opened || state.knocked) music(true);
   }
   soundBtn.addEventListener('click', () => setSound(!soundOn));
   // a phone can put the sound to sleep when the page goes to the background: wake it on the way back
-  const wake = () => { if (soundOn && !mixer.paused) audio.wake(); };
+  const wake = () => { if (ac && ac.state !== 'running' && soundOn && !mixer.paused) { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } };
   document.addEventListener('visibilitychange', wake); addEventListener('pointerdown', wake, { passive: true });
   mixBtn.addEventListener('click', () => setSound(mixer.paused));
   function mixState() {
@@ -552,8 +632,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let beat = 0, level = 0.6;
   function pulse() {
     if (opened) { scene.style.removeProperty('--beat'); return; }
-    if (!mixer.paused) {
-      const low = audio.bass();
+    if (an && !mixer.paused) {
+      an.getByteFrequencyData(bins);
+      const low = (bins[0] + bins[1] + bins[2]) / 765;
       level += (low - level) * 0.03;
       beat += (clamp((low - level) * 7 + 0.3, 0, 1) - beat) * 0.4;
       scene.style.setProperty('--beat', beat.toFixed(3));
@@ -567,17 +648,15 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   function jolt(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener('animationend', () => el.classList.remove(cls), { once: true }); }
   $('#knock').addEventListener('click', () => {
     if (state.opening) return;
-    if (soundOn) {
-      audio.play();
-      woodKnock.currentTime = 0;
-      woodKnock.play().catch(() => {});
-    }
+    knockSound(2);
     jolt(frame, 'is-knock');
     if (!state.knocked) {
       state.knocked = true;
       frame.classList.add('is-asked');
       cue.textContent = 'Say the word.';
       word.tabIndex = 0; $('#say').tabIndex = 0;
+      if (soundOn) music(true);
+      if (!reduce) requestAnimationFrame(pulse);
     }
     word.focus({ preventScroll: true });      // inside the tap, so a phone brings its keyboard up
   });
@@ -590,7 +669,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     state.tries++;
     word.value = '';
     jolt(frame, 'is-no');
-    if (soundOn) audio.thump(150, 0.5);
+    if (soundOn && ac) thump(ac.currentTime + 0.01, 150, 0.5);
     said.textContent = v.includes(NEAR) ? 'Close. Say it the way Dizzle says it.' : NO[Math.min(state.tries, NO.length) - 1];
   });
   function letIn() {
@@ -601,7 +680,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     frame.classList.remove('is-asked');
     pass = { n: kept ? kept.n : 0, name: '', at: (kept && kept.at) || Date.now() }; save();
     issue();
-    if (soundOn) { audio.thump(200, 0.5, 0.12); audio.thump(140, 0.55, 0.32); }
+    if (soundOn && ac) { const t = ac.currentTime + 0.12; thump(t, 200, 0.5); thump(t + 0.2, 140, 0.55); }
     after(reduce ? 0 : 620, () => { alley.classList.add('is-open'); openUp(); fizz(); });
     after(reduce ? 60 : 1500, () => { alley.classList.add('is-through'); root.classList.add('is-through'); });
     after(reduce ? 400 : 2750, enter);
@@ -669,7 +748,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     root.classList.add('is-in');
     alley.classList.remove('is-open', 'is-through');
     document.title = 'Backstage — Kool Skool';
-    if (stageDoor) stageDoor.setTitle(document.title);
     scrollTo({ top: 0, behavior: 'instant' });
     nameIn.value = '';
     drawPass();
@@ -701,6 +779,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       const r = door.getBoundingClientRect();
       dlg._door = door;
       dlg.showModal(); dlg.scrollTop = 0;
+      $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
       root.classList.add('dialog-open');
       if (!reduce && dlg.animate) dlg.animate({ clipPath: [hole(r), full] }, { duration: 640, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
     });
@@ -718,7 +797,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const dlg = d.dataset.room && $('#rm-' + d.dataset.room);
     if (dlg) { openRoom(d, dlg); return; }
     jolt(d, 'is-locked');
-    if (soundOn) { audio.thump(250, 0.32); audio.thump(220, 0.26, 0.12); }
+    if (soundOn && ac) { const t = ac.currentTime + 0.01; thump(t, 250, 0.32); thump(t + 0.11, 220, 0.26); }
   }));
   $$('.rm').forEach(dlg => {
     $('.rm-x', dlg).addEventListener('click', () => closeRoom(dlg));
@@ -726,24 +805,44 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   });
   $('#lab-play').addEventListener('click', () => { if (lab.paused) { const p = lab.play(); if (p && p.catch) p.catch(() => {}); } else lab.pause(); });
   lab.addEventListener('play', () => { labBox.classList.add('is-playing'); $('#lab-play').setAttribute('aria-label', 'Pause the clip'); wasOn = !mixer.paused; if (wasOn) mixer.pause(); });
-  const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) audio.play(); wasOn = false; };
+  const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) music(true); wasOn = false; };
   lab.addEventListener('pause', labStop); lab.addEventListener('ended', labStop);
 
+  // the photos on Craig's wall: one row, swiped on a phone, arrows on a computer
+  const wall = $('#wall');
+  if (wall) {
+    const shots = $$('li', wall), nEl = $('#wall-n'), prev = $('#wall-prev'), next = $('#wall-next');
+    let at = 0, tick = 0;
+    const mid = () => wall.scrollLeft + wall.clientWidth / 2;
+    const centre = li => li.offsetLeft + li.offsetWidth / 2;
+    const mark = () => {
+      const end = wall.scrollWidth - wall.clientWidth, m = mid();
+      let best = 0, gap = Infinity;
+      shots.forEach((li, i) => { const g = Math.abs(centre(li) - m); if (g < gap) { gap = g; best = i; } });
+      // on a wide screen several photos show at once: at either end of the row, count from that end
+      if (wall.scrollLeft <= 2) best = 0; else if (wall.scrollLeft >= end - 2) best = shots.length - 1;
+      at = best; nEl.textContent = best + 1; prev.disabled = wall.scrollLeft <= 2; next.disabled = wall.scrollLeft >= end - 2;
+    };
+    // step to the next photo that is not already in the middle of the screen
+    const step = dir => {
+      const m = mid();
+      const li = dir > 0 ? shots.find(x => centre(x) > m + 8) : shots.slice().reverse().find(x => centre(x) < m - 8);
+      if (li) wall.scrollTo({ left: centre(li) - wall.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    wall.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(mark); }, { passive: true });
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    wall.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  }
+
   $('#hand-back').addEventListener('click', () => { location.replace(location.pathname + location.search); });
-  if (stageDoor) $$('a[href="./"], a[href="#band"]').forEach(link => link.addEventListener('click', e => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (link.hash) location.replace(link.hash);
-    else stageDoor.exit();
-  }));
 
   addEventListener('pageswap', e => { if (e.viewTransition) e.viewTransition.skipTransition(); });
 
   /* ---------- always start outside ---------- */
   soundBtn.setAttribute('aria-pressed', 'true');
   root.classList.remove('is-in');
-  if (!reduce) requestAnimationFrame(pulse);
-  if (!stageDoor) addEventListener('pagehide', () => { mixer.pause(); });
+  addEventListener('pagehide', () => { mixer.pause(); });
   // the Back button can bring the page back exactly as it was left, inside: load it again so it starts at the door
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 })();

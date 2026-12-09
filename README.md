@@ -58,3 +58,12 @@ Each song in the player's list has a small tape counter with the word Plays: how
 - A play is counted once a song has really played for five seconds. Pausing and carrying on is the same play.
 - If the database cannot be reached, the counters hide themselves and the player works as before.
 
+## Backstage (the hidden VIP area)
+
+`vip.html` is a page of its own: the stage door, the pass and the hall. It is not in the sitemap and it tells search engines to stay out. Craig's numbers page (`backstage-2be8b90c.html`) is a different thing and is not linked from it.
+
+- **The way in.** A small lit door in the bottom corner of the footer: the `.stage-door` link in `src/body.html`, styled at the end of `styles.css`. It sits out of the flow, so nothing in the footer moves for it. Nothing else on the main page knows about the backstage page.
+- **The word.** One line near the top of the script in `vip.html` (`WORDS`), written in base64 so it is not readable at a glance. The hints the door gives after a wrong try are in `NO`, just below it.
+- **The pass.** Its number comes from `issue_pass()` in the numbers database (table `vip_passes`: a number, a time, phone / tablet / computer, a country). The name a visitor writes on the pass stays in their own browser and is never sent anywhere.
+- **The rooms.** Each member is a door in `#doors`. A door with `class="is-in"` on its `<li>` and `data-room="x"` on its button opens `<dialog id="rm-x">`; the other doors only rattle. To open a room, add those two and the dialog.
+- **To take it away.** Remove the `.stage-door` link from `src/body.html` and its styles from `styles.css`, run `build.py`, and delete `vip.html`.

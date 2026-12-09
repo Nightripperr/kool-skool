@@ -1384,3 +1384,31 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 @media (max-width: 767px) { .story-frame { border-radius: 16px; } }
 @media (prefers-reduced-motion: reduce) { .story-live { animation: none; } }
 
+/* ---------- the stage door ----------
+   For whoever stays after the credits: a small lit door in the corner of the footer. It leads backstage (vip.html),
+   where the word has to be said before the door opens. It sits out of the flow, so nothing in the footer moves for it. */
+.stage-door {
+  position: absolute; z-index: 1; left: calc(var(--gutter-l) - 14px); bottom: calc(clamp(28px, 4vw, 44px) + env(safe-area-inset-bottom, 0px) - 10px);
+  width: 44px; height: 54px; display: grid; place-items: end center; padding-bottom: 10px;
+}
+.stage-door i {
+  position: relative; width: 15px; height: 25px; border-radius: 1.5px 1.5px 0 0; background: #100c0b;
+  box-shadow: 0 0 0 1px rgba(236, 211, 145, 0.5), 0 0 10px rgba(236, 211, 145, 0.16), 0 5px 9px -1px rgba(244, 221, 157, 0.42);
+  transition: box-shadow 0.4s, transform 0.4s var(--ease);
+}
+.stage-door i::before {
+  content: ""; position: absolute; left: 50%; top: -9px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%;
+  background: #fff5d6; box-shadow: 0 0 6px 2px rgba(244, 221, 157, 0.7); animation: door-bulb 7s linear infinite;
+}
+.stage-door i::after { content: ""; position: absolute; right: 2.5px; top: 13px; width: 1.5px; height: 4px; border-radius: 1px; background: #ecd391; }
+.stage-door:hover i, .stage-door:focus-visible i { transform: translateY(-1px); box-shadow: 0 0 0 1px #fff5d6, 0 0 16px rgba(236, 211, 145, 0.5), 0 6px 14px rgba(244, 221, 157, 0.62); }
+.stage-door:focus-visible { outline: 2px solid #ecd391; outline-offset: 2px; border-radius: 6px; }
+@keyframes door-bulb { 0%, 40%, 43%, 46.5%, 100% { opacity: 1; } 41.5%, 45% { opacity: 0.25; } }
+@media (max-width: 767px) {
+  .stage-door { left: auto; right: max(10px, env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .stage-door i { view-transition-name: stage-door; }
+}
+@media (prefers-reduced-motion: reduce) { .stage-door i::before { animation: none; } }

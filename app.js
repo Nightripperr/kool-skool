@@ -305,6 +305,54 @@
   const tallies = $$('[data-tally]');                   // the play counter on each song in the list
   const noEmbed = !!window.KS_NO_EMBED;
 
+  /* Keep the audio in the main document, where the footer click can start it on iOS. */
+  const stageDoor = $('.stage-door');
+  if (stageDoor && !noEmbed && window.createStageAudio && typeof HTMLDialogElement !== 'undefined') {
+    const audio = window.createStageAudio();
+    const view = document.createElement('dialog');
+    view.className = 'stage-door-view';
+    view.setAttribute('aria-label', 'Stage door');
+    document.body.append(view);
+    const homeTitle = document.title;
+    const exit = () => history.back();
+
+    function showStageDoor() {
+      const frame = document.createElement('iframe');
+      frame.title = 'Kool Skool stage door';
+      frame.src = stageDoor.href;
+      frame.stageDoor = { audio, exit, setTitle: title => { document.title = title; } };
+      view.append(frame);
+      document.title = 'Stage Door — Kool Skool';
+      view.showModal();
+    }
+
+    stageDoor.addEventListener('click', e => {
+      if (!plainClick(e) || view.open) return;
+      e.preventDefault();
+      wantPlay = false;
+      if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (err) { /* player gone */ } }
+      if (sound) sound.pause();
+      audio.play();
+      history.pushState({ stageDoor: true }, '', stageDoor.href);
+      showStageDoor();
+    });
+    view.addEventListener('cancel', e => { e.preventDefault(); exit(); });
+    addEventListener('popstate', e => {
+      if (e.state && e.state.stageDoor) {
+        if (!view.open) showStageDoor();
+      } else if (view.open) {
+        view.close();
+        view.replaceChildren();
+        audio.mixer.pause();
+        audio.mixer.currentTime = 0;
+        audio.outside();
+        document.title = homeTitle;
+        stageDoor.focus({ preventScroll: true });
+      }
+    });
+    addEventListener('pagehide', () => audio.mixer.pause());
+  }
+
   function setCurrent(key) {
     const fromSound = isSound();
     current = key;

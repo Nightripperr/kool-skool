@@ -1403,6 +1403,13 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .stage-door i::after { content: ""; position: absolute; right: 2.5px; top: 13px; width: 1.5px; height: 4px; border-radius: 1px; background: #ecd391; }
 .stage-door:hover i, .stage-door:focus-visible i { transform: translateY(-1px); box-shadow: 0 0 0 1px #fff5d6, 0 0 16px rgba(236, 211, 145, 0.5), 0 6px 14px rgba(244, 221, 157, 0.62); }
 .stage-door:focus-visible { outline: 2px solid #ecd391; outline-offset: 2px; border-radius: 6px; }
+.stage-door-view {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: #0a0807;
+}
+.js .stage-door-view[open] { animation: none; }
+.stage-door-view::backdrop { background: #0a0807; }
+.stage-door-view iframe { display: block; border: 0; width: 100%; height: 100%; }
 @keyframes door-bulb { 0%, 40%, 43%, 46.5%, 100% { opacity: 1; } 41.5%, 45% { opacity: 0.25; } }
 @media (max-width: 767px) {
   .stage-door { left: auto; right: max(10px, env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }

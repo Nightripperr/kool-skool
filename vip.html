@@ -322,35 +322,41 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .dd-road li svg { flex: none; width: 0.3em; height: 0.3em; margin-top: 0.06em; fill: #ecd391; }
 .dd-road .dd-hof { display: flex; align-items: center; gap: 7px; margin-top: 12px; }
 .dd-hof svg { width: 11px; height: 11px; fill: #ecd391; }
-/* a guitar pick by the photo: drawn at 200 by 232 and scaled, so its outline can be clipped in plain pixels. Tap to flip, or flick it sideways to spin it */
-.dd-pick { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px; margin-top: -58px; }
-.dd-pick-cue { padding-bottom: 16px; font: 400 clamp(22px, 1.8vw, 27px)/1.2 var(--brush); letter-spacing: 0.01em; white-space: nowrap; }
-.pk { --s: 0.8; flex: none; position: relative; width: calc(200px * var(--s)); height: calc(232px * var(--s)); rotate: -9deg; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+/* a pick to keep, in a room: the band's own picks, cut from the guitar photograph (tools/pickreal.py, tools/pickpearl.py). Tap to flip, or flick it sideways to spin it */
+.pick-row { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px; }
+.pick-row.is-left { flex-direction: row-reverse; justify-self: stretch; margin-top: 4px; }
+.dd-side .pick-row { margin-top: -58px; }
+.pick-cue { padding-bottom: 16px; font: 400 clamp(22px, 1.8vw, 27px)/1.2 var(--brush); letter-spacing: 0.01em; white-space: nowrap; }
+.pk { flex: none; position: relative; width: 164px; aspect-ratio: var(--pk-ar, 0.93); rotate: var(--pk-lean, -9deg); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; filter: drop-shadow(0 12px 13px rgba(0, 0, 0, 0.6)); }
 .pk:active { cursor: grabbing; }
 .pk:focus-visible { outline-offset: 2px; border-radius: 40% 40% 50% 50%; }
-.pk-fit { position: absolute; left: 0; top: 0; width: 200px; height: 232px; transform: scale(var(--s)); transform-origin: 0 0; filter: drop-shadow(0 12px 13px rgba(0, 0, 0, 0.6)); }
-.pk-toss, .pk-sway, .pk-body, .pk-face, .pk-glint { position: absolute; inset: 0; display: block; }
+.pk-toss, .pk-sway, .pk-body, .pk-face, .pk-ink, .pk-glint { position: absolute; inset: 0; display: block; }
 .pk-toss { perspective: 720px; }
 .pk-sway, .pk-body { transform-style: preserve-3d; }
 .pk-body { transform: rotateY(var(--ry, 0deg)); }
 .pk-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .pk-back { transform: rotateY(180deg); }
-.pk-face svg { display: block; width: 200px; height: 232px; overflow: visible; }
-.pk-kool { font-family: var(--brush); font-size: 54px; fill: var(--red); }
+.pk-front img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+/* the back is the same outline turned over: the pick's own picture is its stencil, and a slightly smaller copy inside leaves a gold rim */
+.pk-ink, .pk-ink::after, .pk-glint { -webkit-mask: var(--pk-img) center / 100% 100% no-repeat; mask: var(--pk-img) center / 100% 100% no-repeat; }
+.pk-ink { transform: scaleX(-1); background: rgba(236, 211, 145, 0.8); }
+.pk-ink::after { content: ""; position: absolute; inset: 1.2%; background: radial-gradient(95% 95% at 65% 22%, #37322d, #161311 60%, #0a0807); }
+.pk-back svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pk-name { font-family: var(--display); font-weight: 500; font-size: 23px; letter-spacing: -0.03em; fill: #efe4cf; }
 .pk-role, .pk-for { font-family: var(--brush); font-size: 19px; fill: #e6cd8e; }
-.pk-for { font-size: 18px; }
+.pk-for { font-size: 16.5px; }
 .pk-no { font-family: var(--sans); font-size: 14.5px; font-variant-numeric: tabular-nums; fill: #efe4cf; }
-.pk-glint { clip-path: path("M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z"); overflow: hidden; pointer-events: none; }
-.pk-glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.14) 62%, transparent); transform: translateX(70%) skewX(-14deg); }
+.pk-glint { overflow: hidden; pointer-events: none; }
+.pk-back .pk-glint { transform: scaleX(-1); }
+.pk-glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0.12) 62%, transparent); transform: translateX(70%) skewX(-14deg); }
 .pk-back .pk-glint::before { background: linear-gradient(100deg, transparent, rgba(236, 211, 145, 0.24) 45%, rgba(236, 211, 145, 0.06) 62%, transparent); }
-@media (max-width: 360px) { .pk { --s: 0.72; } }
+@media (max-width: 360px) { .pk { width: 148px; } }
 @media (max-width: 820px) {
   .dd-id { grid-template-columns: minmax(0, 1fr); }
   .dd-id .rm-from { margin-top: -4px; }
   .dd-more { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "bio" "side" "road"; }
   .dd-print { width: min(84%, 330px); margin: 14px auto 0; transform: rotate(-2deg); }
-  .dd-pick { margin-bottom: 4px; }
+  .dd-side .pick-row { margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .dd-screen::before { animation: dd-glow 7s ease-in-out infinite alternate; }
@@ -528,6 +534,27 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <p class="rm-from gold">Minneapolis bred</p>
       <p class="bio">Craig Dion is a soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&amp;B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, Craig Dion brings passion and authenticity to every performance.</p>
       <p class="bio">With years of experience in the music industry, Craig Dion continues to evolve as an artist and band member, marking an exciting new chapter.</p>
+      <div class="pick-row is-left">
+        <p class="pick-cue gold" aria-live="polite">Flip it.</p>
+        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-pearl.webp);--pk-ar:0.981;--pk-lean:-7deg" data-who="Craig “Dizzle” Dion" data-role="drums and vocals" aria-label="A Kool Skool guitar pick. Flip it over.">
+        <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
+          <span class="pk-face pk-front"><img src="assets/img/pick-pearl.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
+          <span class="pk-face pk-back">
+            <span class="pk-ink"></span>
+            <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
+              <g transform="translate(100 50)" stroke="#ecd391" stroke-width="3.2" stroke-linecap="round"><path d="M-22 15L15-17M22 15L-15-17"/></g><g transform="translate(100 50)" fill="#ecd391"><circle cx="16.5" cy="-18.5" r="2.7"/><circle cx="-16.5" cy="-18.5" r="2.7"/><g stroke="#161311" stroke-width="2.4" paint-order="stroke"><rect x="-6" y="-25" width="12" height="18" rx="6"/><rect x="-2.4" y="-6" width="4.8" height="19" rx="2.2"/></g><rect x="-6" y="-10.4" width="12" height="2.4" fill="#161311"/></g>
+              <g text-anchor="middle">
+                <text class="pk-name" x="100" y="92" style="font-size:19.5px">Craig “Dizzle” Dion</text>
+                <text class="pk-role" x="100" y="114">Drums &amp; vocals</text>
+                <text class="pk-no" x="100" y="138">Backstage</text>
+                <text class="pk-for" x="100" y="159"></text>
+              </g>
+            </svg>
+            <span class="pk-glint"></span>
+          </span>
+        </span></span></span>
+        </button>
+      </div>
     </div>
   </div>
   <section class="rm-wall" aria-labelledby="rm-craig-wall-h">
@@ -585,7 +612,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   <div class="dd">
     <header class="dd-top">
       <div class="dd-screen">
-        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="49.5-63.2" style="--pic:0.655">
+        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="304.5-308.75,346.8-349.9,50.9-54.1" style="--pic:0.655">
           <a class="btn-ghost" href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener"><span>Watch the reel on YouTube</span></a>
         </div>
       </div>
@@ -602,47 +629,25 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         <figure class="dd-print">
           <img src="assets/img/guitar-800.webp" width="800" height="1000" loading="lazy" decoding="async" alt="A red Kool Skool guitar on its stand, with picks in the open case.">
         </figure>
-        <div class="dd-pick">
-          <p class="dd-pick-cue gold" id="dd-pick-cue" aria-live="polite">Flip it.</p>
-          <button type="button" class="pk" id="dd-pick" aria-label="A Kool Skool guitar pick. Flip it over.">
-            <span class="pk-fit"><span class="pk-toss"><span class="pk-sway"><span class="pk-body">
-              <span class="pk-face pk-front">
-                <svg viewBox="0 0 200 232" aria-hidden="true" focusable="false">
-                  <defs>
-                    <linearGradient id="pk-pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.45" stop-color="#efe3c9"/><stop offset="0.7" stop-color="#f8f0de"/><stop offset="1" stop-color="#dccdaa"/></linearGradient>
-                    <filter id="pk-marble" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.56  0 0 0 0 0.44  0 0 0 0 0.3  1.5 0 0 0 -0.55"/></filter>
-                    <clipPath id="pk-clip"><path d="M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z"/></clipPath>
-                  </defs>
-                  <path d="M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z" fill="url(#pk-pearl)"/>
-                  <g clip-path="url(#pk-clip)">
-                    <rect width="200" height="232" filter="url(#pk-marble)" opacity="0.5"/>
-                    <path d="M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z" fill="none" stroke="#6e522c" stroke-opacity="0.3" stroke-width="7"/>
-                  </g>
-                  <path d="M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="1.5"/>
-                  <g transform="rotate(-11 100 100)" text-anchor="middle">
-                    <text class="pk-kool" x="92" y="88">Kool</text>
-                    <text class="pk-kool" x="108" y="136">Skool</text>
-                    <path d="M52 150Q112 158 164 136" fill="none" stroke="#c9241b" stroke-width="4" stroke-linecap="round"/>
-                  </g>
-                </svg>
-                <span class="pk-glint"></span>
-              </span>
+        <div class="pick-row">
+          <p class="pick-cue gold" aria-live="polite">Flip it.</p>
+          <button type="button" class="pk" style="--pk-img:url(assets/img/pick-kool.webp);--pk-ar:0.932;--pk-lean:-9deg" data-who="Dee Dee James" data-role="lead guitar" aria-label="A Kool Skool guitar pick. Flip it over.">
+            <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
+              <span class="pk-face pk-front"><img src="assets/img/pick-kool.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
               <span class="pk-face pk-back">
-                <svg viewBox="0 0 200 232" aria-hidden="true" focusable="false">
-                  <defs><radialGradient id="pk-black" cx="0.35" cy="0.22" r="0.95"><stop offset="0" stop-color="#37322d"/><stop offset="0.6" stop-color="#161311"/><stop offset="1" stop-color="#0a0807"/></radialGradient></defs>
-                  <path d="M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z" fill="url(#pk-black)"/>
-                  <path d="M100 6C152 6 194 20 194 62c0 50-52 126-80 154-8 8-20 8-28 0C58 188 6 112 6 62 6 20 48 6 100 6Z" fill="none" stroke="#ecd391" stroke-opacity="0.6" stroke-width="1.5"/>
-                  <path transform="translate(89 26) scale(0.92)" fill="#ecd391" d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/>
+                <span class="pk-ink"></span>
+                <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
+                  <g transform="translate(96 47) rotate(-38)" fill="#ecd391"><ellipse cx="-8" cy="6" rx="11.5" ry="9.5"/><ellipse cx="4.5" cy="1" rx="7.5" ry="7"/><rect x="9" y="-1.7" width="27" height="3.4" rx="1"/><rect x="35" y="-3.6" width="8.5" height="7.2" rx="1.7"/><circle cx="-4.5" cy="4.5" r="2.7" fill="#161311"/></g>
                   <g text-anchor="middle">
-                    <text class="pk-name" x="100" y="82">Dee Dee James</text>
-                    <text class="pk-role" x="100" y="106">Lead guitar</text>
-                    <text class="pk-no" id="dd-pick-no" x="100" y="136">Backstage</text>
-                    <text class="pk-for" id="dd-pick-for" x="100" y="162"></text>
+                    <text class="pk-name" x="100" y="92">Dee Dee James</text>
+                    <text class="pk-role" x="100" y="114">Lead guitar</text>
+                    <text class="pk-no" x="100" y="138">Backstage</text>
+                    <text class="pk-for" x="100" y="159"></text>
                   </g>
                 </svg>
                 <span class="pk-glint"></span>
               </span>
-            </span></span></span></span>
+            </span></span></span>
           </button>
         </div>
       </div>
@@ -899,22 +904,24 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let wasOn = false;
   const hole = r => `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 4px)`;
   const full = 'inset(0px 0px 0px 0px round 0px)';
-  // Dee Dee's room: a few seconds of The Dirty Muggs' reel, played from their own YouTube with the sound off, and only while his room is open.
-  // data-cuts lists the moments to show, in seconds. Two players take turns: while one shows a cut, the other runs up to the start of the next out of sight,
-  // and they swap the moment it gets there. Nothing is ever said to the player on show, because their player puts a button over the picture for a few seconds whenever it is told to do something
-  const reel = $('#dd-live'), reelHost = 'https://www.youtube-nocookie.com', reelLead = 5.6, reelSlack = 1.2;
-  const reelCuts = reel ? (reel.dataset.cuts || '').split(',').map(c => c.split('-').map(Number)).filter(c => c.length === 2 && c[1] > c[0]) : [];
-  let reelSeen = null, reelTick = 0, reelLive = 0, reelCut = 0, decks = [];
+  // Dee Dee's room: a few moments of The Dirty Muggs' reel, played from their own YouTube with the sound off, and only while his room is open.
+  // data-cuts lists the moments to show, in seconds, in the order they play (three at most). There is a player for each, all out of sight but the one whose
+  // moment it is. While it is out of sight a player is sent back a few seconds before its moment, runs up to it, and is brought into sight as it gets there.
+  // Nothing is ever said to the player on show, because their player puts a button over the picture for some seconds whenever it is told to do something
+  const reel = $('#dd-live'), reelHost = 'https://www.youtube-nocookie.com', reelLead = 5.2;
+  let reelCuts = reel ? (reel.dataset.cuts || '').split(',').map(c => c.split('-').map(Number)).filter(c => c.length === 2 && c[1] > c[0]).slice(0, 3) : [];
+  if (reelCuts.length === 1) reelCuts = [reelCuts[0], reelCuts[0]];   // one moment alone still takes two players, to go round with no gap
+  let reelSeen = null, reelTick = 0, reelLive = 0, decks = [];
   const reelSay = (d, func, args = []) => { try { d.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), reelHost); } catch (e) {} };
-  function reelDeck(i) {
-    const [a, b] = reelCuts[0] || [0, 0], f = document.createElement('iframe');
-    const d = { f, t: a, at: 0, on: false, heard: false, due: null };
+  function reelDeck(i, from) {
+    const c = reelCuts[i] || [0, 0], f = document.createElement('iframe');
+    const d = { f, a: c[0], b: c[1], t: from, at: 0, on: false, heard: false, due: i > 0 };
     f.title = 'The Dirty Muggs Live, promo reel, on YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     if (i) f.className = 'is-off';
-    // with no cuts it is the whole reel on a loop. With one cut, "end" stops the player just past it if this script ever stops hearing from it
-    f.src = reelHost + '/embed/' + reel.dataset.yt + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0' + (reelCuts.length ? '&enablejsapi=1&start=' + Math.ceil(a) + (reelCuts.length === 1 ? '&end=' + Math.ceil(b) : '') + '&origin=' + encodeURIComponent(location.origin) : '&loop=1&playlist=' + reel.dataset.yt);
+    // with no cuts listed it is the whole reel on a loop
+    f.src = reelHost + '/embed/' + reel.dataset.yt + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0' + (reelCuts.length ? '&enablejsapi=1&start=' + Math.max(0, Math.ceil(from)) + '&origin=' + encodeURIComponent(location.origin) : '&loop=1&playlist=' + reel.dataset.yt);
     f.addEventListener('load', () => { let n = 0; const hi = setInterval(() => { if (d.heard || ++n > 40 || !f.isConnected) { clearInterval(hi); return; } try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), reelHost); } catch (e) {} }, 250); });
     reel.appendChild(f); decks[i] = d;
     return d;
@@ -931,32 +938,37 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (typeof info.playerState !== 'number') return;
     d.on = info.playerState === 1;
     if (d.on) d.at = performance.now();
-    if (i !== reelLive && d.on && d.due === null) reelSay(d, 'pauseVideo');                                   // out of sight with nothing to do yet: wait
-    if (i === reelLive && info.playerState === 0) { const c = reelCuts[reelCut]; reelSay(d, 'seekTo', [c[0], true]); reelSay(d, 'playVideo'); }
+    if (info.playerState === 0 && i === reelLive) { d.t = d.a; reelSay(d, 'seekTo', [d.a, true]); reelSay(d, 'playVideo'); }
   });
   function reelWatchCuts() {
     const d = decks[reelLive];
     if (!d || !d.on) return;
-    const now = performance.now(), clock = x => x.t + (x.on ? (now - x.at) / 1000 : 0), t = clock(d);
-    const end = reelCuts[reelCut][1], k = (reelCut + 1) % reelCuts.length, from = reelCuts[k][0], n = decks[1 - reelLive];
-    if (n && n.heard) {
-      if (n.due === null && t >= end - reelLead - reelSlack && t < end - 1) { n.due = k; n.on = false; n.t = from - reelLead; n.at = now; reelSay(n, 'seekTo', [from - reelLead, true]); reelSay(n, 'playVideo'); }
-      else if (n.due === k && n.on && clock(n) >= from) {   // the other has reached its cut: swap
-        n.f.classList.remove('is-off'); d.f.classList.add('is-off'); reelSay(d, 'pauseVideo');
-        d.due = null; n.due = null; reelLive = 1 - reelLive; reelCut = k;
-        return;
-      }
+    const now = performance.now(), n = reelCuts.length, clock = x => x.t + (x.on ? (now - x.at) / 1000 : 0), left = d.b - clock(d);
+    const k1 = (reelLive + 1) % n, d1 = decks[k1];
+    // the next one has reached its moment and this one is nearly through: swap, and say nothing to either
+    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.9) { d1.f.classList.remove('is-off'); d.f.classList.add('is-off'); d.due = false; d1.due = false; reelLive = k1; return; }
+    // send the ones out of sight back to run up, each to arrive as its moment comes round
+    const lands = Math.max(d1 && d1.due && d1.on ? d1.a - clock(d1) : left - 0.45, left - 0.9);
+    for (let step = 1; step < n; step++) {
+      const x = decks[(reelLive + step) % n];
+      if (!x || !x.heard || x.due) continue;
+      const wait = step === 1 ? left - 0.45 : lands + (reelCuts[k1][1] - reelCuts[k1][0]) - 0.45;
+      if (wait > reelLead + 0.3) continue;
+      const run = Math.max(0.5, wait - 0.25);
+      x.due = true; x.t = x.a - run; x.at = now; reelSay(x, 'seekTo', [x.a - run, true]); reelSay(x, 'playVideo');   // it may be playing already, and then says nothing new about that
     }
-    if (t < end - 0.05) return;
-    if (n && n.due === k && n.on && clock(n) >= from - 0.35 && t < end + 0.25) return;   // the other is a few frames away: let this one run on
-    if (n && n.due !== null) { n.due = null; reelSay(n, 'pauseVideo'); }                   // the other is not there in time: go on with this one alone
-    reelCut = k; d.t = from; d.at = now; reelSay(d, 'seekTo', [from, true]);
+    // nobody ready to take over: this one goes round again by itself, and the others start over
+    if (left < -0.25) { decks.forEach(x => { if (x && x !== d) x.due = false; }); d.t = d.a; d.at = now; reelSay(d, 'seekTo', [d.a, true]); }
   }
   function reelOn() {
     if (!reel || decks.length) return;
-    reelLive = 0; reelCut = 0; reelDeck(0);
-    if (!reelCuts.length) return;
-    if (!(navigator.connection && navigator.connection.saveData)) after(2600, () => { if (decks[0] && !decks[1]) reelDeck(1); });
+    reelLive = 0;
+    if (!reelCuts.length) { reelDeck(0, 0); return; }
+    const lite = navigator.connection && navigator.connection.saveData;
+    // the others load first, out of sight, each started far enough back to reach its moment as its turn comes; the one on show follows
+    if (!lite) { let run = reelCuts[0][1] - Math.ceil(reelCuts[0][0]) - 0.45 + 0.7; for (let j = 1; j < reelCuts.length; j++) { reelDeck(j, reelCuts[j][0] - run); run += reelCuts[j][1] - reelCuts[j][0] - 0.45; } }
+    else decks.length = 1;
+    after(lite ? 0 : 700, () => { if (decks.length && !decks[0] && $('#rm-deedee').open) reelDeck(0, reelCuts[0][0]); });
     reelTick = setInterval(reelWatchCuts, 50);
   }
   function reelWatch() {
@@ -965,17 +977,15 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { reelOn(); io.disconnect(); if (reelSeen === io) reelSeen = null; } }, { root: $('#rm-deedee'), threshold: 0.2 });
     reelSeen = io; io.observe(reel);
   }
-  // a pick to flip, by his guitar photo. The back carries the visitor's own pass number, and their name if they signed
-  const pk = $('#dd-pick');
-  let pickReady = () => {}, pickAway = () => {};
-  if (pk) {
-    const body = $('.pk-body', pk), cue = $('#dd-pick-cue'), noEl = $('#dd-pick-no'), forEl = $('#dd-pick-for');
-    let ang = 0, vel = 0, aim = 0, spin = 0, prev = 0, grab = null, dragged = false;
+  // a pick to keep in a room: the band's own. The back carries the visitor's own pass number, and their name if they signed
+  const picks = $$('.pk').map(pk => {
+    const body = $('.pk-body', pk), cue = $('.pick-cue', pk.parentNode), noEl = $('.pk-no', pk), forEl = $('.pk-for', pk), room = pk.closest('dialog');
+    let ang = 0, vel = 0, aim = 0, spin = 0, prev = 0, grab = null, dragged = false, opened = 0;
     const show = () => body.style.setProperty('--ry', ang.toFixed(1) + 'deg');
     const face = () => {
       const back = Math.abs(Math.round(aim / 180)) % 2 === 1;
       cue.textContent = back ? 'That one’s yours.' : 'Flip it.';
-      pk.setAttribute('aria-label', back ? 'The back of the pick: Dee Dee James, lead guitar, ' + noEl.textContent + (forEl.textContent ? ', ' + forEl.textContent : '') + '. Flip it back.' : 'A Kool Skool guitar pick. Flip it over.');
+      pk.setAttribute('aria-label', back ? 'The back of the pick: ' + pk.dataset.who + ', ' + pk.dataset.role + ', ' + noEl.textContent + (forEl.textContent ? ', ' + forEl.textContent : '') + '. Flip it back.' : 'A Kool Skool guitar pick. Flip it over.');
     };
     // a spring pulls the pick to whichever side it is heading for
     const tick = now => {
@@ -1002,19 +1012,23 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     };
     pk.addEventListener('pointerup', drop); pk.addEventListener('pointercancel', drop);
     pk.addEventListener('click', () => { if (dragged) return; aim = Math.round(aim / 180) * 180 + 180; vel += 420; go(); });
-    pickReady = () => {
-      const no = $('#pass-no').textContent.trim(), nm = (pass && pass.name || '').trim();
-      noEl.textContent = /\d/.test(no) ? no : 'Backstage';
-      forEl.textContent = nm && nm.length <= 14 ? 'for ' + nm : '';
-      face();
-    };
-    pickAway = () => { cancelAnimationFrame(spin); spin = 0; ang = vel = aim = 0; show(); face(); pk.classList.remove('is-in'); };
-    // it is tossed in the first time it comes into sight, each time the room is opened
+    // it is tossed in the first time it comes into sight, each time the room is opened, once the door has finished opening
     if (!reduce && 'IntersectionObserver' in window) {
       pk.classList.add('will-toss');
-      new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) pk.classList.add('is-in'); }, { root: $('#rm-deedee'), threshold: 0.55 }).observe(pk);
+      new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) after(Math.max(0, 700 - (performance.now() - opened)), () => { if (room.open) pk.classList.add('is-in'); }); }, { root: room, threshold: 0.55 }).observe(pk);
     }
-  }
+    return {
+      room,
+      ready() {
+        opened = performance.now();
+        const no = $('#pass-no').textContent.trim(), nm = (pass && pass.name || '').trim();
+        noEl.textContent = /\d/.test(no) ? no : 'Backstage';
+        forEl.textContent = nm && nm.length <= 12 ? 'for ' + nm : '';
+        face();
+      },
+      away() { cancelAnimationFrame(spin); spin = 0; ang = vel = aim = 0; show(); face(); pk.classList.remove('is-in'); }
+    };
+  });
   function reelOff() { if (reelSeen) { reelSeen.disconnect(); reelSeen = null; } clearInterval(reelTick); reelTick = 0; decks.forEach(d => d && d.f.remove()); decks = []; }
   function openRoom(door, dlg) {
     if (dlg.open || !dlg.showModal) return;
@@ -1024,7 +1038,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       dlg._door = door;
       dlg.showModal(); dlg.scrollTop = 0;
       $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
-      if (dlg.id === 'rm-deedee') { after(reduce ? 0 : 320, reelWatch); pickReady(); }
+      if (dlg.id === 'rm-deedee') after(reduce ? 0 : 320, reelWatch);
+      picks.forEach(k => { if (k.room === dlg) k.ready(); });
       root.classList.add('dialog-open');
       if (!reduce && dlg.animate) dlg.animate({ clipPath: [hole(r), full] }, { duration: 640, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
     });
@@ -1033,7 +1048,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (!dlg.open || dlg._closing) return;
     const door = dlg._door;
     if (!lab.paused) lab.pause();
-    const done = () => { dlg._closing = false; reelOff(); if (dlg.id === 'rm-deedee') pickAway(); dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
+    const done = () => { dlg._closing = false; reelOff(); picks.forEach(k => { if (k.room === dlg) k.away(); }); dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
     if (reduce || !dlg.animate || !door) { done(); return; }
     dlg._closing = true;
     dlg.animate({ clipPath: [full, hole(door.getBoundingClientRect())] }, { duration: 420, easing: 'cubic-bezier(0.6, 0, 0.4, 1)', fill: 'forwards' }).onfinish = e => { done(); e.target.cancel(); };

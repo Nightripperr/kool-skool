@@ -286,6 +286,9 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .wall:focus-visible { outline-offset: -4px; }
 .wall li { flex: 0 0 auto; height: min(var(--h), calc(var(--w) / var(--ar))); aspect-ratio: var(--ar); scroll-snap-align: center; border-radius: 12px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1px rgba(236, 211, 145, 0.6), 0 0 0 4px rgba(10, 8, 7, 0.92), 0 0 0 5px rgba(236, 211, 145, 0.2), 0 18px 40px rgba(0, 0, 0, 0.5); }
 .wall img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.wall li.has-cap { position: relative; }
+.wall-cap { position: absolute; left: 14px; right: 12px; bottom: 11px; font: 400 clamp(18px, 1.7vw, 24px)/1.12 var(--brush); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)); }
+.rm-wall:not(:last-of-type) { padding-bottom: clamp(40px, 5vw, 60px); }
 
 /* ---------- a live reel in a room: another band's own video, played from their YouTube with the sound off ---------- */
 .rm-live-in { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
@@ -465,13 +468,14 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     <header class="rm-wall-head">
       <h3 class="h" id="rm-craig-wall-h">Dizzle, <em>up close.</em></h3>
       <div class="rm-wall-tools">
-        <p class="rm-wall-count"><b id="wall-n">1</b> / 12</p>
-        <button type="button" class="rm-wall-btn" id="wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
-        <button type="button" class="rm-wall-btn" id="wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <p class="rm-wall-count"><b class="wall-n" id="wall-n">1</b> / 13</p>
+        <button type="button" class="rm-wall-btn wall-prev" id="wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn wall-next" id="wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
       </div>
     </header>
     <ul class="wall" id="wall" tabindex="0" aria-label="Photos of Dizzle. Swipe, or use the arrow keys.">
       <li style="--ar:0.6664"><img src="assets/img/dizzle-vip-01.webp" width="933" height="1400" loading="lazy" decoding="async" alt="Dizzle at the snare drum, sticks up, in a cap and shades."></li>
+      <li class="has-cap" style="--ar:1.5005"><img src="assets/img/dizzle-vip-14.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Dizzle tap’n on the drums, on stage in a white hoodie."><p class="wall-cap gold">Dizzle tap’n. Also a well known drummer!</p></li>
       <li style="--ar:0.8000"><img src="assets/img/dizzle-vip-02.webp" width="768" height="960" loading="lazy" decoding="async" alt="A white high-top on the kick drum pedal."></li>
       <li style="--ar:1.0000"><img src="assets/img/dizzle-vip-04.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Looking down at a white sneaker on the kick pedal."></li>
       <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-05.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="At the studio desk in a leopard-print bandana, lights behind."></li>
@@ -483,6 +487,28 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <li style="--ar:0.8664"><img src="assets/img/dizzle-vip-11.webp" width="1213" height="1400" loading="lazy" decoding="async" alt="A selfie with a friend throwing peace signs."></li>
       <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-12.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Dizzle and three friends beside an outdoor stage."></li>
       <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-13.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Recording at the microphone, headphones on."></li>
+    </ul>
+  </section>
+  <section class="rm-wall" aria-labelledby="rm-craig-friends-h">
+    <header class="rm-wall-head">
+      <h3 class="h" id="rm-craig-friends-h">Dizzle &amp; his <em>famous friends.</em></h3>
+      <div class="rm-wall-tools">
+        <p class="rm-wall-count"><b class="wall-n">1</b> / 10</p>
+        <button type="button" class="rm-wall-btn wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+      </div>
+    </header>
+    <ul class="wall" tabindex="0" aria-label="Photos of Dizzle and his friends. Swipe, or use the arrow keys.">
+      <li style="--ar:0.9868"><img src="assets/img/dizzle-vip-15.webp" width="1125" height="1140" loading="lazy" decoding="async" alt="Five friends around a restaurant table."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-16.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="A selfie with a friend in a fedora."></li>
+      <li style="--ar:0.5629"><img src="assets/img/dizzle-vip-17.webp" width="788" height="1400" loading="lazy" decoding="async" alt="Three friends pose together inside a club."></li>
+      <li style="--ar:0.5629"><img src="assets/img/dizzle-vip-18.webp" width="788" height="1400" loading="lazy" decoding="async" alt="Two men stand side by side in a bright tiled room."></li>
+      <li style="--ar:1.3333"><img src="assets/img/dizzle-vip-19.webp" width="640" height="480" loading="lazy" decoding="async" alt="Three friends shoulder to shoulder outside at night."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-20.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="A selfie with a friend who has a guitar case on his back."></li>
+      <li style="--ar:1.0000"><img src="assets/img/dizzle-vip-21.webp" width="1400" height="1400" loading="lazy" decoding="async" alt="Three shots in one frame: a guitarist in a hat, a face under a wide brim, a singer at a microphone."></li>
+      <li style="--ar:0.7500"><img src="assets/img/dizzle-vip-22.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="A hand on a guitar neck, the studio out of focus behind."></li>
+      <li style="--ar:1.3333"><img src="assets/img/dizzle-vip-23.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="A Clavinet and an organ by a window."></li>
+      <li style="--ar:1.3333"><img src="assets/img/dizzle-vip-24.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="A synth stacked over an organ, keys in rows."></li>
     </ul>
   </section>
 </dialog>
@@ -811,10 +837,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) audio.play(); wasOn = false; };
   lab.addEventListener('pause', labStop); lab.addEventListener('ended', labStop);
 
-  // the photos on Craig's wall: one row, swiped on a phone, arrows on a computer
-  const wall = $('#wall');
-  if (wall) {
-    const shots = $$('li', wall), nEl = $('#wall-n'), prev = $('#wall-prev'), next = $('#wall-next');
+  // the photos on the walls of Craig's room: each a row, swiped on a phone, arrows on a computer
+  $$('.wall').forEach(wall => {
+    const box = wall.closest('.rm-wall'), shots = $$('li', wall), nEl = $('.wall-n', box), prev = $('.wall-prev', box), next = $('.wall-next', box);
     let at = 0, tick = 0;
     const mid = () => wall.scrollLeft + wall.clientWidth / 2;
     const centre = li => li.offsetLeft + li.offsetWidth / 2;
@@ -836,7 +861,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
     wall.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
-  }
+  });
 
   $('#hand-back').addEventListener('click', () => { location.replace(location.pathname + location.search); });
   if (stageDoor) $$('a[href="./"], a[href="#band"]').forEach(link => link.addEventListener('click', e => {

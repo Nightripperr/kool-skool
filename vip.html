@@ -288,13 +288,21 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .wall-who b { font-weight: 600; color: var(--ivory); }
 .rm-wall:not(:last-of-type) { padding-bottom: clamp(40px, 5vw, 60px); }
 
-/* ---------- a live reel in a room: a few seconds of another band's own video, played from their YouTube with the sound off ---------- */
+/* ---------- a live reel in a room: a few seconds of another band's own video, played from their YouTube, silent until its sound is asked for ---------- */
 .live { position: relative; width: 100%; max-width: 1040px; margin-top: clamp(20px, 3vw, 34px); aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: radial-gradient(60% 80% at 50% 40%, #1a1512, #070505); box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
 .live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* a reel with black bars in the picture itself: --pic is the share of the player's height that is picture, and the player is grown until that share fills the frame */
 .live.is-wide iframe { inset: auto; left: 50%; top: 50%; width: calc(100% / var(--pic)); height: calc(100% / var(--pic)); transform: translate(-50%, -50%); }
 /* a highlight has two players, one on top of the other: the one out of sight is see-through */
 .live iframe.is-off { opacity: 0; pointer-events: none; }
+/* the sound of a reel: a pill in its corner, the same as the one on the video on the main page */
+.live-snd { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ivory); background: rgba(10, 8, 7, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.7); transition: background 0.3s, color 0.3s; }
+.live-snd[hidden] { display: none; }
+.live-snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.live-snd svg path:first-child { fill: currentColor; stroke: none; }
+.live-snd[aria-pressed="false"] .on, .live-snd[aria-pressed="true"] .off { display: none; }
+.live-snd[aria-pressed="true"] { color: #1a120c; background: linear-gradient(180deg, #fff5d6, #e0bd6b); }
+.live-snd:focus-visible { outline-offset: 3px; border-radius: 999px; }
 .live-note { max-width: 62ch; margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--bone); text-wrap: pretty; }
 .live-note a { color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(236, 211, 145, 0.6); text-underline-offset: 3px; }
 
@@ -612,15 +620,16 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   <div class="dd">
     <header class="dd-top">
       <div class="dd-screen">
-        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="304.5-308.75,346.8-349.9,50.9-54.1" style="--pic:0.655">
+        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="304.5-308.75,346.8-349.9,50.9-54.1" data-listen="321.8,363.8,63.4" style="--pic:0.655">
           <a class="btn-ghost" href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener"><span>Watch the reel on YouTube</span></a>
+          <button type="button" class="live-snd" id="dd-snd" aria-pressed="false" hidden><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.6 5a7.2 7.2 0 0 1 0 10"/></svg><svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="m13 7.5 5 5m0-5-5 5"/></svg><span>Sound off</span></button>
         </div>
       </div>
       <div class="dd-id">
         <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
         <h2 class="h" id="rm-deedee-h">Dee Dee James</h2>
         <p class="rm-from gold">Lead guitar</p>
-        <p class="live-note">On stage with The Dirty Muggs, his band in St. Louis. A few seconds of their reel, playing here from their YouTube with the sound off. <a href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener">Watch all of it on YouTube</a>.</p>
+        <p class="live-note">On stage with The Dirty Muggs, his band in St. Louis. A few seconds of their reel, playing here from their YouTube. Turn the sound on to hear it. <a href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener">Watch all of it on YouTube</a>.</p>
       </div>
     </header>
     <div class="dd-more">
@@ -904,18 +913,24 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let wasOn = false;
   const hole = r => `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 4px)`;
   const full = 'inset(0px 0px 0px 0px round 0px)';
-  // Dee Dee's room: a few moments of The Dirty Muggs' reel, played from their own YouTube with the sound off, and only while his room is open.
+  // Dee Dee's room: a few moments of The Dirty Muggs' reel, played from their own YouTube, and only while his room is open. It is silent until its sound is asked for.
   // data-cuts lists the moments to show, in seconds, in the order they play (three at most). There is a player for each, all out of sight but the one whose
   // moment it is. While it is out of sight a player is sent back a few seconds before its moment, runs up to it, and is brought into sight as it gets there.
   // Nothing is ever said to the player on show, because their player puts a button over the picture for some seconds whenever it is told to do something
-  const reel = $('#dd-live'), reelHost = 'https://www.youtube-nocookie.com', reelLead = 5.2;
+  // (turning its sound on or off is the exception: that shows nothing). data-listen gives, for each moment, how far it plays on once the pill in the corner
+  // turns the sound on. The sound stays with the player on show, since a phone only lets a player be heard from a tap, so that moment runs on to its far end
+  // while the others wait. The song backstage stops for it, as it does for Craig's clip, and comes back when the sound goes off, the moment ends or the room closes.
+  const reel = $('#dd-live'), reelSnd = $('#dd-snd'), reelHost = 'https://www.youtube-nocookie.com', reelLead = 5.2;
   let reelCuts = reel ? (reel.dataset.cuts || '').split(',').map(c => c.split('-').map(Number)).filter(c => c.length === 2 && c[1] > c[0]).slice(0, 3) : [];
   if (reelCuts.length === 1) reelCuts = [reelCuts[0], reelCuts[0]];   // one moment alone still takes two players, to go round with no gap
+  const reelFar = reel ? (reel.dataset.listen || '').split(',').map(Number) : [];
   let reelSeen = null, reelTick = 0, reelLive = 0, decks = [];
+  let reelLoud = null, reelWas = false, reelAsked = 0, reelVol = 100;   // the player whose sound is on, whether the song backstage was playing when it came on, when it was asked for, how loud it is
   const reelSay = (d, func, args = []) => { try { d.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), reelHost); } catch (e) {} };
   function reelDeck(i, from) {
-    const c = reelCuts[i] || [0, 0], f = document.createElement('iframe');
-    const d = { f, a: c[0], b: c[1], t: from, at: 0, on: false, heard: false, due: false, deaf: 0 };
+    const c = reelCuts[i] || [0, 0], f = document.createElement('iframe'), far = reelFar[i] || reelFar[0] || 0;
+    // a to b is its moment. end is where it hands over: b, or far while its sound is on
+    const d = { f, a: c[0], b: c[1], end: c[1], far: far > c[1] && far < c[0] + 60 ? far : c[1], t: from, at: 0, on: false, heard: false, due: false, deaf: 0, mut: true };
     f.title = 'The Dirty Muggs Live, promo reel, on YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -934,19 +949,28 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     let info; try { info = (typeof e.data === 'string' ? JSON.parse(e.data) : e.data).info; } catch (err) { return; }
     if (!info) return;
     d.heard = true;
+    if (typeof info.muted === 'boolean') d.mut = info.muted;
     if (typeof info.currentTime === 'number' && performance.now() > d.deaf) { d.t = info.currentTime; d.at = performance.now(); }   // just after it is sent back, what it says may be from before
     if (typeof info.playerState !== 'number') return;
     d.on = info.playerState === 1;
     if (d.on && d.t > -1) d.at = performance.now();
-    if (info.playerState === 0 && i === reelLive) { d.t = d.a; reelSay(d, 'seekTo', [d.a, true]); reelSay(d, 'playVideo'); }
+    if (d.on && i === reelLive && reelSnd) reelSnd.hidden = false;   // the pill for its sound shows once there is a picture to hear
+    // it stopped while its sound was on: the listener stopped it, or the browser would not let it be heard, which shows as a stop right after the tap
+    if (info.playerState === 2 && reelLoud === d) { const refused = performance.now() - reelAsked < 1500; reelHush(); if (refused) reelSay(d, 'playVideo'); }
+    if (info.playerState === 0 && i === reelLive) { reelHush(); d.end = d.b; d.t = d.a; reelSay(d, 'seekTo', [d.a, true]); reelSay(d, 'playVideo'); }
   });
   function reelWatchCuts() {
     const d = decks[reelLive];
     if (!d || !d.on) return;
-    const now = performance.now(), n = reelCuts.length, clock = x => x.t + (x.on ? (now - x.at) / 1000 : 0), left = d.b - clock(d);
+    const now = performance.now(), n = reelCuts.length, clock = x => x.t + (x.on ? (now - x.at) / 1000 : 0), left = d.end - clock(d);
     const k1 = (reelLive + 1) % n, d1 = decks[k1];
-    // the next one has reached its moment and this one is nearly through: swap, and say nothing to either
-    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.55) { d1.f.classList.remove('is-off'); d.f.classList.add('is-off'); d.due = false; d1.due = false; reelLive = k1; return; }
+    if (reelLoud === d) {
+      // asked a second and a half ago and still silent: the browser would not let it be heard. Otherwise its sound goes down over the last half second
+      if (d.mut && now - reelAsked > 1500) reelHush();
+      else { const v = Math.round(Math.max(0, Math.min(1, (left - 0.55) / 0.5)) * 10) * 10; if (v !== reelVol) { reelVol = v; reelSay(d, 'setVolume', [v]); } }
+    }
+    // the next one has reached its moment and this one is nearly through: swap, and say nothing to the one coming into sight
+    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.55) { d1.f.classList.remove('is-off'); d.f.classList.add('is-off'); reelHush(); d.end = d.b; d.due = false; d1.due = false; reelLive = k1; return; }
     // send the ones out of sight back to run up, each to arrive as its moment comes round
     const lands = Math.max(d1 && d1.due && d1.on ? d1.a - clock(d1) : left - 0.3, left - 0.55);
     for (let step = 1; step < n; step++) {
@@ -958,8 +982,33 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       x.due = true; x.t = -999; x.at = now; x.deaf = now + 200; reelSay(x, 'seekTo', [x.a - run, true]); reelSay(x, 'playVideo');   // where it is stays unknown until it says so itself
     }
     // nobody ready to take over: this one goes round again by itself, and the others start over
-    if (left < -0.25) { decks.forEach(x => { if (x && x !== d) x.due = false; }); d.t = d.a; d.at = now; reelSay(d, 'seekTo', [d.a, true]); }
+    if (left < -0.25) { reelHush(); d.end = d.b; decks.forEach(x => { if (x && x !== d) x.due = false; }); d.t = d.a; d.at = now; reelSay(d, 'seekTo', [d.a, true]); }
   }
+  // the sound of the reel, from the pill in its corner
+  const reelPill = on => { if (!reelSnd) return; reelSnd.setAttribute('aria-pressed', String(on)); reelSnd.lastElementChild.textContent = on ? 'Sound on' : 'Sound off'; };
+  function reelHear() {
+    const d = decks[reelLive];
+    if (!d || !d.on || reelLoud) return;
+    reelLoud = d; reelAsked = performance.now(); reelVol = 100;
+    reelWas = !mixer.paused;
+    if (reelWas) mixer.pause();                                        // the song backstage waits for it
+    reelSay(d, 'unMute'); reelSay(d, 'setVolume', [100]);
+    d.end = d.far;                                                     // the moment on show plays on, so the sound is not cut up
+    decks.forEach(x => { if (x && x !== d) x.due = false; });          // the others were running up for the old end: they are sent again in time for the new one
+    reelPill(true);
+  }
+  function reelHush() {
+    const d = reelLoud;
+    if (!d) return;
+    reelLoud = null;
+    reelSay(d, 'mute');
+    // it stays on show, silent, for as long as the next one needs to run up
+    d.end = Math.min(d.end, Math.max(d.b, d.t + (d.on ? (performance.now() - d.at) / 1000 : 0) + reelLead + 0.6));
+    if (reelWas && soundOn) audio.play();                              // and the song backstage comes back, if it was playing
+    reelWas = false;
+    reelPill(false);
+  }
+  if (reelSnd) reelSnd.addEventListener('click', () => { if (reelLoud) reelHush(); else reelHear(); });
   function reelOn() {
     if (!reel || decks.length) return;
     reelLive = 0;
@@ -1029,7 +1078,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       away() { cancelAnimationFrame(spin); spin = 0; ang = vel = aim = 0; show(); face(); pk.classList.remove('is-in'); }
     };
   });
-  function reelOff() { if (reelSeen) { reelSeen.disconnect(); reelSeen = null; } clearInterval(reelTick); reelTick = 0; decks.forEach(d => d && d.f.remove()); decks = []; }
+  function reelOff() { if (reelSeen) { reelSeen.disconnect(); reelSeen = null; } clearInterval(reelTick); reelTick = 0; reelHush(); decks.forEach(d => d && d.f.remove()); decks = []; if (reelSnd) reelSnd.hidden = true; }
   function openRoom(door, dlg) {
     if (dlg.open || !dlg.showModal) return;
     door.classList.add('is-ajar');
@@ -1048,6 +1097,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (!dlg.open || dlg._closing) return;
     const door = dlg._door;
     if (!lab.paused) lab.pause();
+    reelHush();
     const done = () => { dlg._closing = false; reelOff(); picks.forEach(k => { if (k.room === dlg) k.away(); }); dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
     if (reduce || !dlg.animate || !door) { done(); return; }
     dlg._closing = true;

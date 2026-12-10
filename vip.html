@@ -915,7 +915,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   const reelSay = (d, func, args = []) => { try { d.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), reelHost); } catch (e) {} };
   function reelDeck(i, from) {
     const c = reelCuts[i] || [0, 0], f = document.createElement('iframe');
-    const d = { f, a: c[0], b: c[1], t: from, at: 0, on: false, heard: false, due: i > 0 };
+    const d = { f, a: c[0], b: c[1], t: from, at: 0, on: false, heard: false, due: false, deaf: 0 };
     f.title = 'The Dirty Muggs Live, promo reel, on YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -934,10 +934,10 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     let info; try { info = (typeof e.data === 'string' ? JSON.parse(e.data) : e.data).info; } catch (err) { return; }
     if (!info) return;
     d.heard = true;
-    if (typeof info.currentTime === 'number') { d.t = info.currentTime; d.at = performance.now(); }
+    if (typeof info.currentTime === 'number' && performance.now() > d.deaf) { d.t = info.currentTime; d.at = performance.now(); }   // just after it is sent back, what it says may be from before
     if (typeof info.playerState !== 'number') return;
     d.on = info.playerState === 1;
-    if (d.on) d.at = performance.now();
+    if (d.on && d.t > -1) d.at = performance.now();
     if (info.playerState === 0 && i === reelLive) { d.t = d.a; reelSay(d, 'seekTo', [d.a, true]); reelSay(d, 'playVideo'); }
   });
   function reelWatchCuts() {
@@ -946,16 +946,16 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const now = performance.now(), n = reelCuts.length, clock = x => x.t + (x.on ? (now - x.at) / 1000 : 0), left = d.b - clock(d);
     const k1 = (reelLive + 1) % n, d1 = decks[k1];
     // the next one has reached its moment and this one is nearly through: swap, and say nothing to either
-    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.9) { d1.f.classList.remove('is-off'); d.f.classList.add('is-off'); d.due = false; d1.due = false; reelLive = k1; return; }
+    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.55) { d1.f.classList.remove('is-off'); d.f.classList.add('is-off'); d.due = false; d1.due = false; reelLive = k1; return; }
     // send the ones out of sight back to run up, each to arrive as its moment comes round
-    const lands = Math.max(d1 && d1.due && d1.on ? d1.a - clock(d1) : left - 0.45, left - 0.9);
+    const lands = Math.max(d1 && d1.due && d1.on ? d1.a - clock(d1) : left - 0.3, left - 0.55);
     for (let step = 1; step < n; step++) {
       const x = decks[(reelLive + step) % n];
       if (!x || !x.heard || x.due) continue;
-      const wait = step === 1 ? left - 0.45 : lands + (reelCuts[k1][1] - reelCuts[k1][0]) - 0.45;
+      const wait = step === 1 ? left - 0.3 : lands + (reelCuts[k1][1] - reelCuts[k1][0]) - 0.3;
       if (wait > reelLead + 0.3) continue;
       const run = Math.max(0.5, wait - 0.25);
-      x.due = true; x.t = x.a - run; x.at = now; reelSay(x, 'seekTo', [x.a - run, true]); reelSay(x, 'playVideo');   // it may be playing already, and then says nothing new about that
+      x.due = true; x.t = -999; x.at = now; x.deaf = now + 200; reelSay(x, 'seekTo', [x.a - run, true]); reelSay(x, 'playVideo');   // where it is stays unknown until it says so itself
     }
     // nobody ready to take over: this one goes round again by itself, and the others start over
     if (left < -0.25) { decks.forEach(x => { if (x && x !== d) x.due = false; }); d.t = d.a; d.at = now; reelSay(d, 'seekTo', [d.a, true]); }
@@ -965,8 +965,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     reelLive = 0;
     if (!reelCuts.length) { reelDeck(0, 0); return; }
     const lite = navigator.connection && navigator.connection.saveData;
-    // the others load first, out of sight, each started far enough back to reach its moment as its turn comes; the one on show follows
-    if (!lite) { let run = reelCuts[0][1] - Math.ceil(reelCuts[0][0]) - 0.45 + 0.7; for (let j = 1; j < reelCuts.length; j++) { reelDeck(j, reelCuts[j][0] - run); run += reelCuts[j][1] - reelCuts[j][0] - 0.45; } }
+    // the others load first, out of sight and a little before their moments; the one on show follows, and from then on its clock sets the pace
+    if (!lite) for (let j = 1; j < reelCuts.length; j++) reelDeck(j, Math.max(0, reelCuts[j][0] - 8));
     else decks.length = 1;
     after(lite ? 0 : 700, () => { if (decks.length && !decks[0] && $('#rm-deedee').open) reelDeck(0, reelCuts[0][0]); });
     reelTick = setInterval(reelWatchCuts, 50);

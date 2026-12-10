@@ -315,6 +315,7 @@
     document.body.append(view);
     const homeTitle = document.title;
     const exit = () => history.back();
+    let doorKeyed = false;                              // the door was last opened from the keyboard, not with a tap or a click
 
     function showStageDoor() {
       const frame = document.createElement('iframe');
@@ -329,6 +330,7 @@
     stageDoor.addEventListener('click', e => {
       if (!plainClick(e) || view.open) return;
       e.preventDefault();
+      doorKeyed = e.detail === 0;
       wantPlay = false;
       if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (err) { /* player gone */ } }
       if (sound) sound.pause();
@@ -347,7 +349,9 @@
         audio.mixer.currentTime = 0;
         audio.outside();
         document.title = homeTitle;
-        stageDoor.focus({ preventScroll: true });
+        /* Only a keyboard visitor is put back on the door. After a tap or a click it is left without the focus: Safari
+           shows the keyboard outline on any focus a script sets, and that drew a gold ring round the hidden door. */
+        if (doorKeyed) stageDoor.focus({ preventScroll: true }); else stageDoor.blur();
       }
     });
     addEventListener('pagehide', () => audio.mixer.pause());

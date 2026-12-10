@@ -293,7 +293,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* a reel with black bars in the picture itself: --pic is the share of the player's height that is picture, and the player is grown until that share fills the frame */
 .live.is-wide iframe { inset: auto; left: 50%; top: 50%; width: calc(100% / var(--pic)); height: calc(100% / var(--pic)); transform: translate(-50%, -50%); }
-/* a highlight has a player for each cut, one on top of the other: the one waiting its turn is see-through */
+/* a highlight has two players, one on top of the other: the one out of sight is see-through */
 .live iframe.is-off { opacity: 0; pointer-events: none; }
 .live-note { max-width: 62ch; margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--bone); text-wrap: pretty; }
 .live-note a { color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(236, 211, 145, 0.6); text-underline-offset: 3px; }
@@ -585,7 +585,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   <div class="dd">
     <header class="dd-top">
       <div class="dd-screen">
-        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="49.5-63.2,304.5-308.9" style="--pic:0.655">
+        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="49.5-63.2" style="--pic:0.655">
           <a class="btn-ghost" href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener"><span>Watch the reel on YouTube</span></a>
         </div>
       </div>
@@ -900,27 +900,28 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   const hole = r => `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 4px)`;
   const full = 'inset(0px 0px 0px 0px round 0px)';
   // Dee Dee's room: a few seconds of The Dirty Muggs' reel, played from their own YouTube with the sound off, and only while his room is open.
-  // data-cuts lists the moments to show, in seconds. Each cut has a player of its own, so one can wait ready at its start while the other plays, and they take turns with no gap
-  const reel = $('#dd-live');
+  // data-cuts lists the moments to show, in seconds. Two players take turns: while one shows a cut, the other runs up to the start of the next out of sight,
+  // and they swap the moment it gets there. Nothing is ever said to the player on show, because their player puts a button over the picture for a few seconds whenever it is told to do something
+  const reel = $('#dd-live'), reelHost = 'https://www.youtube-nocookie.com', reelLead = 5.6, reelSlack = 1.2;
   const reelCuts = reel ? (reel.dataset.cuts || '').split(',').map(c => c.split('-').map(Number)).filter(c => c.length === 2 && c[1] > c[0]) : [];
-  let reelSeen = null, reelTick = 0, reelLive = 0, decks = [];
-  const reelSay = (d, func, args = []) => { try { d.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com'); } catch (e) {} };
+  let reelSeen = null, reelTick = 0, reelLive = 0, reelCut = 0, decks = [];
+  const reelSay = (d, func, args = []) => { try { d.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), reelHost); } catch (e) {} };
   function reelDeck(i) {
-    const [a, b] = reelCuts[i] || [0, 0], f = document.createElement('iframe');
-    const d = { f, a, b, t: a, at: 0, on: false, ready: false, heard: false, asked: 0 };
+    const [a, b] = reelCuts[0] || [0, 0], f = document.createElement('iframe');
+    const d = { f, t: a, at: 0, on: false, heard: false, due: null };
     f.title = 'The Dirty Muggs Live, promo reel, on YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     if (i) f.className = 'is-off';
-    // with no cuts it is the whole reel on a loop. With cuts, "end" stops the player just past the cut if this script ever stops hearing from it
-    f.src = 'https://www.youtube-nocookie.com/embed/' + reel.dataset.yt + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0' + (reelCuts.length ? '&enablejsapi=1&start=' + Math.ceil(a) + '&end=' + Math.ceil(b) + '&origin=' + encodeURIComponent(location.origin) : '&loop=1&playlist=' + reel.dataset.yt);
-    f.addEventListener('load', () => { let n = 0; const hi = setInterval(() => { if (d.heard || ++n > 40 || !f.isConnected) { clearInterval(hi); return; } try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), 'https://www.youtube-nocookie.com'); } catch (e) {} }, 250); });
+    // with no cuts it is the whole reel on a loop. With one cut, "end" stops the player just past it if this script ever stops hearing from it
+    f.src = reelHost + '/embed/' + reel.dataset.yt + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0' + (reelCuts.length ? '&enablejsapi=1&start=' + Math.ceil(a) + (reelCuts.length === 1 ? '&end=' + Math.ceil(b) : '') + '&origin=' + encodeURIComponent(location.origin) : '&loop=1&playlist=' + reel.dataset.yt);
+    f.addEventListener('load', () => { let n = 0; const hi = setInterval(() => { if (d.heard || ++n > 40 || !f.isConnected) { clearInterval(hi); return; } try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), reelHost); } catch (e) {} }, 250); });
     reel.appendChild(f); decks[i] = d;
     return d;
   }
-  // the player says where it is and whether it is playing
+  // each player says where it is and whether it is playing
   addEventListener('message', e => {
-    if (e.origin !== 'https://www.youtube-nocookie.com') return;
+    if (e.origin !== reelHost) return;
     const i = decks.findIndex(x => x && x.f.contentWindow === e.source), d = decks[i];
     if (!d) return;
     let info; try { info = (typeof e.data === 'string' ? JSON.parse(e.data) : e.data).info; } catch (err) { return; }
@@ -930,34 +931,33 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (typeof info.playerState !== 'number') return;
     d.on = info.playerState === 1;
     if (d.on) d.at = performance.now();
-    if (i !== reelLive) {
-      if (d.on && d.asked) {            // its turn: show it, and send the other back to the start of its own cut to wait
-        const was = decks[reelLive];
-        d.asked = 0; d.f.classList.remove('is-off'); reelLive = i;
-        if (typeof info.currentTime !== 'number') d.t = d.a;
-        if (was) { was.f.classList.add('is-off'); was.ready = false; reelSay(was, 'pauseVideo'); reelSay(was, 'seekTo', [was.a, true]); }
-      } else if (d.on) { reelSay(d, 'pauseVideo'); reelSay(d, 'seekTo', [d.a, true]); }   // just loaded: hold at the start of its cut
-      else if (info.playerState === 2) d.ready = true;
-    } else if (info.playerState === 0) { reelSay(d, 'seekTo', [d.a, true]); reelSay(d, 'playVideo'); }
+    if (i !== reelLive && d.on && d.due === null) reelSay(d, 'pauseVideo');                                   // out of sight with nothing to do yet: wait
+    if (i === reelLive && info.playerState === 0) { const c = reelCuts[reelCut]; reelSay(d, 'seekTo', [c[0], true]); reelSay(d, 'playVideo'); }
   });
   function reelWatchCuts() {
     const d = decks[reelLive];
     if (!d || !d.on) return;
-    const now = performance.now(), t = d.t + (now - d.at) / 1000, n = decks[(reelLive + 1) % reelCuts.length];
-    if (n && n !== d && n.asked && now - n.asked > 450) {   // the other did not start in time: go round again alone, and set the other to wait once more
-      n.asked = 0; n.ready = false; reelSay(n, 'pauseVideo'); reelSay(n, 'seekTo', [n.a, true]);
-      d.t = d.a; d.at = now; reelSay(d, 'seekTo', [d.a, true]); return;
+    const now = performance.now(), clock = x => x.t + (x.on ? (now - x.at) / 1000 : 0), t = clock(d);
+    const end = reelCuts[reelCut][1], k = (reelCut + 1) % reelCuts.length, from = reelCuts[k][0], n = decks[1 - reelLive];
+    if (n && n.heard) {
+      if (n.due === null && t >= end - reelLead - reelSlack && t < end - 1) { n.due = k; n.on = false; n.t = from - reelLead; n.at = now; reelSay(n, 'seekTo', [from - reelLead, true]); reelSay(n, 'playVideo'); }
+      else if (n.due === k && n.on && clock(n) >= from) {   // the other has reached its cut: swap
+        n.f.classList.remove('is-off'); d.f.classList.add('is-off'); reelSay(d, 'pauseVideo');
+        d.due = null; n.due = null; reelLive = 1 - reelLive; reelCut = k;
+        return;
+      }
     }
-    if (t < d.b - 0.35 || (n && n.asked)) return;
-    if (n && n !== d && n.ready) { n.asked = now; reelSay(n, 'playVideo'); }
-    else { d.t = d.a; d.at = now; reelSay(d, 'seekTo', [d.a, true]); }
+    if (t < end - 0.05) return;
+    if (n && n.due === k && n.on && clock(n) >= from - 0.35 && t < end + 0.25) return;   // the other is a few frames away: let this one run on
+    if (n && n.due !== null) { n.due = null; reelSay(n, 'pauseVideo'); }                   // the other is not there in time: go on with this one alone
+    reelCut = k; d.t = from; d.at = now; reelSay(d, 'seekTo', [from, true]);
   }
   function reelOn() {
     if (!reel || decks.length) return;
-    reelLive = 0; reelDeck(0);
-    if (reelCuts.length < 2) { if (!reelCuts.length) return; }
-    else if (!(navigator.connection && navigator.connection.saveData)) after(2600, () => { if (decks[0] && !decks[1]) reelDeck(1); });
-    reelTick = setInterval(reelWatchCuts, 80);
+    reelLive = 0; reelCut = 0; reelDeck(0);
+    if (!reelCuts.length) return;
+    if (!(navigator.connection && navigator.connection.saveData)) after(2600, () => { if (decks[0] && !decks[1]) reelDeck(1); });
+    reelTick = setInterval(reelWatchCuts, 50);
   }
   function reelWatch() {
     if (!reel || reelSeen || !$('#rm-deedee').open) return;

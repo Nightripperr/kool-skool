@@ -45,7 +45,7 @@
       { name: 'The bass drum', copy: 'The Kool Skool mark on a cream head.', x: 48, y: 70, zoom: 1.8 },
       { name: 'The red sparkle', copy: 'One rack tom, one floor tom and a matching kick.', x: 39, y: 46, zoom: 2 },
       { name: 'The cymbals', copy: 'A ride above the floor tom, a crash and a pair of hi-hats.', x: 50, y: 30, zoom: 1.1 },
-      { name: 'The drumsticks', copy: 'Kool Skool script and red grips on the pearl snare.', detail: 'assets/img/drums-sticks.webp' }
+      { name: 'The drumsticks', copy: 'Kool Skool script and red grips on the pearl snare.', detail: 'assets/img/drums-sticks.webp?v=6a342140' }
     ]
   };
 
@@ -384,11 +384,11 @@
     ampScrub.style.setProperty('--p', 0);
     ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
     heard = 0; lastAt = 0; counted = false;
-    tape?.sync();
+    lab?.sync();
   }
   function setPlaying(next) {
     playing = next;
-    tape?.sync();
+    lab?.sync();
     if (next) quietStory();                             // a song on the amp quiets the story
     root.classList.toggle('is-playing', playing);
     ampPlay.setAttribute('aria-pressed', String(playing));
@@ -528,7 +528,7 @@
     ampCur.textContent = fmt(cur);
     ampDur.textContent = dur ? fmt(dur) : '–:––';
     ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
-    tape?.draw();
+    lab?.draw();
     // a song counts as played once five seconds of it have really played (jumping along the bar adds nothing).
     // The play goes to the counter on the song, the band's stats page and Google Analytics.
     const moved = cur - lastAt; lastAt = cur;
@@ -621,11 +621,11 @@
     });
     sound.addEventListener('timeupdate', tick);
     sound.addEventListener('durationchange', tick);
-    sound.addEventListener('error', () => { if (isSound()) { setPlaying(false); ampKicker.textContent = 'This song can’t play here'; tape?.error(); } });
+    sound.addEventListener('error', () => { if (isSound()) { setPlaying(false); ampKicker.textContent = 'This song can’t play here'; lab?.error(); } });
     return sound;
   }
   function playSound(key, from) {
-    if (!from?.closest('#tape')) openAmp(from);
+    if (!from?.closest('.lab-audio')) openAmp(from);
     if (key && key !== current) {
       if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
       setPlaying(false);
@@ -657,121 +657,148 @@
     if (ytState === 'ready' && yt && playing) yt.pauseVideo();
     else play(null, from);
   }
-  // The two sides of the cassette use the amp's audio element and its actual playback clock.
-  // The other two studio cuts keep their original portrait video players.
-  function studioDeck() {
-    const deck = $('#tape');
-    if (!deck) return null;
-    const sides = $$('.lab-audio a', deck), keys = sides.map(a => a.dataset.play);
-    const cassette = $('.cassette', deck), button = $('[data-lab-key="play"]', deck);
-    const label = $('.writing', deck), side = $('.side', deck), playText = $('.playText', button);
-    const slider = $('input', deck), played = $('.lab-elapsed', deck), length = $('.lab-total', deck);
-    const preview = $('.lab-meter', deck), status = $('.lab-status', deck);
-    const supply = $('.spool', deck), takeUp = $('.spool.right', deck);
-    let key = keys[0], frame = 0, visible = true, lastTime = -1;
+  // The two studio records share the amp's audio element, clock and pause state.
+  function studioRecords() {
+    const room = $('#lab');
+    if (!room) return null;
+    const status = $('.lab-status', room);
+    const rows = $$('.lab-side', room).map(row => ({
+      key: row.dataset.side, link: $('a', row), slider: $('input', row),
+      meter: $('.lab-meter', row), label: $('.lab-time', row), arm: $('.lab-arm', row)
+    }));
+    // Local RMS levels from the two published excerpts at 20 samples/second.
+    const envelope = {
+      ucul: '6b8fffffffdebabebcccabcbbbbbcca79ccaabcbb989969a976c8d999aa88aaa9baaacacccbabbbaac89baabb87898bffaa943bb9634346657aab7957a79bdeed9addcadd9b99a8a989a8baa9a9bbabfa9a8987a5444446a865b97a897a9aaa749976a996668aba9756bcaa999bccb98465657867787655cfffffca877665594444449dca987554443333323333432222222222222333222222222222222222222222222222222222222222',
+      chica: '9c4001cb2000004ca100bb8b8000ac60084421754287fe9a8851642a7321dfb631984773238a997410aa65adff8b688743787530ef74a3d93778339b7862107977edfb9a7ca565798669ff6798c6288734aa88876685697fedc95a751196545cfd5a8ad5296924d7bbcdecabaacefaba56657594444cfb6c5bb488a745e9965547996baed8a789533595314ef83a6c93666246d8bcdedbcedeefebd968762697665ff65b6d98964375c9976548677bdfcce3b8572775469ee76b9c93a8cc48b8cb765cc8acdfc753c9841876679ef6849c5675655bc876568a859cefbdd59469797651bfd5a7ae3289712ca885654668cbffb87595741a7864cfc6c3cc1398914c7968775766bcdfcea59641596520dfa4a4cb3688516e5bb899aabbbcefceb56335774447ff87b6c97869557fa86667768aadfd96275885686537ef67c5db676a63a989bcdacbbccefecc868673775408ee5888d77746365c977744677acef88639736797851afe568bb96b6da456ac954100006efbabcdbabbcacd5dfc4b4652645973bb84333520168eecbb8a9ab7ab754dfa554ef4bbaedc45865455666eafc8979ccbaba9723ef98a6e83dc665327643336217cbfd6648aaaabc8aa5ffddeddedecebdcc8754434449adec754ddd9bbccd97ff5515655c7edcb784434653399ceb856cc8ab86566bfe4542118b9da121975434454b6eebccdb9bcf94323bfe45157698afff30843332003e5fc6669dcedebcc86efd875eed688cba76aab9aaaa878ed952aed7bb64321efcadbceeedabd926853347648daec842cddab764221ffcdccbedbcbc833775433b547ecfb952bea69754215ffcbbbbcaacbb342874335753b9cea432cb37d854218ffbbbabdcabca432bc9326dc496de8524dd8ae84421afd89baaadddca321964336753b7dd8426ec3ac85432cfdabcbbdccc9a644c9554ac43d9de9538bb3ab74411dfc7bbadcbecdb625853346637e9ec842adc57765310ffbba9bbb8cac3226999879879bbdb993600007bc213ff5b74b51729318c873213d517fcdb87272220984107ff4a79d53a4a41ac8741113318fedaaa384122984239fe4a9ad35a6831ba9655556329beecca391000a8310bfd4a3a82568942d5ddbacbdddbced99a573234b7343dfa7b3992674820d7842227820cdee985551105b7210ef85b6c81758723b8aacdccdddceed8b6652227a5211ef67a5b76849836f8853338523ccdb783741018b5122f9389795295a938b9aa214cd67ccba76150000952007a51534722426104653100131022773210100002000023102012000000010100000000001100000000000000100000000000000000000000000000'
+    };
+    const lamps = [], lights = $('.lab-lamps', room);
+    let frame = 0, visible = false, moment = -1;
     function draw() {
-      const active = current === key && sound?.dataset.key === key;
-      const time = active ? sound.currentTime : 0;
-      if (time === lastTime) return;
-      lastTime = time;
-      const duration = active && Number.isFinite(sound.duration) ? sound.duration : TRACKS[key].dur;
-      const p = clamp(time / duration);
-      preview.style.setProperty('--progress', (100 * p).toFixed(3) + '%');
-      slider.value = Math.round(p * 1000);
-      const stamp = fmt(time);
-      if (stamp !== played.textContent || time === 0) {
-        played.textContent = stamp;
-        slider.setAttribute('aria-valuetext', stamp + ' of ' + length.textContent);
+      for (const row of rows) {
+        const active = current === row.key && sound?.dataset.key === row.key;
+        const seconds = active ? sound.currentTime : 0;
+        const total = active && Number.isFinite(sound.duration) && sound.duration > 0 ? sound.duration : TRACKS[row.key].dur;
+        if (row.seconds === seconds && row.total === total) continue;
+        row.seconds = seconds;
+        row.total = total;
+        const p = clamp(seconds / total);
+        row.meter.style.setProperty('--played', (p * 100).toFixed(2) + '%');
+        row.slider.value = Math.round(p * 1000);
+        const elapsed = fmt(seconds);
+        row.slider.setAttribute('aria-valuetext', elapsed + ' of ' + fmt(total));
+        row.label.textContent = active && seconds > 0 && p < 1 ? elapsed : fmt(total);
+        if (!reduce) row.arm.style.setProperty('--drop', (16 + p * 17).toFixed(2) + 'deg');
       }
-      if (reduce) return;
-      // Tape area migrates from left to right. A smaller roll has to turn faster.
-      const left = Math.sqrt(1 - .7 * p), right = Math.sqrt(.3 + .7 * p);
-      cassette.style.setProperty('--left-roll', left.toFixed(4));
-      cassette.style.setProperty('--right-roll', right.toFixed(4));
-      supply.style.setProperty('--angle', (duration * 360 * (left - 1)).toFixed(2) + 'deg');
-      takeUp.style.setProperty('--angle', (duration * 360 * (Math.sqrt(.3) - right)).toFixed(2) + 'deg');
     }
-    function animate() {
-      draw();
-      frame = visible && playing && current === key && !reduce ? requestAnimationFrame(animate) : 0;
+    function illuminate() {
+      frame = 0;
+      if (!visible || !playing || !envelope[current] || reduce || !sound) return;
+      const sample = Math.floor(sound.currentTime * 20);
+      if (sample !== moment) {
+        moment = sample;
+        const level = parseInt(envelope[current][sample] || '0', 16) / 15;
+        lamps.forEach((lamp,i) => {
+          const distance = Math.abs(i - (lamps.length - 1) / 2) / (lamps.length / 2);
+          lamp.style.opacity = String(clamp((level - distance) * 3) * .84);
+        });
+      }
+      frame = requestAnimationFrame(illuminate);
     }
     function sync() {
-      if (keys.includes(current)) key = current;
-      const active = key === current && playing;
-      const title = TRACKS[key].title, index = keys.indexOf(key);
-      const verb = active ? 'Pause' : 'Play';
-      deck.classList.toggle('running', active);
-      playText.textContent = verb;
-      cassette.setAttribute('aria-label', verb + ' side ' + (index ? 'B ' : 'A ') + title);
-      button.setAttribute('aria-label', verb + ' ' + title);
-      cassette.dataset.cursor = button.dataset.cursor = verb;
-      label.textContent = title;
-      side.textContent = index ? 'B' : 'A';
-      length.textContent = fmt(TRACKS[key].dur);
-      slider.setAttribute('aria-label', 'Seek in ' + title);
-      preview.dataset.side = key;
       status.textContent = '';
-      sides.forEach((a, i) => {
-        const selected = i === index;
-        a.setAttribute('aria-current', String(selected));
-        a.dataset.cursor = selected && active ? 'Pause' : 'Play';
-        $('.sr-only', a).textContent = a.dataset.cursor + ' ';
-      });
-      lastTime = -1;
+      for (const row of rows) {
+        const on = current === row.key && playing;
+        row.link.classList.toggle('playing-cut', on);
+        // Keep the angular position when a slowly turning label comes up to 33⅓ rpm.
+        if (!reduce) {
+          const spin = $('.lab-label', row.link).getAnimations?.()[0];
+          spin?.updatePlaybackRate?.(on ? 1 : .18);
+        }
+        row.link.dataset.cursor = on ? 'Pause' : 'Play';
+        $('.sr-only', row.link).textContent = row.link.dataset.cursor + ' ';
+      }
+      draw();
       if (frame) cancelAnimationFrame(frame);
-      animate();
+      moment = -1;
+      lamps.forEach(lamp => lamp.style.removeProperty('opacity'));
+      illuminate();
     }
-    const select = (k, from) => k === current ? toggle(from) : play(k, from);
-    const stepTape = dir => keys[(keys.indexOf(key) + dir + keys.length) % keys.length];
-    deck.addEventListener('click', e => {
-      const action = e.target.closest('button, a[data-play]');
-      if (!action || !plainClick(e)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const direction = Number(action.dataset.step || 0);
-      select(action.dataset.play || stepTape(direction), action);
-    });
-    slider.addEventListener('input', () => {
-      const p = slider.valueAsNumber / 1000;
-      const el = soundEl();
-      if (current !== key) {
-        if (ytState === 'ready') yt?.pauseVideo();
-        el.pause();
-        wantPlay = false;
-        setPlaying(false);
-        setCurrent(key);
-      }
-      if (el.dataset.key !== key) {
-        el.preload = 'metadata';
-        el.src = TRACKS[key].src;
-        el.dataset.key = key;
-      }
-      // Setting currentTime before loadedmetadata cues the first play without autoplay.
-      el.currentTime = p * (Number.isFinite(el.duration) ? el.duration : TRACKS[key].dur);
-      tick();
-    });
-    if (fine && !reduce) {
-      cassette.addEventListener('pointermove', e => {
-        const box = cassette.getBoundingClientRect();
-        cassette.style.setProperty('--ry', (0.5 - (e.clientX - box.left) / box.width) * 12 + 'deg');
-        cassette.style.setProperty('--rx', ((e.clientY - box.top) / box.height - .5) * 10 + 'deg');
+    for (const { key, link, slider } of rows) {
+      link.addEventListener('click', e => {
+        if (!plainClick(e)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (current === key) toggle(link);
+        else play(key, link);
       });
-      cassette.addEventListener('pointerleave', () => {
-        cassette.style.removeProperty('--rx');
-        cassette.style.removeProperty('--ry');
+      slider.addEventListener('input', () => {
+        const p = slider.valueAsNumber / 1000;
+        const el = soundEl();
+        if (current !== key) {
+          if (ytState === 'ready') yt?.pauseVideo();
+          el.pause();
+          wantPlay = false;
+          setPlaying(false);
+          setCurrent(key);
+        }
+        if (el.dataset.key !== key || el.error) {
+          el.preload = 'metadata';
+          el.src = TRACKS[key].src;
+          el.dataset.key = key;
+        }
+        el.currentTime = p * (Number.isFinite(el.duration) ? el.duration : TRACKS[key].dur);
+        tick();
       });
+    }
+    if (!reduce) {
+      // Register each lamp with the matching switch in the studio photograph.
+      [57,112,170,225,284,343,405,467,530,594,658,722,787,851,917,983,1049,1115,1180,1246,1309,1374,1434,1496,1553,1611].forEach(x => {
+        const lamp = document.createElement('i');
+        lamp.style.left = (x / 16.72).toFixed(2) + '%';
+        lights.append(lamp);
+        lamps.push(lamp);
+      });
+      const shaft = $('.lab-light', room);
+      for (let i = 0; i < 25; i++) {
+        const speck = document.createElement('i');
+        const top = (i * 17) % 46;
+        speck.style.cssText = '--x:' + (24 + .4 * top + (i * 13 % 16)) + '%;--y:' + (top + 5) + '%;--sz:' + (1 + (i % 4) * .48) + 'px;--life:' + (5 + i % 7) + 's;--ago:-' + (i * .81) + 's';
+        shaft.append(speck);
+      }
+      if (fine) {
+        room.addEventListener('pointermove', e => {
+          shaft.style.setProperty('--beam', ((e.clientX / innerWidth - .5) * 28).toFixed(1) + '%');
+        }, { passive: true });
+        room.addEventListener('pointerleave', () => shaft.style.removeProperty('--beam'));
+        storyLinks.forEach(link => {
+          const print = $('.lab-frame', link);
+          link.addEventListener('pointermove', e => {
+            const r = link.getBoundingClientRect();
+            print.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 12 + 'deg');
+            print.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
+          }, { passive: true });
+          link.addEventListener('pointerleave', () => {
+            print.style.removeProperty('--rx');
+            print.style.removeProperty('--ry');
+          });
+        });
+      }
+    }
+    function setVisible(on) {
+      visible = on;
+      room.classList.toggle('is-in', on);
+      if (on) {
+        room.classList.add('has-entered');
+        if (!frame) illuminate();
+      }
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && !frame) animate();
-      }).observe(deck);
-    }
-    deck.classList.add('is-ready');
-    return { sync, draw, error() { if (current === key) status.textContent = 'Couldn’t load ' + TRACKS[key].title + '. Press Play to retry.'; } };
+      new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .08 }).observe(room);
+    } else setVisible(true);
+    room.classList.add('ready');
+    return { sync, draw, error() { if (envelope[current]) status.textContent = 'Couldn’t load ' + TRACKS[current].title + '. Press Play to retry.'; } };
   }
-  const tape = studioDeck();
-
+  const lab = studioRecords();
 
   if (amp) {
     setCurrent('girl');
@@ -1395,9 +1422,10 @@
   if (fizzNote && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => fizzNote.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzNote);
   }
-  const fizzPre = $('.pre');
-  if (fizzPre && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => es.forEach(e => fizzPre.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzPre);
+  const fizzPre = $$('.pre');
+  if ('IntersectionObserver' in window) {
+    const watchPre = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' });
+    fizzPre.forEach(pre => watchPre.observe(pre));
   }
 
   /* Both studio previews open from their own sleeve into the same story player. */

@@ -59,11 +59,11 @@
  },
  "drums": {
   "sizes": {
-   "560": 110368,
-   "800": 199906,
-   "1120": 359888,
-   "1600": 587636,
-   "2400": 937218
+   "560": 110374,
+   "800": 199900,
+   "1120": 359824,
+   "1600": 587412,
+   "2400": 937056
   },
   "lqip": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBgCdASoYAB4APu1gp02ppaOiMAgBMB2JYgCsMy/lwRf8V9J+ME3h1lkKB1WQl64xEL2KXWV8Rm4AAP7xEEtX5QZSu8IlY1My5xd11yKmYvq2FgMGhNTOwTlqSWTsk2Hp6vNAnkxseH1ee4dnRxXin++QYVa7FvURKxx6Cl3gP+7x4AlJskkmEV9mGP+hLmU51nc1+gWYB3rmraULzrO8bsctCHYBRYaWUiVNJyAmw54VMtjX195zZq5VwaOxD8pfr1l4KUEKSpu+hRSRkEM29z+FEQAA",
   "w": 1120,

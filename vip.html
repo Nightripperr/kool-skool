@@ -257,7 +257,6 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-media.is-playing .rm-play { opacity: 0; }
 .rm-media figcaption { position: absolute; left: 16px; right: 14px; bottom: 14px; font: 400 clamp(19px, 1.7vw, 24px)/1.12 var(--brush); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)); transition: opacity 0.4s; }
 .rm-media.is-playing figcaption { opacity: 0; }
-.rm-advisory { width: 78px; height: 48px; object-fit: cover; }
 .rm-copy { display: grid; justify-items: start; gap: 14px; }
 .rm-copy .rd-star { position: static; transform: none; width: 22px; height: 22px; }
 .rm-copy h2 { font-size: clamp(42px, 6vw, 86px); }
@@ -506,7 +505,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         <li><button type="button" class="rd" aria-label="Gabriel Estevan Acevedo. At sound check."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Gabriel Estevan Acevedo</b></span><span class="rd-tape">At sound check</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="cameron" aria-label="Cameron Dion, offstage. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Cameron Dion</b><small>Offstage</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li><button type="button" class="rd" aria-label="Two DJs. At sound check."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Two DJs</b></span><span class="rd-tape">At sound check</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
-        <li class="is-in"><button type="button" class="rd" data-room="noah" aria-label="Noah S., guest artist from Puerto Rico. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Noah S.</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
+        <li><button type="button" class="rd" aria-label="And a few new faces. Not yet."><span class="rd-tape" style="top:30%">…and a few new faces</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
       </ul>
       <div class="hall-floor" aria-hidden="true"></div>
     </section>
@@ -690,24 +689,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
       <h2 class="h" id="rm-cameron-h">Cameron Dion</h2>
       <p class="rm-from gold">Offstage</p>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="rm" id="rm-noah" aria-labelledby="rm-noah-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  <div class="rm-in">
-    <figure class="rm-media" style="--ar:0.56162">
-      <video src="assets/bofeton.mp4" poster="assets/img/bofeton.webp" width="720" height="1282" playsinline preload="none" aria-label="Noah S. performing BOFETON"></video>
-      <button type="button" class="rm-play" aria-label="Play BOFETON preview" data-clip="BOFETON preview"><i></i></button>
-      <figcaption class="gold">BOFETON · 0:42</figcaption>
-    </figure>
-    <div class="rm-copy">
-      <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
-      <h2 class="h" id="rm-noah-h">Noah S.</h2>
-      <p class="rm-from gold">Guest artist · Puerto Rico</p>
-      <p class="bio">Noah S. steps up to the mic for “BOFETON,” a new track he’s working on with Craig D. Hit play for a first listen from the studio.</p>
-      <img class="rm-advisory" src="assets/img/explicit-lyrics.png" width="78" height="48" alt="Parental Advisory — Explicit Lyrics">
     </div>
   </div>
 </dialog>
@@ -949,6 +930,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   }
 
   /* ---------- the hall and its rooms ---------- */
+  const lab = $('#lab'), labBox = lab.closest('.rm-media');
+  let wasOn = false;
   const hole = r => `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 4px)`;
   const full = 'inset(0px 0px 0px 0px round 0px)';
   // Dee Dee's room: a few moments of The Dirty Muggs' reel, played from their own YouTube, and only while his room is open. It is silent until its sound is asked for.
@@ -1134,7 +1117,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   function closeRoom(dlg) {
     if (!dlg.open || dlg._closing) return;
     const door = dlg._door;
-    $('video', dlg)?.pause();
+    if (!lab.paused) lab.pause();
     reelHush();
     const done = () => { dlg._closing = false; reelOff(); picks.forEach(k => { if (k.room === dlg) k.away(); }); dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
     if (reduce || !dlg.animate || !door) { done(); return; }
@@ -1151,30 +1134,10 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     $('.rm-x', dlg).addEventListener('click', () => closeRoom(dlg));
     dlg.addEventListener('cancel', e => { e.preventDefault(); closeRoom(dlg); });
   });
-  // Give each room's clip the floor, then bring back the Backstage music if it was on.
-  $$('.rm-media video').forEach(clip => {
-    const box = clip.closest('.rm-media'), button = $('.rm-play', box);
-    const label = button.dataset.clip || 'the clip';
-    let wasOn = false;
-    button.addEventListener('click', () => {
-      if (clip.paused) clip.play().catch(() => {});
-      else clip.pause();
-    });
-    clip.addEventListener('play', () => {
-      box.classList.add('is-playing');
-      button.setAttribute('aria-label', 'Pause ' + label);
-      wasOn = !mixer.paused;
-      if (wasOn) mixer.pause();
-    });
-    const stop = () => {
-      box.classList.remove('is-playing');
-      button.setAttribute('aria-label', 'Play ' + label);
-      if (wasOn && soundOn) audio.play();
-      wasOn = false;
-    };
-    clip.addEventListener('pause', stop);
-    clip.addEventListener('ended', stop);
-  });
+  $('#lab-play').addEventListener('click', () => { if (lab.paused) { const p = lab.play(); if (p && p.catch) p.catch(() => {}); } else lab.pause(); });
+  lab.addEventListener('play', () => { labBox.classList.add('is-playing'); $('#lab-play').setAttribute('aria-label', 'Pause the clip'); wasOn = !mixer.paused; if (wasOn) mixer.pause(); });
+  const labStop = () => { labBox.classList.remove('is-playing'); $('#lab-play').setAttribute('aria-label', 'Play the clip'); if (wasOn && soundOn) audio.play(); wasOn = false; };
+  lab.addEventListener('pause', labStop); lab.addEventListener('ended', labStop);
 
   // the photos on the walls of Craig's room: each a row, swiped on a phone, arrows on a computer
   $$('.wall').forEach(wall => {

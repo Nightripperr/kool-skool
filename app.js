@@ -19,7 +19,7 @@
     // The local audio cuts share one player. Stop at the end of a preview.
     ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam Deezy & C Dizzle', dur: 237, ratio: '16 / 7', line: 'It’s bubbl’n.' },
     ucul: { src: 'assets/ucul-preview.mp3', title: 'UCUL', note: 'New single', by: 'Kool Skool', dur: 17, ratio: '16 / 7', line: '17-second preview', excerpt: true },
-    chica: { src: 'assets/mi-chica-verse.mp3', title: 'Mi Mujer', note: 'Bonus cut', by: 'Kool Skool', dur: 96, ratio: '16 / 7', line: 'Third verse', excerpt: true }
+    chica: { src: 'assets/mi-chica-verse.mp3', title: 'Mi Mujer', note: 'Bonus cut', by: 'Noah S.', dur: 96, ratio: '16 / 7', line: 'Third verse', excerpt: true }
   };
   const DETAILS = {
     sweats: [
@@ -291,7 +291,7 @@
   const amp = $('#amp');
   const ampPlay = $('#amp-play'), ampTitle = $('#amp-title'), ampSub = $('#amp-sub'), ampKicker = $('#amp-kicker');
   const ampCur = $('#amp-cur'), ampDur = $('#amp-dur'), ampScrub = $('#amp-scrub'), ampNote = $('#amp-note'), ampDirect = $('#amp-direct');
-  const ampList = $('#amp-list');
+  const ampList = $('#amp-list'), ampDock = $('#amp-dock');
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
   const story = $('#story'), storyLinks = $$('.lab-cut');
@@ -365,7 +365,7 @@
     current = key;
     const t = TRACKS[key];
     ampTitle.textContent = t.title;
-    ampSub.textContent = t.by || `Kool Skool, ${t.note.toLowerCase()}`;
+    updateArtist();
     amp.classList.toggle('is-sound', !!t.src);            // the pre-release has no video: the screen shows its own gold card
     ampDirect.hidden = !!t.src;
     if (t.src) {
@@ -411,29 +411,41 @@
     ampNote.hidden = false;
     ampKicker.textContent = 'Open on YouTube';
   }
-  function openAmp(from) {
-    if (!amp) return;
-    if (amp.classList.contains('is-closed')) {
+  function updateArtist() {
+    const t = TRACKS[current];
+    ampSub.textContent = t.by || (amp.classList.contains('is-docked') ? 'Kool Skool' : `Kool Skool, ${t.note.toLowerCase()}`);
+  }
+  // One player and one clock. Folding the playlist keeps the pedal and playback live.
+  function dockAmp(docked) {
+    amp.classList.toggle('is-docked', docked);
+    amp.toggleAttribute('data-lenis-prevent', !docked);
+    ampDock.setAttribute('aria-expanded', String(!docked));
+    ampDock.setAttribute('aria-label', docked ? 'Show playlist' : 'Minimize player');
+    amp.scrollTop = 0;
+    updateArtist();
+    if (docked) {
+      amp.classList.remove('is-wide');
+      $('#amp-wide').setAttribute('aria-pressed', 'false');
+    } else {
       amp.classList.add('is-booting');
       setTimeout(() => amp.classList.remove('is-booting'), 1000);
       rollTallies();
     }
-    if (amp.classList.contains('is-closed')) amp.scrollTop = 0;
-    amp.classList.remove('is-closed');
-    amp.setAttribute('aria-hidden', 'false');
+  }
+  function openAmp(from) {
+    if (!amp) return;
+    if (amp.classList.contains('is-docked')) dockAmp(false);
     if (from) opener = from;
   }
   function closeAmp() {
     if (!amp) return;
+    wantPlay = false;
     if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
     if (sound) sound.pause();
     if (noEmbed) setPlaying(false);
-    amp.classList.add('is-closed');
-    amp.setAttribute('aria-hidden', 'true');
-    amp.classList.remove('is-wide');
-    $('#amp-wide') && $('#amp-wide').setAttribute('aria-pressed', 'false');
-    const focusBack = opener && opener.isConnected && !opener.closest('#amp, [inert]') ? opener : pillPlay;
-    focusBack?.focus({ preventScroll: true });
+    dockAmp(true);
+    const focusBack = opener && opener.isConnected && !opener.closest('#amp, [inert]') ? opener : ampDock;
+    focusBack.focus({ preventScroll: true });
   }
   function loadApi() {
     if (ytState !== 'idle') return;
@@ -444,7 +456,7 @@
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
     s.async = true;
-    s.onerror = () => { ytState = 'failed'; showNote(); };
+    s.onerror = () => { ytState = 'failed'; showNote('The player did not load. Open the song on YouTube.'); };
     document.head.appendChild(s);
     setTimeout(() => { if (ytState === 'loading') { ytState = 'failed'; showNote('The player did not load. Open the song on YouTube.'); } }, 9000);
   }
@@ -812,6 +824,10 @@
       setPlaying(false); ampScrub.style.setProperty('--p', 0); ampCur.textContent = '0:00';
       heard = 0; lastAt = 0; counted = false;
     });
+    ampDock.addEventListener('click', () => {
+      if (amp.classList.contains('is-docked')) openAmp(ampDock);
+      else dockAmp(true);
+    });
     $('#amp-close').addEventListener('click', closeAmp);
     $('#amp-wide').addEventListener('click', e => {
       const wide = amp.classList.toggle('is-wide');
@@ -833,11 +849,10 @@
       if (dur) { yt.seekTo(clamp((e.clientX - r.left) / r.width) * dur, true); tick(); }
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !amp.classList.contains('is-closed') && !$('dialog[open]')) closeAmp();
+      if (e.key === 'Escape' && !amp.classList.contains('is-docked') && !$('dialog[open]')) closeAmp();
     });
     pillPlay && pillPlay.addEventListener('click', () => {
-      if (noEmbed) { toggle(pillPlay); return; }
-      if (amp.classList.contains('is-closed')) play(null, pillPlay); else toggle(pillPlay);
+      toggle(pillPlay);
     });
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-play]');

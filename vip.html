@@ -157,7 +157,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 @keyframes fizz-sway { from { transform: translateX(calc(-1 * var(--w, 3px))); } to { transform: translateX(var(--w, 3px)); } }
 
 /* ---------- inside: the pass on its lanyard ---------- */
-.hero { --side: max(0px, calc((100vw - 1280px) / 2)); position: relative; isolation: isolate; min-height: 100svh; display: grid; justify-items: center; align-content: start; gap: clamp(26px, 4vh, 40px); padding: 0 calc(var(--gutter-r) + var(--side)) clamp(48px, 8vh, 90px) calc(var(--gutter-l) + var(--side)); overflow: clip; }
+.hero { --side: max(0px, calc((100vw - 1280px) / 2)); position: relative; isolation: isolate; display: grid; justify-items: center; align-content: start; gap: clamp(26px, 4vh, 40px); padding: 0 calc(var(--gutter-r) + var(--side)) clamp(52px, 5vw, 64px) calc(var(--gutter-l) + var(--side)); overflow: clip; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 62% at 50% -6%, rgba(244, 221, 157, 0.17), transparent 70%), radial-gradient(120% 80% at 50% 30%, #171210 0%, #0a0807 70%); }
 .rig { --pw: min(60vw, 250px, 36svh); width: var(--pw); container-type: inline-size; perspective: 900px; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
 .rig:active { cursor: grabbing; }
@@ -201,7 +201,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .sign input::placeholder { color: var(--dust); }
 .sign input:focus { border-bottom-color: var(--gold); }
 @media (min-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 7vw, 130px); align-items: start; justify-items: start; padding-bottom: 0; }
+  .hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 7vw, 130px); align-items: start; justify-items: start; }
   .hero::before { background: radial-gradient(34% 70% at 73% -8%, rgba(244, 221, 157, 0.17), transparent 70%), radial-gradient(120% 80% at 60% 30%, #171210 0%, #0a0807 70%); }
   .rig { --pw: min(26vw, 330px, 44svh); grid-column: 2; grid-row: 1; margin-right: clamp(0px, 4vw, 70px); }
   .hero-copy { grid-column: 1; grid-row: 1; align-self: center; padding-top: 60px; gap: 22px; }
@@ -209,7 +209,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 }
 
 /* ---------- the hall: a door for each of them. Light under it means they are in ---------- */
-.hall { position: relative; padding-top: clamp(64px, 10vw, 140px); }
+.hall { position: relative; scroll-margin-top: calc(36px + env(safe-area-inset-top, 0px)); }
 .hall-head { padding: 0 var(--gutter-r) 0 var(--gutter-l); display: grid; gap: 16px; max-width: 1280px; margin: 0 auto; }
 .hall-head h2 { font-size: clamp(46px, 8.4vw, 124px); }
 .doors { display: flex; align-items: flex-end; gap: clamp(14px, 1.8vw, 26px); margin: 0 auto; max-width: 1280px; padding: clamp(34px, 5vw, 60px) var(--gutter-r) 0 var(--gutter-l); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter-l); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -384,7 +384,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 }
 
 /* ---------- what is on in the room ---------- */
-.mix { max-width: 1280px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) var(--gutter-r) 0 var(--gutter-l); }
+.mix { max-width: 1280px; margin: 0 auto; padding: clamp(32px, 4vw, 48px) var(--gutter-r) 0 var(--gutter-l); }
 .mix-in { max-width: 760px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 18px; padding: 20px 22px 22px; border-radius: 18px; background: linear-gradient(180deg, #171210, #100c0b); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
 .mix-btn { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#100c0b, #100c0b) padding-box, conic-gradient(from 20deg, #fff5d6, #d2b064 18%, #f6e3a6 34%, #c3a057 50%, #f4dd9d 66%, #cfac60 82%, #fff5d6) border-box; border: 1.5px solid transparent; transition: transform 0.3s var(--ease); }
 .mix-btn:hover { transform: scale(1.05); }
@@ -400,7 +400,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .mix-time { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--bone); }
 
 /* ---------- a word to the band, and the way out ---------- */
-.hi { max-width: 1280px; margin: 0 auto; padding: clamp(72px, 10vw, 150px) var(--gutter-r) 0 var(--gutter-l); display: grid; justify-items: start; gap: 20px; }
+.hi { max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) var(--gutter-r) 0 var(--gutter-l); display: grid; justify-items: start; gap: 20px; }
 .hi h2 { font-size: clamp(42px, 7vw, 104px); }
 .hi-addr { font-size: 14px; color: var(--bone); -webkit-user-select: all; user-select: all; }
 .out { max-width: 1280px; margin: clamp(72px, 10vw, 140px) auto 0; padding: 26px var(--gutter-r) calc(40px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
@@ -513,19 +513,19 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <div class="hall-floor" aria-hidden="true"></div>
     </section>
 
+    <section class="hi" aria-labelledby="hi-h">
+      <h2 class="h" id="hi-h">Tell the band <em>you made it.</em></h2>
+      <p class="lede">Write to them. Give your pass number so they know you found the door.</p>
+      <a class="btn-red" id="hi-mail" href="mailto:koolskoolmusic@gmail.com?subject=Made%20it%20backstage"><span>Write to the band</span></a>
+      <p class="hi-addr">koolskoolmusic@gmail.com</p>
+    </section>
+
     <section class="mix" aria-label="What’s on in the room">
       <div class="mix-in">
         <button type="button" class="mix-btn" id="mix-btn" aria-pressed="false" aria-label="Play NTSG"><i></i></button>
         <div class="mix-what"><span class="mix-tag gold">Pre-release, and it’s bubbl’n.</span><b>NTSG</b><span>Cam Deezy &amp; C Dizzle</span></div>
         <div class="mix-line"><div class="mix-bar" id="mix-bar"><i></i></div><span class="mix-time" id="mix-time">0:00</span></div>
       </div>
-    </section>
-
-    <section class="hi" aria-labelledby="hi-h">
-      <h2 class="h" id="hi-h">Tell the band <em>you made it.</em></h2>
-      <p class="lede">Write to them. Give your pass number so they know you found the door.</p>
-      <a class="btn-red" id="hi-mail" href="mailto:koolskoolmusic@gmail.com?subject=Made%20it%20backstage"><span>Write to the band</span></a>
-      <p class="hi-addr">koolskoolmusic@gmail.com</p>
     </section>
 
     <footer class="out">

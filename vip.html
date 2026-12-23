@@ -250,6 +250,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-in { min-height: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; padding: calc(76px + env(safe-area-inset-top, 0px)) var(--gutter-r) calc(56px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); }
 .rm-media { position: relative; justify-self: center; width: min(100%, calc(74svh * var(--ar, 0.7087))); aspect-ratio: var(--ar, 0.7087); border-radius: 14px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
 .rm-media video, .rm-media img { width: 100%; height: 100%; object-fit: cover; }
+#rm-cameron .rm-media img { object-fit: contain; }
 .rm-play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, transparent 55%, rgba(5, 4, 4, 0.72)); transition: opacity 0.4s; }
 .rm-play i { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 8, 7, 0.5); box-shadow: inset 0 0 0 1.5px #ecd391; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform 0.3s var(--ease); }
 .rm-play i::before { content: ""; margin-left: 5px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 17px solid #ecd391; }
@@ -684,8 +685,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 <dialog class="rm" id="rm-cameron" aria-labelledby="rm-cameron-h">
   <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
   <div class="rm-in">
-    <figure class="rm-media" style="--ar:0.57554">
-      <img src="assets/img/cameron-dion.webp" width="720" height="1251" loading="lazy" decoding="async" alt="Black-and-white portrait of Cameron Dion smiling as he walks a dog.">
+    <figure class="rm-media" style="--ar:calc(2 / 3)">
+      <img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiles down at a dog on a leash in a black-and-white outdoor portrait.">
     </figure>
     <div class="rm-copy">
       <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>

@@ -1427,7 +1427,8 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   box-shadow: inset 0 0 0 1px #ffc09599, 0 0 0 1px #21110e;
   animation: lab-spin 1.8s linear infinite paused;
 }
-.lab-side + .lab-side .lab-label { background-color: #c9a369; background-image: url(assets/img/wordmark-320.webp), radial-gradient(ellipse at 44% 24%, #b17329, #52270a); }
+.lab-side[data-side="chica"] .lab-label { background: radial-gradient(ellipse at 44% 24%, #b17329, #52270a); }
+.lab-label svg { display: block; width: 100%; fill: #fff1d8; font: 400 23px "KS Brush", cursive; }
 .lab-label::before { content: ""; position: absolute; inset: 46%; border-radius: 50%; background: #150e08; box-shadow: 0 0 0 .6px #f7d795; }
 .lab-label::after { content: ""; position: absolute; inset: 70% 32% 18%; border-block: 1px solid #ffe2a99c; }
 @keyframes lab-spin { to { transform: rotate(1turn); } }

@@ -19,7 +19,7 @@
     // The local audio cuts share one player. Stop at the end of a preview.
     ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam Deezy & C Dizzle', dur: 237, ratio: '16 / 7', line: 'It’s bubbl’n.' },
     ucul: { src: 'assets/ucul-preview.mp3', title: 'UCUL', note: 'New single', by: 'Kool Skool', dur: 17, ratio: '16 / 7', line: '17-second preview', excerpt: true },
-    chica: { src: 'assets/mi-chica-verse.mp3', title: 'Mi Mujer', note: 'Bonus cut', by: 'Noah S.', dur: 96, ratio: '16 / 7', line: 'Third verse', excerpt: true }
+    chica: { src: 'assets/mi-chica-verse.mp3?v=2a4f0354', title: 'Mi Mujer', note: 'Bonus cut', by: 'Noah S.', dur: 96, ratio: '16 / 7', line: 'Third verse', excerpt: true }
   };
   const DETAILS = {
     sweats: [
@@ -372,7 +372,7 @@
       ampNote.hidden = true;
       $('.amp-pre-tag', amp).textContent = t.note;
       $('.amp-pre-name', amp).textContent = t.title;
-      $('.amp-pre-line', amp).textContent = t.line;
+      $('.amp-pre-line', amp).textContent = key === 'chica' ? `${t.by} · ${t.line}` : t.line;
     }
     else {
       ampDirect.href = `https://www.youtube.com/watch?v=${t.id}`;

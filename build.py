@@ -43,11 +43,11 @@ body = body[:start] + wrap_words(body[start:end]) + body[end:]
 
 TITLE = "Kool Skool — Music, Merch &amp; Liner Notes"
 DESC = ("Kool Skool, the Minneapolis R&amp;B and funk band Jesse Johnson took to Capitol Records in 1990. "
-        "Stay tuned for the new single, video and more. Play My Girl, spin the record and see the merch.")
+        "Hear a preview of the new single UCUL. Play My Girl, spin the record and see the merch.")
 IMAGE = SITE_URL + "assets/img/social-1200.jpg"
 # The band's tags. They are not printed on the page: they ride in the head (meta keywords, the JSON-LD) and in llms.txt.
 TAGS = ["#KoolSkool", "#CraigDion", "#Dizzle", "#MyGirl", "#YouCantBuyMyLove", "#TheLegacyContinues", "#Coming2027", "#Coming2028"]
-TOPICS = ["Kool Skool", "Craig Dion", "Dizzle", "My Girl", "You Can’t Buy My Love", "The Legacy Continues", "Coming 2027", "Coming 2028",
+TOPICS = ["Kool Skool", "Craig Dion", "Dizzle", "UCUL", "My Girl", "You Can’t Buy My Love", "The Legacy Continues", "Coming 2027", "Coming 2028",
           "Minneapolis", "Minneapolis Sound", "Da Krash", "Capitol Records", "Jesse Johnson", "Keith Lewis", "R&B", "funk", "new jack swing", "new single", "new video"]
 KEYWORDS = ", ".join(TOPICS + TAGS)
 
@@ -60,7 +60,7 @@ ld = {
             "url": SITE_URL,
             "name": "Kool Skool",
             "description": "The official Kool Skool site: music, merch, liner notes, and the 2027–2028 return. "
-                           "Stay tuned for the new single, video and more.",
+                           "Hear a preview of the new single UCUL.",
             "inLanguage": "en",
             "keywords": KEYWORDS,
         },
@@ -86,7 +86,7 @@ ld = {
                            "a major figure of the Minneapolis Sound, discovered them there, wrote songs with the band "
                            "in mind, and brought them to Capitol Records, "
                            "which released their self-titled debut album in 1990. The first single was “My Girl”. "
-                           "The band returns in 2027–2028: stay tuned for the new single, video and more.",
+                           "The band returns in 2027–2028: preview the new single UCUL.",
             "album": {
                 "@type": "MusicAlbum",
                 "name": "Kool Skool",
@@ -230,7 +230,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Discovered in Minneapolis by Jesse Johnson, a major figure of the Minneapolis Sound; co-producer Keith Lewis is from Minneapolis
 - Singles: "My Girl" (1990), "You Can't Buy My Love" (1990)
 - Sound: R&B, funk and new jack swing
-- Coming up: a new single, a video and more. Stay tuned.
+- In the lab: preview UCUL by Kool Skool, watch Treasure Love by A Bizzle and Craig D and BOFETON by Noah S., and hear the third verse of Mi Chica.
 - Kool Skool is a Minneapolis band; Craig "Dizzle" Dion is Minneapolis bred
 - Before it was Kool Skool, the band was Da Krash
 
@@ -240,7 +240,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Record: the 1990 album, the two singles and the full album
 - Merch: the Kool Skool clothing and instrument line concepts (sweats, tees, headwear, guitar and picks, drum kit)
 - Liner notes: "From Mpls to Capitol", how Jesse Johnson discovered the band (formerly Da Krash) in Minneapolis and took them to Capitol, with a link to a 1990 Gavin Report feature
-- 2027: the band's announced return for 2027–2028 (show dates, original music, new music; stay tuned for the new single, video and more), with the lineup: Minneapolis-bred Craig "Dizzle" Dion, Dee Dee James (DD, lead guitar), Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
+- 2027: the band's announced return for 2027–2028 (show dates, original music, new music; preview the new single UCUL), with the lineup: Minneapolis-bred Craig "Dizzle" Dion, Dee Dee James (DD, lead guitar), Gabriel Estevan Acevedo, Cameron Dion, two DJs and new faces; Craig Dion is writing and producing new music
 
 ## The band
 

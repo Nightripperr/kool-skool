@@ -16,8 +16,10 @@
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990', ratio: '4 / 3' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990', ratio: '16 / 9' },
     album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes', ratio: '16 / 9' },
-    // the pre-release is a sound file on this site, not a YouTube video: it plays through an <audio> element
-    ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam Deezy & C Dizzle', dur: 237, ratio: '16 / 7' }
+    // The local audio cuts share one player. Stop at the end of a preview.
+    ntsg: { src: 'assets/ntsg-pre-release.mp3', title: 'NTSG', note: 'Pre-release', by: 'Cam Deezy & C Dizzle', dur: 237, ratio: '16 / 7', line: 'It’s bubbl’n.' },
+    ucul: { src: 'assets/ucul-preview.mp3', title: 'UCUL', note: 'New single', by: 'Kool Skool', dur: 17, ratio: '16 / 7', line: '17-second preview', excerpt: true },
+    chica: { src: 'assets/mi-chica-verse.mp3', title: 'Mi Chica', note: 'Bonus cut', by: 'Third verse', dur: 96, ratio: '16 / 7', line: 'Third verse', excerpt: true }
   };
   const DETAILS = {
     sweats: [
@@ -233,7 +235,7 @@
   }
 
   /* ---------- page progress, section tracking, scroll velocity ---------- */
-  const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'next', 'end'].map(id => document.getElementById(id)).filter(Boolean);
+  const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'next', 'lab', 'end'].map(id => document.getElementById(id)).filter(Boolean);
   let lastY = window.scrollY, rawVel = 0, vel = 0;
   function onScroll() {
     const y = window.scrollY;
@@ -291,7 +293,7 @@
   const ampList = $('#amp-list');
   let yt = null, ytState = 'idle', current = 'girl', playing = false, wantPlay = false, clock = null, sound = null;
   const isSound = () => !!TRACKS[current].src;          // true while the pre-release (a sound file) is the song on the amp
-  const story = $('#story'), storyOpen = $('#story-open');
+  const story = $('#story'), storyLinks = $$('.lab-cut');
   const storyVid = story ? $('.story-video', story) : null, storyFrame = story ? $('.story-frame', story) : null;
   const storySound = story ? $('.story-sound', story) : null, storyBar = story ? $('.story-bar i', story) : null;
   function storyState() {                               // the story's sound button says what it is doing
@@ -365,14 +367,19 @@
     ampSub.textContent = t.by || `Kool Skool, ${t.note.toLowerCase()}`;
     amp.classList.toggle('is-sound', !!t.src);            // the pre-release has no video: the screen shows its own gold card
     ampDirect.hidden = !!t.src;
-    if (t.src) ampNote.hidden = true;
+    if (t.src) {
+      ampNote.hidden = true;
+      $('.amp-pre-tag', amp).textContent = t.note;
+      $('.amp-pre-name', amp).textContent = t.title;
+      $('.amp-pre-line', amp).textContent = t.line;
+    }
     else {
       ampDirect.href = `https://www.youtube.com/watch?v=${t.id}`;
       if (fromSound && ytState === 'failed') { ampNote.hidden = false; ampKicker.textContent = 'Open on YouTube'; }
     }
     const screen = $('#amp-screen'); if (screen) screen.style.setProperty('--screen', t.ratio || '16 / 9');   // no black bars: the frame fits the video
     $$('button[data-track]', ampList).forEach(b => b.setAttribute('aria-current', String(b.dataset.track === key)));
-    $$('.track, .pre').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
+    $$('.track, .pre, .lab-audio a, #hype').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
     ampScrub.style.setProperty('--p', 0);
     ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
     heard = 0; lastAt = 0; counted = false;
@@ -408,6 +415,7 @@
       setTimeout(() => amp.classList.remove('is-booting'), 1000);
       rollTallies();
     }
+    if (amp.classList.contains('is-closed')) amp.scrollTop = 0;
     amp.classList.remove('is-closed');
     amp.setAttribute('aria-hidden', 'false');
     if (from) opener = from;
@@ -421,7 +429,8 @@
     amp.setAttribute('aria-hidden', 'true');
     amp.classList.remove('is-wide');
     $('#amp-wide') && $('#amp-wide').setAttribute('aria-pressed', 'false');
-    pillPlay && pillPlay.focus({ preventScroll: true });
+    const focusBack = opener && opener.isConnected && !opener.closest('#amp, [inert]') ? opener : pillPlay;
+    focusBack?.focus({ preventScroll: true });
   }
   function loadApi() {
     if (ytState !== 'idle') return;
@@ -522,7 +531,7 @@
     if (playing && moved > 0 && moved < 1.5) heard += moved;
     if (!counted && heard >= 5) {
       counted = true;
-      countPlay(current);
+      if (tallies.some(el => el.dataset.tally === current)) countPlay(current);
       if (!statsOff && typeof window.gtag === 'function') window.gtag('event', 'song_play', { song: TRACKS[current].title });
     }
   }
@@ -600,7 +609,12 @@
     sound.preload = 'none';
     sound.addEventListener('playing', () => { if (isSound()) setPlaying(true); });
     sound.addEventListener('pause', () => { if (isSound()) setPlaying(false); });
-    sound.addEventListener('ended', () => { if (isSound()) { setPlaying(false); play(step(1)); } });
+    sound.addEventListener('ended', () => {
+      if (!isSound()) return;
+      setPlaying(false);
+      if (TRACKS[current].excerpt) ampKicker.textContent = 'Play again';
+      else play(current === 'ntsg' ? 'girl' : step(1));
+    });
     sound.addEventListener('timeupdate', tick);
     sound.addEventListener('durationchange', tick);
     sound.addEventListener('error', () => { if (isSound()) { setPlaying(false); ampKicker.textContent = 'This song can’t play here'; } });
@@ -617,6 +631,7 @@
     const el = soundEl();
     if (el.dataset.key !== current) { el.src = TRACKS[current].src; el.dataset.key = current; }
     if (el.paused) ampKicker.textContent = 'Warming up';
+    if (el.ended) el.currentTime = 0;
     const started = el.play();
     if (started && started.catch) started.catch(() => { if (isSound() && el.paused) setPlaying(false); });
   }
@@ -1238,16 +1253,14 @@
     new IntersectionObserver(es => es.forEach(e => fizzPre.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzPre);
   }
 
-  /* ---------- Dizzle in the Lab Kook'n!: the studio clip plays like a phone story ----------
-     The card in Craig's entry loops a silent preview while it is on screen. Tapping it opens the clip full screen
-     with sound, opening out of the card like an iris. It closes on its own at the end, on Escape, on the X or a tap
-     beside it, back into the card. A song on the amp pauses while it plays; starting a song turns its sound off. */
-  if (story && storyOpen && storyVid && typeof story.showModal === 'function') {
-    const ringVid = $('.story-card-video', storyOpen), ringArt = storyOpen;
+  /* Both studio previews open from their own sleeve into the same story player. */
+  if (story && storyLinks.length && storyVid && typeof story.showModal === 'function') {
+    const toggleVideo = $('.story-toggle', story), error = $('.story-error', story);
+    let ringArt;
     const glow = [$('.story-ambient', story), $('.story-fizz', story)];
     const iris = hasGsap && !reduce;
     let raf = 0, closing = false;
-    storyOpen.setAttribute('aria-haspopup', 'dialog');
+    storyLinks.forEach(link => link.setAttribute('aria-haspopup', 'dialog'));
     const progress = () => {
       if (storyVid.duration > 0) storyBar.style.setProperty('--p', (storyVid.currentTime / storyVid.duration).toFixed(4));
       raf = story.open ? requestAnimationFrame(progress) : 0;
@@ -1258,10 +1271,20 @@
       const far = Math.max(Math.hypot(x, y), Math.hypot(f.width - x, y), Math.hypot(x, f.height - y), Math.hypot(f.width - x, f.height - y)) + 4;
       return { x: Math.round(x), y: Math.round(y), r: Math.round(Math.min(r.width, r.height) / 2), far: Math.round(far) };
     };
-    storyOpen.addEventListener('click', e => {
+    storyLinks.forEach(link => link.addEventListener('click', e => {
       if (!plainClick(e)) return;
       e.preventDefault();
-      if (!openDialog(story, storyOpen)) return;
+      ringArt = link;
+      const cover = $('img', link);
+      const label = link.dataset.title + ' — ' + link.dataset.artist;
+      $('#story-title').textContent = label;
+      $('.story-ambient', story).src = cover.src;
+      storyFrame.style.setProperty('--ratio', cover.getAttribute('width') / cover.getAttribute('height'));
+      storyVid.poster = cover.src;
+      error.hidden = true;
+      $('a', error).href = link.href;
+      if (!openDialog(story, link)) return;
+      wantPlay = false;
       closing = false;
       story.classList.remove('is-paused');
       storyBar.style.setProperty('--p', 0);
@@ -1269,11 +1292,14 @@
         if (isSound()) { if (sound) sound.pause(); }
         else if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (err) { /* player gone */ } }
       }
-      if (ringVid) ringVid.pause();
-      try { storyVid.currentTime = 0; } catch (err) { /* not loaded yet */ }
+      storyVid.src = link.href;
       storyVid.muted = false;
-      const go = storyVid.play();
-      if (go && go.catch) go.catch(() => { storyVid.muted = true; storyState(); const again = storyVid.play(); if (again && again.catch) again.catch(() => story.classList.add('is-paused')); });
+      storyVid.play().catch(() => {
+        if (story.open && !closing && storyVid.paused) {
+          story.classList.add('is-paused');
+          toggleVideo.setAttribute('aria-label', 'Play video');
+        }
+      });
       storyState();
       cancelAnimationFrame(raf); raf = requestAnimationFrame(progress);
       if (iris) {
@@ -1281,7 +1307,7 @@
         gsap.fromTo(storyFrame, { clipPath: `circle(${o.r}px at ${o.x}px ${o.y}px)` }, { clipPath: `circle(${o.far}px at ${o.x}px ${o.y}px)`, duration: 0.85, ease: 'power3.inOut', clearProps: 'clipPath' });
         gsap.fromTo(glow, { opacity: 0 }, { opacity: i => (i === 0 ? 0.3 : 1), duration: 0.9, ease: 'power2.out', clearProps: 'opacity' });
       }
-    });
+    }));
     const shut = () => {
       if (!story.open || closing) return;
       closing = true;
@@ -1296,14 +1322,26 @@
       storyVid.pause(); cancelAnimationFrame(raf); raf = 0; closing = false;
       if (hasGsap) { gsap.killTweensOf([storyFrame, ...glow]); gsap.set([storyFrame, ...glow], { clearProps: 'clipPath,opacity' }); }
       story.classList.remove('is-paused');
-      if (ringVid && ringVid.dataset.seen === '1' && !reduce) { const go = ringVid.play(); if (go && go.catch) go.catch(() => {}); }
+      storyVid.removeAttribute('src'); storyVid.load();
     });
     story.addEventListener('cancel', e => { e.preventDefault(); shut(); });           // Escape closes back into the ring
     story.addEventListener('click', e => { if (!e.target.closest('.story-frame')) shut(); });
     $('.story-close', story).addEventListener('click', shut);
-    storyVid.addEventListener('click', () => { if (storyVid.paused) { const go = storyVid.play(); if (go && go.catch) go.catch(() => {}); } else storyVid.pause(); });
-    storyVid.addEventListener('pause', () => { if (!closing && !storyVid.ended) story.classList.add('is-paused'); });
-    storyVid.addEventListener('play', () => story.classList.remove('is-paused'));
+    toggleVideo.addEventListener('click', () => {
+      if (storyVid.paused) storyVid.play().catch(() => {});
+      else storyVid.pause();
+    });
+    storyVid.addEventListener('error', () => {
+      if (story.open && storyVid.hasAttribute('src')) error.hidden = false;
+    });
+    storyVid.addEventListener('pause', () => {
+      if (!closing && !storyVid.ended) story.classList.add('is-paused');
+      toggleVideo.setAttribute('aria-label', 'Play video');
+    });
+    storyVid.addEventListener('play', () => {
+      story.classList.remove('is-paused');
+      toggleVideo.setAttribute('aria-label', 'Pause video');
+    });
     storyVid.addEventListener('ended', shut);
     storyVid.addEventListener('volumechange', storyState);
     storySound.addEventListener('click', () => {
@@ -1312,13 +1350,6 @@
       if (storyVid.paused) { const go = storyVid.play(); if (go && go.catch) go.catch(() => {}); }
       storyState();
     });
-    if (ringVid && 'IntersectionObserver' in window) {
-      new IntersectionObserver(es => es.forEach(en => {
-        ringVid.dataset.seen = en.isIntersecting ? '1' : '0';
-        if (en.isIntersecting && !reduce && !story.open) { const go = ringVid.play(); if (go && go.catch) go.catch(() => { /* low power mode: the still stays */ }); }
-        else ringVid.pause();
-      }), { rootMargin: '60px 0px' }).observe(storyOpen);
-    }
     storyState();
   }
 

@@ -244,7 +244,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 
 ## The band
 
-- Craig "Dizzle" Dion: Minneapolis bred. A soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, he brings passion and authenticity to every performance. Craig D writes and produces new music for Kool Skool. His latest studio sessions include “Treasure Love” with A Bizzle and “BOFETON” with Noah S.
+- Craig "Dizzle" Dion: Minneapolis bred. A soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, he brings passion and authenticity to every performance. Craig D writes and produces for Kool Skool. He’s also producing “Treasure Love” with A Bizzle and “BOFETON” with Noah S.
 - Dee Dee James (DD): lead guitarist, from St. Louis, Missouri. A member of Da Krash, the band that became Kool Skool. After Kool Skool he took his guitar chops on the road, including tours with Rock and Roll Hall of Famers Bootsy Collins and George Clinton, and with Color Me Badd and Paula Abdul.
 
 ## Tags

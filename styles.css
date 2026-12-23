@@ -32,7 +32,10 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-clear, 20px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-clear, 20px); background: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  html { overscroll-behavior-y: none; }
+}
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -113,20 +116,11 @@ em { font-style: italic; }
 .wd { display: inline-block; white-space: nowrap; }
 .ch { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
 
-/* ---------- film grain ---------- */
-.grain { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; opacity: 0.06; }
-.grain::before {
-  content: ""; position: absolute; inset: -20%;
+/* A still grain tile keeps the texture without moving a screen-sized layer over every frame. */
+.grain {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none; opacity: 0.06;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size: 220px 220px;
-}
-.js .grain::before { animation: grain 0.9s steps(4) infinite; }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, -4%); }
-  75% { transform: translate(-1%, 5%); }
-  100% { transform: translate(3%, -2%); }
 }
 
 /* ---------- page wipe (menu navigation) ---------- */
@@ -1197,7 +1191,6 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .lookbook-rail { height: auto; transform: none !important; }
   .look { height: auto; scroll-snap-align: center; }
   .look-img { aspect-ratio: 4 / 5; }
-  .grain::before { animation: none; }
 }
 
 /* ---------- the pre-release: a new song, gold and bubbl'n ----------
@@ -1487,7 +1480,8 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   transform-origin: 50% 80%; box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 5px #120c08, 0 0 0 6px #af8557aa, 0 18px 40px #000b;
   transition: transform .52s var(--ease), box-shadow .45s;
 }
-.lab-cut + .lab-cut .lab-frame { --slant: 3deg; }
+/* Keep the advisory parallel to the portrait through hover and keyboard focus. */
+.lab-cut[data-title="BOFETON"] .lab-frame { --slant: 0deg; transform: none; }
 .lab-frame img { width: 100%; height: auto; }
 .lab-frame::after {
   content: ""; pointer-events: none; position: absolute; inset: 0;
@@ -1497,12 +1491,12 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab-cut:is(:hover,:focus-visible) .lab-frame::after { transform: translateX(100%); }
 .lab-watch { position: absolute; inset: auto 0 0; padding: 18% 6% 6%; display: flex; align-items: center; gap: 9px; background: linear-gradient(transparent,#040302dd); color: #fff4da; font-size: 14px; }
 .lab-watch .pre-go { width: 42px; height: 42px; background: #0a0807bb; }
-/* Keep the sticker level, separate from the tilting print. Crop the square artwork to its ink. */
+/* Crop the square artwork to its ink and keep both bars on horizontal edges. */
 .lab-warning {
   grid-area: 1 / 1; place-self: end; z-index: 1; pointer-events: none;
   width: clamp(61px,5.15vw,88px); aspect-ratio: 390 / 241; margin: 0 9% 11% 0;
   background: #000 url(assets/img/explicit-lyrics.png) center / 103% auto no-repeat;
-  box-shadow: inset 0 0 0 1px #000, 1px 2px 3px #0008;
+  box-shadow: 0 0 0 1px #000, 0 2px 3px #0008;
   transition: translate .52s var(--ease);
 }
 .lab-cut:is(:hover,:focus-visible) .lab-warning { translate: 0 -8px; }
@@ -1513,6 +1507,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   transform: perspective(850px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   box-shadow: 0 0 0 1.5px #fff5d6, 0 0 0 5px #120c08, 0 0 0 6px #eccb91a8, 0 24px 48px #000b;
 }
+.lab-cut[data-title="BOFETON"]:is(:hover,:focus-visible) .lab-frame { transform: translateY(-8px); }
 .lab-cut:is(:hover,:focus-visible) .pre-go { background: #ecd391; transform: scale(1.08); }
 .lab-cut:is(:hover,:focus-visible) .pre-go i { border-left-color: var(--ink); }
 .lab-cut:active .lab-frame { transform: scale(.98); }
@@ -1578,7 +1573,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 }
 @media (prefers-reduced-motion: reduce) {
   .lab { --apron: 0px; }
-  .lab-cut .lab-frame, .lab-cut + .lab-cut .lab-frame, .lab-cut:is(:hover,:focus-visible) .lab-frame, .lab-cut:active .lab-frame { transform: none; }
+  .lab-cut .lab-frame, .lab-cut:is(:hover,:focus-visible) .lab-frame, .lab-cut[data-title="BOFETON"]:is(:hover,:focus-visible) .lab-frame, .lab-cut:active .lab-frame { transform: none; }
   .lab-cut:is(:hover,:focus-visible) .lab-warning { translate: none; }
   .lab-frame::after, .pre-single::after, .lab-light { display: none; }
 }

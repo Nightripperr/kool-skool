@@ -1080,7 +1080,10 @@
     return $$('.ch', el);
   }
   const splitSets = new Map();
-  if (!reduce) $$('.split').forEach(el => splitSets.set(el, splitChars(el)));
+  // The finale remains readable even on a direct jump to the footer.
+  if (!reduce) $$('.split').forEach(el => {
+    if (!el.closest('.finale-copy')) splitSets.set(el, splitChars(el));
+  });
 
   const reveals = $$('.reveal-mask > .reveal-in:not(.split):not(.stage-title)');
   // y: 0 clears the pixel offset GSAP reads back from the stylesheet's translateY(110%).
@@ -1321,7 +1324,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       ScrollTrigger.create({ trigger: '#end', start: 'top 62%', onLeaveBack: () => pressDown.reverse() });
       arrive.restart(true);   // the page may have loaded already there
-      gsap.from('.finale-copy', { y: 24, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: '#end', start: 'top 34%', end: 'bottom bottom', scrub: 0.6 } });
+      gsap.from('.finale-copy', { y: 24, ease: 'power2.out', scrollTrigger: { trigger: '#end', start: 'top 34%', end: 'bottom bottom', scrub: 0.6 } });
       let phase = 0;
       const tick = (time, delta) => {
         if (press.p <= 0.001 && press.lean === 0) { setFoot(UP); if (setGlow) setGlow(0); return; }
@@ -1586,9 +1589,7 @@
     ['wheel', 'touchmove', 'keydown'].forEach(type => window.addEventListener(type, skipIntro, { passive: true, once: true }));
   }
 
-  /* ---------- refresh when layout settles ---------- */
-  const refresh = () => ScrollTrigger.refresh();
-  document.fonts && document.fonts.ready.then(refresh);
-  window.addEventListener('load', refresh, { once: true });
-  $$('img').forEach(img => { if (!img.complete) img.addEventListener('load', refresh, { once: true }); });
+  // ScrollTrigger already handles page load and resize. The images reserve their
+  // own space, so decoding a lazy image must not tear down and rebuild the pins.
+  if (document.fonts?.status === 'loading') document.fonts.ready.then(() => ScrollTrigger.refresh(true));
 })();

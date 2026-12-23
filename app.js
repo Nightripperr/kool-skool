@@ -45,7 +45,7 @@
       { name: 'The bass drum', copy: 'The Kool Skool mark on a cream head.', x: 48, y: 70, zoom: 1.8 },
       { name: 'The red sparkle', copy: 'One rack tom, one floor tom and a matching kick.', x: 39, y: 46, zoom: 2 },
       { name: 'The cymbals', copy: 'A ride above the floor tom, a crash and a pair of hi-hats.', x: 50, y: 30, zoom: 1.1 },
-      { name: 'The snare', copy: 'Natural wood sticks on a pearl snare.', x: 68, y: 46, zoom: 2.1 }
+      { name: 'The drumsticks', copy: 'Kool Skool script and red grips on the pearl snare.', detail: 'assets/img/drums-sticks.webp' }
     ]
   };
 
@@ -384,9 +384,11 @@
     ampScrub.style.setProperty('--p', 0);
     ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
     heard = 0; lastAt = 0; counted = false;
+    tape?.sync();
   }
   function setPlaying(next) {
     playing = next;
+    tape?.sync();
     if (next) quietStory();                             // a song on the amp quiets the story
     root.classList.toggle('is-playing', playing);
     ampPlay.setAttribute('aria-pressed', String(playing));
@@ -526,6 +528,7 @@
     ampCur.textContent = fmt(cur);
     ampDur.textContent = dur ? fmt(dur) : '–:––';
     ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
+    tape?.draw();
     // a song counts as played once five seconds of it have really played (jumping along the bar adds nothing).
     // The play goes to the counter on the song, the band's stats page and Google Analytics.
     const moved = cur - lastAt; lastAt = cur;
@@ -608,8 +611,8 @@
     if (sound) return sound;
     sound = new Audio();
     sound.preload = 'none';
-    sound.addEventListener('playing', () => { if (isSound()) setPlaying(true); });
-    sound.addEventListener('pause', () => { if (isSound()) setPlaying(false); });
+    sound.addEventListener('playing', () => { if (isSound() && !sound.paused) setPlaying(true); });
+    sound.addEventListener('pause', () => { if (isSound() && sound.paused) setPlaying(false); });
     sound.addEventListener('ended', () => {
       if (!isSound()) return;
       setPlaying(false);
@@ -618,11 +621,11 @@
     });
     sound.addEventListener('timeupdate', tick);
     sound.addEventListener('durationchange', tick);
-    sound.addEventListener('error', () => { if (isSound()) { setPlaying(false); ampKicker.textContent = 'This song can’t play here'; } });
+    sound.addEventListener('error', () => { if (isSound()) { setPlaying(false); ampKicker.textContent = 'This song can’t play here'; tape?.error(); } });
     return sound;
   }
   function playSound(key, from) {
-    openAmp(from);
+    if (!from?.closest('#tape')) openAmp(from);
     if (key && key !== current) {
       if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (e) { /* player gone */ } }
       setPlaying(false);
@@ -630,11 +633,11 @@
     }
     wantPlay = false;                                     // a video that finishes loading now must not start under the song
     const el = soundEl();
-    if (el.dataset.key !== current) { el.src = TRACKS[current].src; el.dataset.key = current; }
+    if (el.dataset.key !== current || el.error) { el.src = TRACKS[current].src; el.dataset.key = current; }
     if (el.paused) ampKicker.textContent = 'Warming up';
-    if (el.ended) el.currentTime = 0;
+    if (el.ended || (el.duration > 0 && el.currentTime >= el.duration)) el.currentTime = 0;
     const started = el.play();
-    if (started && started.catch) started.catch(() => { if (isSound() && el.paused) setPlaying(false); });
+    if (started && started.catch) started.catch(() => { if (isSound() && el.paused && !el.error) setPlaying(false); });
   }
   function play(key, from) {
     if (noEmbed) { previewPlay(key, from); return; }
@@ -654,6 +657,122 @@
     if (ytState === 'ready' && yt && playing) yt.pauseVideo();
     else play(null, from);
   }
+  // The two sides of the cassette use the amp's audio element and its actual playback clock.
+  // The other two studio cuts keep their original portrait video players.
+  function studioDeck() {
+    const deck = $('#tape');
+    if (!deck) return null;
+    const sides = $$('.lab-audio a', deck), keys = sides.map(a => a.dataset.play);
+    const cassette = $('.cassette', deck), button = $('[data-lab-key="play"]', deck);
+    const label = $('.writing', deck), side = $('.side', deck), playText = $('.playText', button);
+    const slider = $('input', deck), played = $('.lab-elapsed', deck), length = $('.lab-total', deck);
+    const preview = $('.lab-meter', deck), status = $('.lab-status', deck);
+    const supply = $('.spool', deck), takeUp = $('.spool.right', deck);
+    let key = keys[0], frame = 0, visible = true, lastTime = -1;
+    function draw() {
+      const active = current === key && sound?.dataset.key === key;
+      const time = active ? sound.currentTime : 0;
+      if (time === lastTime) return;
+      lastTime = time;
+      const duration = active && Number.isFinite(sound.duration) ? sound.duration : TRACKS[key].dur;
+      const p = clamp(time / duration);
+      preview.style.setProperty('--progress', (100 * p).toFixed(3) + '%');
+      slider.value = Math.round(p * 1000);
+      const stamp = fmt(time);
+      if (stamp !== played.textContent || time === 0) {
+        played.textContent = stamp;
+        slider.setAttribute('aria-valuetext', stamp + ' of ' + length.textContent);
+      }
+      if (reduce) return;
+      // Tape area migrates from left to right. A smaller roll has to turn faster.
+      const left = Math.sqrt(1 - .7 * p), right = Math.sqrt(.3 + .7 * p);
+      cassette.style.setProperty('--left-roll', left.toFixed(4));
+      cassette.style.setProperty('--right-roll', right.toFixed(4));
+      supply.style.setProperty('--angle', (duration * 360 * (left - 1)).toFixed(2) + 'deg');
+      takeUp.style.setProperty('--angle', (duration * 360 * (Math.sqrt(.3) - right)).toFixed(2) + 'deg');
+    }
+    function animate() {
+      draw();
+      frame = visible && playing && current === key && !reduce ? requestAnimationFrame(animate) : 0;
+    }
+    function sync() {
+      if (keys.includes(current)) key = current;
+      const active = key === current && playing;
+      const title = TRACKS[key].title, index = keys.indexOf(key);
+      const verb = active ? 'Pause' : 'Play';
+      deck.classList.toggle('running', active);
+      playText.textContent = verb;
+      cassette.setAttribute('aria-label', verb + ' side ' + (index ? 'B ' : 'A ') + title);
+      button.setAttribute('aria-label', verb + ' ' + title);
+      cassette.dataset.cursor = button.dataset.cursor = verb;
+      label.textContent = title;
+      side.textContent = index ? 'B' : 'A';
+      length.textContent = fmt(TRACKS[key].dur);
+      slider.setAttribute('aria-label', 'Seek in ' + title);
+      preview.dataset.side = key;
+      status.textContent = '';
+      sides.forEach((a, i) => {
+        const selected = i === index;
+        a.setAttribute('aria-current', String(selected));
+        a.dataset.cursor = selected && active ? 'Pause' : 'Play';
+        $('.sr-only', a).textContent = a.dataset.cursor + ' ';
+      });
+      lastTime = -1;
+      if (frame) cancelAnimationFrame(frame);
+      animate();
+    }
+    const select = (k, from) => k === current ? toggle(from) : play(k, from);
+    const stepTape = dir => keys[(keys.indexOf(key) + dir + keys.length) % keys.length];
+    deck.addEventListener('click', e => {
+      const action = e.target.closest('button, a[data-play]');
+      if (!action || !plainClick(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const direction = Number(action.dataset.step || 0);
+      select(action.dataset.play || stepTape(direction), action);
+    });
+    slider.addEventListener('input', () => {
+      const p = slider.valueAsNumber / 1000;
+      const el = soundEl();
+      if (current !== key) {
+        if (ytState === 'ready') yt?.pauseVideo();
+        el.pause();
+        wantPlay = false;
+        setPlaying(false);
+        setCurrent(key);
+      }
+      if (el.dataset.key !== key) {
+        el.preload = 'metadata';
+        el.src = TRACKS[key].src;
+        el.dataset.key = key;
+      }
+      // Setting currentTime before loadedmetadata cues the first play without autoplay.
+      el.currentTime = p * (Number.isFinite(el.duration) ? el.duration : TRACKS[key].dur);
+      tick();
+    });
+    if (fine && !reduce) {
+      cassette.addEventListener('pointermove', e => {
+        const box = cassette.getBoundingClientRect();
+        cassette.style.setProperty('--ry', (0.5 - (e.clientX - box.left) / box.width) * 12 + 'deg');
+        cassette.style.setProperty('--rx', ((e.clientY - box.top) / box.height - .5) * 10 + 'deg');
+      });
+      cassette.addEventListener('pointerleave', () => {
+        cassette.style.removeProperty('--rx');
+        cassette.style.removeProperty('--ry');
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !frame) animate();
+      }).observe(deck);
+    }
+    deck.classList.add('is-ready');
+    return { sync, draw, error() { if (current === key) status.textContent = 'Couldn’t load ' + TRACKS[key].title + '. Press Play to retry.'; } };
+  }
+  const tape = studioDeck();
+
+
   if (amp) {
     setCurrent('girl');
     loadPlays();
@@ -760,17 +879,20 @@
   /* ---------- gallery with a closer look ---------- */
   const gallery = $('#gallery');
   const galleryLinks = $$('[data-gallery]');
+  const detail = $('#stick-detail');
   const gFig = $('#gallery-figure'), gImg = $('#gallery-image'), gTitle = $('#gallery-title'), gCap = $('#gallery-caption'), gCount = $('#gallery-count'), gDetails = $('#gallery-details');
   let gIndex = 0, zoomed = false;
   const hiRes = new Set();
   function galleryKey() { return galleryLinks[gIndex].dataset.gallery; }
   function resetZoom() {
+    detail.hidden = true;
     zoomed = false;
     gFig.classList.remove('is-zoomed');
     gImg.style.transform = '';
     $$('button', gDetails).forEach(b => b.setAttribute('aria-pressed', 'false'));
   }
   function zoomTo(x, y, z, btn) {
+    detail.hidden = true;
     const key = galleryKey();
     if (!hiRes.has(key)) {
       hiRes.add(key);
@@ -799,7 +921,16 @@
       b.type = 'button'; b.setAttribute('aria-pressed', 'false');
       b.innerHTML = `<strong></strong><span></span>`;
       b.firstChild.textContent = d.name; b.lastChild.textContent = d.copy;
-      b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') resetZoom(); else zoomTo(d.x, d.y, d.zoom, b); });
+      b.addEventListener('click', () => {
+        if (b.getAttribute('aria-pressed') === 'true') return resetZoom();
+        if (!d.detail) return zoomTo(d.x, d.y, d.zoom, b);
+        resetZoom();
+        zoomed = true;
+        gFig.classList.add('is-zoomed');
+        if (!detail.hasAttribute('src')) detail.src = d.detail;
+        detail.hidden = false;
+        b.setAttribute('aria-pressed', 'true');
+      });
       return b;
     }));
   }
@@ -816,6 +947,8 @@
     $('#gallery-close').addEventListener('click', () => closeDialog(gallery));
     $('#gallery-prev').addEventListener('click', () => setGallery(gIndex - 1));
     $('#gallery-next').addEventListener('click', () => setGallery(gIndex + 1));
+    detail.addEventListener('click', resetZoom);
+    detail.addEventListener('error', resetZoom);
     gImg.addEventListener('click', e => {
       if (zoomed) { resetZoom(); return; }
       const r = gImg.getBoundingClientRect();
@@ -1303,10 +1436,9 @@
       closing = false;
       story.classList.remove('is-paused');
       storyBar.style.setProperty('--p', 0);
-      if (playing) {
-        if (isSound()) { if (sound) sound.pause(); }
-        else if (yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (err) { /* player gone */ } }
-      }
+      // A keyboard switch can arrive before the audio element dispatches 'playing'.
+      if (sound && !sound.paused) sound.pause();
+      if (!isSound() && yt && ytState === 'ready') { try { yt.pauseVideo(); } catch (err) { /* player gone */ } }
       storyVid.src = link.href;
       storyVid.muted = false;
       storyVid.play().catch(() => {

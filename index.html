@@ -36,7 +36,7 @@
 <link rel="preload" as="image" href="assets/img/hero-1536.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/mygirl-900.webp" imagesrcset="assets/img/mygirl-900.webp 900w, assets/img/mygirl-1600.webp 1600w" imagesizes="(max-width: 767px) 88vw, 46vw">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=3f7c401c">
+<link rel="stylesheet" href="styles.css?v=f19ec62a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -151,17 +151,17 @@
           <li><a class="track" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener" data-play="girl" data-cursor="Play">
             <span class="track-name"><span class="sr-only">Play </span>My Girl</span>
             <span class="track-kind">Single<span class="track-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <span class="track-go" aria-hidden="true"><i class="track-disc"></i></span>
+            <span class="track-go vinyl-disc" aria-hidden="true"><i class="lab-label"></i></span>
           </a></li>
           <li><a class="track" href="https://www.youtube.com/watch?v=3DAnB2kenC4" target="_blank" rel="noopener" data-play="love" data-cursor="Play">
             <span class="track-name"><span class="sr-only">Play </span>You Can’t Buy My Love</span>
             <span class="track-kind">Single<span class="track-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <span class="track-go" aria-hidden="true"><i class="track-disc"></i></span>
+            <span class="track-go vinyl-disc" aria-hidden="true"><i class="lab-label"></i></span>
           </a></li>
           <li><a class="track" href="https://www.youtube.com/watch?v=FAB_eYTcP0Q" target="_blank" rel="noopener" data-play="album" data-cursor="Play">
             <span class="track-name"><span class="sr-only">Play </span>The 1990 album</span>
             <span class="track-kind">11 tracks<span class="track-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <span class="track-go" aria-hidden="true"><i class="track-disc"></i></span>
+            <span class="track-go vinyl-disc" aria-hidden="true"><i class="lab-label"></i></span>
           </a></li>
         </ol>
         <p class="record-note" id="record-note">Plays in the player at the corner of the page.</p>
@@ -232,46 +232,36 @@
 
   <section class="next" id="next" aria-labelledby="next-h">
     <div class="next-inner">
+      <div class="house-view" aria-hidden="true"><img src="assets/img/house-lights.jpg" width="1671" height="941" alt="" loading="lazy" decoding="async"></div>
+      <div class="center-stage">
       <header class="next-head">
-        <img class="legacy-kit" src="assets/img/drums-1120.webp"
-          srcset="assets/img/drums-560.webp 560w, assets/img/drums-800.webp 800w, assets/img/drums-1120.webp 1120w, assets/img/drums-1600.webp 1600w"
-          sizes="(max-width: 740px) 100vw, (max-width: 1678px) 63vw, 1057px" alt="" width="1120" height="1400" loading="lazy">
-        <p class="venue" aria-hidden="true">Minneapolis, Minnesota</p>
-        <h2 id="next-h" class="h-display reveal-mask"><span class="reveal-in split">The legacy <em>continues.</em></span></h2>
+        <p class="venue">Minneapolis, Minnesota</p>
+        <h2 id="next-h"><span>The legacy</span> <em>continues.</em></h2>
         <p class="lede">Kool Skool returns with Craig “Dizzle” Dion, Dee Dee James, Gabriel Estevan Acevedo, Cameron Dion and two DJs. Revisit their hits <a class="song" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener" data-play="girl" data-cursor="Play">“My Girl”</a> and <a class="song" href="https://www.youtube.com/watch?v=3DAnB2kenC4" target="_blank" rel="noopener" data-play="love" data-cursor="Play">“You Can’t Buy My Love”</a>, and stay tuned for new music and show dates.</p>
-        <button type="button" class="show-ticket" data-contact data-topic="Booking" data-cursor="Write"><span class="stub" aria-hidden="true"></span><span>Ask about show dates</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
       </header>
-      <aside class="bill" aria-label="The lineup">
-        <div class="bill-rule"><h3 class="bill-kicker">The lineup</h3></div>
-        <ul class="bill-list" id="bill">
-          <li class="headliner">
-            <details>
-              <summary data-cursor="Bio">
-                <span class="bill-name" style="--i:0">Craig “Dizzle” Dion</span> <span class="bill-from">Minneapolis bred</span>
-                <span class="bio-tab"><span>Bio</span><i aria-hidden="true"></i></span>
-              </summary>
-              <div class="bill-body">
-                <p class="bill-bio">Craig Dion is a soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&amp;B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, Craig Dion brings passion and authenticity to every performance.</p>
-                <p class="bill-bio">Craig D writes and produces for Kool Skool. He’s also producing “Treasure Love” with A Bizzle and “BOFETON” with Noah&nbsp;S.</p>
-              </div>
-            </details>
+      <div class="show-links">
+        <button type="button" class="show-dates" data-contact data-topic="Booking" data-cursor="Write"><span>Ask about show dates</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+        <a class="lab-invite" href="#lab" data-cursor="See"><span>In the lab with Craig D</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8l5 5 5-5"/></svg></a>
+      </div>
+      </div>
+    <aside class="bill" aria-label="The lineup">
+      <ul class="bill-list" id="bill">
+          <li><span class="bill-name" style="--i:0">Craig “Dizzle” Dion</span> <span class="bill-from">Minneapolis bred</span>
+            <div class="bill-body">
+              <p class="bill-bio">Craig Dion is a soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&amp;B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, Craig Dion brings passion and authenticity to every performance.</p>
+              <p class="bill-bio">Craig D writes and produces for Kool Skool. He’s also producing “Treasure Love” with A Bizzle and “BOFETON” with Noah&nbsp;S.</p>
+            </div>
           </li>
-          <li class="headliner">
-            <details>
-              <summary data-cursor="Bio">
-                <span class="bill-name" style="--i:1">Dee Dee James</span> <span class="bill-from">Lead guitar</span>
-                <span class="bio-tab"><span>Bio</span><i aria-hidden="true"></i></span>
-              </summary>
-              <p class="bill-bio">From St. Louis, Missouri. Dee Dee was a member of Da Krash, the band that became Kool Skool. After Kool Skool he took his guitar chops on the road, including tours with Rock and Roll Hall of Famers Bootsy Collins and George Clinton, and with Color Me Badd and Paula Abdul.</p>
-            </details>
+          <li><span class="bill-name" style="--i:1">Dee Dee James</span> <span class="bill-from">Lead guitar</span>
+            <p class="bill-bio">From St. Louis, Missouri. Dee Dee was a member of Da Krash, the band that became Kool Skool. After Kool Skool he took his guitar chops on the road, including tours with Rock and Roll Hall of Famers Bootsy Collins and George Clinton, and with Color Me Badd and Paula Abdul.</p>
           </li>
           <li><span class="bill-name" style="--i:2">Gabriel Estevan Acevedo</span></li>
           <li><span class="bill-name" style="--i:3">Cameron Dion</span></li>
-          <li class="bill-encore"><span class="bill-name" style="--i:4">Two DJs</span> <span class="bill-new">…and a few new faces</span></li>
+          <li><span class="bill-name" style="--i:4">Two DJs</span></li>
+          <li class="bill-new">…and a few new faces</li>
         </ul>
-        <p class="bill-note"><span class="fizz" aria-hidden="true"><i style="--x:3%;--y:4%;--s:8px;--d:6.4s;--t:-0.8s;--r:66px;--w:4px;--o:0.62"></i><i style="--x:12%;--y:30%;--s:5px;--d:5.2s;--t:-3.1s;--r:50px;--w:3px;--o:0.7"></i><i style="--x:21%;--y:0%;--s:11px;--d:7.6s;--t:-5.0s;--r:78px;--w:5px;--o:0.5"></i><i style="--x:30%;--y:42%;--s:6px;--d:5.8s;--t:-1.9s;--r:46px;--w:3px;--o:0.66"></i><i style="--x:39%;--y:10%;--s:5px;--d:4.9s;--t:-4.2s;--r:58px;--w:3px;--o:0.7"></i><i style="--x:48%;--y:0%;--s:9px;--d:7.0s;--t:-2.6s;--r:72px;--w:5px;--o:0.55"></i><i style="--x:57%;--y:34%;--s:6px;--d:5.5s;--t:-0.3s;--r:48px;--w:3px;--o:0.68"></i><i style="--x:66%;--y:6%;--s:12px;--d:8.2s;--t:-6.1s;--r:82px;--w:6px;--o:0.46"></i><i style="--x:75%;--y:24%;--s:5px;--d:4.6s;--t:-2.2s;--r:52px;--w:3px;--o:0.72"></i><i style="--x:84%;--y:0%;--s:8px;--d:6.1s;--t:-3.8s;--r:68px;--w:4px;--o:0.6"></i><i style="--x:93%;--y:16%;--s:6px;--d:5.4s;--t:-1.2s;--r:56px;--w:3px;--o:0.66"></i><i style="--x:17%;--y:18%;--s:6px;--d:5.6s;--t:-2.4s;--r:54px;--w:3px;--o:0.66"></i><i style="--x:35%;--y:2%;--s:8px;--d:6.6s;--t:-4.6s;--r:70px;--w:4px;--o:0.6"></i><i style="--x:53%;--y:38%;--s:5px;--d:5.0s;--t:-1.4s;--r:46px;--w:3px;--o:0.7"></i><i style="--x:71%;--y:12%;--s:7px;--d:6.0s;--t:-3.3s;--r:62px;--w:4px;--o:0.62"></i><i style="--x:89%;--y:28%;--s:5px;--d:4.8s;--t:-0.6s;--r:50px;--w:3px;--o:0.7"></i></span><b>Craig “Dizzle” Dion</b> is writing and producing new music in the lab.<br> It’s go’n to be <span class="bubbln">bubbl’n.<span class="fizz fizz-word" aria-hidden="true"><i style="--x:4%;--s:6px;--d:3.6s;--t:-0.4s;--r:38px;--w:2px;--o:0.8"></i><i style="--x:24%;--s:4px;--d:3.1s;--t:-1.7s;--r:30px;--w:2px;--o:0.82"></i><i style="--x:44%;--s:8px;--d:4.2s;--t:-2.9s;--r:46px;--w:3px;--o:0.7"></i><i style="--x:62%;--s:5px;--d:3.3s;--t:-0.9s;--r:34px;--w:2px;--o:0.8"></i><i style="--x:80%;--s:6px;--d:3.9s;--t:-2.2s;--r:40px;--w:3px;--o:0.75"></i><i style="--x:95%;--s:9px;--d:4.6s;--t:-3.5s;--r:50px;--w:3px;--o:0.65"></i><i style="--x:14%;--s:5px;--d:3.4s;--t:-2.6s;--r:36px;--w:2px;--o:0.78"></i><i style="--x:71%;--s:4px;--d:3.0s;--t:-1.3s;--r:32px;--w:2px;--o:0.8"></i></span></span></p>
-      </aside>
-      <a class="lab-invite" href="#lab" data-cursor="See"><span>In the lab with Craig D</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8l5 5 5-5"/></svg></a>
+      <p class="bill-note"><span class="fizz" aria-hidden="true"><i style="--x:3%;--y:4%;--s:8px;--d:6.4s;--t:-0.8s;--r:66px;--w:4px;--o:0.62"></i><i style="--x:12%;--y:30%;--s:5px;--d:5.2s;--t:-3.1s;--r:50px;--w:3px;--o:0.7"></i><i style="--x:21%;--y:0%;--s:11px;--d:7.6s;--t:-5.0s;--r:78px;--w:5px;--o:0.5"></i><i style="--x:30%;--y:42%;--s:6px;--d:5.8s;--t:-1.9s;--r:46px;--w:3px;--o:0.66"></i><i style="--x:39%;--y:10%;--s:5px;--d:4.9s;--t:-4.2s;--r:58px;--w:3px;--o:0.7"></i><i style="--x:48%;--y:0%;--s:9px;--d:7.0s;--t:-2.6s;--r:72px;--w:5px;--o:0.55"></i><i style="--x:57%;--y:34%;--s:6px;--d:5.5s;--t:-0.3s;--r:48px;--w:3px;--o:0.68"></i><i style="--x:66%;--y:6%;--s:12px;--d:8.2s;--t:-6.1s;--r:82px;--w:6px;--o:0.46"></i><i style="--x:75%;--y:24%;--s:5px;--d:4.6s;--t:-2.2s;--r:52px;--w:3px;--o:0.72"></i><i style="--x:84%;--y:0%;--s:8px;--d:6.1s;--t:-3.8s;--r:68px;--w:4px;--o:0.6"></i><i style="--x:93%;--y:16%;--s:6px;--d:5.4s;--t:-1.2s;--r:56px;--w:3px;--o:0.66"></i><i style="--x:17%;--y:18%;--s:6px;--d:5.6s;--t:-2.4s;--r:54px;--w:3px;--o:0.66"></i><i style="--x:35%;--y:2%;--s:8px;--d:6.6s;--t:-4.6s;--r:70px;--w:4px;--o:0.6"></i><i style="--x:53%;--y:38%;--s:5px;--d:5.0s;--t:-1.4s;--r:46px;--w:3px;--o:0.7"></i><i style="--x:71%;--y:12%;--s:7px;--d:6.0s;--t:-3.3s;--r:62px;--w:4px;--o:0.62"></i><i style="--x:89%;--y:28%;--s:5px;--d:4.8s;--t:-0.6s;--r:50px;--w:3px;--o:0.7"></i></span>In the meantime, Minneapolis-bred <b>Craig “Dizzle” Dion</b> is in the lab, writing and producing new music. Stay tuned. It’s go’n to be <span class="bubbln">bubbl’n.<span class="fizz fizz-word" aria-hidden="true"><i style="--x:4%;--s:6px;--d:3.6s;--t:-0.4s;--r:38px;--w:2px;--o:0.8"></i><i style="--x:24%;--s:4px;--d:3.1s;--t:-1.7s;--r:30px;--w:2px;--o:0.82"></i><i style="--x:44%;--s:8px;--d:4.2s;--t:-2.9s;--r:46px;--w:3px;--o:0.7"></i><i style="--x:62%;--s:5px;--d:3.3s;--t:-0.9s;--r:34px;--w:2px;--o:0.8"></i><i style="--x:80%;--s:6px;--d:3.9s;--t:-2.2s;--r:40px;--w:3px;--o:0.75"></i><i style="--x:95%;--s:9px;--d:4.6s;--t:-3.5s;--r:50px;--w:3px;--o:0.65"></i><i style="--x:14%;--s:5px;--d:3.4s;--t:-2.6s;--r:36px;--w:2px;--o:0.78"></i><i style="--x:71%;--s:4px;--d:3.0s;--t:-1.3s;--r:32px;--w:2px;--o:0.8"></i></span></span></p>
+    </aside>
     </div>
   </section>
 
@@ -372,51 +362,31 @@
 
 <footer class="footer">
   <div class="panel" id="footer-panel">
-    <p class="foot-credits"><span>Kool Skool</span><span>Minneapolis, Minnesota</span><span>Capitol Records · 1990</span></p>
-    <div class="foot-signatures">
-      <svg class="foot-lead" viewBox="0 0 450 168" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="ferrule" x2="0" y2="1">
-            <stop stop-color="#805333"/><stop offset=".18" stop-color="#f4d597"/><stop offset=".29" stop-color="#fff5cd"/>
-            <stop offset=".41" stop-color="#d69d5e"/><stop offset=".63" stop-color="#54321d"/><stop offset=".87" stop-color="#b08046"/><stop offset="1" stop-color="#4e3019"/>
-          </linearGradient>
-          <linearGradient id="jack-grip" x2="0" y2="1">
-            <stop stop-color="#100d0d"/><stop offset=".26" stop-color="#554841"/><stop offset=".6" stop-color="#0f0b0a"/><stop offset=".92" stop-color="#2f2621"/><stop offset="1" stop-color="#0a0606"/>
-          </linearGradient>
-          <g id="guitar-lead">
-            <path id="lead-path" fill="none" d="M-40 36C72 29 95 153 185 144S239 9 176 33C127 52 149 125 238 102Q282 85 318 84"/>
-            <g fill="none">
-              <use href="#lead-path" stroke="#060403" stroke-width="15" y="3"/>
-              <use href="#lead-path" stroke="#540b07" stroke-width="12"/>
-              <use href="#lead-path" stroke="#991911" stroke-width="8" y="-1.3"/>
-              <use href="#lead-path" stroke="#ea5137" stroke-width="2" y="-3"/>
-              <use href="#lead-path" stroke="#fcad74" stroke-width=".6" y="-3.4"/>
-            </g>
-            <path fill="url(#jack-grip)" d="M292 77L333 71H383V97H333L292 91Z"/>
-            <path fill="url(#ferrule)" d="M321 72H326V96H321ZM334 69H338V99H334ZM380 69H388V99H380ZM390 78H423Q428 85 434 78H437L446 82V86L437 90H434Q428 83 423 90H390Z"/>
-            <path fill="url(#jack-grip)" d="M338 69H380V99H338Z"/>
-            <path stroke="#eac092" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="1 4" d="M341 75H377M341 79H377M341 83H377M341 91H377"/>
-            <path stroke="#1b0d06" stroke-width="3" d="M419 78V90"/>
-          </g>
-        </defs>
-        <use href="#guitar-lead"/>
-      </svg>
-      <button type="button" class="signature stage-contact" data-contact data-cursor="Write">
-        <span>Contact</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
-      </button>
-      <i class="foot-star" aria-hidden="true"></i>
-      <a class="signature" href="assets/campaign/kool-skool-social-kit.zip?v=ed99457a" download data-cursor="Get">
-        <span>Campaign kit</span><small>ZIP</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v15M5 10l7 7 7-7M3 22h18"/></svg>
+    <div class="ride">
+      <img class="footer-mark" id="footer-mark" src="assets/img/wordmark-1196.webp" width="1196" height="438" alt="Kool Skool" loading="eager" fetchpriority="low">
+      <p class="foot-credits"><span>Kool Skool</span><span>Minneapolis, Minnesota</span><span>Capitol Records · 1990</span></p>
+      <div class="foot-signatures" role="group" aria-label="Contact and downloads">
+        <span class="drive-scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></span>
+        <button type="button" class="signature stage-contact" data-contact data-cursor="Write">
+          <span class="sr-only">Contact Us</span>
+          <svg class="radio-script" viewBox="0 0 128 36" aria-hidden="true" focusable="false">
+            <text x="64" y="26" text-anchor="middle" textLength="108" lengthAdjust="spacingAndGlyphs" transform="rotate(-3 64 17)">Contact Us</text>
+          </svg><span class="tune-knob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg></span>
+        </button>
+        <a class="signature" href="assets/campaign/kool-skool-social-kit.zip?v=ed99457a" download data-cursor="Get">
+        <span class="sr-only">Campaign Kit</span>
+          <svg class="radio-script" viewBox="0 0 128 36" aria-hidden="true" focusable="false">
+            <text x="64" y="26" text-anchor="middle" textLength="115" lengthAdjust="spacingAndGlyphs" transform="rotate(-3 64 17)">Campaign Kit</text>
+          </svg><span class="tune-knob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v15M5 10l7 7 7-7M3 22h18"/></svg></span><small class="sr-only"> Download ZIP</small>
       </a>
-      <svg class="foot-lead" viewBox="0 0 450 168" aria-hidden="true" focusable="false"><use href="#guitar-lead"/></svg>
+      </div>
     </div>
-    <div class="panel-switches">
-      <a href="https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M14 22v-9h3.2l.6-3.7H14V7c0-1.2.6-2 2.1-2H18V2a25 25 0 0 0-3.1-.3C11.7 1.7 10 3.6 10 6.8v2.5H7V13h3v9Z"/></svg>Facebook</a>
-      <a href="https://www.instagram.com/koolskool27/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r=".6"/></svg>Instagram</a>
+    <nav class="panel-switches" aria-label="Radio presets and stage">
+      <a href="https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M14 22v-9h3.2l.6-3.7H14V7c0-1.2.6-2 2.1-2H18V2a25 25 0 0 0-3.1-.3C11.7 1.7 10 3.6 10 6.8v2.5H7V13h3v9Z"/></svg></span>Facebook</span></a>
+      <a href="https://www.instagram.com/koolskool27/" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r=".6"/></svg></span>Instagram</span></a>
       <a href="#stage" data-cursor="Up">Back to the stage<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a>
-    </div>
+    </nav>
   </div>
-  <img class="footer-mark" id="footer-mark" src="assets/img/wordmark-1196.webp" width="1196" height="438" alt="Kool Skool" loading="eager" fetchpriority="low">
   <a class="stage-door" href="vip.html" rel="nofollow" aria-label="Stage door" data-cursor="Knock"><i aria-hidden="true"></i></a>
 </footer>
 

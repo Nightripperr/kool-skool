@@ -78,5 +78,26 @@ window.createStageAudio = function () {
     return (bins[0] + bins[1] + bins[2]) / 765;
   }
 
-  return { mixer, play, wake, thump, bass, outside: () => setMix(false, false), open: () => setMix(true, true) };
+  // A read-only stereo tap for the two meters in Cameron’s room. The music
+  // stays on its original output path, even if Web Audio is unavailable.
+  function stereoMeters() {
+    if (!context) return null;
+    const split = context.createChannelSplitter(2);
+    const channels = [0, 1].map(i => {
+      const meter = context.createAnalyser();
+      meter.fftSize = 1024;
+      split.connect(meter, i);
+      const samples = new Float32Array(meter.fftSize);
+      return () => {
+        meter.getFloatTimeDomainData(samples);
+        let energy = 0;
+        for (const v of samples) energy += v * v;
+        return Math.sqrt(energy / samples.length);
+      };
+    });
+    gain.connect(split);
+    return { channels, disconnect() { gain.disconnect(split); split.disconnect(); } };
+  }
+
+  return { mixer, play, wake, thump, bass, stereoMeters, outside: () => setMix(false, false), open: () => setMix(true, true) };
 };

@@ -44,6 +44,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--ink); scroll-behavior: smooth; }
 html.dialog-open { overflow: hidden; }
+@media (hover: hover) { html { scrollbar-gutter: stable; } }
 body { margin: 0; min-height: 100svh; background: var(--ink); color: var(--ivory); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
 img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -250,7 +251,6 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-in { min-height: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; padding: calc(76px + env(safe-area-inset-top, 0px)) var(--gutter-r) calc(56px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); }
 .rm-media { position: relative; justify-self: center; width: min(100%, calc(74svh * var(--ar, 0.7087))); aspect-ratio: var(--ar, 0.7087); border-radius: 14px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
 .rm-media video, .rm-media img { width: 100%; height: 100%; object-fit: cover; }
-#rm-cameron .rm-media img { object-fit: contain; }
 .rm-play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, transparent 55%, rgba(5, 4, 4, 0.72)); transition: opacity 0.4s; }
 .rm-play i { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 8, 7, 0.5); box-shadow: inset 0 0 0 1.5px #ecd391; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform 0.3s var(--ease); }
 .rm-play i::before { content: ""; margin-left: 5px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 17px solid #ecd391; }
@@ -293,16 +293,90 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .wall-who b { font-weight: 600; color: var(--ivory); }
 .rm-wall:not(:last-of-type) { padding-bottom: clamp(40px, 5vw, 60px); }
 
+/* Cameron’s control room. The portrait keeps the complete 2:3 frame. */
+#rm-cameron {
+  background: radial-gradient(ellipse at 28% 24%, #8a4a211f, transparent 65%), #100b08;
+}
+#rm-cameron .rm-in {
+  position: relative; max-width: 1280px; gap: clamp(46px, 7vw, 116px);
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
+  padding-block: calc(60px + env(safe-area-inset-top, 0px)) calc(68px + env(safe-area-inset-bottom, 0px));
+}
+#rm-cameron::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #10080630, #0e0906b8 55%, #0d0806bf),
+              linear-gradient(0deg, #130b073d, #0b080514 50%), url(assets/img/lab-studio.webp) 50% 60% / cover;
+}
+#rm-cameron .rm-media {
+  width: min(100%, 47svh); border: 4px solid #251914; overflow: visible;
+  border-radius: 5px; transform: rotate(-3deg);
+  box-shadow: 0 0 0 1px #efd099, 0 0 0 6px #211510, 0 0 0 7px #ac895e, 4px 25px 50px #050302bf;
+}
+#rm-cameron .rm-media img { object-fit: contain; border-radius: 2px; }
+#rm-cameron .rm-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(117deg, #fff3d521 5%, #ffffff04 27%, transparent 28%);
+  box-shadow: inset 0 0 24px #22160933;
+}
+#rm-cameron .rm-copy { gap: clamp(14px, 2vh, 22px); }
+#rm-cameron .rm-from { display: flex; align-items: center; gap: 12px; margin: 0; }
+#rm-cameron .rm-from::after { content: ""; width: clamp(56px, 7vw, 102px); height: 1px; background: linear-gradient(90deg,#eac684,transparent); }
+#rm-cameron .rm-from .rd-star { width: 17px; height: 17px; }
+#rm-cameron h2 { font-size: clamp(60px, 6.55vw, 96px); }
+#rm-cameron h2 em { color: #f5dc9f; }
+#rm-cameron .bio { color: #e3d7c6; max-width: 50ch; }
+#rm-cameron .cam-credit { color: var(--ivory); font-size: clamp(17px, 1.44vw, 21px); line-height: 1.38; }
+#rm-cameron .bio a { text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #ccaa72; }
+#rm-cameron .bio a:hover, #rm-cameron .bio a:focus-visible { color: var(--gold); }
+/* Recessed VU windows, enamel faceplate and brass fasteners. */
+.vu-pair {
+  width: min(100%, 444px); display: grid; grid-template-columns: 1fr 19% 1fr;
+  align-items: center; position: relative; margin-top: 10px; padding: 3.7% 4.8%; border-radius: 7px;
+  background: repeating-linear-gradient(0deg, #ffedbf08 0 1px, transparent 1px 3px), linear-gradient(#40352d,#241f1d 40%,#1a1715);
+  box-shadow: inset 0 2px 0 #efc88955, inset 0 -3px 0 #090604, 0 0 0 1px #9b7854, 0 12px 26px #0502019e;
+}
+.vu-pair::before, .vu-pair::after {
+  content: ""; position: absolute; top: 8px; bottom: 9px; left: 7px; width: 6px;
+  background: radial-gradient(circle, #97764c 15%, #e6c79e 40%, #100c08 64%, transparent 70%) top/6px 6px no-repeat,
+              radial-gradient(circle, #97764c 15%, #e6c79e 40%, #100c08 64%, transparent 70%) bottom/6px 6px no-repeat;
+}
+.vu-pair::after { left: auto; right: 7px; }
+.vu-pair img { width: 80%; margin: auto; opacity: .87; }
+.vu-window {
+  width: 100%; border-radius: 4px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 80%, #ffedbf 20%, #ffc76c 78%, #c27028);
+  box-shadow: 0 0 0 3px #0b0806, 0 1px 0 4px #79604a, 0 0 16px #ffad432e, inset 0 3px 13px #5d2f16a6;
+}
+.vu-pointer { transform-origin: 120px 126px; transform: rotate(-50deg); }
+@media (max-width: 820px) {
+  #rm-cameron .rm-in {
+    grid-template-columns: minmax(0,1fr); gap: 42px; padding-top: calc(64px + env(safe-area-inset-top, 0px));
+    max-width: 590px;
+  }
+  #rm-cameron::before {
+    background: linear-gradient(0deg,#100b09e6 4%,#100b09ad 48%,#100b092b),url(assets/img/lab-studio.webp) 47% center / cover;
+  }
+  #rm-cameron .rm-media { width: min(70%, 31svh, 304px); }
+  #rm-cameron h2 { font-size: clamp(40px, 11.6vw, 72px); }
+  #rm-cameron .rm-copy { gap: 12px; }
+  #rm-cameron .bio { line-height: 1.52; }
+  .vu-pair { margin-top: 14px; }
+}
 /* ---------- a live reel in a room: a few seconds of another band's own video, played from their YouTube, silent until its sound is asked for ---------- */
 .live { position: relative; width: 100%; max-width: 1040px; margin-top: clamp(20px, 3vw, 34px); aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: radial-gradient(60% 80% at 50% 40%, #1a1512, #070505); box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
 .live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* a reel with black bars in the picture itself: --pic is the share of the player's height that is picture, and the player is grown until that share fills the frame */
 .live.is-wide iframe { inset: auto; left: 50%; top: 50%; width: calc(100% / var(--pic)); height: calc(100% / var(--pic)); transform: translate(-50%, -50%); }
-/* a highlight has two players, one on top of the other: the one out of sight is see-through */
+/* Only the current cut accepts clicks or keyboard focus. */
 .live iframe.is-off { opacity: 0; pointer-events: none; }
 /* the sound of a reel: a pill in its corner, the same as the one on the video on the main page */
 .live-snd { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ivory); background: rgba(10, 8, 7, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.7); transition: background 0.3s, color 0.3s; }
-.live-snd[hidden] { display: none; }
+#dd-start, #dd-external { position: relative; z-index: 2; background: #170f0ce6; }
+.live-snd[hidden], #dd-start[hidden], #dd-external[hidden] { display: none; }
+#dd-live[aria-busy="true"], #dd-live:has(#dd-external:not([hidden])) {
+  background: linear-gradient(#100a084d,#100a08a6), url(assets/img/guitar-800.webp) center 60% / cover;
+}
+#dd-live[aria-busy="true"] iframe { opacity: 0; pointer-events: none; }
 .live-snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .live-snd svg path:first-child { fill: currentColor; stroke: none; }
 .live-snd[aria-pressed="false"] .on, .live-snd[aria-pressed="true"] .off { display: none; }
@@ -349,6 +423,14 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .pk-body { transform: rotateY(var(--ry, 0deg)); }
 .pk-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .pk-back { transform: rotateY(180deg); }
+/* Two tiny pilot lights stay on the face of Craig’s pick as it turns. */
+#rm-craig .pk-front::before, #rm-craig .pk-front::after {
+  content: ""; position: absolute; z-index: 1; top: 12%; left: 42%;
+  width: 4%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 37% 32%, #fffde3 10%, #ffd682 40%, #ff6e22 75%);
+  box-shadow: 0 0 0 1px #56200d, 0 0 5px 1px #ffb326, 0 0 12px 3px #ff5227a1;
+}
+#rm-craig .pk-front::after { left: 54%; }
 .pk-front img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
 /* the back is the same outline turned over: the pick's own picture is its stencil, and a slightly smaller copy inside leaves a gold rim */
 .pk-ink, .pk-ink::after, .pk-glint { -webkit-mask: var(--pk-img) center / 100% 100% no-repeat; mask: var(--pk-img) center / 100% 100% no-repeat; }
@@ -363,7 +445,10 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .pk-back .pk-glint { transform: scaleX(-1); }
 .pk-glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0.12) 62%, transparent); transform: translateX(70%) skewX(-14deg); }
 .pk-back .pk-glint::before { background: linear-gradient(100deg, transparent, rgba(236, 211, 145, 0.24) 45%, rgba(236, 211, 145, 0.06) 62%, transparent); }
-@media (max-width: 360px) { .pk { width: 148px; } }
+@media (max-width: 360px) {
+  .pk { width: min(43vw, 148px); }
+  .pick-cue { font-size: 18px; }
+}
 @media (max-width: 820px) {
   .dd-id { grid-template-columns: minmax(0, 1fr); }
   .dd-id .rm-from { margin-top: -4px; }
@@ -374,6 +459,9 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 @media (prefers-reduced-motion: no-preference) {
   .dd-screen::before { animation: dd-glow 7s ease-in-out infinite alternate; }
   @keyframes dd-glow { from { opacity: 0.68; } to { opacity: 1; } }
+  #rm-craig .pk-front::before, #rm-craig .pk-front::after { animation: pick-light 2.8s ease-in-out infinite; }
+  #rm-craig .pk-front::after { animation-delay: -1.4s; }
+  @keyframes pick-light { 0%, 82%, 100% { opacity: .28; } 26%, 37% { opacity: 1; } }
   .pk-sway { animation: pk-sway 5.4s ease-in-out infinite alternate; }
   .pk-glint::before { animation: pk-glint 5.4s ease-in-out infinite alternate; }
   .pk.will-toss .pk-toss { opacity: 0; }
@@ -551,9 +639,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <p class="bio">Craig D writes and produces for Kool Skool. He’s also producing “Treasure Love” with A Bizzle and “BOFETON” with Noah&nbsp;S.</p>
       <div class="pick-row is-left">
         <p class="pick-cue gold" aria-live="polite">Flip it.</p>
-        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-pearl.webp);--pk-ar:0.981;--pk-lean:-7deg" data-who="Craig “Dizzle” Dion" data-role="drums and vocals" aria-label="A Kool Skool guitar pick. Flip it over.">
+        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-kool.webp);--pk-ar:0.932;--pk-lean:-9deg" data-who="Craig “Dizzle” Dion" data-role="drums and vocals" aria-label="A Kool Skool guitar pick. Flip it over.">
         <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
-          <span class="pk-face pk-front"><img src="assets/img/pick-pearl.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
+          <span class="pk-face pk-front"><img src="assets/img/pick-kool.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
           <span class="pk-face pk-back">
             <span class="pk-ink"></span>
             <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
@@ -629,7 +717,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     <header class="dd-top">
       <div class="dd-screen">
         <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="304.5-308.75,346.8-349.9,50.9-54.1" data-listen="321.8,363.8,63.4" style="--pic:0.655">
-          <a class="btn-ghost" href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener"><span>Watch the reel on YouTube</span></a>
+          <a class="btn-ghost" id="dd-external" href="https://youtu.be/R-U6htyoCfo?t=305" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube ↗</a>
+          <button class="btn-ghost" id="dd-start" type="button" hidden>Play Dee Dee’s reel</button>
           <button type="button" class="live-snd" id="dd-snd" aria-pressed="false" hidden><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.6 5a7.2 7.2 0 0 1 0 10"/></svg><svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="m13 7.5 5 5m0-5-5 5"/></svg><span>Sound off</span></button>
         </div>
       </div>
@@ -689,10 +778,30 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiles down at a dog on a leash in a black-and-white outdoor portrait.">
     </figure>
     <div class="rm-copy">
-      <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
-      <h2 class="h" id="rm-cameron-h">Cameron Dion</h2>
-      <p class="rm-from gold">Behind the mix</p>
-      <p class="bio">Cameron remixed “UCUL,” the new single from Kool Skool.</p>
+      <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Behind the mix</p>
+      <h2 class="h" id="rm-cameron-h">Cameron <em>Dion</em></h2>
+      <p class="bio cam-credit">Cameron remixed “UCUL,” the new single from Kool Skool.</p>
+      <p class="bio">As a kid, Cameron rewired a pair of headphones into a mic so he could record on his karaoke machine. In 2011, he started <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>.</p>
+      <p class="bio">In a 2023 interview with the <a href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">Minnesota Spokesman-Recorder</a>, Cameron described working on Mint Condition’s <cite>Healing Season</cite>.</p>
+      <div class="vu-pair" aria-hidden="true">
+        <svg class="vu-window" viewBox="0 0 240 122" focusable="false">
+          <defs><g id="cam-scale" fill="#271d13">
+            <path d="M44.2 62.4 A99 99 0 0 1 150.6 31.8" fill="none" stroke="#281b11" stroke-width="3"/>
+            <path d="M150.6 31.8 A99 99 0 0 1 195.8 62.4" fill="none" stroke="#b92d14" stroke-width="6"/>
+            <path d="M44.2 62.4L47.2 64.9M48.8 57.2L51.7 60.0M53.8 52.4L56.4 55.4M59.0 48.0L61.5 51.1M64.6 43.9L66.9 47.2M70.5 40.3L72.5 43.7M76.6 37.0L78.4 40.6M82.9 34.2L84.4 37.9M89.4 31.8L90.6 35.6M96.0 29.9L97.0 33.8M102.8 28.5L103.5 32.4M109.7 27.5L110.1 31.5M116.5 27.1L116.7 31.1M123.5 27.1L123.3 31.1M130.3 27.5L129.9 31.5M137.2 28.5L136.5 32.4M144.0 29.9L143.0 33.8M150.6 31.8L149.4 35.6M157.1 34.2L155.6 37.9M163.4 37.0L161.6 40.6M169.5 40.3L167.5 43.7M175.4 43.9L173.1 47.2M181.0 48.0L178.5 51.1M186.2 52.4L183.6 55.4M191.2 57.2L188.3 60.0M195.8 62.4L192.8 64.9" stroke="#522815" stroke-width="1.3"/>
+            <path d="M44.2 62.4L51.1 68.1M64.6 43.9L69.7 51.4M92.7 30.8L95.2 39.5M121.7 27.0L121.6 36.0M150.6 31.8L147.8 40.4M173.9 43.0L169.0 50.5M195.8 62.4L188.9 68.1" stroke="#281b11" stroke-width="2"/>
+            <g text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold"><text x="60.2" y="79.9">−20</text><text x="76.4" y="65.3">10</text><text x="98.5" y="55.0">5</text><text x="121.4" y="52.0">2</text><text x="144.1" y="55.8">0</text><text x="162.5" y="64.6" fill="#9f1e10">+1</text><text x="179.8" y="79.9" fill="#9f1e10">+3</text><text x="120" y="88" font-size="19">VU</text></g>
+          </g></defs><use href="#cam-scale"/>
+          <path class="vu-pointer" d="M117 126L119 16H121L123 126Z" fill="#702215"/>
+          <circle cx="120" cy="126" r="17" stroke="#766343" stroke-width="2" fill="#211a16"/>
+        </svg>
+        <img src="assets/img/wordmark-320.webp" alt="" width="320" height="117">
+        <svg class="vu-window" viewBox="0 0 240 122" focusable="false">
+          <use href="#cam-scale"/>
+          <path class="vu-pointer" d="M117 126L119 16H121L123 126Z" fill="#702215"/>
+          <circle cx="120" cy="126" r="17" stroke="#766343" stroke-width="2" fill="#211a16"/>
+        </svg>
+      </div>
     </div>
   </div>
 </dialog>
@@ -738,7 +847,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 <audio id="wood-knock" src="assets/wood-door-double-knock.mp3" preload="auto"></audio>
 <noscript><p>The stage door needs JavaScript switched on.</p></noscript>
 
-<script src="stage-audio.js"></script>
+<script src="stage-audio.js?v=42d83029"></script>
 <script>
 (() => {
   'use strict';
@@ -982,7 +1091,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let reelCuts = reel ? (reel.dataset.cuts || '').split(',').map(c => c.split('-').map(Number)).filter(c => c.length === 2 && c[1] > c[0]).slice(0, 3) : [];
   if (reelCuts.length === 1) reelCuts = [reelCuts[0], reelCuts[0]];   // one moment alone still takes two players, to go round with no gap
   const reelFar = reel ? (reel.dataset.listen || '').split(',').map(Number) : [];
-  let reelSeen = null, reelTick = 0, reelLive = 0, decks = [];
+  const reelStart = $('#dd-start'), reelExternal = $('#dd-external');
+  let reelTick = 0, reelLive = 0, decks = [], startTimer = 0;
   let reelLoud = null, reelWas = false, reelAsked = 0, reelVol = 100;   // the player whose sound is on, whether the song backstage was playing when it came on, when it was asked for, how loud it is
   const reelSay = (d, func, args = []) => { try { d.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), reelHost); } catch (e) {} };
   function reelDeck(i, from) {
@@ -993,6 +1103,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     if (i) f.className = 'is-off';
+    f.inert = true;
     // with no cuts listed it is the whole reel on a loop
     f.src = reelHost + '/embed/' + reel.dataset.yt + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0' + (reelCuts.length ? '&enablejsapi=1&start=' + Math.max(0, Math.ceil(from)) + '&origin=' + encodeURIComponent(location.origin) : '&loop=1&playlist=' + reel.dataset.yt);
     f.addEventListener('load', () => { let n = 0; const hi = setInterval(() => { if (d.heard || ++n > 40 || !f.isConnected) { clearInterval(hi); return; } try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), reelHost); } catch (e) {} }, 250); });
@@ -1004,7 +1115,17 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (e.origin !== reelHost) return;
     const i = decks.findIndex(x => x && x.f.contentWindow === e.source), d = decks[i];
     if (!d) return;
-    let info; try { info = (typeof e.data === 'string' ? JSON.parse(e.data) : e.data).info; } catch (err) { return; }
+    let message;
+    try { message = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    if (message?.event === 'onError' && i === reelLive) {
+      reelUnavailable();
+      return;
+    }
+    if (message?.event === 'onAutoplayBlocked' && i === reelLive) {
+      reel.removeAttribute('aria-busy');
+      reelStart.hidden = false;
+    }
+    const info = message?.info;
     if (!info) return;
     d.heard = true;
     if (typeof info.muted === 'boolean') d.mut = info.muted;
@@ -1012,7 +1133,17 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (typeof info.playerState !== 'number') return;
     d.on = info.playerState === 1;
     if (d.on && d.t > -1) d.at = performance.now();
-    if (d.on && i === reelLive && reelSnd) reelSnd.hidden = false;   // the pill for its sound shows once there is a picture to hear
+    if (d.on && i === reelLive && reelSnd.hidden) {
+      clearTimeout(startTimer);
+      reel.removeAttribute('aria-busy');
+      d.f.inert = false;
+      reelStart.hidden = true;
+      reelSnd.hidden = false;
+      // Start additional cuts only once the visible player has a picture.
+      if (decks.length === 1 && !navigator.connection?.saveData) {
+        for (let j = 1; j < reelCuts.length; j++) reelDeck(j, Math.max(0, reelCuts[j][0] - 8));
+      }
+    }
     // it stopped while its sound was on: the listener stopped it, or the browser would not let it be heard, which shows as a stop right after the tap
     if (info.playerState === 2 && reelLoud === d) { const refused = performance.now() - reelAsked < 1500; reelHush(); if (refused) reelSay(d, 'playVideo'); }
     if (info.playerState === 0 && i === reelLive) { reelHush(); d.end = d.b; d.t = d.a; reelSay(d, 'seekTo', [d.a, true]); reelSay(d, 'playVideo'); }
@@ -1028,7 +1159,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       else { const v = Math.round(Math.max(0, Math.min(1, (left - 0.55) / 0.5)) * 10) * 10; if (v !== reelVol) { reelVol = v; reelSay(d, 'setVolume', [v]); } }
     }
     // the next one has reached its moment and this one is nearly through: swap, and say nothing to the one coming into sight
-    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.55) { d1.f.classList.remove('is-off'); d.f.classList.add('is-off'); reelHush(); d.end = d.b; d.due = false; d1.due = false; reelLive = k1; return; }
+    if (d1 && d1.due && d1.on && clock(d1) >= d1.a && left <= 0.55) { d1.f.inert = false; d1.f.classList.remove('is-off'); d.f.inert = true; d.f.classList.add('is-off'); reelHush(); d.end = d.b; d.due = false; d1.due = false; reelLive = k1; return; }
     // send the ones out of sight back to run up, each to arrive as its moment comes round
     const lands = Math.max(d1 && d1.due && d1.on ? d1.a - clock(d1) : left - 0.3, left - 0.55);
     for (let step = 1; step < n; step++) {
@@ -1067,27 +1198,49 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     reelPill(false);
   }
   if (reelSnd) reelSnd.addEventListener('click', () => { if (reelLoud) reelHush(); else reelHear(); });
+  reelStart.addEventListener('click', () => {
+    const d = decks[reelLive];
+    if (!d) return;
+    reelSay(d, 'mute');
+    reelSay(d, 'playVideo');
+    clearTimeout(startTimer);
+    startTimer = after(6000, () => {
+      if (d === decks[reelLive] && !d.on) reelUnavailable();
+    });
+  });
+  function reelUnavailable() {
+    // External playback is the last resort, only after a player failure.
+    reelOff();
+    reelExternal.hidden = false;
+  }
   function reelOn() {
     if (!reel || decks.length) return;
     reelLive = 0;
-    if (!reelCuts.length) { reelDeck(0, 0); return; }
-    const lite = navigator.connection && navigator.connection.saveData;
-    // the others load first, out of sight and a little before their moments; the one on show follows, and from then on its clock sets the pace
-    if (!lite) for (let j = 1; j < reelCuts.length; j++) reelDeck(j, Math.max(0, reelCuts[j][0] - 8));
-    else decks.length = 1;
-    after(lite ? 0 : 700, () => { if (decks.length && !decks[0] && $('#rm-deedee').open) reelDeck(0, reelCuts[0][0]); });
-    reelTick = setInterval(reelWatchCuts, 50);
+    reelStart.hidden = true;
+    reel.setAttribute('aria-busy', 'true');
+    const first = reelDeck(0, reelCuts[0]?.[0] || 0);
+    startTimer = after(10000, () => {
+      if (decks[0] === first && !first.on) {
+        reel.removeAttribute('aria-busy');
+        first.f.inert = false;
+        reelStart.hidden = false;
+      }
+    });
+    if (reelCuts.length) reelTick = setInterval(reelWatchCuts, 50);
   }
-  function reelWatch() {
-    if (!reel || reelSeen || !$('#rm-deedee').open) return;
-    if (!('IntersectionObserver' in window)) { reelOn(); return; }
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { reelOn(); io.disconnect(); if (reelSeen === io) reelSeen = null; } }, { root: $('#rm-deedee'), threshold: 0.2 });
-    reelSeen = io; io.observe(reel);
+  function reelOff() {
+    clearTimeout(startTimer);
+    clearInterval(reelTick);
+    reelHush();
+    decks.forEach(d => d.f.remove());
+    decks = [];
+    reel.removeAttribute('aria-busy');
+    reelExternal.hidden = reelStart.hidden = reelSnd.hidden = true;
   }
   // a pick to keep in a room: the band's own. The back carries the visitor's own pass number, and their name if they signed
   const picks = $$('.pk').map(pk => {
     const body = $('.pk-body', pk), cue = $('.pick-cue', pk.parentNode), noEl = $('.pk-no', pk), forEl = $('.pk-for', pk), room = pk.closest('dialog');
-    let ang = 0, vel = 0, aim = 0, spin = 0, prev = 0, grab = null, dragged = false, opened = 0;
+    let ang = 0, vel = 0, aim = 0, spin = 0, prev = 0, grab = null, dragged = false, opened = 0, toss = 0;
     const show = () => body.style.setProperty('--ry', ang.toFixed(1) + 'deg');
     const face = () => {
       const back = Math.abs(Math.round(aim / 180)) % 2 === 1;
@@ -1122,7 +1275,13 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     // it is tossed in the first time it comes into sight, each time the room is opened, once the door has finished opening
     if (!reduce && 'IntersectionObserver' in window) {
       pk.classList.add('will-toss');
-      new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) after(Math.max(0, 700 - (performance.now() - opened)), () => { if (room.open) pk.classList.add('is-in'); }); }, { root: room, threshold: 0.55 }).observe(pk);
+      new IntersectionObserver(es => {
+        if (!room.open || !es.some(e => e.isIntersecting)) return;
+        clearTimeout(toss);
+        toss = after(Math.max(0, 500 - (performance.now() - opened)), () => {
+          if (room.open) pk.classList.add('is-in');
+        });
+      }, { root: room, threshold: 0.55 }).observe(pk);
     }
     return {
       room,
@@ -1133,35 +1292,99 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         forEl.textContent = nm && nm.length <= 12 ? 'for ' + nm : '';
         face();
       },
-      away() { cancelAnimationFrame(spin); spin = 0; ang = vel = aim = 0; show(); face(); pk.classList.remove('is-in'); }
+      away() { clearTimeout(toss); grab = null; cancelAnimationFrame(spin); spin = 0; ang = vel = aim = 0; show(); face(); pk.classList.remove('is-in'); }
     };
   });
-  function reelOff() { if (reelSeen) { reelSeen.disconnect(); reelSeen = null; } clearInterval(reelTick); reelTick = 0; reelHush(); decks.forEach(d => d && d.f.remove()); decks = []; if (reelSnd) reelSnd.hidden = true; }
+  // The meters follow the existing Backstage music. No new audio starts here.
+  const needles = $$('#rm-cameron .vu-pointer');
+  let meterFrame = 0, meters = null;
+  function startMeters() {
+    if (reduce || mixer.paused || !audio.stereoMeters) return;
+    meters = audio.stereoMeters();
+    if (!meters) return;
+    const positions = [-50, -50];
+    let last = 0;
+    function read(now) {
+      if (now - last >= 32) {
+        last = now;
+        needles.forEach((needle, i) => {
+          const level = meters.channels[i]();
+          const target = clamp(18 + 31 * Math.log10(Math.max(level, .001) / .2), -50, 50);
+          positions[i] += (target - positions[i]) * (target > positions[i] ? .54 : .19);
+          needle.style.transform = 'rotate(' + positions[i].toFixed(1) + 'deg)';
+        });
+      }
+      meterFrame = requestAnimationFrame(read);
+    }
+    meterFrame = requestAnimationFrame(read);
+  }
+  function stopMeters() {
+    cancelAnimationFrame(meterFrame);
+    meters?.disconnect();
+    meters = null;
+    needles.forEach(n => n.style.removeProperty('transform'));
+  }
+
+  // Reserve the hall before the door moves. Only one room can own the
+  // modal, the scroll lock and the return focus, including during exit.
+  let visit = null;
   function openRoom(door, dlg) {
-    if (dlg.open || !dlg.showModal) return;
+    if (visit || dlg.open || !dlg.showModal) return;
+    const current = visit = { door, dlg, closing: false, reveal: null };
     door.classList.add('is-ajar');
-    after(reduce ? 0 : 300, () => {
+    const portrait = $('.rm-media img', dlg);
+    if (portrait) portrait.loading = 'eager';
+    current.timer = after(reduce ? 0 : 240, () => {
+      if (visit !== current) return;
       const r = door.getBoundingClientRect();
-      dlg._door = door;
-      dlg.showModal(); dlg.scrollTop = 0;
-      $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
-      if (dlg.id === 'rm-deedee') after(reduce ? 0 : 320, reelWatch);
-      picks.forEach(k => { if (k.room === dlg) k.ready(); });
       root.classList.add('dialog-open');
-      if (!reduce && dlg.animate) dlg.animate({ clipPath: [hole(r), full] }, { duration: 640, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      if (dlg === $('#rm-deedee')) reelOn();
+      if (dlg === $('#rm-cameron')) startMeters();
+      $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
+      picks.forEach(k => { if (k.room === dlg) k.ready(); });
+      if (!reduce && dlg.animate) {
+        current.reveal = dlg.animate({ clipPath: [hole(r), full] },
+          { duration: 540, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      }
     });
   }
   function closeRoom(dlg) {
-    if (!dlg.open || dlg._closing) return;
-    const door = dlg._door;
+    const current = visit;
+    if (!current || current.dlg !== dlg || current.closing) return;
+    current.closing = true;
+    const { door, reveal } = current;
+    clearTimeout(current.timer);
     $('video', dlg)?.pause();
-    reelHush();
-    const done = () => { dlg._closing = false; reelOff(); picks.forEach(k => { if (k.room === dlg) k.away(); }); dlg.close(); root.classList.remove('dialog-open'); if (door) { door.classList.remove('is-ajar'); door.focus({ preventScroll: true }); } };
-    if (reduce || !dlg.animate || !door) { done(); return; }
-    dlg._closing = true;
-    dlg.animate({ clipPath: [full, hole(door.getBoundingClientRect())] }, { duration: 420, easing: 'cubic-bezier(0.6, 0, 0.4, 1)', fill: 'forwards' }).onfinish = e => { done(); e.target.cancel(); };
+    const done = () => {
+      if (visit !== current) return;
+      if (dlg === $('#rm-deedee')) reelOff();
+      if (dlg === $('#rm-cameron')) stopMeters();
+      picks.forEach(k => { if (k.room === dlg) k.away(); });
+      if (dlg.open) dlg.close();
+      reveal?.cancel();
+      root.classList.remove('dialog-open');
+      door.classList.remove('is-ajar');
+      door.focus({ preventScroll: true });
+      visit = null;
+    };
+    if (!reveal || !reveal.currentTime) { done(); return; }
+    // Reverse the same effect from the current frame, even on an early Escape.
+    reveal.onfinish = done;
+    reveal.oncancel = done;
+    reveal.effect.updateTiming({ fill: 'both' });
+    reveal.updatePlaybackRate(-1.4);
+    reveal.play();
   }
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && visit && !visit.dlg.open) {
+      e.preventDefault();
+      closeRoom(visit.dlg);
+    }
+  });
   $$('.rd').forEach(d => d.addEventListener('click', () => {
+    if (visit) return;
     const dlg = d.dataset.room && $('#rm-' + d.dataset.room);
     if (dlg) { openRoom(d, dlg); return; }
     jolt(d, 'is-locked');

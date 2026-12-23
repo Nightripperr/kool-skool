@@ -42,9 +42,10 @@
       { name: 'The picks', copy: 'Two wordmarks and a nod to the pedal grille.', x: 49, y: 83, zoom: 2.3 }
     ],
     drums: [
-      { name: 'The bass drum', copy: 'The full wordmark at the heart of the kit.', x: 49, y: 63, zoom: 2.05 },
-      { name: 'The red shells', copy: 'Warm sparkle finish and small signature badges.', x: 49, y: 39, zoom: 2.5 },
-      { name: 'The drumsticks', copy: 'A little Kool Skool on the smallest details.', x: 73, y: 46, zoom: 3.15 }
+      { name: 'The bass drum', copy: 'The Kool Skool mark on a cream head.', x: 48, y: 70, zoom: 1.8 },
+      { name: 'The red sparkle', copy: 'One rack tom, one floor tom and a matching kick.', x: 39, y: 46, zoom: 2 },
+      { name: 'The cymbals', copy: 'A ride above the floor tom, a crash and a pair of hi-hats.', x: 50, y: 30, zoom: 1.1 },
+      { name: 'The snare', copy: 'Natural wood sticks on a pearl snare.', x: 68, y: 46, zoom: 2.1 }
     ]
   };
 
@@ -787,7 +788,8 @@
     gIndex = (i + galleryLinks.length) % galleryLinks.length;
     const link = galleryLinks[gIndex], key = link.dataset.gallery;
     resetZoom();
-    gImg.src = hiRes.has(key) ? link.href : link.href.replace('-2400.webp', '-1600.webp');
+    gImg.src = hiRes.has(key) ? link.href : (link.dataset.preview || link.href.replace('-2400.webp', '-1600.webp'));
+    gallery.dataset.look = key;
     gImg.alt = link.querySelector('img').alt;
     gTitle.textContent = link.dataset.caption;
     gCount.textContent = `${gIndex + 1} / ${galleryLinks.length}`;
@@ -887,6 +889,8 @@
   magnetic($('#look-prev'), 0.4, 40);
   magnetic($('#look-next'), 0.4, 40);
 
+  // Keep the portrait player available even if a motion library fails to load.
+  initStudioPlayer();
   if (!hasGsap) return;
 
   /* ================================================================== */
@@ -976,6 +980,7 @@
   const lookImgs = $$('.look-img');
   const setSkews = lookImgs.map(el => gsap.quickSetter(el, 'skewX', 'deg'));
   const shifts = $$('.look-shift');
+  const fixedFrames = shifts.map(el => el.closest('[data-gallery="drums"]'));
   const setShifts = shifts.map(el => gsap.quickSetter(el, 'xPercent'));
   const setFocus = lookImgs.map(el => gsap.quickSetter(el, 'scale'));
   let vinylRot = 0, winVel = 0, lastWinX = 0;
@@ -996,7 +1001,7 @@
       const r = el.parentNode.getBoundingClientRect();
       if (r.right < 0 || r.left > vw) return;
       const p = clamp((r.left + r.width / 2) / vw);
-      setShifts[i]((p - 0.5) * 9);
+      if (!fixedFrames[i]) setShifts[i]((p - 0.5) * 9);
       setFocus[i](1 - Math.abs(p - 0.5) * 0.09);
     });
   });
@@ -1030,7 +1035,32 @@
 
   mm.add({ desktop: '(min-width: 768px)', phone: '(max-width: 767px)', motion: '(prefers-reduced-motion: no-preference)' }, ctx => {
     const { desktop, motion } = ctx.conditions;
-    if (!motion) { $('#curtain') && $('#curtain').classList.add('is-open'); return; }
+    const win = $('#look-window'), rail = $('#look-rail'), looks = $$('.look');
+    const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
+    const setLook = p => {
+      track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
+      const i = Math.round(clamp(p) * (looks.length - 1));
+      if (idx) idx.textContent = String(i + 1).padStart(2, '0');
+      if (prev) prev.disabled = p < 0.02;
+      if (next) next.disabled = p > 0.98;
+      return i;
+    };
+    const nativeLooks = () => {
+      const update = () => setLook(win.scrollLeft / Math.max(1, win.scrollWidth - win.clientWidth));
+      const go = dir => win.scrollBy({ left: dir * (looks[1].offsetLeft - looks[0].offsetLeft), behavior: motion ? 'smooth' : 'instant' });
+      const back = () => go(-1), forward = () => go(1);
+      win.addEventListener('scroll', update, { passive: true });
+      prev.addEventListener('click', back);
+      next.addEventListener('click', forward);
+      update();
+      if (hint) hint.textContent = desktop ? 'Use the arrows to see the collection' : 'Swipe through the collection';
+      return () => {
+        win.removeEventListener('scroll', update);
+        prev.removeEventListener('click', back);
+        next.removeEventListener('click', forward);
+      };
+    };
+    if (!motion) return nativeLooks();
 
     // Push in on the pedal while the record section slides over the stage.
     const stageTL = gsap.timeline({ scrollTrigger: { trigger: '#stage', start: 'top top', end: 'bottom bottom', scrub: true } });
@@ -1164,22 +1194,12 @@
 
     // Merch: the grand drape gathers to the wings, the house lights come up and the looks rise, then the rail scrolls sideways
     // (pinned on desktop, swiped on phones).
-    const win = $('#look-window'), rail = $('#look-rail'), looks = $$('.look');
-    const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
     const curtain = $('#curtain'), drapeL = $('.drape-l'), drapeR = $('.drape-r');
     const drawOpen = (tl, dur, at) => tl
       .to(drapeL, { scaleX: 0.05, xPercent: -12, ease: 'power2.inOut', duration: dur }, at)
       .to(drapeR, { scaleX: 0.05, xPercent: 12, ease: 'power2.inOut', duration: dur }, at + dur * 0.05)
       .to('.curtain-title', { opacity: 0, scale: 1.06, y: -12, ease: 'power2.in', duration: dur * 0.38 }, at)
       .to('.curtain-spot', { opacity: 0, ease: 'power1.inOut', duration: dur * 0.5 }, at + dur * 0.3);
-    const setLook = p => {
-      track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
-      const i = Math.round(clamp(p) * (looks.length - 1));
-      if (idx) idx.textContent = String(i + 1).padStart(2, '0');
-      if (prev) prev.disabled = p < 0.02;
-      if (next) next.disabled = p > 0.98;
-      return i;
-    };
     if (fine) looks.forEach(look => {
       const a = look.firstElementChild, img = $('.look-img', look);
       const ry = gsap.quickTo(img, 'rotationY', { duration: 0.6, ease: 'power2.out' });
@@ -1216,11 +1236,15 @@
         const t = (CURTAIN * 0.88 + (i / (looks.length - 1)) * screens) / tl.duration();
         scrollTo(st.start + t * (st.end - st.start), { duration: 1.1 });
       };
-      prev && prev.addEventListener('click', () => go(-1));
-      next && next.addEventListener('click', () => go(1));
+      const back = () => go(-1), forward = () => go(1);
+      prev.addEventListener('click', back);
+      next.addEventListener('click', forward);
       setLook(0);
       if (hint) hint.textContent = 'Scroll to move through the collection';
-      return;
+      return () => {
+        prev.removeEventListener('click', back);
+        next.removeEventListener('click', forward);
+      };
     }
     // phone / tablet: the drape draws open as the section arrives, then the rail is a native swipe
     const ptl = gsap.timeline({ scrollTrigger: { trigger: '#stagewear', start: 'top 92%', end: 'top -5%', scrub: 0.6 } });
@@ -1228,17 +1252,7 @@
       .fromTo('.lookbook-head', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: 0.8 }, 0.15)
       .fromTo(looks, { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'power3.out', duration: 0.8, stagger: 0.08 }, 0.2)
       .set(curtain, { display: 'none' });
-    const progress = () => win.scrollLeft / Math.max(1, win.scrollWidth - win.clientWidth);
-    win.addEventListener('scroll', () => setLook(progress()), { passive: true });
-    const goNative = dir => {
-      const i = clamp(Math.round(progress() * (looks.length - 1)) + dir, 0, looks.length - 1);
-      const look = looks[i];
-      win.scrollTo({ left: look.offsetLeft - (win.clientWidth - look.clientWidth) / 2, behavior: 'smooth' });
-    };
-    prev && prev.addEventListener('click', () => goNative(-1));
-    next && next.addEventListener('click', () => goNative(1));
-    setLook(0);
-    if (hint) hint.textContent = 'Swipe through the collection';
+    return nativeLooks();
   });
   // the merch pin is created after the triggers below it, so refresh in page order or their starts miss its spacing
   if (hasGsap) ScrollTrigger.sort();
@@ -1254,7 +1268,8 @@
   }
 
   /* Both studio previews open from their own sleeve into the same story player. */
-  if (story && storyLinks.length && storyVid && typeof story.showModal === 'function') {
+  function initStudioPlayer() {
+    if (!story || !storyLinks.length || !storyVid || typeof story.showModal !== 'function') return;
     const toggleVideo = $('.story-toggle', story), error = $('.story-error', story);
     let ringArt;
     const glow = [$('.story-ambient', story), $('.story-fizz', story)];
@@ -1274,7 +1289,7 @@
     storyLinks.forEach(link => link.addEventListener('click', e => {
       if (!plainClick(e)) return;
       e.preventDefault();
-      ringArt = link;
+      ringArt = $('.lab-frame', link);
       const cover = $('img', link);
       const label = link.dataset.title + ' — ' + link.dataset.artist;
       $('#story-title').textContent = label;

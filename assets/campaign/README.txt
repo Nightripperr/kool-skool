@@ -2,9 +2,9 @@ Kool Skool campaign artwork
 
 Source: Kool-Skool-Campaign-4K-Social-and-Print(1).zip
 
-The supplied JPEGs have been copied unchanged. They have not been retouched,
-recolored, resized, or recompressed. The five concepts are Soundcheck Sweats,
-Women's Tees, Headwear, Guitar and Picks, and Drum Kit.
+The gallery and social kit use the revised four-piece setup in social/drums.jpg.
+The original masters and print files retain the earlier drum concept.
+The other four social images are unchanged.
 
 Available files
 
@@ -26,5 +26,5 @@ the printer before production.
 
 Social kit
 
-kool-skool-social-kit.zip contains all five original 1080 x 1350 social
+kool-skool-social-kit.zip contains all five current 1080 x 1350 social
 JPEGs with their original descriptive filenames and a short README.

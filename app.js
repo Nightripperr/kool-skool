@@ -380,7 +380,7 @@
     }
     const screen = $('#amp-screen'); if (screen) screen.style.setProperty('--screen', t.ratio || '16 / 9');   // no black bars: the frame fits the video
     $$('button[data-track]', ampList).forEach(b => b.setAttribute('aria-current', String(b.dataset.track === key)));
-    $$('.track, .pre, .lab-audio a, #hype').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
+    $$('.track, .lab-audio a, #hype').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
     ampScrub.style.setProperty('--p', 0);
     ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
     heard = 0; lastAt = 0; counted = false;
@@ -669,7 +669,7 @@
     if (ytState === 'ready' && yt && playing) yt.pauseVideo();
     else play(null, from);
   }
-  // The two studio records share the amp's audio element, clock and pause state.
+  // The studio records share the amp's audio element, clock and pause state.
   function studioRecords() {
     const room = $('#lab');
     if (!room) return null;
@@ -678,8 +678,9 @@
       key: row.dataset.side, link: $('a', row), slider: $('input', row),
       meter: $('.lab-meter', row), label: $('.lab-time', row)
     }));
-    // Local RMS levels from the two published excerpts at 20 samples/second.
+    // Local RMS levels from the published audio at 20 samples/second.
     const envelope = {
+      ntsg: '222eb6777574a9ca89c878887db8788754a8ba3acbabb97b9887789bccbb9aba8875448bccb6bb77776ada7666349a5394eb7aec7bb758aab9aca964ca8899987bcbc9ab8778a9dc967aa889a994dda4ccb9b977847aba99aabb8889899cbcda9bb6768acd89cb8779b98b9cab9977bb79fda779accb8d99867878aaeb6ab778986e9aa9a635b879bbb99ccb9b866567aaaccbabb999b8946abc97ca77875aba99a548998a33fb3bee9ba63788a99eca86c99aa9b9989ca8ac8788abcc867787599962cfaacca8b87878b9c889caac9b9a89acbcf8aca688aabe78fa7788cababbb99baaba6afd889cbbcaba988676599aca8bb66778acc9798448a54a8bb9abc99b887587acbbab7cba75974697cc89ba78887dcb7669679a999afc8dda8c976878a7cda748bb9989965baca9bb8678bccc9879a7988877ed8abb9ab867776bbbaadcab9879abba9be99c988997ac78d8669bbab9adba99a9b97bfb768a9fabba87897543bbcaaba68999bd8989a536aab7acdaacc9aa87556799bbb75db876a644a4dba9b977878dc869a9459449abc95fc77c967767a8bca97ac9868c754acca6ba88877bda97ab849b9996fe9bad7ba87795aa98cb89bb967aba9babb7ac76697acbabe9768cbaa9ab99a989c98dea77a99daaba644544322ff87a743434cb76ba778876546eb56543b833aa98533aba9ca667555559eb69943344afb5cfa6b975787cd77667ab7675666776babdb877877655fd66b633434ee67dd88ba85548dc66653c7248a8998889bbd987677788cfb6a956687bda77778878aeb8cc76677aa777788999aa98c9555664222ff68a544443db68a9789777549ea66645b7269b97666adbab867aa5443bea5b824655be85ec89b857a88dd66998aa5398b97779898c9767633334fe59a534344fe8bcb7cb98743cea66789b6268987555bc9baa777899a9ffc9b977898cd766889788bea8cc77a85aa55688a9a9cb99ca999b63a76ea6ab878986c987aa5489643abb97cbb9b976557abca8a9bc99655879ccc97ca76774cba869538987889ec7cea8ba879a8988aa878ca89ca8546bba7ac879989cda99bc88a9573df8abb99c877666bcbab98cc897abcbabceb9ba6569acc89eca99a989bacbaab87ba7bec867b9ca8ab9787b98a9cb9abb77667bdb98774369aaa9cc98ba79b888878bbbaaa6cb9878b879abb87ca65666dca99996677886afd8dd85b977aa9a9bca98aba888786babbb8ab7787bbca678997a77b95dd78bd7ab87689aabbabcccca88a89bbbbea9b878999bd89f98788bbaa9cbba978c97cec99aa8ea9cb866764abaada9ba76896bb8bab996334444fd9dba79a875389acbaa97ca86668a66acc8ab965686dca988744565aabd7adc87b866a989bbbaa8bb9788c74a9bcaca96568abd9a978a67b986afc9bab8ba887756aaca9cbbb889999adcad99c88878abd9bc758a9a9a9cba8998ab97cfb99aabc9cba7788645cadc97c977895bdabbb798567657eebbcbaaa798889899bca9bb8775444bbb98bb758a8acba7896438a999cc9aca6ab857a799ccb995bb9889976babcb8ca778a9cd9677877aa778ad9abbb6c9777768cbbbb8aba878dc9abbbbabb67677bcaacb8679c88cccaaaa769b78dd879baada8b9445543322fe68a643434db67b978876654ad965545c6369b97433baaac966755655ce96a833344cf84fe97b966787ec76677ba6775667678babdb877877555fc58a543435fd59dc6a9a8554bda67646b52599899889abcc876677688ef97b756677cd887778778bda8db76677ba7777899aaa989c8656664226fe499544446da69a879887654bf866648a527ab96667bdaba858a94333de96a725655dd77eb8aa758a89dc67998b9349999778989ab976753343bfc5a9434449fc8dcb6da87633de86677aa526a886556db8ca9778998aaff9ab878888db767889788bdaacb68975b8557899978a838b845665322cfc4a944434ad85aa878876554dd765549a428aa86337bb8cb866655555fd77a533445fe59fc8aa75788ada67678c8766666676a9bcba77788656df85a833434cf94cea6ba86554dd66653a9427a8899889abcb775777788fe79a656777ec776888779dc9bd866779b877788989ba89ba655665322efa5b743434bb86aa878887644ed66654a9329b986759dc9b976a984335fc69a436657fb5bda8a974a98cd868999b63799a8778989ba776743343ff76b734343efa9cc9ac977535fc66777c92479875548eaabb77789999bff7aa77888bca76789888acbacd76a868a6567889979a52ffcaccb979a88a6fdbccca7699987345c9428daabccb69b843a9cca99abfdcbccb766cbbacedbbbb865578dc837434adecaccb94a97346228ca9aee98abb8755b978fbbbbbb6598aa6433b898afcbabcc9545796216bb88ccda9aaa7557a85fecbbba9a899aaa8987792fdbacbb933899921c99823cbaaaba78a8dc98bbb9bbaba5899942333d9abeaa99ab866799a976875acccbbba799bc98bbaabbaad7469ca98a8522fdbbabaa967755b9a86753ecaabb9658acb58bbbab99ca456aa73338a9acbcabbba7662379977633bcbcbacb7aacc64cbaabb9ad645a975458a82dcbabcba9778325cb628caaba9aa98657ba69bbbabbaa98bdbbaabaaa6accbbbaaa77bcc98bbacb8bcaaaba8999baa7cbaabdcac87db99b87678addaacdaa854ea888cbccbcca99ab98aaaba9ba9abbbac85cba8bb999aabdcbccbaa65ac97989bd9cbb89aaa8799dd88bababcabba885a654bcba9db8aacbb865c656a9789bcbc8aaaa7998a97ab9abbaacb89da6aca7596deccbbb9967bba86babc99cca9aba8677eb68caaabdacc8bd969b955bb9dda9ba8a767c9768aabd7abb99ba968bbb85bb99cdcacb9cc66c999a88ecbabcbb966cda88cbbc77ccbaacb98bab96aba9aabbcb89a8443aab87bccaacbba6333c889ab999bc99aaa9678bb64bbabbbaac9aba86c77bab9cccaaaca954bca78a9bba9caba8787679caa9aaaaa77ca6bba8aa8a9a8afbbaab9964ac975766fcbccaaabab997aca7caaaaabcc76ddbaa864795ebcabbaa966dc89989ccbcbbababbabbcdcbab9a9bcccaca7aab988cbacebcbacaa88ab87ba98999cc99aca98bcca76caaacdbbd89cb88bbbaaaaddbbaa7a866c9999aabba9bcb9876666bba8aa9b9989ba8bc89ca8acdbbdaba988977bba8799afcacbb9aaba79acc9ababbaaaba7ada79b9a9a98ebdabaab856f987ab6eccbba98accbabcdacca9bacbceaabab889ccdaadd9cbbbb9667aba9a99779668ba888632222595555443221110000000068455544100000000000000000000000000000000',
       ucul: '6b8fffffffdebabebcccabcbbbbbcca79ccaabcbb989969a976c8d999aa88aaa9baaacacccbabbbaac89baabb87898bffaa943bb9634346657aab7957a79bdeed9addcadd9b99a8a989a8baa9a9bbabfa9a8987a5444446a865b97a897a9aaa749976a996668aba9756bcaa999bccb98465657867787655cfffffca877665594444449dca987554443333323333432222222222222333222222222222222222222222222222222222222222',
       chica: '9c4001cb2000004ca100bb8b8000ac60084421754287fe9a8851642a7321dfb631984773238a997410aa65adff8b688743787530ef74a3d93778339b7862107977edfb9a7ca565798669ff6798c6288734aa88876685697fedc95a751196545cfd5a8ad5296924d7bbcdecabaacefaba56657594444cfb6c5bb488a745e9965547996baed8a789533595314ef83a6c93666246d8bcdedbcedeefebd968762697665ff65b6d98964375c9976548677bdfcce3b8572775469ee76b9c93a8cc48b8cb765cc8acdfc753c9841876679ef6849c5675655bc876568a859cefbdd59469797651bfd5a7ae3289712ca885654668cbffb87595741a7864cfc6c3cc1398914c7968775766bcdfcea59641596520dfa4a4cb3688516e5bb899aabbbcefceb56335774447ff87b6c97869557fa86667768aadfd96275885686537ef67c5db676a63a989bcdacbbccefecc868673775408ee5888d77746365c977744677acef88639736797851afe568bb96b6da456ac954100006efbabcdbabbcacd5dfc4b4652645973bb84333520168eecbb8a9ab7ab754dfa554ef4bbaedc45865455666eafc8979ccbaba9723ef98a6e83dc665327643336217cbfd6648aaaabc8aa5ffddeddedecebdcc8754434449adec754ddd9bbccd97ff5515655c7edcb784434653399ceb856cc8ab86566bfe4542118b9da121975434454b6eebccdb9bcf94323bfe45157698afff30843332003e5fc6669dcedebcc86efd875eed688cba76aab9aaaa878ed952aed7bb64321efcadbceeedabd926853347648daec842cddab764221ffcdccbedbcbc833775433b547ecfb952bea69754215ffcbbbbcaacbb342874335753b9cea432cb37d854218ffbbbabdcabca432bc9326dc496de8524dd8ae84421afd89baaadddca321964336753b7dd8426ec3ac85432cfdabcbbdccc9a644c9554ac43d9de9538bb3ab74411dfc7bbadcbecdb625853346637e9ec842adc57765310ffbba9bbb8cac3226999879879bbdb993600007bc213ff5b74b51729318c873213d517fcdb87272220984107ff4a79d53a4a41ac8741113318fedaaa384122984239fe4a9ad35a6831ba9655556329beecca391000a8310bfd4a3a82568942d5ddbacbdddbced99a573234b7343dfa7b3992674820d7842227820cdee985551105b7210ef85b6c81758723b8aacdccdddceed8b6652227a5211ef67a5b76849836f8853338523ccdb783741018b5122f9389795295a938b9aa214cd67ccba76150000952007a51534722426104653100131022773210100002000023102012000000010100000000001100000000000000100000000000000000000000000000'
     };
@@ -762,6 +763,23 @@
       });
     }
     if (!reduce) {
+      // The same buoyancy and sideways drift as the gold bubbles on the bill.
+      // Alternate heights and phase on each side so the records don't fizz in unison.
+      rows.forEach(({ meter }, side) => {
+        const bubbles = $('.fizz', meter.parentNode);
+        for (let i = 0; i < 15; i++) {
+          const bubble = document.createElement('i');
+          const seed = i * 17 + side * 11;
+          const props = {
+            x: (4 + (i * 19 + side * 7) % 93) + '%', y: (seed % 35) + '%',
+            s: (5 + seed % 8) + 'px', d: (3.7 + seed % 27 / 10) + 's',
+            t: (-.2 - seed % 57 / 10) + 's', r: (55 + seed % 53) + 'px',
+            w: (3 + seed % 6) + 'px', o: .45 + seed % 29 / 100
+          };
+          for (const [key, value] of Object.entries(props)) bubble.style.setProperty('--' + key, value);
+          bubbles.append(bubble);
+        }
+      });
       // Register each lamp with the matching switch in the studio photograph.
       [57,112,170,225,284,343,405,467,530,594,658,722,787,851,917,983,1049,1115,1180,1246,1309,1374,1434,1496,1553,1611].forEach(x => {
         const lamp = document.createElement('i');
@@ -1439,12 +1457,10 @@
   if (fizzNote && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => fizzNote.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' }).observe(fizzNote);
   }
-  const fizzPre = $$('.pre');
-  if ('IntersectionObserver' in window) {
-    const watchPre = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-still', !e.isIntersecting)), { rootMargin: '120px 0px' });
-    fizzPre.forEach(pre => watchPre.observe(pre));
-  }
-
+  // A biography changes the positions of the studio and finale below the bill.
+  $$('#bill details').forEach(bio => bio.addEventListener('toggle', () => {
+    if (hasGsap) ScrollTrigger.refresh();
+  }));
   /* Both studio previews open from their own sleeve into the same story player. */
   function initStudioPlayer() {
     if (!story || !storyLinks.length || !storyVid || typeof story.showModal !== 'function') return;

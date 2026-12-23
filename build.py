@@ -227,7 +227,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Jesse Johnson brought the band to Capitol Records. The first single from their 1990 debut was "My Girl".
 - Singles: "My Girl" (1990), "You Can't Buy My Love" (1990)
 - Sound: R&B, funk and new jack swing
-- In the lab: preview Kool Skool’s new single UCUL and hear Noah S. on the third verse of his song Mi Mujer. Watch Treasure Love by A Bizzle and Craig D and BOFETON by Noah S.
+- In the lab: preview Kool Skool’s new single UCUL, hear the NTSG pre-release with Cam Deezy & C Dizzle, and hear Noah S. on the third verse of his song Mi Mujer. Watch Treasure Love by A Bizzle and Craig D and BOFETON by Noah S.
 - Kool Skool is a Minneapolis band; Craig "Dizzle" Dion is Minneapolis bred
 - Before it was Kool Skool, the band was Da Krash
 

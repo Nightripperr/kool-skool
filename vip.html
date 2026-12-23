@@ -135,9 +135,6 @@ html:not(.is-in) .frame { view-transition-name: stage-door; }
 }
 @keyframes no { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px); } 32% { transform: translateX(6px); } 50% { transform: translateX(-4px); } 68% { transform: translateX(3px); } 84% { transform: translateX(-1px); } }
 .alley-copy { text-align: center; }
-.ask-word { display: inline-block; visibility: hidden; padding: 9px; color: var(--bone); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.alley.is-asking .ask-word { visibility: visible; }
-.ask-word:is(:hover,:focus-visible) { color: var(--ivory); }
 .alley-copy h1 { font-size: clamp(30px, 7.8vw, 54px); }
 .cue { margin-top: 12px; min-height: 1.3em; font: 400 clamp(22px, 1.8vw, 27px)/1.3 var(--brush); letter-spacing: 0.01em; }
 /* the word was right: the door swings, and you walk into the light */
@@ -238,8 +235,12 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rd:focus-visible { outline-offset: 6px; }
 .hall-floor { height: 1px; margin-top: -46px; background: linear-gradient(90deg, transparent, rgba(239, 228, 207, 0.16) 12%, rgba(239, 228, 207, 0.16) 88%, transparent); }
 @media (min-width: 1100px) {
-  .doors { overflow: visible; }
+  .doors { overflow: visible; gap: clamp(14px, 1.25vw, 20px); }
   .doors li { flex: 1 1 0; }
+  .rd-plq { padding: 7px 4px; }
+  .rd-plq b { font-size: clamp(15px, 1.3vw, 16px); }
+  .rd-handle { top: 58%; }
+  .rd-tape { top: 57%; right: 13%; font-size: 16px; }
 }
 
 /* ---------- a room ---------- */
@@ -264,6 +265,20 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-copy h2 { font-size: clamp(42px, 6vw, 86px); }
 .rm-from { font: 400 clamp(22px, 1.8vw, 27px)/1.2 var(--brush); margin-top: -4px; }
 .rm-copy p.bio { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.62; color: var(--bone); max-width: 54ch; text-wrap: pretty; }
+/* A name in the spotlight, framed by the stage curtains. */
+.rm-name { position: relative; isolation: isolate; overflow: clip; min-height: 100%; display: grid; place-content: center; justify-items: center; gap: clamp(24px, 5svh, 54px); padding: 80px var(--gutter-r) 80px var(--gutter-l); text-align: center;
+  background: radial-gradient(ellipse 40% 75% at 50% -5%, #e3b26238, transparent), radial-gradient(ellipse 55% 10% at 50% 86%, #edad5d16, transparent), #0c0908; }
+.rm-name::before, .rm-name::after { content: ""; position: absolute; z-index: -1; inset: -4% auto -4% -2%; width: 22%; transform: skewX(-5deg);
+  background: linear-gradient(90deg, #08050486, transparent 58%, #0c0908ae), linear-gradient(#0c0908bd, #18090566 40%, #0c0908df 98%), url(assets/img/velvet-l.webp) center / 100% 100%; }
+.rm-name::after { left: auto; right: -2%; transform: scaleX(-1) skewX(-5deg); }
+.rm-name .rd-star { position: static; width: clamp(36px, 5vw, 64px); height: auto; transform: none; }
+.rm-name h2 { font-size: min(12.5vw, 24svh, 184px); word-spacing: 0.13em; text-shadow: 0 6px 36px #0c0908; }
+.rm-name h2 em { color: var(--gold); }
+.rm-name .name-rule { width: min(46vw, 520px); height: 1px; background: linear-gradient(90deg, transparent, #ecd391 50%, transparent); }
+@media (max-width: 700px) {
+  .rm-name h2 { font-size: min(19vw, 22svh); }
+  .rm-name h2 em { display: block; }
+}
 @media (max-width: 820px) {
   .rm-in { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; }
   .rm-media { width: min(100%, calc(52svh * var(--ar, 0.7087))); }
@@ -373,10 +388,10 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .live-snd { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 999px; font: 500 13px/1 var(--sans); color: var(--ivory); background: rgba(10, 8, 7, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.7); transition: background 0.3s, color 0.3s; }
 #dd-start, #dd-external { position: relative; z-index: 2; background: #170f0ce6; }
 .live-snd[hidden], #dd-start[hidden], #dd-external[hidden] { display: none; }
-#dd-live[aria-busy="true"], #dd-live:has(#dd-external:not([hidden])) {
+#dd-live[aria-busy="true"], #dd-live:has(:is(#dd-start, #dd-external):not([hidden])) {
   background: linear-gradient(#100a084d,#100a08a6), url(assets/img/guitar-800.webp) center 60% / cover;
 }
-#dd-live[aria-busy="true"] iframe { opacity: 0; pointer-events: none; }
+#dd-live[aria-busy="true"] iframe, #dd-start:not([hidden]) ~ iframe { opacity: 0; pointer-events: none; }
 .live-snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .live-snd svg path:first-child { fill: currentColor; stroke: none; }
 .live-snd[aria-pressed="false"] .on, .live-snd[aria-pressed="true"] .off { display: none; }
@@ -471,6 +486,139 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   @keyframes pk-toss { 0% { opacity: 0; transform: translate(-150px, -230px) rotate(-250deg) scale(0.5); } 12% { opacity: 1; } 62% { transform: translate(8px, 10px) rotate(14deg) scale(1.04); } 80% { transform: translate(-3px, -4px) rotate(-5deg) scale(1); } 100% { opacity: 1; transform: none; } }
 }
 
+/* The wordmark follows the room, while the exit stays within reach. */
+.rm:not(#rm-dmizzle)::after {
+  content: "Backstage"; pointer-events: none; position: absolute; top: calc(18px + env(safe-area-inset-top,0px)); left: var(--gutter-l);
+  height: 30px; padding-left: 99px; text-transform: uppercase; letter-spacing: .25em; font: 600 10px/30px var(--sans); color: #f5dfb3;
+  background: url(assets/img/wordmark-320.webp) left center / 74px auto no-repeat, linear-gradient(#f1d9ab75 0 0) 85px center / 1px 14px no-repeat;
+}
+.rm-x { border: 1px solid #ecd3915c; background: #150e0aa8; box-shadow: 0 4px 14px #0b070645; }
+.rm-x:is(:hover,:focus-visible) { color: var(--gold); background: #39281b; }
+.rm .bio, .dd-id .live-note { color: #e5d8c4; }
+.rm h2 em, .rm-wall h3 em { color: #f5dc9f; }
+.rm-copy .rm-from { display: flex; gap: 12px; align-items: center; margin: 0; }
+.rm-copy .rm-from .rd-star { width: 17px; height: 17px; flex: none; }
+.rm-copy .rm-from::after { content: ""; width: clamp(34px,5vw,82px); height: 1px; background: linear-gradient(90deg,#eac684,transparent); }
+.rm-copy h2 { word-spacing: .055em; }
+.rm-play i {
+  background: radial-gradient(ellipse at 45% 10%,#853425,#46110ef2 72%) padding-box,
+              conic-gradient(from 30deg,#fff4cf,#a47333,#fff4cf,#b98749,#fff4cf) border-box;
+  border: 1.5px solid transparent; box-shadow: 0 5px 16px #0c050380, inset 0 0 0 3px #260d0a, inset 0 0 0 4px #ffe7b12e;
+}
+.rm-play i::before { border-left-color: #fff0cc; }
+.rm-media.is-playing .rm-play:focus-visible { opacity: 1; outline-offset: -5px; }
+.rm-media.is-playing .rm-play i::before { width: 15px; height: 19px; margin: 0; border: 0; border-inline: 5px solid #fff0cc; }
+.rm-media figcaption { text-align: center; }
+.rm-media:has(video), .dd-screen .live {
+  border-radius: 5px; box-shadow: 0 0 0 1px #f7d9a0,0 0 0 5px #1c120d,0 0 0 6px #a8865c,0 18px 50px #080403ab;
+}
+
+/* Craig's kit and a strip of concert photographs. */
+#rm-craig {
+  background: linear-gradient(0deg,#110906 0%,transparent 22%),
+    linear-gradient(90deg, #12080630, #11090760 30%, #130a08e6 48%, #100805db 85%, #12090670),
+    url(assets/img/drums-1120.webp) 6% 48% / cover, #160c08;
+}
+#rm-craig .rm-in { padding-top: calc(86px + env(safe-area-inset-top,0px)); }
+#rm-craig .rm-media { transform: rotate(-2deg); }
+#rm-craig .rm-copy h2 { font-size: clamp(56px,5.6vw,82px); line-height: .98; }
+#rm-craig .rm-copy { gap: 16px; text-shadow: 0 1px 4px #090504; }
+#rm-craig .rm-wall { background: linear-gradient(180deg,#120906c9,#120906f0); }
+#rm-craig .wall {
+  --holes: linear-gradient(90deg,#d4ae735e 0 9px,transparent 9px);
+  padding-block: 26px; background: var(--holes) left 5px top 6px / 19px 7px repeat-x,
+    var(--holes) left 5px bottom 6px / 19px 7px repeat-x,#090706;
+}
+#rm-craig .wall li { border-radius: 2px; box-shadow: 0 0 0 1px #d0a97574; }
+
+/* The reel sits between velvet wings. */
+#rm-deedee {
+  background: linear-gradient(90deg,#14060540,#130907d9 18%,#0d0806d4 82%,#14060540),
+    linear-gradient(0deg,#0d0806,transparent 58%,#10090790),
+    url(assets/img/velvet-l.webp) left / 38% 100% no-repeat,
+    url(assets/img/velvet-r.webp) right / 38% 100% no-repeat,#0d0806;
+}
+.dd-top { position: relative; }
+.dd-id { margin-top: clamp(24px, 3.5vh, 44px); }
+.dd-id .rd-star { width: 18px; height: 18px; }
+.dd-id h2 { font-size: clamp(48px,min(7vw,10.4svh),104px); }
+.dd-road li { color: #f6e8d0; }
+.dd-road li svg { margin-top: .12em; }
+
+/* A live booth and a dressing mirror, each with the clip's actual waveform. */
+#rm-noah {
+  background: linear-gradient(90deg,#10090945,#1009073d 32%,#130c09da 56%,#0d09079e),
+    linear-gradient(0deg,#0d09073d,#420d0d35 80%),url(assets/img/lab-studio.webp) 55% 42% / max(100%,244svh) auto,#0e0907;
+}
+#rm-noah .rm-media { transform: rotate(-2deg); }
+#rm-abizzle {
+  background: radial-gradient(ellipse at 74% 28%, #fea4616b,transparent 47%),
+    linear-gradient(90deg,#160809ca,#180909e6 43%,#35150d4d 75%,#14070875),
+    linear-gradient(0deg,#100605dc,transparent 55%,#1d0b08a6),url(assets/img/velvet.webp) center/cover,#190b08;
+}
+#rm-abizzle .rm-media {
+  overflow: visible; width: min(88%,calc(68svh * var(--ar))); border-radius: 2px;
+  box-shadow: 0 0 0 2px #e1c38c,0 0 0 7px #2e190f,0 0 0 8px #b48f5d,0 26px 48px #120507a8;
+}
+#rm-abizzle .rm-media::before, #rm-abizzle .rm-media::after {
+  content: ""; pointer-events: none; position: absolute; inset: -8px auto -8px -51px; width: 42px;
+  background: radial-gradient(circle,#fffdec 2px,#ffebb0 6px,#e2a04d 8px,#442414 9px,#d2a85c 10px,transparent 11px) 50% 0 / 100% 12.5%,
+    radial-gradient(ellipse,#feb24d7a,transparent 70%) 50% 0 / 100% 12.5%;
+}
+#rm-abizzle .rm-media::after { right: -51px; left: auto; }
+#rm-abizzle .rm-play { overflow: hidden; }
+:is(#rm-noah,#rm-abizzle) .rm-copy { gap: clamp(16px,2.3vh,25px); }
+:is(#rm-noah,#rm-abizzle) .rm-copy h2 { font-size: clamp(80px,10vw,152px); }
+:is(#rm-noah,#rm-abizzle) .bio { font-size: clamp(17px,1.44vw,22px); max-width: 39ch; line-height: 1.48; }
+.clip-track { width: min(100%,460px); margin-top: 6px; padding-top: 18px; border-top: 1px solid #d2ac7559; }
+.clip-info { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 500 clamp(24px,2vw,30px)/1.15 var(--display); }
+.clip-info span { color: #e1cfb6; font: 500 13px/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+.clip-wave { display: block; position: relative; height: 46px; margin-top: 6px; }
+.clip-wave svg { display: block; width: 100%; height: 100%; color: #f1d8ac; }
+.clip-wave input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.clip-wave:focus-within { outline: 2px solid #f5dfb3; outline-offset: 3px; }
+.clip-wave:has(input:hover) svg { color: #fff0c5; }
+@media (min-width: 821px) {
+  #rm-abizzle .rm-in { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(48px,6vw,90px); }
+  #rm-abizzle .rm-media { grid-column: 2; grid-row: 1; }
+  #rm-abizzle .rm-copy { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 820px) {
+  .rm .rm-in:not(.has-wall) { align-content: center; }
+  .rm:not(#rm-dmizzle)::after { left: var(--gutter-l); }
+  #rm-craig .rm-in, #rm-noah .rm-in, #rm-abizzle .rm-in { gap: 36px; max-width: 590px; padding-top: calc(86px + env(safe-area-inset-top,0px)); }
+  #rm-craig .rm-media { width: min(77%,calc(49svh * var(--ar))); }
+  #rm-craig .rm-copy h2 { font-size: clamp(47px,11vw,72px); }
+  #rm-craig .rm-copy { gap: 12px; }
+  #rm-cameron .rm-in { padding-top: calc(86px + env(safe-area-inset-top,0px)); }
+  .dd { padding-top: calc(82px + env(safe-area-inset-top,0px)); }
+  .dd-id { gap: 8px; }
+  .dd-id h2 { font-size: clamp(42px,11vw,70px); }
+  .dd-more { margin-top: 28px; }
+  .dd-top,.dd-more { max-width: 590px; }
+  #rm-noah .rm-media { width: min(62%,calc(42svh * var(--ar))); }
+  #rm-abizzle .rm-media { width: min(69%,calc(42svh * var(--ar))); }
+  #rm-abizzle .rm-media::before { left: -45px; }
+  #rm-abizzle .rm-media::after { right: -45px; }
+  :is(#rm-noah,#rm-abizzle) .rm-copy h2 { font-size: clamp(60px,15vw,108px); }
+  :is(#rm-noah,#rm-abizzle) .rm-copy { gap: 12px; }
+  .rm-copy .rm-from { font-size: clamp(18px,5vw,26px); gap: 8px; }
+  .rm-copy .rm-from::after { display: none; }
+  :is(#rm-noah,#rm-abizzle) .bio { font-size: 16px; }
+  .clip-track { padding-top: 12px; margin-top: 2px; }
+  #rm-craig, #rm-noah, #rm-abizzle {
+    background-image: linear-gradient(0deg,#100805e8 36%,#1008051a 78%),var(--art);
+    background-position: center; background-size: cover;
+  }
+  #rm-craig { --art: url(assets/img/drums-1120.webp); }
+  #rm-noah { --art: url(assets/img/lab-studio.webp); background-position: center, 39% center; }
+  #rm-abizzle { --art: linear-gradient(#370f0a60,#15060588),url(assets/img/velvet.webp); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  #rm-craig .rm-media, #rm-noah .rm-media, #rm-cameron .rm-media, .dd-print { transition: transform .65s var(--ease); }
+  :is(#rm-craig,#rm-noah,#rm-cameron) .rm-media:is(:hover,:focus-within,.is-playing),.dd-print:hover { transform: rotate(0); }
+}
+
 /* ---------- what is on in the room ---------- */
 .mix { max-width: 1280px; margin: 0 auto; padding: clamp(32px, 4vw, 48px) var(--gutter-r) 0 var(--gutter-l); }
 .mix-in { max-width: 760px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 18px; padding: 20px 22px 22px; border-radius: 18px; background: linear-gradient(180deg, #171210, #100c0b); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
@@ -544,7 +692,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     <div class="alley-copy">
       <h1 class="h" id="alley-h">Not everybody <em>gets backstage.</em></h1>
       <p class="cue gold" id="cue">Knock.</p>
-      <a class="ask-word" href="mailto:koolskoolmusic@gmail.com?subject=Backstage%20hint">Ask Kool Skool for a hint</a>
     </div>
   </section>
 
@@ -597,6 +744,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         <li><button type="button" class="rd" aria-label="Two DJs. At sound check."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Two DJs</b></span><span class="rd-tape">At sound check</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="noah" aria-label="Noah S., guest artist from Puerto Rico. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Noah S.</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="abizzle" aria-label="A Bizzle, guest artist on Treasure Love. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>A Bizzle</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
+        <li class="is-in"><button type="button" class="rd" data-room="dmizzle" aria-label="D Mizzle. Knock." aria-haspopup="dialog" aria-controls="rm-dmizzle"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>D Mizzle</b></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
       </ul>
       <div class="hall-floor" aria-hidden="true"></div>
     </section>
@@ -632,9 +780,8 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <figcaption class="gold">Dizzle in the Lab Kook’n!</figcaption>
     </figure>
     <div class="rm-copy">
-      <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
-      <h2 class="h" id="rm-craig-h">Craig “Dizzle” Dion</h2>
-      <p class="rm-from gold">Minneapolis bred</p>
+      <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Minneapolis bred</p>
+      <h2 class="h" id="rm-craig-h">Craig <em>“Dizzle”</em> Dion</h2>
       <p class="bio">Craig Dion is a soulful vocalist, drummer, songwriter, and entertainer whose sound blends R&amp;B, soul, funk, and gospel with a contemporary edge. Known for his powerful voice, dynamic musicianship, and genuine connection with audiences, Craig Dion brings passion and authenticity to every performance.</p>
       <p class="bio">Craig D writes and produces for Kool Skool. He’s also producing “Treasure Love” with A Bizzle and “BOFETON” with Noah&nbsp;S.</p>
       <div class="pick-row is-left">
@@ -716,15 +863,15 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   <div class="dd">
     <header class="dd-top">
       <div class="dd-screen">
-        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="304.5-308.75,346.8-349.9,50.9-54.1" data-listen="321.8,363.8,63.4" style="--pic:0.655">
-          <a class="btn-ghost" id="dd-external" href="https://youtu.be/R-U6htyoCfo?t=305" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube ↗</a>
+        <div class="live is-wide" id="dd-live" data-yt="R-U6htyoCfo" data-cuts="50.9-54.1,304.5-308.75,346.8-349.9" data-listen="63.4,321.8,363.8" style="--pic:0.655">
+          <a class="btn-ghost" id="dd-external" href="https://youtu.be/R-U6htyoCfo?t=51" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube ↗</a>
           <button class="btn-ghost" id="dd-start" type="button" hidden>Play Dee Dee’s reel</button>
           <button type="button" class="live-snd" id="dd-snd" aria-pressed="false" hidden><svg class="on" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.6 5a7.2 7.2 0 0 1 0 10"/></svg><svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path d="m13 7.5 5 5m0-5-5 5"/></svg><span>Sound off</span></button>
         </div>
       </div>
       <div class="dd-id">
         <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
-        <h2 class="h" id="rm-deedee-h">Dee Dee James</h2>
+        <h2 class="h" id="rm-deedee-h">Dee Dee <em>James</em></h2>
         <p class="rm-from gold">Lead guitar</p>
         <p class="live-note">On stage with The Dirty Muggs, his band in St. Louis. A few seconds of their reel, playing here from their YouTube. Turn the sound on to hear it. <a href="https://youtu.be/R-U6htyoCfo" target="_blank" rel="noopener">Watch all of it on YouTube</a>.</p>
       </div>
@@ -781,8 +928,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Behind the mix</p>
       <h2 class="h" id="rm-cameron-h">Cameron <em>Dion</em></h2>
       <p class="bio cam-credit">Cameron remixed “UCUL,” the new single from Kool Skool.</p>
-      <p class="bio">As a kid, Cameron rewired a pair of headphones into a mic so he could record on his karaoke machine. In 2011, he started <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>.</p>
-      <p class="bio">In a 2023 interview with the <a href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">Minnesota Spokesman-Recorder</a>, Cameron described working on Mint Condition’s <cite>Healing Season</cite>.</p>
+      <p class="bio">Cameron grew up in Minneapolis, the son of Kool Skool drummer and singer Craig Dion. He got his first keyboard at five. When he wanted to record on his karaoke machine, he wired a pair of headphones into a microphone.</p>
+      <p class="bio">In 2011 he founded <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>, where he makes beats and writes songs. Listen for his signature. He usually slips a producer tag into the first seven bars of a beat.</p>
+      <p class="bio">In a 2023 interview with the <a href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">Minnesota Spokesman-Recorder</a>, Cameron also described working on Mint Condition’s holiday album <cite>Healing Season</cite>.</p>
       <div class="vu-pair" aria-hidden="true">
         <svg class="vu-window" viewBox="0 0 240 122" focusable="false">
           <defs><g id="cam-scale" fill="#271d13">
@@ -815,10 +963,16 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <figcaption class="gold">BOFETON · 0:42</figcaption>
     </figure>
     <div class="rm-copy">
-      <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
-      <h2 class="h" id="rm-noah-h">Noah S.</h2>
-      <p class="rm-from gold">Guest artist · Puerto Rico</p>
+      <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Guest artist · Puerto Rico</p>
+      <h2 class="h" id="rm-noah-h">Noah <em>S.</em></h2>
       <p class="bio">Noah S. is on the mic for “BOFETON,” a new track he’s working on with Craig D. Hear 42 seconds here, then head to the Lab for the third verse of his song “Mi Mujer.”</p>
+      <div class="clip-track" data-peaks="554111358565a958ba5989985889bb87968686872a9ab88648745729565c3bfdbffbcf8bbc789654433211111111">
+        <div class="clip-info">BOFETON<span>0:00 / 0:42</span></div>
+        <label class="clip-wave">
+          <svg viewBox="0 0 368 40" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="2.7"><path stroke="currentColor"/><path stroke="#e44930"/></svg>
+          <input type="range" min="0" max="42" step="0.1" value="0" aria-label="Seek in BOFETON" aria-valuetext="0:00 of 0:42">
+        </label>
+      </div>
       <span class="rm-advisory" role="img" aria-label="Parental Advisory — Explicit Lyrics"></span>
     </div>
   </div>
@@ -833,11 +987,26 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <figcaption class="gold">Treasure Love · 0:18</figcaption>
     </figure>
     <div class="rm-copy">
-      <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
-      <h2 class="h" id="rm-abizzle-h">A Bizzle</h2>
-      <p class="rm-from gold">Guest artist · Treasure Love</p>
+      <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Guest artist · Treasure Love</p>
+      <h2 class="h" id="rm-abizzle-h">A <em>Bizzle</em></h2>
       <p class="bio">A Bizzle joins Craig D on “Treasure Love.” Here’s an 18-second preview from their studio sessions.</p>
+      <div class="clip-track" data-peaks="9fa9d899d8f8a9aef98b979e7f88998d76a886d6d6959ad55689a67c87576e855634837742457522322524432221">
+        <div class="clip-info">Treasure Love<span>0:00 / 0:18</span></div>
+        <label class="clip-wave">
+          <svg viewBox="0 0 368 40" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="2.7"><path stroke="currentColor"/><path stroke="#e44930"/></svg>
+          <input type="range" min="0" max="18" step="0.1" value="0" aria-label="Seek in Treasure Love" aria-valuetext="0:00 of 0:18">
+        </label>
+      </div>
     </div>
+  </div>
+</dialog>
+
+<dialog class="rm" id="rm-dmizzle" aria-labelledby="rm-dmizzle-h">
+  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <div class="rm-name">
+    <svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg>
+    <h2 class="h" id="rm-dmizzle-h">D <em>Mizzle</em></h2>
+    <i class="name-rule" aria-hidden="true"></i>
   </div>
 </dialog>
 
@@ -872,9 +1041,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   let pass = null;
   const save = () => { if (pass) store.set('ks-vip', JSON.stringify({ n: pass.n, at: pass.at })); };
 
-  /* The word. Kept out of plain sight; the hints on the door lead to it. To change it, change this line. */
-  const WORDS = atob('YnViYmxufGJ1YmJsaW58YnViYmxlbg==').split('|'), NEAR = atob('YnViYg==');
-  const NO = ['Not tonight.', 'Still no. The word is on the site.', 'Hint: Dizzle says it’s go’n to be…', 'Six letters and an apostrophe. Starts with b.'];
+  const WORDS = atob('YnViYmxufGJ1YmJsaW58YnViYmxlbg==').split('|');
   const norm = s => String(s).toLowerCase().replace(/[^a-z]/g, '');
 
   /* Pass numbers come from the same numbers database as the play counts. Automated browsers and ?nostats devices are not counted. */
@@ -949,7 +1116,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
   /* ---------- the door ---------- */
   const alley = $('#alley'), frame = $('#frame'), word = $('#word'), said = $('#said'), cue = $('#cue');
-  const state = { knocked: false, tries: 0, opening: false };
+  const state = { knocked: false, opening: false };
   function jolt(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); el.addEventListener('animationend', () => el.classList.remove(cls), { once: true }); }
   $('#knock').addEventListener('click', () => {
     if (state.opening) return;
@@ -962,7 +1129,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (!state.knocked) {
       state.knocked = true;
       frame.classList.add('is-asked');
-      alley.classList.add('is-asking');
       cue.textContent = 'Say the word.';
       word.tabIndex = 0; $('#say').tabIndex = 0;
     }
@@ -974,11 +1140,10 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const v = norm(word.value);
     if (!v) { said.textContent = 'Say the word.'; return; }
     if (WORDS.some(w => v.includes(w))) { letIn(); return; }
-    state.tries++;
     word.value = '';
     jolt(frame, 'is-no');
     if (soundOn) audio.thump(150, 0.5);
-    said.textContent = v.includes(NEAR) ? 'Close. Say it the way Dizzle says it.' : NO[Math.min(state.tries, NO.length) - 1];
+    said.textContent = 'Incorrect password. Try again.';
   });
   function letIn() {
     state.opening = true;
@@ -986,7 +1151,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     said.textContent = 'It’s bubbl’n. Come on in.';
     cue.textContent = '';
     frame.classList.remove('is-asked');
-    alley.classList.remove('is-asking');
     pass = { n: kept ? kept.n : 0, name: '', at: (kept && kept.at) || Date.now() }; save();
     issue();
     if (soundOn) { audio.thump(200, 0.5, 0.12); audio.thump(140, 0.55, 0.32); }
@@ -1106,7 +1270,15 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     f.inert = true;
     // with no cuts listed it is the whole reel on a loop
     f.src = reelHost + '/embed/' + reel.dataset.yt + '?autoplay=1&mute=1&playsinline=1&controls=0&rel=0' + (reelCuts.length ? '&enablejsapi=1&start=' + Math.max(0, Math.ceil(from)) + '&origin=' + encodeURIComponent(location.origin) : '&loop=1&playlist=' + reel.dataset.yt);
-    f.addEventListener('load', () => { let n = 0; const hi = setInterval(() => { if (d.heard || ++n > 40 || !f.isConnected) { clearInterval(hi); return; } try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), reelHost); } catch (e) {} }, 250); });
+    f.addEventListener('load', () => {
+      clearInterval(d.handshake);
+      if (!f.isConnected || d.heard) return;
+      let n = 0;
+      d.handshake = setInterval(() => {
+        if (d.heard || ++n > 40 || !f.isConnected) { clearInterval(d.handshake); return; }
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), reelHost); } catch (e) {}
+      }, 250);
+    });
     reel.appendChild(f); decks[i] = d;
     return d;
   }
@@ -1121,7 +1293,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       reelUnavailable();
       return;
     }
-    if (message?.event === 'onAutoplayBlocked' && i === reelLive) {
+    if (message?.event === 'onAutoplayBlocked' && i === reelLive && reelSnd.hidden) {
       reel.removeAttribute('aria-busy');
       reelStart.hidden = false;
     }
@@ -1222,7 +1394,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     startTimer = after(10000, () => {
       if (decks[0] === first && !first.on) {
         reel.removeAttribute('aria-busy');
-        first.f.inert = false;
         reelStart.hidden = false;
       }
     });
@@ -1232,7 +1403,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     clearTimeout(startTimer);
     clearInterval(reelTick);
     reelHush();
-    decks.forEach(d => d.f.remove());
+    decks.forEach(d => { clearInterval(d.handshake); d.f.remove(); });
     decks = [];
     reel.removeAttribute('aria-busy');
     reelExternal.hidden = reelStart.hidden = reelSnd.hidden = true;
@@ -1398,6 +1569,39 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   $$('.rm-media video').forEach(clip => {
     const box = clip.closest('.rm-media'), button = $('.rm-play', box);
     const label = button.dataset.clip || 'the clip';
+    // The two guest rooms have waveforms sampled from their individual clips.
+    const track = $('.clip-track', box.closest('dialog'));
+    if (track) {
+      const slider = $('input', track), counter = $('.clip-info span', track), paths = $$('path', track);
+      const bars = [...track.dataset.peaks].map((v, i) => {
+        const h = parseInt(v, 16);
+        return 'M' + (4 * i + 2) + ' ' + (20 - h) + 'v' + (2 * h);
+      }).join('');
+      paths.forEach(path => path.setAttribute('d', bars));
+      let pending = null;
+      const paint = () => {
+        const t = pending ?? clip.currentTime, length = Number(slider.max);
+        slider.value = t;
+        slider.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(length));
+        counter.textContent = fmt(t) + ' / ' + fmt(length);
+        paths[1].style.clipPath = 'inset(0 ' + Math.max(0,100 - t / length * 100) + '% 0 0)';
+      };
+      clip.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(clip.duration)) slider.max = clip.duration;
+        if (pending !== null) { clip.currentTime = pending; pending = null; }
+        paint();
+      });
+      slider.addEventListener('input', () => {
+        if (clip.readyState) clip.currentTime = Number(slider.value);
+        else {
+          pending = Number(slider.value);
+          if (clip.preload === 'none') { clip.preload = 'metadata'; clip.load(); }
+        }
+        paint();
+      });
+      clip.addEventListener('timeupdate', paint);
+      paint();
+    }
     let wasOn = false;
     button.addEventListener('click', () => {
       if (clip.paused) clip.play().catch(() => {});

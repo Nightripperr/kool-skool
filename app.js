@@ -664,7 +664,7 @@
     const status = $('.lab-status', room);
     const rows = $$('.lab-side', room).map(row => ({
       key: row.dataset.side, link: $('a', row), slider: $('input', row),
-      meter: $('.lab-meter', row), label: $('.lab-time', row), arm: $('.lab-arm', row)
+      meter: $('.lab-meter', row), label: $('.lab-time', row)
     }));
     // Local RMS levels from the two published excerpts at 20 samples/second.
     const envelope = {
@@ -687,7 +687,6 @@
         const elapsed = fmt(seconds);
         row.slider.setAttribute('aria-valuetext', elapsed + ' of ' + fmt(total));
         row.label.textContent = active && seconds > 0 && p < 1 ? elapsed : fmt(total);
-        if (!reduce) row.arm.style.setProperty('--drop', (16 + p * 17).toFixed(2) + 'deg');
       }
     }
     function illuminate() {

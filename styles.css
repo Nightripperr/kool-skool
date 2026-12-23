@@ -1435,19 +1435,6 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab-side + .lab-side .lab-label { background-color: #c9a369; background-image: url(assets/img/wordmark-320.webp), radial-gradient(ellipse at 44% 24%, #b17329, #52270a); }
 .lab-label::before { content: ""; position: absolute; inset: 46%; border-radius: 50%; background: #150e08; box-shadow: 0 0 0 .6px #f7d795; }
 .lab-label::after { content: ""; position: absolute; inset: 70% 32% 18%; border-block: 1px solid #ffe2a99c; }
-.lab-arm {
-  position: absolute; left: 92%; top: 3%; width: 12%; aspect-ratio: 1; border-radius: 50%; transform-origin: 50% 50%;
-  background: radial-gradient(circle at 40% 36%, #fff8d5, #a97841 61%, #513629 73%); box-shadow: 0 0 0 1px #190f08, 1px 2px 5px #000;
-  transform: rotate(0); transition: transform .65s var(--ease);
-}
-.lab-arm i {
-  position: absolute; top: 54%; left: 34%; width: 30%; height: 404%; border-radius: 1px;
-  background: linear-gradient(90deg,#71502d,#fff0bd 35%,#d7ba78 70%,#71502d); box-shadow: 2px 2px 3px #0009;
-}
-.lab-arm i::after {
-  position: absolute; bottom: -8%; left: -90%; width: 230%; height: 22%; content: ""; border-radius: 1px;
-  background: linear-gradient(90deg,#331d10,#ffdd92 25%,#986037 72%,#381908); transform: rotate(24deg); box-shadow: 2px 1px 2px #0007;
-}
 @keyframes lab-spin { to { transform: rotate(1turn); } }
 .lab-meta { display: grid; gap: 4px; padding-bottom: 24px; }
 .lab-meta b { font: 500 clamp(28px,2.65vw,49px)/1 var(--display); letter-spacing: -.045em; }
@@ -1455,7 +1442,6 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab-time { font-variant-numeric: tabular-nums; }
 .lab-side .pre-go { width: clamp(46px,3.65vw,62px); height: auto; aspect-ratio: 1; }
 .lab-side a:is(:hover,:focus-visible) .lab-record { scale: 1.055; box-shadow: 0 8px 18px #080604dd, 0 0 0 1px #f5c582; }
-.lab-side a:is(:hover,:focus-visible) .lab-arm { transform: rotate(11deg); }
 .lab-side a:is(:hover,:focus-visible,.playing-cut) .pre-go {
   background: radial-gradient(circle at 48% 28%, #fa5341, #9e120c 76%); transform: scale(1.055);
   box-shadow: inset 0 0 0 1px #ffac72a8, 0 5px 18px #ae241063;
@@ -1464,7 +1450,6 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab-side a.playing-cut .pre-go i { width: 13px; height: 16px; margin: 0; border: 0; border-inline: 4px solid #fff1d5; }
 .lab-side a:active .pre-go { transform: scale(.91); }
 .lab-side a.playing-cut { color: #ffda91; }
-.lab .lab-side a.playing-cut .lab-arm { transform: rotate(var(--drop,16deg)); }
 .lab.is-in .lab-label { animation-play-state: running; }
 .lab.is-in .lab-side a.is-current:not(.playing-cut) .lab-label { animation-play-state: paused; }
 .lab.is-in .lab-light i { animation-play-state: running; }
@@ -1488,6 +1473,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab-cut { min-width: 0; display: grid; justify-items: start; }
 .lab-cut + .lab-cut { margin-top: clamp(24px,3.6vw,65px); }
 .lab-frame {
+  grid-area: 1 / 1;
   --slant: -3deg; position: relative; display: block; width: 100%; overflow: hidden; border-radius: 8px;
   background: #050404; transform: perspective(850px) rotate(var(--slant)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transform-origin: 50% 80%; box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 5px #120c08, 0 0 0 6px #af8557aa, 0 18px 40px #000b;
@@ -1503,11 +1489,15 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab-cut:is(:hover,:focus-visible) .lab-frame::after { transform: translateX(100%); }
 .lab-watch { position: absolute; inset: auto 0 0; padding: 18% 6% 6%; display: flex; align-items: center; gap: 9px; background: linear-gradient(transparent,#040302dd); color: #fff4da; font-size: 14px; }
 .lab-watch .pre-go { width: 42px; height: 42px; background: #0a0807bb; }
-.lab-warning { position: absolute; right: 5%; bottom: 6%; width: clamp(54px,4.7vw,80px); transform: rotate(-4deg); filter: drop-shadow(1px 2px 2px #0007); }
-.lab-warning svg { display: block; width: 100%; height: auto; }
-.lab-warning text { font: 900 17px/1 Arial, sans-serif; fill: white; text-anchor: middle; stroke: white; stroke-width: .4; }
-.lab-warning text:nth-of-type(2) { fill: #010101; stroke: black; font-size: 34px; stroke-width: 1.8; }
-.lab-warning text:nth-of-type(3) { font-size: 15px; }
+/* Keep the sticker level, separate from the tilting print. Crop the square artwork to its ink. */
+.lab-warning {
+  grid-area: 1 / 1; place-self: end; z-index: 1; pointer-events: none;
+  width: clamp(61px,5.15vw,88px); aspect-ratio: 390 / 241; margin: 0 9% 11% 0;
+  background: #000 url(assets/img/explicit-lyrics.png) center / 103% auto no-repeat;
+  box-shadow: inset 0 0 0 1px #000, 1px 2px 3px #0008;
+  transition: translate .52s var(--ease);
+}
+.lab-cut:is(:hover,:focus-visible) .lab-warning { translate: 0 -8px; }
 .lab-credit.kicker { position: relative; margin-top: clamp(22px,1.8vw,36px); font-size: clamp(21px,1.85vw,30px); padding-right: 4px; }
 .lab-cut strong { font: 500 clamp(28px, 2.7vw, 48px)/1.08 var(--display); letter-spacing: -.044em; }
 .lab-from { font-size: 14px; color: #d9c4aa; margin-top: 6px; }
@@ -1529,11 +1519,13 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 }
 @keyframes lab-cue { from { translate: -12% 0; scale: .8; } to { translate: 0 0; } }
 @keyframes lab-sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes lab-print { from { opacity: .15; transform: translateY(46px) rotate(4deg); } to { opacity: 1; transform: none; } }
+@keyframes lab-print { from { opacity: .15; transform: translateY(46px); } to { opacity: 1; transform: none; } }
 @keyframes lab-pressing { from { opacity: .2; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1230px) {
+  .lab-warning { margin-bottom: calc(11% + 45px); width: 64px; }
+}
 @media (max-width: 1140px) {
   .lab-inner { grid-template-columns: 43% 45%; }
-  .lab-warning { bottom: calc(7% + 45px); width: 58px; }
   .lab-cut strong { font-size: clamp(23px,2.55vw,30px); }
   .lab-credit.kicker { font-size: 20px; }
   .lab-audio { --disc: 82px; }
@@ -1547,7 +1539,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .lab-room img, .lab-lamps { width: max(100%,104cqh); }
   .lab-room img { mask-image: linear-gradient(transparent, black 36%); }
   .lab-room::after { background: linear-gradient(180deg, var(--ink-2), #1c100635 22%, #0f080563 54%, #0a0405c9 79%, #0c060641 86%,transparent 92%, var(--ink)); }
-  .lab-warning { width: clamp(52px,9vw,70px); }
+  .lab-warning { width: clamp(58px,11vw,76px); }
   .lab-cut strong { font-size: clamp(23px,6.4vw,40px); }
   .lab-credit.kicker { font-size: clamp(17px,4.4vw,26px); }
 }
@@ -1562,8 +1554,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .lab-watch { font-size: 12px; gap: 6px; }
   .lab-watch .pre-go { width: 34px; height: 34px; }
   .lab-watch .pre-go i { border-width: 6px 0 6px 10px; }
-  .lab-warning { bottom: calc(6% + 36px); }
-  .lab-warning text { stroke-width: .8; }
+  .lab-warning { margin-bottom: calc(11% + 36px); }
   .lab-side .pre-go { width: 44px; }
   .lab-meter { right: 104px; }
   .lab-meta b { font-size: clamp(25px,6.9vw,34px); }
@@ -1580,6 +1571,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 @media (prefers-reduced-motion: reduce) {
   .lab { --apron: 0px; }
   .lab-cut .lab-frame, .lab-cut + .lab-cut .lab-frame, .lab-cut:is(:hover,:focus-visible) .lab-frame, .lab-cut:active .lab-frame { transform: none; }
+  .lab-cut:is(:hover,:focus-visible) .lab-warning { translate: none; }
   .lab-frame::after, .pre-single::after, .lab-light { display: none; }
 }
 

@@ -667,7 +667,7 @@ em { font-style: italic; }
 /* ---------- the legacy continues: the 2027–2028 return ---------- */
 .next {
   position: relative; z-index: 3; background: var(--ink-2); color: var(--ivory); overflow: hidden;
-  padding-block: clamp(90px, 12vh, 150px) clamp(120px, 18vh, 200px);
+  padding-block: clamp(90px, 12vh, 150px) clamp(24px, 2.25vw, 40px);
   padding-left: var(--gutter-l); padding-right: var(--gutter-r);
 }
 .next-glow { position: absolute; inset: 0; pointer-events: none;
@@ -1097,7 +1097,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 
   .notes { grid-template-columns: 1fr; min-height: 0; }
   .finale { margin-top: -8svh; padding-top: 8svh; }
-  .next { padding-block: 72px 64px; }                /* just clears the pedal section's overlap: no empty band after the clip */
+  .next { padding-block: 72px 20px; }
   .next-inner { grid-template-columns: 1fr; gap: 36px; }
   .next-head .h-display { font-size: clamp(50px, 14vw, 80px); }
   .bill-list li { font-size: 26px; padding: 13px 0; }
@@ -1361,7 +1361,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
 .lab {
   --apron: 16svh; --brush: "KS Brush", var(--display);
   position: relative; z-index: 3; isolation: isolate; overflow: hidden; background: var(--ink);
-  padding: clamp(108px, 9vw, 178px) var(--gutter-r) calc(var(--apron) + clamp(192px, 18vw, 382px)) var(--gutter-l);
+  padding: clamp(64px, 4.8vw, 86px) var(--gutter-r) calc(var(--apron) + clamp(192px, 18vw, 382px)) var(--gutter-l);
 }
 .lab-room { position: absolute; inset: 0 0 var(--apron); z-index: -1; pointer-events: none; overflow: hidden; container-type: size; }
 .lab-room img, .lab-lamps {
@@ -1539,7 +1539,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .lab-audio { --disc: 82px; }
 }
 @media (max-width: 959px) {
-  .lab { padding-top: 90px; padding-bottom: calc(var(--apron) + 236px); }
+  .lab { padding-top: 76px; padding-bottom: calc(var(--apron) + 236px); }
   .lab-inner { max-width: 570px; grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "tracks" "portraits"; row-gap: 32px; }
   .lab-head h2 { font-size: clamp(60px,15.5vw,104px); }
   .lab-sleeves { margin-top: 24px; gap: clamp(23px,5vw,40px); }
@@ -1552,7 +1552,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .lab-credit.kicker { font-size: clamp(17px,4.4vw,26px); }
 }
 @media (max-width: 767px) {
-  .lab { --apron: 8svh; padding-top: 56px; padding-bottom: calc(var(--apron) + 185px); }
+  .lab { --apron: 8svh; padding-top: 40px; padding-bottom: calc(var(--apron) + 185px); }
   .lab-inner { row-gap: 24px; }
   .lab-audio { --gap: 15px; }
   .lab-head .lede { font-size: 16px; margin-top: 22px; }

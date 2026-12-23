@@ -506,7 +506,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-x { border: 1px solid #ecd3915c; background: #150e0aa8; box-shadow: 0 4px 14px #0b070645; }
 .rm-x:is(:hover,:focus-visible) { color: var(--gold); background: #39281b; }
 .rm .bio, .dd-id .live-note { color: #e5d8c4; }
-.rm h2 em, .rm-wall h3 em { color: #f5dc9f; }
+.rm h2 em { color: #f5dc9f; }
 .rm-copy .rm-from { display: flex; gap: 12px; align-items: center; margin: 0; }
 .rm-copy .rm-from .rd-star { width: 17px; height: 17px; flex: none; }
 .rm-copy .rm-from::after { content: ""; width: clamp(34px,5vw,82px); height: 1px; background: linear-gradient(90deg,#eac684,transparent); }
@@ -524,7 +524,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   border-radius: 5px; box-shadow: 0 0 0 1px #f7d9a0,0 0 0 5px #1c120d,0 0 0 6px #a8865c,0 18px 50px #080403ab;
 }
 
-/* Craig's kit and a strip of concert photographs. */
+/* Craig's kit and the two original photo walls. */
 #rm-craig {
   background: linear-gradient(0deg,#110906 0%,transparent 22%),
     linear-gradient(90deg, #12080630, #11090760 30%, #130a08e6 48%, #100805db 85%, #12090670),
@@ -534,13 +534,9 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 #rm-craig .rm-media { transform: rotate(-2deg); }
 #rm-craig .rm-copy h2 { font-size: clamp(56px,5.6vw,82px); line-height: .98; }
 #rm-craig .rm-copy { gap: 16px; text-shadow: 0 1px 4px #090504; }
-#rm-craig .rm-wall { background: linear-gradient(180deg,#120906c9,#120906f0); }
-#rm-craig .wall {
-  --holes: linear-gradient(90deg,#d4ae735e 0 9px,transparent 9px);
-  padding-block: 26px; background: var(--holes) left 5px top 6px / 19px 7px repeat-x,
-    var(--holes) left 5px bottom 6px / 19px 7px repeat-x,#090706;
+#rm-craig .rm-wall {
+  background: radial-gradient(70% 55% at 28% 12%, rgba(244, 221, 157, 0.13), transparent 62%) fixed, #0c0908;
 }
-#rm-craig .wall li { border-radius: 2px; box-shadow: 0 0 0 1px #d0a97574; }
 
 /* The reel sits between velvet wings. */
 #rm-deedee {

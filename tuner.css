@@ -1,0 +1,41 @@
+.footer .ride {--px:max(.06vw,.64px)}
+@media(max-width:950px){.footer .ride{--px:clamp(.35px,.108vw,.68px)}}
+.footer .ride:after {
+ height:calc(260 * var(--px));background:url(assets/img/console.webp) center bottom / calc(1691 * var(--px)) 100% no-repeat;
+ mask-image:linear-gradient(transparent,#000 17%,#000 96%,transparent)
+}
+.ks-tuner {
+ position:absolute;left:50%;bottom:0;translate:-50% 0;width:calc(940 * var(--px));height:calc(260 * var(--px));
+ color:#f3c68b;isolation:isolate;--station:23%;--plate:url(assets/img/console.webp);
+}
+.ks-tuner [data-fm]{display:flex;position:absolute;align-items:center;justify-content:center;color:inherit;background:none;border:0;padding:0;margin:0;text-decoration:none;scroll-margin-block:90px 170px}
+.ks-glass{position:absolute;inset:18.6% 20.7% 35% 21.6%;transform:rotate(-.65deg);border-radius:2%/8%;box-shadow:inset 0 5px 10px #0009,inset 0 -1px #f1a45445;background:linear-gradient(162deg,#ffca7d10,transparent 40%,#e598380a 70%,transparent);pointer-events:none}
+.ks-band{position:absolute;inset:57% 7% 11%;border-bottom:1px solid #dfa360;background:repeating-linear-gradient(90deg,#f1b868 0 .35%,transparent .35% 2%) bottom/100% 23% no-repeat,repeating-linear-gradient(90deg,#ffc779 0 .45%,transparent .45% 10%) bottom/100% 41% no-repeat;filter:drop-shadow(0 0 3px #f37d2690)}
+.ks-band span{position:absolute;top:-5%;translate:-50% 0;font:600 max(8px,calc(16 * var(--px)))/1 monospace}
+.ks-band i{position:absolute;bottom:-9%;top:-7%;left:var(--station);width:max(2px,.68%);background:#ffdb8b;box-shadow:0 0 3px #ff7e13,0 0 9px 2px #f65b0b;transition:left .64s cubic-bezier(.2,.73,.27,1.09)}
+.ks-tuner .ks-left,.ks-tuner .ks-right{width:28%;height:24%;top:19%;min-height:32px;transform:rotate(-.65deg)}
+.ks-tuner .ks-left{left:22%}
+.ks-tuner .ks-right{left:50%;top:18%}
+.ks-tuner b{font:600 max(10px,calc(22 * var(--px)))/1 'Arial Narrow',var(--sans,sans-serif);text-transform:uppercase;letter-spacing:.105em;white-space:nowrap;text-shadow:0 -1px 1px #070200,0 1px 0 #7d421b,0 0 6px #e7843466;transition:filter .18s,transform .16s}
+.ks-tuner b:before{content:'';display:inline-block;width:.28em;height:.28em;border-radius:50%;background:#86512b;vertical-align:middle;margin-right:.5em;box-shadow:inset 0 1px 1px #190b01}
+.ks-tuner .tuned b:before{background:#ffe8a3;box-shadow:0 0 6px 2px #ff7e24}
+.ks-tuner [data-fm]>i{position:absolute;width:calc(98 * var(--px));height:calc(98 * var(--px));border-radius:50%;background:var(--plate) calc(-445 * var(--px)) calc(-95 * var(--px)) / calc(1691 * var(--px)) auto;left:calc(-137 * var(--px));top:calc(44 * var(--px));transition:transform .2s,filter .2s,box-shadow .2s}
+.ks-tuner [data-fm]>i:after{content:'';position:absolute;inset:-14%;min-width:44px;min-height:44px}
+.ks-tuner .ks-right>i{left:calc(337 * var(--px));top:calc(35 * var(--px));background-position:calc(-1182 * var(--px)) calc(-82 * var(--px))}
+.ks-tuner .ks-social{width:27.4%;height:20%;top:79%;translate:0 -50%;min-height:44px}
+.ks-tuner .ks-0{left:22.9%}.ks-tuner .ks-1{left:50.5%;top:78%}
+.ks-tuner .radio-key{width:99%;height:calc(44 * var(--px));font:600 max(10px,calc(19 * var(--px)))/1 var(--sans,sans-serif);letter-spacing:.04em;color:#ebc08a;gap:.44em;background:linear-gradient(#553625,#281a11 12%,#1b110c 65%,#261912 85%,#100907 92%);transition:translate .16s,scale .16s,filter .16s,box-shadow .16s}
+.ks-tuner svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8}
+.ks-tuner [data-fm]:is(:hover,:focus-visible,.tuned) :is(b,.radio-key,i){filter:brightness(1.28) drop-shadow(0 0 3px #e8843133)}
+.ks-tuner [data-fm]:is(:active,.pulse)>i{transform:translateY(3%) scale(.9);box-shadow:inset 0 6px 9px #070200da;filter:brightness(.78);transition-duration:.07s}
+.ks-tuner [data-fm]:is(:active,.pulse) b{transform:scale(.96)}
+.ks-tuner [data-fm]:is(:active,.pulse) .radio-key{translate:0 max(2px,calc(4 * var(--px)));scale:.96 .88;box-shadow:inset 0 4px 7px #060200,0 -2px 2px #050200;filter:brightness(.8);transition-duration:.06s}
+.ks-tuner [data-fm]:focus-visible{outline:2px solid #ffd185;outline-offset:1px}
+@media(max-width:600px){
+ .ks-tuner b{letter-spacing:.03em;font-size:clamp(9px,2.6vw,14px)}
+ .ks-tuner .radio-key{height:clamp(23px,5vw,30px);letter-spacing:0;gap:.25em}
+ .ks-tuner .ks-social{top:84%}
+ .ks-tuner .ks-left,.ks-tuner .ks-right{min-height:0;height:27%}
+ .ks-tuner .ks-band{top:59%;bottom:7%}
+}
+@media(prefers-reduced-motion:reduce){.ks-tuner *{transition:none!important}}

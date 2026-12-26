@@ -1,0 +1,241 @@
+/* The curtain opens on a small collection, with more pieces on request. */
+#merch-dialog {
+  --pad:clamp(18px,3.1vw,48px); --gold:#eac78d; --muted:#cebdad;
+  padding:0; width:min(1230px,95vw); height:min(92dvh,1060px); max-height:94dvh;
+  margin:auto; color:var(--ivory); background:#120f0e; font:1rem/1.45 var(--sans);
+  border:1px solid #bd96634d; border-radius:12px;
+  overscroll-behavior:contain; overflow-y:auto; scrollbar-color:#79614a #151211;
+  scroll-padding:105px 0 24px; cursor:auto;
+}
+#merch-dialog::backdrop {background:rgba(10,5,4,.88);backdrop-filter:blur(12px)}
+html:has(#merch-dialog[open]) {overflow:hidden}
+#merch-dialog button {cursor:pointer;text-align:center;font-weight:570;transition:background .22s,color .22s,border-color .22s}
+#merch-dialog button:disabled {cursor:default;opacity:.54}
+#merch-dialog :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+#merch-dialog h3:focus {outline:none}
+#merch-dialog svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ks-top {
+  display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);
+  position:sticky;top:0;z-index:4;padding:17px var(--pad);
+  background:linear-gradient(90deg,#220b09b3,#36060452,#130806cc),url(assets/img/velvet-l.webp) center 43%/cover,#46120e;
+  border-bottom:1px solid #e7bd7938;box-shadow:0 6px 25px #0003;
+}
+#ks-shop-title {display:flex;gap:.22em;align-items:center;margin-right:auto;font:500 clamp(1.65rem,3.3vw,3rem)/1 var(--display);letter-spacing:-.055em}
+#ks-shop-title img {width:clamp(112px,15vw,185px);height:auto}
+.ks-bag,.ks-x,.ks-main,.ks-back,.ks-filter,.ks-qty,.ks-sizes,.ks-notice {display:flex;align-items:center;gap:10px}
+.ks-bag,.ks-x {height:44px;border-radius:100px;justify-content:center;border:1px solid #efd7ab61;background:#120a0799}
+.ks-bag {padding:0 13px 0 17px}
+.ks-bag b {min-width:1.6em;padding:3px 6px;border-radius:50%;font-size:.875rem;color:#241810;background:var(--ivory)}
+.ks-x {width:44px;flex-shrink:0}
+.ks-content {padding:0 var(--pad) var(--pad)}
+.ks-filter {gap:4px;flex-wrap:wrap;padding:22px 0 19px}
+.ks-filter button,.ks-sizes button {padding:9px 18px;min-height:42px;color:var(--muted);font-size:.95rem;border-radius:30px}
+.ks-filter [aria-pressed=true],.ks-sizes [aria-pressed=true] {color:var(--ink);background:var(--ivory)}
+.ks-filter span {margin-left:auto;color:var(--muted);font-size:.91rem}
+.ks-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(23px,2.6vw,42px) clamp(12px,1.6vw,24px)}
+#merch-dialog .ks-tile {display:block;width:100%;text-align:left}
+.ks-img {display:block;border-radius:6px;background:#241e1a;aspect-ratio:1;overflow:hidden;position:relative}
+.ks-img::after {content:"";position:absolute;inset:0;border:1px solid #fff1;border-radius:inherit;pointer-events:none}
+.ks-img img,.ks-hero img,.ks-line img {width:100%;height:100%;object-fit:contain}
+.ks-img img {transition:transform .54s var(--ease)}
+.ks-name,.ks-price {display:block}
+.ks-name {font-weight:640;line-height:1.25;font-size:clamp(1rem,1.3vw,1.18rem);letter-spacing:-.018em;margin:14px 0 4px;text-wrap:balance}
+.ks-price {font-size:.92rem;color:var(--muted);font-weight:450}
+.ks-live,.ks-copy .ks-price {color:var(--gold)}
+.ks-end {display:grid;justify-items:center;gap:10px;margin-top:38px;border-top:1px solid var(--line);padding-top:28px;color:var(--muted);font-size:.9rem}
+.ks-main {justify-content:center;background:var(--ivory);color:var(--ink);padding:12px 26px;border-radius:40px;min-height:50px;font-size:1rem}
+#merch-dialog .ks-main {font-weight:660}
+.ks-back {font-size:.97rem;color:var(--muted);gap:6px;min-height:64px}
+#merch-dialog .ks-back svg {width:14px}
+.ks-detail {display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(28px,5vw,75px);align-items:center}
+.ks-hero {background:#0c0a09;aspect-ratio:1;overflow:hidden;border-radius:8px}
+.ks-copy {padding-right:clamp(6px,2.4vw,48px)}
+.ks-type {font:400 1.65rem/1.4 "KS Brush",var(--display);color:var(--gold);margin-bottom:8px}
+#merch-dialog h3 {font:500 clamp(2.3rem,4vw,4.7rem)/1.02 var(--display);letter-spacing:-.043em;text-wrap:balance}
+.ks-copy .ks-price {margin-top:15px;font-size:1.19rem}
+.ks-note {color:var(--muted);font-size:1.02rem;line-height:1.55;text-wrap:pretty;margin:18px 0}
+.ks-sizes {flex-wrap:wrap;gap:7px;padding-top:15px;border-top:1px solid var(--line)}
+.ks-sizes button {min-height:44px;padding-inline:15px;border:1px solid var(--line-strong);border-radius:5px}
+.ks-sizes button:disabled {text-decoration:line-through}
+.ks-copy .ks-main,.ks-cart .ks-main {margin-top:27px;width:100%}
+.ks-copy [data-add],.ks-cart .ks-main {background:#b6241c;color:#fff4e0}
+.ks-cart {max-width:670px;margin:10px auto 0}
+.ks-cart h3 {margin-bottom:24px}
+.ks-line {display:grid;grid-template-columns:105px 1fr auto;gap:20px;padding:18px 0;border-block:1px solid var(--line)}
+.ks-line+.ks-line {border-top:0}
+.ks-line img {height:auto;aspect-ratio:1;background:#211d1b;border-radius:4px}
+.ks-line strong,.ks-line span {display:block}
+.ks-line span,.ks-small {color:var(--muted);font-size:.92rem}
+.ks-qty {margin-top:10px;gap:5px}
+.ks-qty button {min-height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line-strong);font-size:1.12rem}
+.ks-qty b {min-width:1.3em;text-align:center;font-weight:500}
+.ks-qty [data-remove],.ks-notice button {border:none;color:var(--muted);text-decoration:underline;text-underline-offset:4px;font-size:.89rem;padding:0 10px}
+.ks-sum {display:flex;justify-content:space-between;font-size:1.22rem;margin-top:24px}
+.ks-cart .ks-note {margin:5px 0}
+.ks-small,.ks-alert {text-align:center;margin-top:12px}
+.ks-notice,.ks-alert {color:#ffccaf}
+.ks-notice {padding:10px 0 16px;flex-wrap:wrap}
+.ks-notice button {padding:8px 0}
+@media (hover:hover) {
+  .ks-tile:hover img {transform:scale(1.045)}
+  .ks-tile:hover .ks-name,.ks-back:hover,.ks-qty button:hover {color:var(--gold)}
+  .ks-bag:hover,.ks-x:hover,.ks-filter button[aria-pressed=false]:hover,.ks-sizes button[aria-pressed=false]:enabled:hover {color:var(--ivory);background:#ffffff14}
+  .ks-main:enabled:hover {background:var(--gold)}
+  .ks-copy [data-add]:enabled:hover,.ks-cart .ks-main:enabled:hover {background:var(--red)}
+}
+@media (max-width:900px) {
+  .ks-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ks-filter button {padding-inline:13px}
+  .ks-filter span {display:none}
+}
+@media (max-width:690px) {
+  #merch-dialog {width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;--pad:4.8vw;scroll-padding-top:82px}
+  .ks-content {padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  .ks-top {padding-block:calc(12px + env(safe-area-inset-top)) 12px}
+  .ks-bag {gap:7px;padding:0 9px 0 13px}
+  .ks-bag span {display:none}
+  .ks-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .ks-name {font-size:1rem;margin:10px 0 3px}
+  .ks-filter {padding:14px 0;gap:3px;justify-content:space-between}
+  .ks-filter button {font-size:.91rem;padding:7px 10px;min-height:40px}
+  .ks-detail {display:block}
+  .ks-hero {max-height:45dvh;width:100%;aspect-ratio:1.1}
+  .ks-copy {padding:16px 0 0}
+  .ks-copy .ks-price {margin-top:10px}
+  .ks-copy .ks-main {margin-top:18px}
+  .ks-type {font-size:1.35rem}
+  .ks-back {min-height:52px}
+  .ks-note {font-size:1rem;margin:13px 0}
+  .ks-line {grid-template-columns:74px 1fr;gap:0 13px;position:relative}
+  .ks-line>strong {position:absolute;right:0;top:18px}
+  .ks-line>div>strong {padding-right:58px}
+  .ks-end {margin-top:28px;padding-top:22px}
+}
+@media (max-width:485px) {
+  .ks-filter {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .ks-filter button {border:1px solid var(--line)}
+  .ks-qty {gap:2px}
+}
+@media (max-width:370px) {
+  #ks-shop-title img {width:93px}
+  .ks-bag {gap:5px;padding-inline:9px}
+  .ks-line {grid-template-columns:55px 1fr}
+}
+@media (prefers-reduced-motion:reduce) {
+  #merch-dialog[open],#merch-dialog * {transition:none!important;animation:none!important}
+}
+/* Keep the original paired drops as supplied, framing one garment at a time. */
+.look [data-merch-id] .look-shift {display:grid;place-items:center;container-type:size}
+.ks-preview {display:block;width:min(100cqw,100cqh);aspect-ratio:1;overflow:hidden;position:relative}
+.ks-hero.ks-cut {position:relative;aspect-ratio:1;width:min(100%,46dvh);margin:auto}
+.ks-grid .ks-cut img,.look [data-merch-id] .ks-cut img,.ks-detail .ks-cut img {
+  position:absolute;display:block;width:202%;height:202%;max-width:none;max-height:none;
+  object-fit:fill;top:var(--top,-.5%);left:var(--left,-.5%);
+}
+.ks-cut-1,.ks-cut-3 {--left:-101.5%}
+.ks-cut-2,.ks-cut-3 {--top:-101.9%}
+.ks-cut-0 img {transform-origin:25% 25%}
+.ks-cut-1 img {transform-origin:75% 25%}
+.ks-cut-2 img {transform-origin:25% 75%}
+.ks-cut-3 img {transform-origin:75% 75%}
+@media(min-width:801px){.ks-hero.ks-cut {width:100%}}
+@media(max-width:800px){.ks-hero.ks-cut{width:min(100%,45dvh)}}
+
+/* The three studio stills open only the pieces in the photograph. */
+#look-rail [data-look-ids] .look-shift {display:block;container-type:normal}
+#look-rail [data-look-ids] img {display:block;object-fit:cover;object-position:50% 50%}
+#look-rail [data-look-ids] .look-img::before {display:none}
+#look-rail [data-look-ids]:hover img {transform:scale(1.035)}
+#look-rail [data-look-ids] .look-caption strong {white-space:nowrap}
+#look-rail [data-look-ids] .look-caption span {font-size:13px;line-height:1.2}
+.ks-set-title {display:flex;align-items:center;gap:18px;padding:8px 0 16px}
+#merch-dialog .ks-set-title h3 {font:500 clamp(27px,3.2vw,43px)/1.12 var(--display);letter-spacing:-.04em}
+.ks-set-title .ks-back {margin-right:auto}
+.ks-set {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px) {
+ .ks-set {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ks-set li:first-child {grid-column:1/-1}
+ .ks-set-title {gap:6px}
+ #merch-dialog .ks-set-title h3 {font-size:clamp(21px,6.8vw,32px)}
+}
+@media (min-width:768px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
+  .lookbook-rail .look {width:clamp(265px,68svh - 157px,550px)}
+}
+@media (max-width:767px) {
+ .look [data-look-ids] .look-img {aspect-ratio:4/5}
+ .look [data-look-ids] .look-caption {flex-direction:row;align-items:baseline}
+}
+
+/* A die-cut concert ticket with two separately moving pieces. */
+#lookbook-note {display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+#lookbook-hint {display:block;margin:0;grid-area:1/1;justify-self:start}
+#draw-curtain {justify-self:start;grid-area:1/1;z-index:1;border:0;background:none;box-shadow:none;padding:0 6px;min-height:44px;font-size:14px;color:#e6cda7;gap:8px}
+#lookbook-note #lookbook-hint {display:none}
+#lookbook-note .ks-ticket {
+  --stock:linear-gradient(113deg,#cd9148,#ffe4ac 24%,#e5b363 61%,#ffe8b4 90%,#c68b45);
+  --notch:radial-gradient(circle at 0 50%,transparent 6px,#000 6.7px);
+  grid-area:1/2;position:relative;display:flex;gap:0;align-items:stretch;justify-content:center;
+  background:none;box-shadow:none;padding:0;max-width:none;border-radius:0;
+  width:clamp(330px,29vw,408px);height:clamp(66px,8.7svh,82px);transform:rotate(-1.5deg);
+  cursor:pointer;color:#31150b;filter:drop-shadow(1px 3px 0 #845827) drop-shadow(1px 5px 6px #0009);
+  transition:transform .3s var(--spring),filter .3s ease;
+}
+.ks-ticket .ks-pass,.ks-ticket .ks-stub {position:relative;background:var(--stock);display:flex;align-items:center;border-radius:3px 0 0 3px}
+.ks-ticket .ks-pass {mask-image:var(--notch);width:80%;padding:4px 0 4px 5px}
+.ks-ticket .ks-pass::before,.ks-ticket .ks-stub::before {
+ content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #64271299;
+ box-shadow:inset 0 0 0 2px #fff2;
+}
+.ks-ticket .ks-pass::after,.ks-ticket .ks-stub::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(87deg,#32170409 0 1px,#fff1 1px 2px,transparent 2px 5px);
+}
+.ks-ticket .ks-pass::before {right:4px}
+.ks-ticket .ks-ink {display:grid;place-items:center;align-self:stretch;margin:2px 0 2px 2px;width:41%;background:linear-gradient(137deg,#641008,#a92114 50%,#5d0805);box-shadow:inset 0 0 0 3px #651009,inset 0 0 0 4px #e6b56788}
+.ks-ink img {width:86%;height:auto;transform:rotate(-4deg);filter:drop-shadow(0 1px 1px #0006)}
+.ks-pass-title,.ks-stub {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.ks-pass-title {flex:1;padding-right:3px}
+.ks-ticket small {font:700 clamp(8px,.66vw,10px)/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em}
+.ks-pass-title strong {font:700 clamp(22px,2.05vw,29px)/1 var(--display);letter-spacing:-.05em;text-shadow:0 1px #fff5}
+.ks-ticket .ks-stub {width:20%;border-radius:0 3px 3px 0;mask-image:radial-gradient(circle at 100% 50%,transparent 6px,#000 6.7px);transform-origin:0 85%;padding-right:3px;transition:transform .32s var(--spring);border-left:2px dashed #533018b0;gap:6px}
+.ks-ticket .ks-stub small {font-size:clamp(7px,.57vw,9px);letter-spacing:.065em;color:#831e13}
+.ks-ticket .ks-stub svg {width:34px;height:14px;stroke-width:2}
+#lookbook-note .ks-ticket:focus-visible {outline:2px solid #ffc986;outline-offset:7px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #lookbook-note .ks-ticket:hover {transform:rotate(.5deg) translateY(-4px);filter:brightness(1.08) drop-shadow(1px 3px 0 #845827) drop-shadow(2px 7px 8px #000b)}
+ .ks-ticket:hover .ks-stub {transform:rotate(5deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ks-ticket.ks-torn .ks-stub {animation:ks-rip .3s ease-in both}
+ @keyframes ks-rip {30% {transform:rotate(8deg)}100% {transform:translate(36px,25px) rotate(34deg);opacity:0}}
+ #merch-dialog.ks-encore[open] {animation:none}
+ #merch-dialog.ks-encore::before,#merch-dialog.ks-encore::after {
+  content:"";position:absolute;top:0;height:100%;width:50.5%;z-index:6;pointer-events:none;
+  background:#470704 url(assets/img/velvet-l.webp) 50% 50%/cover;box-shadow:0 0 35px #000b;
+  transform-origin:left;left:0;animation:ks-lift .76s .03s cubic-bezier(.67,.03,.17,.99) both;
+ }
+ #merch-dialog.ks-encore::after {left:auto;right:0;background-image:url(assets/img/velvet-r.webp);transform-origin:right;animation-delay:.055s}
+ @keyframes ks-lift {0% {transform:scaleX(1)}92% {opacity:1}100% {transform:scaleX(0);opacity:0}}
+}
+@media(max-width:840px){
+ #lookbook-note {grid-template-columns:1fr auto;gap:10px}
+ #lookbook-note .ks-ticket {grid-area:1/1;justify-self:start}
+ #draw-curtain {grid-area:1/2;justify-self:end}
+}
+@media(max-width:560px){
+ #lookbook-note {display:flex;flex-direction:column;align-items:center;gap:11px}
+ #lookbook-note .ks-ticket {width:min(100%,360px);flex:none;height:68px}
+ #lookbook-note #draw-curtain {font-size:13px;min-height:44px}
+ #lookbook-note #draw-curtain svg {display:block}
+ .ks-pass-title strong {font-size:clamp(19px,5.95vw,23px)}
+ .ks-ticket small {font-size:clamp(7px,2.12vw,9px);letter-spacing:.035em}
+ .ks-ticket .ks-stub small {font-size:clamp(6px,1.82vw,7.3px)}
+}
+@media (forced-colors:active){
+ #lookbook-note .ks-ticket {border:1px solid ButtonText}
+}
+@media (min-width:1150px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+ .lookbook-rail .look {width:clamp(270px,28.5vw,58svh - 90px)}
+}
+.ks-img:has(img[src^="https://imgproxy.fourthwall"]),.ks-hero:has(img[src^="https://imgproxy.fourthwall"]) {background:radial-gradient(ellipse at 45% 36%,#a17a5c 0%,#51392b 45%,#231915 76%,#170d0c 100%)}
+.ks-img img[src^="https://imgproxy.fourthwall"],.ks-hero img[src^="https://imgproxy.fourthwall"] {filter:drop-shadow(2px 9px 8px #08040280)}

@@ -109,6 +109,8 @@ if GTAG_ID:
 </script>
 """
 
+for script in ("merch-checkout.js", "merch.js"):
+    body = body.replace(f'src="{script}"', f'src="{script}?v={stamp(script)}"')
 site_body = body.replace('<script src="app.js"></script>', f'<script src="app.js?v={stamp("app.js")}"></script>')
 assert site_body != body, "app.js script tag not found"
 site_body = site_body.replace('src="stage-audio.js"', f'src="stage-audio.js?v={stamp("stage-audio.js")}"')
@@ -148,6 +150,7 @@ site = f"""<!doctype html>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css?v={stamp('styles.css')}">
 <link rel="stylesheet" href="tuner.css?v={stamp('tuner.css')}">
+<link rel="stylesheet" href="merch.css?v={stamp('merch.css')}">
 </head>
 <body>
 {site_body}
@@ -161,6 +164,7 @@ artifact = f"""<title>Kool Skool</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="tuner.css">
+<link rel="stylesheet" href="merch.css?v={stamp('merch.css')}">
 <script>window.KS_NO_EMBED = true;</script>
 {body}
 """

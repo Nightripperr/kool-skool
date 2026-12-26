@@ -552,14 +552,27 @@ em { font-style: italic; }
 }
 .look { flex: none; height: 100%; width: calc((100svh - 300px) * 0.8); min-width: 260px; max-width: 520px; perspective: 1200px; }
 .look > a { display: block; height: 100%; }
-.look figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; gap: 14px; }
+.look :is(figure, [data-merch-id]) { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; gap: 14px; }
 .look-img {
   position: relative; overflow: hidden; min-height: 0; background-size: cover; background-position: center;
   border-radius: 2px; transform-style: preserve-3d; will-change: transform;
 }
 .look-shift { display: block; width: 116%; height: 100%; max-width: none; margin-left: -8%; will-change: transform; }
 .look-shift img { width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 0.9s var(--ease); }
-.look > a:hover .look-shift img { transform: scale(1.04); }
+.look > :is(a, button):hover .look-shift img { transform: scale(1.04); }
+/* Keep all of the print, brim and sleeves visible as the rail moves. */
+.look [data-merch-id] { width: 100%; }
+.look [data-merch-id] .look-img { display: block; min-width: 0; width: 100%; isolation: isolate; background: #190f0d; }
+.look [data-merch-id] .look-img::before {
+  content: ""; position: absolute; inset: -24px; background: var(--shot) center / cover;
+  filter: blur(18px) brightness(0.66); pointer-events: none;
+}
+.look [data-merch-id] .look-shift { position: relative; width: 100%; margin-left: 0; }
+.look [data-merch-id] .look-shift img { object-fit: contain; }
+.look [data-merch-id]:hover .look-shift img { transform: scale(1.012); }
+.look [data-merch-id]:focus-visible { outline-offset: -2px; }
+.look [data-merch-id] .look-open { opacity: 1; transform: none; color: #ffe6bb; }
+.look [data-merch-id] .look-open svg { stroke: currentColor; }
 /* Leave the stands and cymbals inside the frame, even at the end of the moving rail. */
 [data-gallery="drums"] .look-shift { width: 100%; margin-left: 0; }
 [data-gallery="drums"] .look-shift img { object-fit: contain; background: #170b06; }
@@ -569,7 +582,7 @@ em { font-style: italic; }
   background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 235, 200, 0.22), transparent 55%);
   mix-blend-mode: screen;
 }
-.look > a:hover .look-sheen { opacity: 1; }
+.look > :is(a, button):hover .look-sheen { opacity: 1; }
 .look-open {
   position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%;
   background: rgba(10, 8, 7, 0.6); border: 1px solid var(--line-strong);
@@ -578,20 +591,74 @@ em { font-style: italic; }
   transition: opacity 0.3s, transform 0.4s var(--ease), background 0.3s;
 }
 .look-open svg { width: 14px; height: 14px; stroke: var(--ivory); fill: none; stroke-width: 1.5; }
-.look > a:hover .look-open, .look > a:focus-visible .look-open { opacity: 1; transform: none; }
-.look > a:hover .look-open { background: var(--red); border-color: var(--red); }
-.look figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
-.look figcaption strong { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.03em; }
-.look figcaption span { font-size: 12px; color: var(--dust); text-align: right; }
+.look > :is(a, button):hover .look-open, .look > :is(a, button):focus-visible .look-open { opacity: 1; transform: none; }
+.look > :is(a, button):hover .look-open { background: var(--red); border-color: var(--red); }
+.look :is(figcaption, .look-caption) { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.look :is(figcaption, .look-caption) strong { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.03em; }
+.look :is(figcaption, .look-caption) span { font-size: 12px; color: var(--dust); text-align: right; }
+.look .look-caption span { color: var(--bone); font-size: 14px; }
 .lookbook-note {
-  padding-left: var(--gutter-l); padding-right: var(--gutter-r); font-size: 12px; color: var(--dust);
-  display: flex; justify-content: space-between; gap: 20px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r); position: relative; z-index: 7;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 14px; color: var(--bone); font-size: 14px;
+}
+#lookbook-hint { margin-left: 10px; }
+.lookbook-note button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+  border-radius: 100px; min-height: 50px; padding: 0 22px; white-space: nowrap;
+  font: 600 15px/1.25 var(--sans); transition: transform .18s var(--ease), filter .24s, box-shadow .22s;
+}
+.lookbook-note svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+.look-shop {
+  background: linear-gradient(170deg, #ffedc6 4%, #efcd8a 48%, #d9a351);
+  color: #260f08; text-shadow: 0 1px 0 #fff5;
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -2px 2px #73431255, 0 3px #754110, 0 8px 18px #0008;
+}
+#draw-curtain {
+  color: #ffe9ca; background: linear-gradient(#332521ed, #180f0eea);
+  border: 1px solid #edce9359; box-shadow: inset 0 1px 1px #fff2, 0 3px #0b0402, 0 8px 18px #0006;
+}
+#draw-curtain[aria-expanded="false"] svg { color: #ffd08b; }
+@media (hover: hover) {
+  .lookbook-note button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+}
+.lookbook-note button:active { transform: translateY(3px); box-shadow: inset 0 3px 5px #0004; }
+@media (max-width: 1100px) { #lookbook-hint { display: none; } }
+@media (max-width: 880px) {
+  .lookbook-note { gap: 9px; }
+  .lookbook-note button { padding: 0 16px; font-size: 14px; gap: 6px; }
+}
+@media (max-width: 767px) {
+  .lookbook-note { justify-content: center; }
+  .lookbook-note button { min-height: 48px; flex: 1 auto; max-width: 224px; padding: 0 10px; }
+}
+@media (max-width: 350px) {
+  .lookbook-note button { padding: 0 8px; }
+  #draw-curtain svg { display: none; }
 }
 /* the house curtain: two drops of red velvet, each its own render (tools/velvet.py models the hanging folds and
    shades them as pile: dark where you look into it, glowing where it turns away) that gather to the wings as the
    collection arrives */
 .curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-.curtain.is-open { display: none; }
+.lookbook-pin:not(.curtain-live) .curtain { display: none; }
+.curtain-live .curtain { transition: visibility 0s; }
+.curtain-live:not(.curtain-open) .curtain { pointer-events: auto; }
+.curtain-live:not(.curtain-open) #lookbook-hint { visibility: hidden; }
+.curtain-open .curtain { visibility: hidden; transition-delay: 1.16s; }
+.curtain .drape { transition: transform 1.08s cubic-bezier(.68, .02, .26, 1); }
+.curtain .drape-r { transition-delay: .055s; }
+.curtain-open .drape-l { transform: translateX(-10%) scaleX(.08); }
+.curtain-open .drape-r { transform: translateX(10%) scaleX(.08); }
+.curtain .curtain-spot, .curtain .curtain-title { transition: opacity .38s .64s, scale .48s .6s var(--ease); }
+.curtain-open .curtain-spot, .curtain-open .curtain-title { opacity: 0; scale: 1.06; transition-delay: 0s; }
+.curtain-live .lookbook-window, .curtain-live .lookbook-head {
+  transition: opacity .5s .48s, translate .64s .42s var(--ease);
+}
+.curtain-live:not(.curtain-open) :is(.lookbook-window, .lookbook-head) {
+  opacity: 0; translate: 0 24px; transition-delay: .27s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain-live .curtain, .curtain-live .curtain *, .curtain-live .lookbook-window, .curtain-live .lookbook-head { transition: none; }
+}
 .drape {
   position: absolute; top: 0; bottom: 0; width: 51%; display: block; will-change: transform; backface-visibility: hidden;
   background: #4a0806 center / cover no-repeat;
@@ -1218,7 +1285,9 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .track-name { font-size: clamp(24px,7.4vw,32px); }
   .track-go { width: clamp(56px,16vw,68px); }
 
-  .lookbook-pin { height: auto; min-height: 0; padding-top: 72px; padding-bottom: 36px; gap: 24px; }
+  .lookbook-pin { height: auto; min-height: 0; padding-top: 44px; padding-bottom: calc(158px + env(safe-area-inset-bottom, 0px)); gap: 20px; }
+  .lookbook-pin .curtain-title { top: 40%; font-size: min(13.6vw, 74px); }
+  .lookbook-pin .merch-h { font-size: min(13.6vw, 78px); }
   .lookbook-head { grid-template-columns: 1fr; gap: 18px; align-items: start; }
   .lookbook-head .h-display { font-size: clamp(56px, 16vw, 84px); }
   .lookbook-head .lede { display: block; max-width: 30ch; padding-bottom: 0; }
@@ -1228,11 +1297,11 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .lookbook-window::-webkit-scrollbar { display: none; }
   .lookbook-rail { height: auto; gap: 14px; }
   .look { width: calc(100vw - 64px); max-width: 440px; height: auto; scroll-snap-align: center; }
-  .look figure { grid-template-rows: auto auto; gap: 12px; height: auto; }
+  .look :is(figure, [data-merch-id]) { grid-template-rows: auto auto; gap: 12px; height: auto; }
   .look-img { aspect-ratio: 4 / 5; }
-  .look figcaption { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .look figcaption strong { font-size: 24px; }
-  .look figcaption span { text-align: left; }
+  .look :is(figcaption, .look-caption) { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .look :is(figcaption, .look-caption) strong { font-size: 24px; }
+  .look :is(figcaption, .look-caption) span { text-align: left; }
   .look-open { opacity: 1; transform: none; }
 
   .notes { grid-template-columns: 1fr; min-height: 0; }
@@ -1312,6 +1381,27 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .gallery[data-look="drums"] .gallery-figure img { max-height: max(170px, 92svh - 136px); }
 }
 
+/* Short landscape displays have room to swipe, but not enough height to pin. */
+@media (min-width: 768px) and (max-height: 639px) {
+  .lookbook-pin { height: auto; min-height: 0; padding-top: 72px; }
+  .lookbook-head .merch-h { font-size: 54px; margin-top: 0; }
+  .lookbook-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .lookbook-rail { height: auto; }
+  .look { width: clamp(255px, 50svh, 345px); height: auto; scroll-snap-align: center; }
+  .look-img { aspect-ratio: 1; }
+}
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .look [data-merch-id] { height: auto; grid-template-rows: auto auto; }
+  .look .look-img { aspect-ratio: 1; }
+}
+@media (min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .lookbook-pin { grid-template-rows: auto minmax(0,1fr) auto; }
+  .lookbook-head .merch-h { font-size: clamp(54px, min(7vw, 11vh), 112px); }
+  .look { width: clamp(268px, 76svh - 180px, 590px); }
+}
+html:not(.js) .lookbook-window { overflow-x: auto; }
+html:not(.js) .lookbook-arrows { display: none; }
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
@@ -1321,7 +1411,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
   .intro { display: none !important; }
   .vinyl { transform: translateX(48%) !important; }
   .inner-sleeve { transform: translateX(-26%) !important; }
-  .curtain { display: none; }
+  .curtain-open .curtain { display: none; }
   .wipe { display: none; }
   .notes, .finale { clip-path: none !important; margin-top: 0; padding-top: 0; }
   .lookbook-pin { height: auto; min-height: 0; }

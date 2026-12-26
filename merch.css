@@ -191,11 +191,6 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 #wear-h .merch-mark {width:100%;height:auto;translate:none}
 #wear-h em {font-size:.99em;margin-top:-.09em}
 #lookbook-note {display:flex;align-items:center;justify-content:center;padding:0;width:100%;pointer-events:auto}
-.ks-foot {position:absolute;z-index:7;left:var(--gutter-l);bottom:clamp(14px,2.3vw,36px);display:flex;gap:clamp(12px,1.6vw,30px);align-items:center}
-#draw-curtain {display:inline-flex;align-items:center;color:#f4dcba;background:none;border:0;box-shadow:none;min-height:44px;padding:0;gap:8px;font:550 14px/1.35 var(--sans)}
-#draw-curtain[hidden] {display:none}
-#draw-curtain svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#draw-curtain:hover {color:#fff}
 .set-peek img[data-peek="merch"] {object-position:75% 50%}
 @media(min-width:768px) and (min-aspect-ratio:2/1) {
  .ks-collection img {width:auto;height:100svh;margin-left:auto;mask-image:linear-gradient(90deg,transparent,black 32%)}
@@ -243,10 +238,9 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  .ks-ticket small {font-size:6px;letter-spacing:.04em}
  .ks-ticket .ks-stub small {font-size:5.5px}
  .ks-ticket .ks-stub svg {width:25px}
- #draw-curtain {font-size:13px}
 }
 @media(max-width:767px){
- #lookbook-pin {padding-bottom:calc(146px + env(safe-area-inset-bottom));background:#0a0807}
+ #lookbook-pin {padding-bottom:0;background:#0a0807}
  #look-window {display:flex;flex-direction:column;align-items:center}
  .ks-collection img {height:min(95vw,570px);max-height:none;object-fit:cover;object-position:98% 50%}
  .ks-collection::after {background:linear-gradient(0deg,#0a0807,transparent 13%)}
@@ -256,13 +250,11 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  #wear-h .reveal-in {display:flex;align-items:center;gap:.22em;justify-content:center}
  #wear-h .merch-mark {width:3.6em;translate:0 -.04em}
  #wear-h em {margin-top:.18em}
- #lookbook-note {margin:6px 0 12px}
+ #lookbook-note {margin:6px 0 23px}
  #lookbook-note .ks-ticket {height:auto;width:min(82%,350px)}
  .ks-ticket small {font-size:clamp(6px,1.9vw,8px);letter-spacing:.04em}
  .ks-ticket .ks-stub small {font-size:clamp(5.5px,1.63vw,7px)}
  .ks-pass-title strong {font-size:clamp(18px,5.3vw,23px)}
- .ks-foot {position:relative;left:auto;bottom:auto;justify-content:center;gap:14px;margin-top:8px}
- #draw-curtain {font-size:13px}
  .lookbook-pin .curtain-title {font-size:12.4vw}
 }
 @media(forced-colors:active){#lookbook-note .ks-ticket {border:1px solid ButtonText}}

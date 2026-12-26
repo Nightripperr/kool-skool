@@ -613,11 +613,6 @@ em { font-style: italic; }
   color: #260f08; text-shadow: 0 1px 0 #fff5;
   box-shadow: inset 0 1px 1px #fff9, inset 0 -2px 2px #73431255, 0 3px #754110, 0 8px 18px #0008;
 }
-#draw-curtain {
-  color: #ffe9ca; background: linear-gradient(#332521ed, #180f0eea);
-  border: 1px solid #edce9359; box-shadow: inset 0 1px 1px #fff2, 0 3px #0b0402, 0 8px 18px #0006;
-}
-#draw-curtain[aria-expanded="false"] svg { color: #ffd08b; }
 @media (hover: hover) {
   .lookbook-note button:hover { transform: translateY(-2px); filter: brightness(1.12); }
 }
@@ -633,7 +628,6 @@ em { font-style: italic; }
 }
 @media (max-width: 350px) {
   .lookbook-note button { padding: 0 8px; }
-  #draw-curtain svg { display: none; }
 }
 /* the house curtain: two drops of red velvet, each its own render (tools/velvet.py models the hanging folds and
    shades them as pile: dark where you look into it, glowing where it turns away) that gather to the wings as the

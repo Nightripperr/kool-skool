@@ -1086,35 +1086,17 @@
   magnetic($('#finale-cta'), 0.28, 60);
 
   initStudioPlayer();
-  // The curtain opens on one studio image. A deliberate close lasts until
-  // the section has left the screen, even while the visitor scrolls.
-  const wear = $('#lookbook-pin'), draw = $('#draw-curtain');
-  if (wear && draw) {
-    const label = $('span', draw), preview = $('#look-window');
-    let manuallyClosed = false;
-    function showCollection(open) {
-      wear.classList.toggle('curtain-open', open);
-      draw.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? 'Close curtains' : 'Open curtains';
-      preview.inert = !open;
-    }
+  // Red velvet parts as the collection comes into view. Keyboard focus
+  // reveals the collection too, even before it reaches the scroll threshold.
+  const wear = $('#lookbook-pin');
+  if (wear && !reduce && 'IntersectionObserver' in window) {
     wear.classList.add('curtain-live');
-    draw.hidden = false;
-    draw.addEventListener('click', () => {
-      manuallyClosed = wear.classList.contains('curtain-open');
-      showCollection(!manuallyClosed);
-    });
-    if (!reduce && 'IntersectionObserver' in window) {
-      showCollection(false);
-      new IntersectionObserver(entries => {
-        const entry = entries[entries.length - 1];
-        if (entry.intersectionRatio >= .16 && !manuallyClosed) showCollection(true);
-        if (!entry.isIntersecting && !wear.contains(document.activeElement)) {
-          manuallyClosed = false;
-          showCollection(false);
-        }
-      }, {threshold:[0,.16]}).observe(wear);
-    } else showCollection(true);
+    wear.addEventListener('focusin', () => wear.classList.add('curtain-open'));
+    new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      if (entry.intersectionRatio >= .16) wear.classList.add('curtain-open');
+      else if (!entry.isIntersecting && !wear.contains(document.activeElement)) wear.classList.remove('curtain-open');
+    }, {threshold:[0,.16]}).observe(wear);
   }
   if (!hasGsap) return;
 

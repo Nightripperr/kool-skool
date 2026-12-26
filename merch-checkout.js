@@ -1,137 +1,77 @@
-// Public item photos, prices and variant IDs verified at publication.
-// Fourthwall confirms current stock and prices on its hosted checkout page.
+/* Prices and sale permissions are checked again on the server. The local snapshot
+   keeps the catalog and saved bag usable offline, but can never enable payment. */
 (() => {
   'use strict';
-  const verified = [
-  {
-    "id": 44,
-    "fourthwallId": "b40b76d5-dd03-4a92-b5fe-21e295ef6099",
-    "name": "Backstage Pick Hoodie",
-    "image": "https://imgproxy.fourthwall.dev/sjjDjgSe4YNRpGT4M1gJ41PvVT-FWU-518Aij5xSU1o/w:1920/sm:1/enc/7i0P5f9yDMGD0F7s/WXI7jFjkmmcdPdLm/oPqJ6rnjpl6m-wu7/Bx7l_czxEAbuBs6_/LO7uRAztvYTgue97/AhFa2lRPtVgXGaoc/7V4Etvcnwr6C9SEC/swrbdVZOs_jMHDfR/oq4pVgEka8YQ5AXu/yjLjYJIoEwX3d0IL/VHkWaAT2P5LEmqke/VDxCzLPaiQzwkIkY/5UtPv0ZHO-qYL0kh/ina12DGrGAjItzSQ/HUNyhfoHOQE.webp",
-    "variants": [
-      {
-        "id": "35ace9a4-4f1a-4be4-8c0b-0928019b81c5",
-        "label": "Black, S",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "ef951b6a-0ca7-4caa-83c3-c1742ec96aec",
-        "label": "Black, M",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "9b026c04-abcb-40f9-944f-a3c38d471350",
-        "label": "Black, L",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "174e6825-46ce-4f95-b695-f11eea3fd13c",
-        "label": "Black, XL",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "7d68cc94-28a1-47f7-a6a5-403fb5233b8c",
-        "label": "Black, 2XL",
-        "price": 64,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "e2767639-fb67-4ba2-802f-98228c529ee9",
-        "label": "Black, 3XL",
-        "price": 66,
-        "available": true,
-        "limit": 99
-      }
-    ]
-  },
-  {
-    "id": 1,
-    "fourthwallId": "179768ba-438b-454b-af60-2c25fc7c31d0",
-    "name": "Signature Hoodie",
-    "image": "https://imgproxy.fourthwall.dev/bs_nzRTDBFjLqVwiEvA0m8Ql6GWIWkRusRSdZPmdIO4/w:1920/sm:1/enc/EIOJBLednc9Svfne/VfDMuY24Z7xujB1K/Ukw6WetAM0Rz3XGZ/TPwXq3rN9bS1W_qD/pWldxt2eNdIEzdbm/OzbbSTZU-VOGeweb/sxtAtNoppofcYQ7L/8zPe8a8guCENMmWN/FepAyb6L6irZrbhm/p2jSyHtuVJx4juxO/8ullbDtsMhziYGIq/4C24LrDiT9SvBTdL/DRELPllKPDqmj-Zc/S6uNB12TrjYZYM9V/zFoOLQtZmE4.webp",
-    "variants": [
-      {
-        "id": "ad4b1823-bbe9-40c2-9a65-c22ead686e5c",
-        "label": "Black, S",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "ff46ba43-ba24-460e-894d-5b36c13ce59b",
-        "label": "Black, M",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "20f4a419-a942-4b39-8647-6b29ae930ae4",
-        "label": "Black, L",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "32bdefe1-7778-46ea-a190-2866ae71477a",
-        "label": "Black, XL",
-        "price": 62,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "983369c0-cce3-4fac-a285-1464d82b6d3c",
-        "label": "Black, 2XL",
-        "price": 64,
-        "available": true,
-        "limit": 99
-      },
-      {
-        "id": "001df00e-620b-4b21-8f30-c19db21126db",
-        "label": "Black, 3XL",
-        "price": 66,
-        "available": true,
-        "limit": 99
-      }
-    ]
-  }
-];
-  const variants = new Map();
-  async function load(list) {
-    const items = new Map();
-    variants.clear();
-    for (const p of verified) {
-      if (!list.some(d => d.id === p.id && d.fourthwallId === p.fourthwallId && d.name === p.name)) continue;
-      for (const v of p.variants) {
-        if (variants.has(v.id) || !/^[a-f0-9-]{36}$/i.test(v.id)) throw new Error('Check product options.');
-        variants.set(v.id,v);
-      }
-      items.set(p.id,p);
+  const endpoint = 'https://rwqhoytrcguehzykgivy.supabase.co/functions/v1/kool-skool-checkout';
+  const publicKey = 'sb_publishable_HMGv_4YOxNzOZ91iZBnszA_w604Qwsz';
+  const unavailable = 'We couldn’t verify your bag. Try again in a moment.';
+  const getJSON = async body => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),body?.action==='session'?15500:5800);
+    try {
+      const res = await fetch(endpoint, {
+        method:body?'POST':'GET', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
+        signal:controller.signal, cache:'no-store', headers:{apikey:publicKey,...(body?{'Content-Type':'application/json'}:{})},
+        body:body?JSON.stringify(body):undefined
+      });
+      if (!res.ok) throw Error(unavailable);
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  };
+
+  function catalog(designs,server) {
+    const items=new Map(), seen=new Set();
+    for (const d of designs) {
+      const source=server ? server.designs.find(p=>p.id===d.id) : d;
+      if(!source || !source.variants?.length)throw Error(unavailable);
+      const variants=source.variants.map(v=>{
+        if (!/^[a-z0-9-]{1,65}$/.test(v.id) || seen.has(v.id) || typeof v.label!=='string' ||
+            typeof v.price!=='number' || !(v.price>0 && v.price<10000))throw Error(unavailable);
+        seen.add(v.id);
+        return {id:v.id,label:v.label,price:v.price,available:true,limit:99,ready:!!server && v.ready===true};
+      });
+      items.set(d.id,{id:d.id, variants});
     }
     return items;
   }
-  async function url(cart) {
-    if (!Array.isArray(cart) || !cart.length) throw new Error('Your bag is empty.');
-    const lines = new Map();
-    for (const entry of cart) {
-      const {id, quantity, price} = entry || {};
-      const v = variants.get(id);
-      if (!v?.available || !Number.isSafeInteger(quantity) || quantity <= 0 ||
-          (price !== undefined && price !== v.price)) throw new Error('Please review the items in your bag.');
-      const total = (lines.get(id) || 0) + quantity;
-      if (total > v.limit) throw new Error('Please check your quantities.');
-      lines.set(id, total);
-    }
-    const products = Array.from(lines, ([id, n]) => id + ':' + n).join(',');
-    return 'https://kool-skool-shop.fourthwall.com/cart/checkout?products=' + products + '&currency=USD';
+  function snapshot(designs) { return catalog(designs); }
+  async function load(designs) {
+    const data=await getJSON();
+    if(data?.currency!=='USD')throw Error(unavailable);
+    return catalog(designs,data);
   }
-  window.KSCheckout = Object.freeze({load, url});
+  async function review(items) {
+    const data=await getJSON({action:'review',items});
+    if (data.currency!=='USD' || data.lines?.length!==items.length ||
+        !data.lines.every((line,i)=>line.id===items[i].id && line.unit===Math.round(items[i].price*100) &&
+          line.quantity===items[i].quantity) ||
+        data.cents!==items.reduce((sum,line)=>sum+Math.round(line.price*100)*line.quantity,0))throw Error(unavailable);
+    return data;
+  }
+
+  let script;
+  function stripeJS() {
+    if (!script) script=new Promise((resolve,reject)=>{
+      const s=document.createElement('script');
+      s.src='https://js.stripe.com/endive/stripe.js';
+      s.async=true;
+      s.onload=()=>resolve(window.Stripe);
+      s.onerror=()=>{s.remove();script=null;reject(Error(unavailable));};
+      document.head.append(s);
+    });
+    return script;
+  }
+  async function mount(items,requestId,onComplete) {
+    const [Stripe,s]=await Promise.all([stripeJS(),getJSON({action:'session',items,requestId})]);
+    if (!s.publishableKey?.startsWith('pk_live_') || !s.clientSecret || !s.sessionId?.startsWith('cs_live_')) throw Error(unavailable);
+    return Stripe(s.publishableKey).createEmbeddedCheckoutPage({
+      fetchClientSecret:async()=>s.clientSecret,
+      onComplete:async()=>{
+        let paid=false;
+        try { paid=(await getJSON({action:'status',sessionId:s.sessionId})).paid===true; } catch {}
+        onComplete(paid);
+      }
+    });
+  }
+  window.KSCheckout=Object.freeze({snapshot,load,review,mount});
 })();

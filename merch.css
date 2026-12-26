@@ -141,22 +141,37 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 @media(min-width:801px){.ks-hero.ks-cut {width:100%}}
 @media(max-width:800px){.ks-hero.ks-cut{width:min(100%,45dvh)}}
 
-/* The three studio stills open only the pieces in the photograph. */
+/* Five stops from the studio to the drive home. */
 #look-rail [data-look-ids] .look-shift {display:block;container-type:normal}
 #look-rail [data-look-ids] img {display:block;object-fit:cover;object-position:50% 50%}
 #look-rail [data-look-ids] .look-img::before {display:none}
 #look-rail [data-look-ids]:hover img {transform:scale(1.035)}
 #look-rail [data-look-ids] .look-caption strong {white-space:nowrap}
 #look-rail [data-look-ids] .look-caption span {font-size:13px;line-height:1.2}
-.ks-set-title {display:flex;align-items:center;gap:18px;padding:8px 0 16px}
-#merch-dialog .ks-set-title h3 {font:500 clamp(27px,3.2vw,43px)/1.12 var(--display);letter-spacing:-.04em}
-.ks-set-title .ks-back {margin-right:auto}
-.ks-set {grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:640px) {
- .ks-set {grid-template-columns:repeat(2,minmax(0,1fr))}
- .ks-set li:first-child {grid-column:1/-1}
- .ks-set-title {gap:6px}
- #merch-dialog .ks-set-title h3 {font-size:clamp(21px,6.8vw,32px)}
+.ks-scene {
+ display:grid;grid-template-columns:minmax(0,1.06fr) minmax(315px,1fr);
+ align-items:center;gap:clamp(24px,4vw,64px);padding-top:clamp(16px,3dvh,38px)
+}
+.ks-still {width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;max-height:min(72dvh,770px);border-radius:4px}
+.ks-set-title {display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:clamp(10px,1.9dvh,24px)}
+#merch-dialog .ks-set-title h3 {font:500 clamp(30px,3.65vw,56px)/1.05 var(--display);letter-spacing:-.05em}
+.ks-set-title span {color:var(--gold);font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
+.ks-set {grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+#merch-dialog .ks-set .ks-tile {
+ display:grid;grid-template-columns:clamp(56px,8.5dvh,93px) minmax(0,1fr) auto;grid-template-rows:1fr 1fr;
+ align-items:center;column-gap:clamp(12px,1.35vw,22px);padding:clamp(6px,1dvh,13px) 5px clamp(6px,1dvh,13px) 0;
+ border-top:1px solid var(--line)
+}
+.ks-set .ks-img {grid-area:1/1/3/2;width:100%}
+.ks-set .ks-name {grid-area:1/2;align-self:end;margin:0}
+.ks-set .ks-price {grid-area:2/2;align-self:start;margin-top:3px;font-size:.87rem}
+#merch-dialog .ks-set svg {grid-area:1/3/3/4;color:var(--gold);width:16px}
+.ks-pieces .ks-main {margin-top:clamp(16px,2.7dvh,35px);width:100%}
+@media(max-width:760px) {
+ .ks-scene {display:flex;flex-direction:column;gap:22px}
+ .ks-still {max-height:45dvh;max-width:36dvh}
+ .ks-pieces {width:100%}
+ #merch-dialog .ks-set .ks-tile {grid-template-columns:62px minmax(0,1fr) auto;grid-template-rows:auto auto;padding:9px 0}
 }
 @media (min-width:768px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
   .lookbook-rail .look {width:clamp(265px,68svh - 157px,550px)}
@@ -165,12 +180,21 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  .look [data-look-ids] .look-img {aspect-ratio:4/5}
  .look [data-look-ids] .look-caption {flex-direction:row;align-items:baseline}
 }
+@media (max-height:639px),(prefers-reduced-motion:reduce) {
+ .look [data-look-ids] .look-img {aspect-ratio:4/5}
+ .look [data-look-ids] {height:auto;grid-template-rows:auto auto}
+}
 
 /* A die-cut concert ticket with two separately moving pieces. */
 #lookbook-note {display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
 #lookbook-hint {display:block;margin:0;grid-area:1/1;justify-self:start}
 #draw-curtain {justify-self:start;grid-area:1/1;z-index:1;border:0;background:none;box-shadow:none;padding:0 6px;min-height:44px;font-size:14px;color:#e6cda7;gap:8px}
 #lookbook-note #lookbook-hint {display:none}
+.ks-instruments {grid-area:1/3;justify-self:end;display:flex;gap:clamp(12px,1.5vw,26px)}
+.ks-instruments a {display:flex;align-items:center;gap:8px;min-height:44px;color:#e6cda7;font-size:14px}
+.ks-instruments img {display:block;width:36px;height:36px;object-fit:cover;border-radius:50%;border:1px solid #e7bd7970;transition:transform .35s var(--ease),border-color .35s}
+.ks-instruments a:is(:hover,:focus-visible) img {transform:scale(1.12);border-color:var(--ivory)}
+.ks-instruments a:is(:hover,:focus-visible) {color:var(--ivory)}
 #lookbook-note .ks-ticket {
   --stock:linear-gradient(113deg,#cd9148,#ffe4ac 24%,#e5b363 61%,#ffe8b4 90%,#c68b45);
   --notch:radial-gradient(circle at 0 50%,transparent 6px,#000 6.7px);
@@ -217,13 +241,43 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  #merch-dialog.ks-encore::after {left:auto;right:0;background-image:url(assets/img/velvet-r.webp);transform-origin:right;animation-delay:.055s}
  @keyframes ks-lift {0% {transform:scaleX(1)}92% {opacity:1}100% {transform:scaleX(0);opacity:0}}
 }
-@media(max-width:840px){
- #lookbook-note {grid-template-columns:1fr auto;gap:10px}
- #lookbook-note .ks-ticket {grid-area:1/1;justify-self:start}
- #draw-curtain {grid-area:1/2;justify-self:end}
+@media(max-width:920px){
+ .ks-instruments a {flex-direction:column;gap:4px;font-size:12px}
+ #lookbook-note {gap:10px}
+ #lookbook-note #draw-curtain {font-size:13px;padding-inline:0}
+}
+/* On laptops the docked player sits in the bottom right. Group the
+   curtain and instrument controls on the left, clear of the ticket. */
+@media (min-width:1000px) {
+ #lookbook-note {grid-template-columns:1fr auto 1fr;grid-template-rows:1fr 1fr;row-gap:0}
+ #lookbook-note .ks-ticket {grid-area:1/2/3/3}
+ #lookbook-note #draw-curtain {grid-area:1/1;padding:0;min-height:36px}
+ .ks-instruments {grid-area:2/1;justify-self:start}
+ .ks-instruments a {min-height:38px;gap:6px}
+ .ks-instruments img {width:29px;height:29px}
+}
+@media (min-width:1250px) {
+ #lookbook-note {grid-template-columns:auto auto minmax(0,1fr) auto 1fr;grid-template-rows:auto;column-gap:0}
+ #lookbook-note #draw-curtain {grid-area:1/1;padding-right:22px}
+ .ks-instruments {grid-area:1/2;padding-inline:20px;border-left:1px solid var(--line-strong)}
+ #lookbook-note .ks-ticket {position:absolute;grid-area:auto;inset-inline-start:50%;translate:-50% 0;top:0}
+ #lookbook-note {min-height:clamp(66px,8.7svh,82px)}
+}
+@media (min-width:768px) and (max-width:999px) {
+ .lookbook-pin {padding-bottom:106px}
+ .ks-instruments a {flex-direction:column;gap:4px;font-size:12px}
+ .lookbook-rail .look {width:clamp(246px,61svh - 170px,460px)}
+}
+@media(max-width:767px){
+ #lookbook-note {grid-template-columns:1fr 1fr;row-gap:14px}
+ #lookbook-note .ks-ticket {grid-area:1/1/2/-1;justify-self:center}
+ #draw-curtain {grid-area:2/1}
+ .ks-instruments {grid-area:2/2}
+ .ks-instruments a {flex-direction:row;gap:5px;font-size:13px}
+ .ks-instruments img {width:26px;height:26px}
 }
 @media(max-width:560px){
- #lookbook-note {display:flex;flex-direction:column;align-items:center;gap:11px}
+ #lookbook-note {grid-template-columns:auto auto;justify-content:space-between;gap:11px 4px}
  #lookbook-note .ks-ticket {width:min(100%,360px);flex:none;height:68px}
  #lookbook-note #draw-curtain {font-size:13px;min-height:44px}
  #lookbook-note #draw-curtain svg {display:block}
@@ -231,6 +285,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  .ks-ticket small {font-size:clamp(7px,2.12vw,9px);letter-spacing:.035em}
  .ks-ticket .ks-stub small {font-size:clamp(6px,1.82vw,7.3px)}
 }
+@media(max-width:374px){.ks-instruments img {display:none}.ks-instruments a {font-size:12px;text-decoration:underline;text-underline-offset:3px}}
 @media (forced-colors:active){
  #lookbook-note .ks-ticket {border:1px solid ButtonText}
 }

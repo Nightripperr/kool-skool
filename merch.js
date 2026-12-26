@@ -251,14 +251,37 @@
     const rows = look ? look.pieces : designs.filter(p => group === 'All' || p.type === group)
       .sort((a,b) => Number(!!available(b).length) - Number(!!available(a).length));
     const count = rows.length, extra = Math.min(batch, count - shown);
+    if (look) {
+      pane.innerHTML = `
+        <div class="ks-scene">
+          <img class="ks-still" src="${esc(look.photo)}" alt="${esc(look.description)}">
+          <div class="ks-pieces">
+            <div class="ks-set-title">
+              <h3 tabindex="-1">${esc(look.title)}</h3>
+              <span>Look ${esc(look.number)}</span>
+            </div>
+            ${retry()}
+            <ul class="ks-grid ks-set" aria-label="Pieces in this look">
+              ${rows.map(p=>`
+                <li><button class="ks-tile" data-detail="${p.id}">
+                  <span class="ks-img ${artClass(p)}"><img src="${art(p)}" alt=""></span>
+                  <span class="ks-name">${esc(p.name)}</span>
+                  <span class="ks-price${available(p).length?' ks-live':''}">${priceText(p)}</span>
+                  ${icon('m9 5 7 7-7 7')}
+                </button></li>`).join('')}
+            </ul>
+            <button class="ks-main" data-catalog>Shop all ${designs.length} designs ${icon('M3 12h18m-7-7 7 7-7 7')}</button>
+          </div>
+        </div>`;
+      return;
+    }
     pane.innerHTML = `
-      ${look ? '<div class="ks-set-title"><button class="ks-back" data-catalog>'+back+' Shop all '+designs.length+'</button><h3 tabindex="-1">'+esc(look.title)+'</h3></div>' : ''}
-      <div ${look?'hidden':''} class="ks-filter" role="group" aria-label="Filter merchandise">
+      <div class="ks-filter" role="group" aria-label="Filter merchandise">
         ${categories.map(type => `<button data-type="${type}" aria-pressed="${group===type}">${type}</button>`).join('')}
         <span>${count} ${count===1?'design':'designs'}</span>
       </div>
       ${retry()}
-      <ul class="ks-grid${look&&count===3?' ks-set':''}" aria-label="Merchandise">
+      <ul class="ks-grid" aria-label="Merchandise">
         ${rows.slice(0,shown).map(p => `
           <li><button class="ks-tile" data-detail="${p.id}">
             <span class="ks-img ${artClass(p)}"><img loading="lazy" decoding="async" src="${art(p)}" alt=""></span>
@@ -267,7 +290,7 @@
           </button></li>`).join('')}
       </ul>
       <div class="ks-end">${extra>0?`<button class="ks-main" data-more>Show ${extra} more</button>`:''}
-        ${look?'<button class="ks-main" data-catalog>Shop all '+designs.length+' designs</button>':'<span>'+Math.min(shown,count)+' of '+count+'</span>'}
+        <span>${Math.min(shown,count)} of ${count}</span>
       </div>`;
   }
   function detail() {
@@ -406,7 +429,12 @@
   function open(trigger, direct) {
     if (dialog.open) return;
     const selected=trigger?.dataset.lookIds;
-    look = selected ? {pieces:selected.split(',').map(byId).filter(Boolean),title:trigger.dataset.lookTitle} : null;
+    const scene=selected && trigger.querySelector('.look-shift img');
+    look = scene ? {
+      pieces:selected.split(',').map(byId).filter(Boolean),
+      title:trigger.dataset.lookTitle, number:trigger.dataset.lookNumber,
+      photo:scene.getAttribute('src'), description:scene.alt
+    } : null;
     item=look ? null : direct;
     page=item?'detail':'grid';
     group='All'; shown=batch; gridY=0; choice=null; error='';

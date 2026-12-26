@@ -236,7 +236,7 @@
   }
 
   /* ---------- page progress, section tracking, scroll velocity ---------- */
-  const sectionEls = ['stage', 'record', 'stagewear', 'shop', 'notes', 'next', 'lab', 'end'].map(id => document.getElementById(id)).filter(Boolean);
+  const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'next', 'lab', 'end'].map(id => document.getElementById(id)).filter(Boolean);
   let lastY = window.scrollY, rawVel = 0, vel = 0;
   function onScroll() {
     const y = window.scrollY;

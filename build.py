@@ -113,8 +113,6 @@ site_body = body.replace('<script src="app.js"></script>', f'<script src="app.js
 assert site_body != body, "app.js script tag not found"
 site_body = site_body.replace('src="stage-audio.js"', f'src="stage-audio.js?v={stamp("stage-audio.js")}"')
 site_body = site_body.replace('src="tuner.js"', f'src="tuner.js?v={stamp("tuner.js")}"')
-for script in ("fourthwall.js", "shop.js"):
-    site_body = site_body.replace(f'src="{script}"', f'src="{script}?v={stamp(script)}"')
 assert LINEUP in site_body, "Keep the public lineup and search description in sync"
 site = f"""<!doctype html>
 <html lang="en">
@@ -150,7 +148,6 @@ site = f"""<!doctype html>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css?v={stamp('styles.css')}">
 <link rel="stylesheet" href="tuner.css?v={stamp('tuner.css')}">
-<link rel="stylesheet" href="shop.css?v={stamp('shop.css')}">
 </head>
 <body>
 {site_body}
@@ -164,7 +161,6 @@ artifact = f"""<title>Kool Skool</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="tuner.css">
-<link rel="stylesheet" href="shop.css">
 <script>window.KS_NO_EMBED = true;</script>
 {body}
 """

@@ -195,10 +195,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 #draw-curtain {display:inline-flex;align-items:center;color:#f4dcba;background:none;border:0;box-shadow:none;min-height:44px;padding:0;gap:8px;font:550 14px/1.35 var(--sans)}
 #draw-curtain[hidden] {display:none}
 #draw-curtain svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ks-instruments {display:flex;align-items:center;gap:clamp(12px,1.35vw,24px);padding-left:clamp(12px,1.6vw,30px);border-left:1px solid #ffe6b745}
-.ks-instruments a {display:flex;align-items:center;gap:7px;min-height:44px;color:#f4dcba;font-size:14px}
-.ks-instruments img {display:block;width:30px;height:30px;border-radius:50%;border:1px solid #ead0ac77;object-fit:cover}
-.ks-instruments a:hover,#draw-curtain:hover {color:#fff}
+#draw-curtain:hover {color:#fff}
 .set-peek img[data-peek="merch"] {object-position:75% 50%}
 @media(min-width:768px) and (min-aspect-ratio:2/1) {
  .ks-collection img {width:auto;height:100svh;margin-left:auto;mask-image:linear-gradient(90deg,transparent,black 32%)}
@@ -246,8 +243,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  .ks-ticket small {font-size:6px;letter-spacing:.04em}
  .ks-ticket .ks-stub small {font-size:5.5px}
  .ks-ticket .ks-stub svg {width:25px}
- .ks-foot,.ks-instruments {gap:12px}
- .ks-instruments a,#draw-curtain {font-size:13px}
+ #draw-curtain {font-size:13px}
 }
 @media(max-width:767px){
  #lookbook-pin {padding-bottom:calc(146px + env(safe-area-inset-bottom));background:#0a0807}
@@ -266,11 +262,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  .ks-ticket .ks-stub small {font-size:clamp(5.5px,1.63vw,7px)}
  .ks-pass-title strong {font-size:clamp(18px,5.3vw,23px)}
  .ks-foot {position:relative;left:auto;bottom:auto;justify-content:center;gap:14px;margin-top:8px}
- .ks-instruments {gap:14px;padding-left:14px}
- .ks-instruments img {width:24px;height:24px}
- .ks-instruments a,#draw-curtain {font-size:13px}
- .ks-instruments a {gap:5px}
+ #draw-curtain {font-size:13px}
  .lookbook-pin .curtain-title {font-size:12.4vw}
 }
-@media(max-width:360px){.ks-instruments img {display:none}}
 @media(forced-colors:active){#lookbook-note .ks-ticket {border:1px solid ButtonText}}

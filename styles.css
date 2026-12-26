@@ -843,6 +843,19 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 /* ---------- finale ---------- */
 .finale { position: relative; z-index: 4; background: var(--ink); overflow: hidden; min-height: 100svh; display: grid; align-items: end; perspective: 1400px; margin-top: -16svh; padding-top: 16svh; }
 .finale-art { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transform-style: preserve-3d; }
+/* Only the pedal and the play action intercept taps in this scene. */
+.finale-art .stomp { display: block; pointer-events: auto; appearance: none; touch-action: manipulation; }
+.finale-art .stomp > * { pointer-events: none; }
+.finale-art .stomp:focus-visible { outline-offset: -5px; border-radius: 4%; }
+.finale-art .stomp:active .stomp-glow { opacity: .9 !important; }
+.finale-copy { pointer-events: none; }
+.finale-actions a { pointer-events: auto; }
+@media (min-width: 768px) {
+  #end .finale-copy { padding-bottom: max(136px, 10svh); }
+}
+@media (max-width: 767px) {
+  #end .finale-copy { margin-top: -28px; padding-bottom: 148px; }
+}
 /* the pedal is two layers cut from one picture: the base, and the treadle with the shoe on it, which pivots
    on the brass hinge. The shoe hovers until the Encore arrives, then stomps. */
 .stomp { position: relative; width: min(78vh, 92vw); aspect-ratio: 1; will-change: transform; }

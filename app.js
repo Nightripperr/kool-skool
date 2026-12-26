@@ -1334,56 +1334,79 @@
     // The bill steps in, name by name, and the gold on each name catches the light as it lands (.is-lit starts the glint).
     gsap.from('#bill li', { y: 22, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#bill', start: 'top 88%', once: true, onEnter: () => $('#bill').classList.add('is-lit') } });
 
-    // Finale: the pedal rises with his foot held over the treadle, toe up. Once you have arrived (the page has come to
-    // rest with the pedal on screen) the foot comes down in one smooth, timed press; it lifts again if you go back up
-    // the page. Once it is down he keeps working the wah: slowly, or in time when a song is on.
+    // Keep the camera move separate from the shoe's pivot on the brass hinge.
     gsap.fromTo('#stomp', { yPercent: 16, scale: 0.9 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
-    const foot = $('#stomp-foot'), stompGlow = $('.stomp-glow');
-    const press = { p: 0, lean: 0 };
-    if (foot) {
-      if (foot._off) foot._off();   // this block runs again when the window crosses the phone width: drop the last run's listeners
-      // degrees about the hinge. UP: the toe lifted. DOWN: exactly as the artwork draws it, the treadle resting on top of the
-      // base, just above the L of the name. Any further and it sinks into the metal, so the foot is never let past it.
+    gsap.from('.finale-copy', { y: 24, ease: 'power2.out', scrollTrigger: { trigger: '#end', start: 'top 34%', end: 'bottom bottom', scrub: 0.6 } });
+    const pedal = $('#stomp'), foot = $('#stomp-foot'), glow = $('.stomp-glow');
+    if (pedal && foot) {
       const UP = -9, DOWN = 0;
       const setFoot = gsap.quickSetter(foot, 'rotation', 'deg');
-      const setGlow = stompGlow ? gsap.quickSetter(stompGlow, 'opacity') : null;
-      gsap.set(foot, { rotation: UP });
-      const pressDown = gsap.to(press, { p: 1, duration: 1.25, ease: 'power2.inOut', paused: true });
-      // the press waits for you: it plays once scrolling has stopped with most of the pedal on screen, so it is seen whole
-      const pedal = $('#stomp');
-      const pedalOnScreen = () => { const r = pedal.getBoundingClientRect(); return (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / (r.height || 1); };
-      const arrive = gsap.delayedCall(0.18, () => { if (pedalOnScreen() > 0.75) pressDown.play(); }).pause();
-      const onScroll = () => arrive.restart(true);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      ScrollTrigger.create({ trigger: '#end', start: 'top 62%', onLeaveBack: () => pressDown.reverse() });
-      arrive.restart(true);   // the page may have loaded already there
-      gsap.from('.finale-copy', { y: 24, ease: 'power2.out', scrollTrigger: { trigger: '#end', start: 'top 34%', end: 'bottom bottom', scrub: 0.6 } });
-      let phase = 0;
-      const tick = (time, delta) => {
-        if (press.p <= 0.001 && press.lean === 0) { setFoot(UP); if (setGlow) setGlow(0); return; }
-        // the rock waits until the press has landed, then starts from the bottom of it
-        const settled = clamp((press.p - 0.86) / 0.14);
-        if (!settled) phase = 0;
-        else if (press.p >= 1) phase += Math.min(delta, 100) / 1000 * (playing ? Math.PI * 2 * 104 / 120 : Math.PI * 2 * 0.3);
-        const lift = settled * settled * (0.5 - 0.5 * Math.cos(phase));       // 0 toe down .. 1 eased back
-        setFoot(Math.min(DOWN, UP + (DOWN - UP) * press.p - 2.3 * lift + press.lean));   // the base is a hard stop
-        if (setGlow) setGlow(0.72 * press.p * (1 - 0.3 * lift));
+      const setGlow = gsap.quickSetter(glow, 'opacity');
+      const press = { angle: UP };
+      let phase = 0, active = false, stroke;
+      const events = new AbortController();
+      const listen = { signal: events.signal };
+      const render = () => {
+        // Stop on the base without cutting into the lettering.
+        const angle = clamp(press.angle, UP, DOWN);
+        setFoot(angle);
+        setGlow(0.76 * (1 - angle / UP));
       };
-      gsap.ticker.add(tick);
-      foot._off = () => { window.removeEventListener('scroll', onScroll); gsap.ticker.remove(tick); };
-    }
-    if (fine) {
-      const fin = $('#end'), art = $('#finale-art');
-      const ryTo = gsap.quickTo(art, 'rotationY', { duration: 0.9, ease: 'power3.out' });
-      const rxTo = gsap.quickTo(art, 'rotationX', { duration: 0.9, ease: 'power3.out' });
-      fin.addEventListener('pointermove', e => {
-        const r = fin.getBoundingClientRect();
-        ryTo(((e.clientX - r.left) / r.width - 0.5) * 16); rxTo((0.5 - (e.clientY - r.top) / r.height) * 10);
-      }, { passive: true });
-      fin.addEventListener('pointerleave', () => { ryTo(0); rxTo(0); });
-      const cta = $('#finale-cta');
-      cta.addEventListener('pointerenter', () => gsap.to(press, { lean: 0.8, duration: 0.45, ease: 'power2.out' }));   // he leans in on Play
-      cta.addEventListener('pointerleave', () => gsap.to(press, { lean: 0, duration: 0.7, ease: 'sine.inOut' }));
+      render();
+      const tick = (_, delta) => {
+        if (stroke && stroke.isActive()) return;
+        phase += Math.min(delta, 80) / 1000 * Math.PI * 2 * (playing ? 104 / 120 : 0.42);
+        press.angle = -2.25 * (1 - Math.cos(phase));
+        render();
+      };
+      function stomp(replay) {
+        active = true;
+        gsap.ticker.remove(tick);
+        if (stroke) stroke.kill();
+        phase = 0;
+        stroke = gsap.timeline({ onUpdate: render, onComplete: () => gsap.ticker.add(tick) });
+        // At rest lift the toe first so a second tap still produces a full stroke.
+        if (replay && press.angle > -6) stroke.to(press, { angle: -7.5, duration: 0.18, ease: 'sine.out' });
+        stroke.to(press, { angle: DOWN, duration: replay ? 0.33 : 0.72, ease: 'power2.inOut' });
+      }
+      const replay = () => stomp(true);
+      pedal.addEventListener('click', replay, listen);
+      $('#finale-cta').addEventListener('click', replay, listen);
+
+      // Trigger while scrolling, in either direction. Separate entry and reset
+      // thresholds keep small trackpad movements from repeatedly firing the stomp.
+      const watch = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!active && entry.intersectionRatio >= 0.45) stomp(false);
+          else if (active && entry.intersectionRatio <= 0.08) {
+            active = false;
+            gsap.ticker.remove(tick);
+            if (stroke) stroke.kill();
+            press.angle = UP;
+            render();
+          }
+        }
+      }, { threshold: [0, 0.08, 0.45] });
+      watch.observe(pedal);
+
+      if (fine) {
+        const fin = $('#end'), art = $('#finale-art');
+        const ryTo = gsap.quickTo(art, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+        const rxTo = gsap.quickTo(art, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+        fin.addEventListener('pointermove', e => {
+          const r = fin.getBoundingClientRect();
+          ryTo(((e.clientX - r.left) / r.width - 0.5) * 16); rxTo((0.5 - (e.clientY - r.top) / r.height) * 10);
+        }, listen);
+        fin.addEventListener('pointerleave', () => { ryTo(0); rxTo(0); }, listen);
+      }
+      ctx.add(() => () => {
+        events.abort();
+        watch.disconnect();
+        gsap.ticker.remove(tick);
+        if (stroke) stroke.kill();
+        setFoot(DOWN);
+        setGlow(0);
+      });
     }
     gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 

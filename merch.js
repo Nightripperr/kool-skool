@@ -819,8 +819,8 @@
   let review=null, payment=null, requestId=null;
   const anyReady=()=>[...options.values()].some(o=>o.v.ready);
   function previewMessage(){
-    if(state==='error')return 'Offline preview. Reconnect to check availability.';
-    return anyReady()?'Preview items can be saved for later.':'Orders aren’t open yet. Save your picks in your bag on this device.';
+    if(state==='error')return 'Checkout coming soon. Reconnect to check availability.';
+    return anyReady()?'Preview items can be saved for later.':'Checkout coming soon. Your bag is saved on this device.';
   }
   let live = new Map(), options = new Map(), bag = new Map();
   let page = 'grid', group = 'All', item, choice, gridY = 0;
@@ -930,7 +930,7 @@
         <span>${count} ${count===1?'design':'designs'}</span>
       </div>
       ${retry()}
-      ${!anyReady() && state!=='error' ? '<p class="ks-stock-note">'+previewMessage()+'</p>':''}
+      ${!anyReady() ? '<p class="ks-stock-note">'+previewMessage()+'</p>':''}
       <ul class="ks-grid" aria-label="Merchandise">
         ${rows.map(p => `
           <li><button class="ks-tile" data-detail="${p.id}">
@@ -956,7 +956,7 @@
           <p class="ks-price">${priceText(p,v)}</p>
           ${p.description ? `<p class="ks-note">${esc(p.description)}</p>` : ''}
           ${retry()}
-          ${(v ? !v.ready : !buy.some(x=>x.ready)) ? '<p class="ks-preview-fit">Preview · '+(buy.length>1?'Sizes are provisional. ':'')+'Save your choice for later.</p>':''}
+          ${(v ? !v.ready : !buy.some(x=>x.ready)) ? '<p class="ks-preview-fit">Checkout coming soon. '+(buy.length>1?'Sizes are provisional. ':'')+'Save your choice in your bag.</p>':''}
           ${buy.length ? `
           <div class="ks-sizes" role="group" aria-label="Choose an option">
             ${choices.map(x=>`<button data-variant="${esc(x.id)}" aria-pressed="${x===v}" ${x.available?'':'disabled'}>${esc(x.label)}</button>`).join('')}
@@ -1023,8 +1023,8 @@
           <p class="ks-sum"><span>Subtotal</span><b>${money(cents/100)}</b></p>
         </div>
         <section class="ks-payment" aria-label="Payment">
-          <h4>${payable?'Payment':'Previews only'}</h4>
-          <p class="ks-note">${payable?'Enter shipping and payment details here. You’ll see shipping and tax before you pay.':review.offline?'Online checkout is unavailable. Reconnect and review your bag again.':anyReady()?'Payment is unavailable for the preview items in this bag. Remove those items to buy the rest.':'Payments are not open yet. You can come back to this bag on this device. No order has been placed.'}</p>
+          <h4>${payable?'Payment':anyReady()?'Preview items':'Checkout coming soon'}</h4>
+          <p class="ks-note">${payable?'Enter shipping and payment details here. You’ll see shipping and tax before you pay.':review.offline?'Reconnect to check your subtotal. No order has been placed.':anyReady()?'Payment is unavailable for the preview items in this bag. Remove those items to buy the rest.':'Your bag is saved on this device. No order has been placed.'}</p>
           ${payable?`<button class="ks-main" data-pay>${icon('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3')} Secure payment</button>`:'<button class="ks-main" data-all>Continue shopping</button>'}
           <div class="ks-alert" role="alert"></div>
           <div id="ks-pay-frame"></div>

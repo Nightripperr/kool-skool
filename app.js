@@ -88,24 +88,11 @@
 
   if (hasGsap) { root.classList.add('js'); gsap.registerPlugin(ScrollTrigger); }
 
-  /* ---------- scrolling ----------
-     A trackpad already glides, so its scrolling is left to the browser: nothing sits between the fingers and the
-     page. Only a notched mouse wheel is eased, and lightly. */
+  /* One easing curve across mouse wheels and trackpads. Keep native touch scrolling. */
   let lenis = null;
   if (hasGsap && typeof Lenis !== 'undefined' && !reduce) {
-    let glide = false, lastWheel = 0;
     lenis = new Lenis({
-      lerp: 0.12, smoothWheel: true, syncTouch: false, wheelMultiplier: 1,
-      virtualScroll: ({ event: e }) => {
-        if (!e || e.type !== 'wheel' || e.ctrlKey) return true;
-        const now = performance.now();
-        // one call per gesture: a trackpad or Magic Mouse sends whole-pixel deltas, with wheelDelta exactly three times them
-        if (now - lastWheel > 160) glide = e.deltaMode === 0 && (!e.wheelDeltaY || e.wheelDeltaY === -3 * e.deltaY);
-        lastWheel = now;
-        if (!glide || lenis.isStopped) return true;
-        if (lenis.isScrolling === 'smooth') lenis.reset();   // a wheel glide still running hands over to the fingers
-        return false;                                         // the browser scrolls; Lenis only follows along
-      }
+      lerp: 0.17, smoothWheel: true, syncTouch: false, wheelMultiplier: 1
     });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis && lenis.raf(t * 1000));
@@ -223,18 +210,39 @@
 
   /* ---------- page progress, section tracking, scroll velocity ---------- */
   const sectionEls = ['stage', 'record', 'stagewear', 'notes', 'next', 'lab', 'end'].map(id => document.getElementById(id)).filter(Boolean);
+  const progress = $('.pill-progress');
+  let sectionTops = [], scrollRange = 1;
+  // Pinned sections move with the viewport. Their spacers stay in document flow.
+  function measurePage() {
+    const y = window.scrollY;
+    sectionTops = sectionEls.map(el => {
+      const box = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+      return box.getBoundingClientRect().top + y;
+    });
+    scrollRange = Math.max(1, root.scrollHeight - innerHeight);
+    onScroll();
+  }
+  let measuring = false;
+  function queueMeasure() {
+    if (measuring) return;
+    measuring = true;
+    requestAnimationFrame(() => { measuring = false; measurePage(); });
+  }
   let lastY = window.scrollY, rawVel = 0, vel = 0;
   function onScroll() {
     const y = window.scrollY;
     rawVel = y - lastY; lastY = y;
-    const max = Math.max(1, root.scrollHeight - innerHeight);
-    if (pill) pill.style.setProperty('--progress', clamp(y / max).toFixed(4));
+    if (progress) progress.style.transform = 'scaleX(' + clamp(y / scrollRange).toFixed(5) + ')';
     if (open && Math.abs(y - openY) > 140) setOpen(false);   // the menu gets out of the way once the page moves on
-    const line = innerHeight * 0.45;
+    const line = y + innerHeight * 0.45;
     let active = 'stage';
-    sectionEls.forEach(s => { if (s.getBoundingClientRect().top <= line) active = s.id; });
+    for (let i = 0; i < sectionTops.length; i++) if (sectionTops[i] <= line) active = sectionEls[i].id;
     setNow(active);
   }
+  if (hasGsap) ScrollTrigger.addEventListener('refresh', measurePage);
+  if ('ResizeObserver' in window) new ResizeObserver(queueMeasure).observe(document.body);
+  window.addEventListener('resize', queueMeasure);
+  queueMeasure();
   if (lenis) lenis.on('scroll', onScroll); else window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------- liquid fill buttons remember where the pointer came in ---------- */
@@ -484,8 +492,19 @@
     const f = vuN > 1 ? i / (vuN - 1) : 0;
     return { lows: Math.exp(-f * 2.6), mids: Math.exp(-Math.pow((f - 0.45) / 0.22, 2)), highs: f * f };
   });
-  let vuT = 0;
+  const compactMeter = matchMedia('(max-width: 767px)');
+  let vuT = 0, meterLive = false;
   function vuFrame(dt) {
+    if (!playing) {
+      if (meterLive) {
+        meterLive = false;
+        vuLevel.fill(.1); vuPeak.fill(0);
+        vuBars.forEach(bar => { bar.style.removeProperty('--l'); bar.style.removeProperty('--pk'); });
+      }
+      return;
+    }
+    if (root.classList.contains('dialog-open') || (compactMeter.matches && amp.classList.contains('is-docked'))) return;
+    meterLive = true;
     dt = Math.min(dt, 0.1);
     vuT += dt;
     const beats = vuT * 104 / 60;                                   // ~104 bpm
@@ -1035,18 +1054,14 @@
 
   /* ---------- cursor ---------- */
   const cursor = $('#cursor');
-  let cursorLocked = false;
-  function cursorRelease() { cursorLocked = true; root.classList.remove('has-cursor'); }
+  function cursorRelease() { root.classList.remove('has-cursor'); }
   if (hasGsap && fine && !reduce && cursor) {
-    let x = innerWidth / 2, y = innerHeight / 2, shown = false, stallCheck = 0;
+    let stallCheck = 0;
     const dot = $('.cursor-dot', cursor);
     const setDot = gsap.quickSetter(dot, 'css');
     window.addEventListener('pointermove', e => {
-      x = e.clientX; y = e.clientY;
       if (root.classList.contains('dialog-open')) return;
-      cursorLocked = false;
-      shown = true;
-      setDot({ x, y }); // follow the pointer directly as well, so the pick never waits on a frame
+      setDot({ x: e.clientX, y: e.clientY });
       if (framesStalled()) {
         // no frames to draw the pick with: the browser's own pointer comes back until they return
         if (!stallCheck) stallCheck = setTimeout(() => { stallCheck = 0; if (framesStalled()) root.classList.remove('has-cursor'); }, 150);
@@ -1057,10 +1072,6 @@
     document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
     document.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
     document.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-    gsap.ticker.add(() => {
-      if (cursorLocked) return;
-      setDot({ x, y });
-    });
     document.addEventListener('pointerover', e => {
       const labelled = e.target.closest('[data-cursor]');
       const link = e.target.closest('a, button');
@@ -1183,6 +1194,19 @@
   }
 
   /* ---------- shared velocity loop: ticker speed and vinyl spin ---------- */
+  // Warm up each effect just before it appears. Leave offscreen layers untouched.
+  const inFrame = new Set();
+  if (!reduce && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) inFrame.add(e.target.id);
+        else inFrame.delete(e.target.id);
+      }
+    }, {rootMargin:'80px 0px'});
+    $$('#record-object, #gatefold, #ticker').forEach(el => watch.observe(el));
+  }
+  const visibleEffect = id => !root.classList.contains('dialog-open') &&
+    (!('IntersectionObserver' in window) || inFrame.has(id));
   // each record is a still pressing under a fixed light with one layer that turns: the label and the dust
   const spin1 = $('#vinyl .vinyl-spin');
   const setVinyl = spin1 ? gsap.quickSetter(spin1, 'rotation', 'deg') : null;
@@ -1194,8 +1218,8 @@
     const speed = Math.min(Math.abs(vel), 90);
     // idling it barely turns; with a song on it runs at 33 and a third; scrolling gives it a shove
     vinylRot = (vinylRot + (playing ? 200 : 22) * Math.min(delta, 100) / 1000 + speed * 0.22) % 360;
-    if (setVinyl) setVinyl(vinylRot);
-    setDisc2.forEach(set => set(vinylRot));
+    if (setVinyl && visibleEffect('record-object')) setVinyl(vinylRot);
+    if (visibleEffect('gatefold')) setDisc2.forEach(set => set(vinylRot));
   });
 
   /* ---------- the record: a 3D jacket you can turn ---------- */
@@ -1216,6 +1240,7 @@
     }
     ScrollTrigger.create({ trigger: '#record', start: 'top bottom', end: 'bottom top', onUpdate: self => { scrollRY = (self.progress - 0.5) * (fine ? 10 : 22); } });
     gsap.ticker.add(t => {
+      if (!visibleEffect('record-object')) return;
       const ry = hover ? tx : scrollRY + Math.sin(t * 0.6) * 4;
       const rx = hover ? ty : Math.sin(t * 0.45 + 1) * 2.5;
       cx += (ry - cx) * 0.08; cy += (rx - cy) * 0.08;
@@ -1501,9 +1526,14 @@
     const w = set.offsetWidth;
     let guard = 0;
     while (tickerRail.scrollWidth < innerWidth * 2 + w && guard++ < 12) tickerRail.appendChild(set.cloneNode(true));
-    const tick = gsap.to(tickerRail, { x: -w, duration: Math.max(8, w / 55), ease: 'none', repeat: -1 });
+    const tick = gsap.to(tickerRail, { x: -w, duration: Math.max(8, w / 55), ease: 'none', repeat: -1, paused:true });
     let boost = 1;
     gsap.ticker.add(() => {
+      if (!visibleEffect('ticker')) {
+        if (!tick.paused()) tick.pause();
+        return;
+      }
+      if (tick.paused()) tick.resume();
       const target = 1 + Math.min(Math.abs(vel) / 8, 6);
       boost += (target - boost) * 0.08;
       tick.timeScale(boost);

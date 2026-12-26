@@ -7,7 +7,7 @@
   overscroll-behavior:contain; overflow-y:auto; scrollbar-color:#79614a #151211;
   scroll-padding:105px 0 24px; cursor:auto;
 }
-#merch-dialog::backdrop {background:rgba(5,5,5,.93);backdrop-filter:blur(12px)}
+#merch-dialog::backdrop {background:rgba(5,5,5,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
 html:has(#merch-dialog[open]) {overflow:hidden}
 #merch-dialog button {cursor:pointer;text-align:center;font-weight:570;transition:background .22s,color .22s,border-color .22s}
 #merch-dialog button:disabled {cursor:default;opacity:.54}
@@ -35,6 +35,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 .ks-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(23px,2.6vw,42px) clamp(12px,1.6vw,24px)}
 #merch-dialog .ks-tile {display:block;width:100%;text-align:left}
 .ks-img {display:block;border-radius:6px;background:#141414;aspect-ratio:1;overflow:hidden;position:relative}
+.ks-grid .ks-img {width:100%;content-visibility:auto}
 .ks-img::after {content:"";position:absolute;inset:0;border:1px solid #fff1;border-radius:inherit;pointer-events:none}
 .ks-name,.ks-price {display:block}
 .ks-name {font-weight:640;line-height:1.25;font-size:clamp(1rem,1.3vw,1.18rem);letter-spacing:-.018em;margin:14px 0 4px;text-wrap:balance}
@@ -184,7 +185,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 .ks-collection img {display:block;width:100%;height:auto;max-height:100svh;object-fit:cover;object-position:50% 45%}
 .ks-collection::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0503026b,transparent 42%),linear-gradient(0deg,#090705da,transparent 15%)}
 .ks-collection:focus-visible {outline-offset:-6px}
-.ks-feature {position:absolute;top:48%;left:var(--gutter-l);translate:0 -50%;width:min(30vw,448px);pointer-events:none;display:grid;gap:clamp(20px,3.35vw,52px);justify-items:center}
+.ks-feature {pointer-events:none;display:grid;justify-items:center}
 .ks-feature .lookbook-head {display:block;width:100%;padding:0}
 #wear-h {margin:0;line-height:1;font-size:clamp(52px,6vw,96px)}
 #wear-h .reveal-in {display:grid;justify-items:center;gap:0}
@@ -192,15 +193,12 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 #wear-h em {font-size:.99em;margin-top:-.09em}
 #lookbook-note {display:flex;align-items:center;justify-content:center;padding:0;width:100%;pointer-events:auto}
 .set-peek img[data-peek="merch"] {object-position:75% 50%}
-@media(min-width:768px) and (min-aspect-ratio:2/1) {
- .ks-collection img {width:auto;height:100svh;margin-left:auto;mask-image:linear-gradient(90deg,transparent,black 32%)}
-}
 #lookbook-note .ks-ticket {
   --stock:linear-gradient(113deg,#cd9148,#ffe4ac 24%,#e5b363 61%,#ffe8b4 90%,#c68b45);
   --notch:radial-gradient(circle at 0 50%,transparent 6px,#000 6.7px);
   position:relative;display:flex;gap:0;align-items:stretch;justify-content:center;
   background:none;box-shadow:none;padding:0;max-width:none;border-radius:0;
-  width:min(100%,385px);height:auto;aspect-ratio:4.8/1;flex:none;transform:rotate(-1.5deg);
+  width:95%;height:auto;aspect-ratio:4.8/1;flex:none;transform:rotate(-1.5deg);
   cursor:pointer;color:#31150b;filter:drop-shadow(1px 3px 0 #845827) drop-shadow(1px 5px 6px #0009);
   transition:transform .3s var(--spring),filter .3s ease;
 }
@@ -233,11 +231,23 @@ html:has(#merch-dialog[open]) {overflow:hidden}
  .ks-ticket.ks-torn .ks-stub {animation:ks-rip .3s ease-in both}
  @keyframes ks-rip {30% {transform:rotate(8deg)}100% {transform:translate(36px,25px) rotate(34deg);opacity:0}}
 }
-@media(min-width:768px) and (max-width:970px){
- .ks-feature {width:32vw}
- .ks-ticket small {font-size:6px;letter-spacing:.04em}
- .ks-ticket .ks-stub small {font-size:5.5px}
- .ks-ticket .ks-stub svg {width:25px}
+@media(min-width:768px) {
+ /* Anchor the mark and ticket to the open leather left of the hoodie.
+    In wide windows the photo is height-limited, so this space grows. */
+ #look-window {--photo:min(95%,194svh);--clear:calc(100% - var(--photo) * .59)}
+ .ks-collection {background:radial-gradient(ellipse at 40% 65%,#241910,#0c0907 68%)}
+ .ks-collection img {width:var(--photo);margin-left:auto;mask-image:linear-gradient(90deg,transparent,black 26%)}
+ .ks-feature {
+   position:absolute;top:50%;left:calc(var(--clear) * .54);translate:-50% -50%;
+   width:min(calc(var(--clear) * .79),72svh,1150px);gap:min(3.15vw,6svh);
+   container-type:inline-size;
+ }
+ #wear-h {font-size:20cqi}
+ .ks-ticket small {font-size:2.4cqi;letter-spacing:.075em}
+ .ks-ticket .ks-stub small {font-size:2.12cqi}
+ .ks-pass-title strong {font-size:6.85cqi}
+ .ks-ticket .ks-stub svg {width:8.9cqi;height:3.6cqi}
+ .ks-ticket .ks-pass-title,.ks-ticket .ks-stub {gap:1.15cqi}
 }
 @media(max-width:767px){
  #lookbook-pin {padding-bottom:0;background:#0a0807}

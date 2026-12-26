@@ -1,7 +1,7 @@
 /* The curtain opens on a small collection, with more pieces on request. */
 #merch-dialog {
   --pad:clamp(18px,3.1vw,48px); --gold:#eac78d; --muted:#cebdad;
-  padding:0; width:min(1230px,95vw); height:auto; max-height:92dvh;
+  padding:0; width:min(1230px,95vw); height:fit-content; max-height:92dvh;
   margin:auto; color:var(--ivory); background:#0e0d0c; font:1rem/1.45 var(--sans);
   border:1px solid #bd96634d; border-radius:12px;
   overscroll-behavior:contain; overflow-y:auto; scrollbar-color:#79614a #151211;

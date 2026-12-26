@@ -308,41 +308,6 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .wall-who b { font-weight: 600; color: var(--ivory); }
 .rm-wall:not(:last-of-type) { padding-bottom: clamp(40px, 5vw, 60px); }
 
-/* Cameron’s control room. The portrait keeps the complete 2:3 frame. */
-#rm-cameron {
-  background: radial-gradient(ellipse at 28% 24%, #8a4a211f, transparent 65%), #100b08;
-}
-#rm-cameron .rm-in {
-  position: relative; max-width: 1280px; gap: clamp(46px, 7vw, 116px);
-  grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
-  padding-block: calc(60px + env(safe-area-inset-top, 0px)) calc(68px + env(safe-area-inset-bottom, 0px));
-}
-#rm-cameron::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, #10080630, #0e0906b8 55%, #0d0806bf),
-              linear-gradient(0deg, #130b073d, #0b080514 50%), url(assets/img/lab-studio.webp) 50% 60% / cover;
-}
-#rm-cameron .rm-media {
-  width: min(100%, 47svh); border: 4px solid #251914; overflow: visible;
-  border-radius: 5px; transform: rotate(-3deg);
-  box-shadow: 0 0 0 1px #efd099, 0 0 0 6px #211510, 0 0 0 7px #ac895e, 4px 25px 50px #050302bf;
-}
-#rm-cameron .rm-media img { object-fit: contain; border-radius: 2px; }
-#rm-cameron .rm-media::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(117deg, #fff3d521 5%, #ffffff04 27%, transparent 28%);
-  box-shadow: inset 0 0 24px #22160933;
-}
-#rm-cameron .rm-copy { gap: clamp(14px, 2vh, 22px); }
-#rm-cameron .rm-from { display: flex; align-items: center; gap: 12px; margin: 0; }
-#rm-cameron .rm-from::after { content: ""; width: clamp(56px, 7vw, 102px); height: 1px; background: linear-gradient(90deg,#eac684,transparent); }
-#rm-cameron .rm-from .rd-star { width: 17px; height: 17px; }
-#rm-cameron h2 { font-size: clamp(60px, 6.55vw, 96px); }
-#rm-cameron h2 em { color: #f5dc9f; }
-#rm-cameron .bio { color: #e3d7c6; max-width: 50ch; }
-#rm-cameron .cam-credit { color: var(--ivory); font-size: clamp(17px, 1.44vw, 21px); line-height: 1.38; }
-#rm-cameron .bio a { text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #ccaa72; }
-#rm-cameron .bio a:hover, #rm-cameron .bio a:focus-visible { color: var(--gold); }
 /* Recessed VU windows, enamel faceplate and brass fasteners. */
 .vu-pair {
   width: min(100%, 444px); display: grid; grid-template-columns: 1fr 19% 1fr;
@@ -363,20 +328,139 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   box-shadow: 0 0 0 3px #0b0806, 0 1px 0 4px #79604a, 0 0 16px #ffad432e, inset 0 3px 13px #5d2f16a6;
 }
 .vu-pointer { transform-origin: 120px 126px; transform: rotate(-50deg); }
-@media (max-width: 820px) {
-  #rm-cameron .rm-in {
-    grid-template-columns: minmax(0,1fr); gap: 42px; padding-top: calc(64px + env(safe-area-inset-top, 0px));
-    max-width: 590px;
-  }
-  #rm-cameron::before {
-    background: linear-gradient(0deg,#100b09e6 4%,#100b09ad 48%,#100b092b),url(assets/img/lab-studio.webp) 47% center / cover;
-  }
-  #rm-cameron .rm-media { width: min(70%, 31svh, 304px); }
-  #rm-cameron h2 { font-size: clamp(40px, 11.6vw, 72px); }
-  #rm-cameron .rm-copy { gap: 12px; }
-  #rm-cameron .bio { line-height: 1.52; }
-  .vu-pair { margin-top: 14px; }
+/* Cameron’s control room */
+#rm-cameron {
+  background: #100b08; isolation: isolate; --cam-rule: #dfb87855;
 }
+#rm-cameron::before {
+  content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg,#1c100867, #0f0a07e0 58%,#100a08ea),
+    linear-gradient(0deg,#160e09ad,transparent 45%,#0b08045c), url(assets/img/lab-studio.webp) center / cover;
+}
+#rm-cameron .rm-in {
+  max-width: 1290px; grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr);
+  grid-template-areas: "studio title" "studio story"; align-items: center;
+  align-content: center; gap: clamp(16px,2.3vh,28px) clamp(40px,5.5vw,90px);
+  padding-block: calc(76px + env(safe-area-inset-top,0px)) calc(42px + env(safe-area-inset-bottom,0px));
+}
+.cam-title { grid-area: title; align-self: end; }
+.cam-tag { color: var(--gold); display: flex; align-items: center; gap: 10px; }
+.cam-tag, .cam-small {
+  font: 600 clamp(10px,.83vw,12px)/1.5 var(--sans); text-transform: uppercase; letter-spacing: .17em;
+}
+#rm-cameron .cam-tag .rd-star { position: static; transform: none; width: 16px; height: 16px; }
+#rm-cameron h2 { margin: 13px 0 0; font-size: clamp(56px,6.58vw,94px); }
+#rm-cameron h2 em { font: 400 1.08em/.9 var(--brush); display: inline-block; transform: rotate(-5deg); letter-spacing: 0; }
+.cam-studio { grid-area: studio; min-width: 0; display: grid; justify-items: center; gap: 27px; }
+.cam-prints { width: min(96%, 57svh, 448px); position: relative; margin: 0 0 5px; }
+.cam-print {
+  display: block; position: relative; padding: 6px; width: 74%; margin: 0 auto 0 5%; transform: rotate(-3deg);
+  background: linear-gradient(140deg,#f4ebd9,#cebfa8 78%,#efe2cb);
+  box-shadow: 0 0 0 1px #352210aa, 0 5px 8px #0a050392, 4px 20px 45px #050302be;
+  transition: transform .35s var(--ease); cursor: zoom-in;
+}
+.cam-print img { width: 100%; height: auto; object-fit: contain; }
+.cam-print::after {
+  content: ""; position: absolute; inset: 6px;
+  background: linear-gradient(117deg,#ffedc021,transparent 51%);
+  box-shadow: inset 0 0 22px #22160925;
+}
+.cam-print.cam-sleeve { position: absolute; width: 48%; margin: 0; bottom: 2%; right: 0; transform: rotate(6deg); }
+.cam-print.cam-sleeve img { aspect-ratio: 1; }
+.cam-print:hover, .cam-print:focus-visible { transform: rotate(-1deg) translateY(-4px); }
+.cam-print.cam-sleeve:is(:hover,:focus-visible) { transform: rotate(3deg) translateY(-4px); }
+.cam-print .cam-zoom {
+  position: absolute; top: 12px; right: 12px; background: #170f09c9; color: var(--ivory);
+  width: 28px; height: 28px; padding: 6px; border-radius: 50%; box-shadow: 0 0 0 1px #f4dfb645;
+}
+#rm-cameron [hidden] { display: none; }
+#rm-cameron .rm-copy { grid-area: story; gap: clamp(15px,2.15vh,24px); align-self: start; }
+#rm-cameron .bio { font-size: clamp(16px,1.26vw,18px); max-width: 55ch; line-height: 1.5; color: #e4dacb; }
+#rm-cameron .bio strong { font-weight: 600; color: var(--gold-hi); }
+#rm-cameron .bio a, .cam-view a { text-decoration: underline; text-decoration-color: #cea661; text-underline-offset: .2em; }
+#rm-cameron a:hover, #rm-cameron a:focus-visible { color: var(--gold); }
+.cam-credit {
+  position: relative; display: grid; align-items: center; grid-template-columns: auto 1fr; width: 100%;
+  gap: clamp(16px,1.7vw,24px); padding: 18px 24px 18px 0; border-block: 1px solid var(--cam-rule);
+  background: linear-gradient(90deg,transparent,#76431629 42%,#3f210c19 90%,transparent);
+}
+.cam-wax {
+  width: clamp(66px,6.3vw,91px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 3px 10px #060301,0 0 0 1px #bd9352;
+  background: radial-gradient(circle,#150c06 2.4%,#c9954b 2.6% 4%,#401c13 4.3% 19%,#e6c484 19.4% 20%,#421d10 20.6% 25%,#281107 25.5% 27%,transparent 28%),
+    repeating-radial-gradient(circle,transparent 0 1.2px,#28140454 1.5px 2.2px),
+    conic-gradient(from 20deg,#97632d,#f8d796,#a86c2e 20%,#fff2b8 34%,#815124 45%,#e2b369 58%,#8b5b2a 71%,#fff0b4 86%,#97632d);
+}
+.cam-small { display: block; color: #e8c88b; }
+.cam-credit b { display: block; margin: 4px 0; color: #ffebc3; font: 500 clamp(25px,2.2vw,33px)/1.04 var(--display); letter-spacing: -.035em; }
+.cam-credit span span:last-child { display: block; font-size: clamp(14px,1.12vw,16px); line-height: 1.43; }
+.cam-out { width: 16px; height: 16px; position: absolute; right: 0; top: 21px; color: #dfbc80; }
+.cam-press { width: 100%; display: flex; align-items: center; gap: 18px; position: relative; padding-right: 22px; }
+.cam-press img { flex: none; width: clamp(116px,10vw,154px); aspect-ratio: 3 / 2; box-shadow: 0 0 0 1px #edce963d; }
+.cam-press b { font: 500 clamp(19px,1.5vw,24px)/1.15 var(--display); display: block; margin-bottom: 6px; }
+.cam-press small { display: block; font-size: 13px; line-height: 1.4; color: #ccbfae; }
+.cam-press .cam-out { top: calc(50% - 8px); }
+.cam-view {
+  border: 0; margin: auto; padding: 0; color: var(--ivory); background: transparent;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+}
+.cam-view::backdrop { background: #0a0705f7; }
+.cam-view[open] { display: grid; place-content: center; justify-items: center; gap: 14px; }
+.cam-view img { max-width: 92vw; max-height: calc(100svh - 164px); height: auto; object-fit: contain; border: 4px solid #efe4cf; }
+.cam-view p { max-width: 90vw; text-align: center; color: var(--gold); font-size: 15px; }
+.cam-view a { font-weight: 600; }
+.cam-deck {
+  width: min(100%,456px); border-radius: 8px; border: 1px solid #a27d54; position: relative;
+  background: repeating-linear-gradient(0deg,#ffedbf08 0 1px,transparent 1px 3px),linear-gradient(#463c32,#2e2722 46%,#1d1916);
+  box-shadow: inset 0 2px 0 #efc88955,inset 0 -3px 0 #090604,0 2px 0 2px #0c0805,0 14px 28px #050201ac;
+}
+.cam-deck .vu-pair {
+  width: 100%; border-radius: 7px 7px 0 0; margin-top: 0; padding: 4.2% 7%;
+  box-shadow: inset 0 -1px 0 #090604, 0 1px 0 #dcb5833b; background: transparent;
+}
+.cam-deck .vu-window { justify-self: center; max-width: 152px; }
+.cam-controls { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 13px 5% 10px; }
+.cam-controls b { font-size: 16px; color: #ffedc6; margin-right: .45em; letter-spacing: .04em; }
+.cam-now { color: #ddc7ab; font-size: 13px; line-height: 1.35; }
+.cam-controls time { font: 13px/1.1 ui-monospace, monospace; color: #ffcf78; font-variant-numeric: tabular-nums; }
+.cam-transport {
+  width: 47px; height: 47px; display: grid; place-items: center; border-radius: 50%; color: #ffe4a6;
+  border: 2px solid transparent;
+  background: radial-gradient(circle at 50% 0,#845334,#371c12 65%,#21160e) padding-box,
+    conic-gradient(#e5c68c,#73502c,#fff1ca,#80512f,#f2d790,#e5c68c) border-box;
+  box-shadow: inset 0 0 0 3px #190a05, 0 3px 3px #090604,0 0 0 2px #120d0a;
+  transition: transform .12s, box-shadow .12s;
+}
+.cam-transport:active { transform: translateY(2px) scale(.94); box-shadow: inset 0 3px 9px #120703,0 0 0 2px #090604; }
+.cam-transport::before { content: ""; margin-left: 3px; border-block: 7px solid transparent; border-left: 11px solid; }
+.cam-transport[aria-pressed="true"]::before { width: 12px; height: 14px; margin: 0; border: 0; border-inline: 4px solid; }
+.cam-seek { display: block; width: 100%; height: 24px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
+.cam-seek::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right,#f3be69 var(--pos,0%),#0b0705 var(--pos,0%)); box-shadow: 0 1px #dcc1a052; border-radius: 2px; }
+.cam-seek::-webkit-slider-thumb { appearance: none; margin-top: -5px; width: 7px; height: 14px; border-radius: 1px; background: #ffe19b; box-shadow: 0 0 6px #bf6628; }
+.cam-seek::-moz-range-track { height: 4px; background: #100c08; }
+.cam-seek::-moz-range-progress { background: #f3be69; }
+.cam-seek::-moz-range-thumb { height: 13px; width: 7px; border: 0; border-radius: 1px; background: #ffe19b; }
+.cam-error { text-align: center; font-size: 14px; color: var(--gold); margin-bottom: 12px; }
+@media (max-width: 820px) {
+  #rm-cameron .rm-in { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "studio" "story"; max-width: 590px; row-gap: 26px; }
+  #rm-cameron::before { background: linear-gradient(#0e0a08b5,#100b09f5 78%),url(assets/img/lab-studio.webp) 48% center / cover; }
+  #rm-cameron .cam-title { text-align: center; }
+  #rm-cameron .cam-tag { justify-content: center; letter-spacing: .11em; }
+  #rm-cameron h2 { margin: 8px 0 4px; font-size: clamp(43px,13.2vw,71px); }
+  .cam-prints { width: min(92%,39svh,365px); }
+  .cam-studio { gap: 21px; }
+  .cam-press { gap: 13px; }
+  .cam-press img { width: 32%; }
+}
+@media (max-width: 500px) {
+  .cam-controls { gap: 9px; }
+  .cam-press { padding-right: 0; }
+  .cam-press .cam-out { display: none; }
+  .cam-credit { padding-right: 4px; gap: 12px; }
+  .cam-credit .cam-out { top: 20px; }
+  .cam-wax { width: 48px; }
+  .cam-small { font-size: 10px; letter-spacing: .12em; }
+}
+
 /* ---------- a live reel in a room: a few seconds of another band's own video, played from their YouTube, silent until its sound is asked for ---------- */
 .live { position: relative; width: 100%; max-width: 1040px; margin-top: clamp(20px, 3vw, 34px); aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: radial-gradient(60% 80% at 50% 40%, #1a1512, #070505); box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
 .live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -767,7 +851,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         <li class="is-in"><button type="button" class="rd" data-room="craig" aria-label="Craig “Dizzle” Dion, Minneapolis bred. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Craig “Dizzle” Dion</b><small>Minneapolis bred</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="deedee" aria-label="Dee Dee James, lead guitar. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Dee Dee James</b><small>Lead guitar</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li><button type="button" class="rd" aria-label="Gabriel Estevan Acevedo. At sound check."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Gabriel Estevan Acevedo</b></span><span class="rd-tape">At sound check</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
-        <li class="is-in"><button type="button" class="rd" data-room="cameron" aria-label="Cameron Dion, UCUL remix. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Cameron Dion</b><small>UCUL remix</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
+        <li class="is-in"><button type="button" class="rd" data-room="cameron" aria-label="Cameron Dion, producer, rapper and songwriter. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Cameron Dion</b><small>UCUL remix</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li><button type="button" class="rd" aria-label="Two DJs. At sound check."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Two DJs</b></span><span class="rd-tape">At sound check</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="noah" aria-label="Noah S., guest artist from Puerto Rico. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Noah S.</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="abizzle" aria-label="A Bizzle, guest artist on Treasure Love. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>A Bizzle</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
@@ -948,17 +1032,23 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 <dialog class="rm" id="rm-cameron" aria-labelledby="rm-cameron-h">
   <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
   <div class="rm-in">
-    <figure class="rm-media" style="--ar:calc(2 / 3)">
-      <img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiles down at a dog on a leash in a black-and-white outdoor portrait.">
-    </figure>
-    <div class="rm-copy">
-      <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Behind the mix</p>
+    <header class="cam-title">
+      <p class="cam-tag"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Producer · Rapper · Songwriter</p>
       <h2 class="h" id="rm-cameron-h">Cameron <em>Dion</em></h2>
-      <p class="bio cam-credit">Cameron remixed “UCUL,” the new single from Kool Skool.</p>
-      <p class="bio">Cameron grew up in Minneapolis, the son of Kool Skool drummer and singer Craig Dion. He got his first keyboard at five. When he wanted to record on his karaoke machine, he wired a pair of headphones into a microphone.</p>
-      <p class="bio">In 2011 he founded <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>, where he makes beats and writes songs. Listen for his signature. He usually slips a producer tag into the first seven bars of a beat.</p>
-      <p class="bio">In a 2023 interview with the <a href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">Minnesota Spokesman-Recorder</a>, Cameron also described working on Mint Condition’s holiday album <cite>Healing Season</cite>.</p>
-      <div class="vu-pair" aria-hidden="true">
+    </header>
+    <div class="cam-studio">
+      <div class="cam-prints">
+        <button type="button" class="cam-print" aria-label="Enlarge Cameron’s portrait" aria-haspopup="dialog">
+          <img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiling down at a dog on a leash.">
+          <svg class="cam-zoom" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        </button>
+        <button type="button" class="cam-print cam-sleeve" hidden aria-label="Enlarge the Dearly Departed artwork" aria-haspopup="dialog">
+          <img data-src="https://i1.sndcdn.com/avatars-000255346483-kexdtn-t500x500.jpg" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Dearly Departed, the black-and-white cover photo from Syndicate Music Group.">
+          <svg class="cam-zoom" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        </button>
+      </div>
+      <section class="cam-deck" aria-label="NTSG player">
+        <div class="vu-pair" aria-hidden="true">
         <svg class="vu-window" viewBox="0 0 240 122" focusable="false">
           <defs><g id="cam-scale" fill="#271d13">
             <path d="M44.2 62.4 A99 99 0 0 1 150.6 31.8" fill="none" stroke="#281b11" stroke-width="3"/>
@@ -977,8 +1067,43 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
           <circle cx="120" cy="126" r="17" stroke="#766343" stroke-width="2" fill="#211a16"/>
         </svg>
       </div>
+        <div class="cam-controls">
+          <button type="button" class="cam-transport" aria-label="Play NTSG" aria-pressed="false"></button>
+          <div class="cam-now">
+            <b>NTSG</b> Cam Deezy &amp; C Dizzle
+            <input class="cam-seek" type="range" aria-label="Seek in NTSG" aria-valuetext="0:00 of 3:57" min="0" max="237" step="0.1" value="0">
+          </div>
+          <time>0:00</time>
+        </div>
+        <p class="cam-error" role="status" hidden>Playback paused. Press play to try again.</p>
+      </section>
+    </div>
+    <div class="rm-copy">
+      <p class="bio">For <strong>“NTSG,”</strong> Cameron went back to a Kool Skool CD and sampled the voice of his father, singer and drummer Craig Dion. They share the track as Cam Deezy &amp; C Dizzle. Cameron also remixed the band’s new single, <strong>“UCUL.”</strong></p>
+      <p class="bio">Growing up in Minneapolis, Cameron got his first keyboard at five. By age twelve, he’d made an instrumental mixtape with a Casio, an old drum kit and a karaoke machine. For a microphone, he rewired a pair of headphones.</p>
+      <a class="cam-credit" href="https://www.grammy.com/albums/healing-season/" target="_blank" rel="noopener noreferrer">
+        <span class="cam-wax" aria-hidden="true"></span>
+        <span>
+          <span class="cam-small">2017 Grammy Awards</span>
+          <b>Healing Season</b>
+          <span>Cameron contributed to several songs on Mint Condition’s holiday album, which earned the group a nomination for Best R&amp;B Album.</span>
+        </span>
+        <svg class="cam-out" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10"/></svg>
+      </a>
+      <p class="bio">At <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>, Cameron often puts his producer tag in the first seven bars of a beat. Through No Locked Doors, he’s helped young people in Minneapolis learn to record music and edit video.</p>
+      <a class="cam-press" href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">
+        <img data-src="https://spokesman-recorder.com/wp-content/uploads/2023/09/BBS.SyndicateMusicGroup.CameronNelson.1.09-300x200.jpg" width="300" height="200" referrerpolicy="no-referrer" decoding="async" alt="Cameron in the studio">
+        <span><b>Read Cameron’s interview</b><small>Minnesota Spokesman-Recorder</small><small class="cam-photo-credit">Photo by Chris Juhn</small></span>
+        <svg class="cam-out" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10"/></svg>
+      </a>
     </div>
   </div>
+  <dialog class="cam-view" aria-label="Cameron Dion photos">
+    <button type="button" class="rm-x" aria-label="Close photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    <img alt="" referrerpolicy="no-referrer">
+    <p>Cameron Dion</p>
+    <p hidden>Dearly Departed · <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a></p>
+  </dialog>
 </dialog>
 
 <dialog class="rm" id="rm-noah" aria-labelledby="rm-noah-h">
@@ -1509,7 +1634,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   const needles = $$('#rm-cameron .vu-pointer');
   let meterFrame = 0, meters = null;
   function startMeters() {
-    if (reduce || mixer.paused || !audio.stereoMeters) return;
+    if (meters || reduce || mixer.paused || !audio.stereoMeters) return;
     meters = audio.stereoMeters();
     if (!meters) return;
     const positions = [-50, -50];
@@ -1535,6 +1660,69 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     needles.forEach(n => n.style.removeProperty('transform'));
   }
 
+  // Cameron uses the same transport as the room, including when opened from the stage.
+  const cam = $('#rm-cameron'), deck = $('.cam-deck', cam);
+  const transport = $('.cam-transport', deck), seekCam = $('.cam-seek', deck);
+  const camError = $('.cam-error', deck);
+  function syncCamTime() {
+    const duration = Number.isFinite(mixer.duration) && mixer.duration > 0 ? mixer.duration : 237;
+    const now = Math.min(mixer.currentTime || 0, duration);
+    seekCam.max = duration;
+    seekCam.value = now;
+    seekCam.style.setProperty('--pos', (now / duration * 100) + '%');
+    seekCam.setAttribute('aria-valuetext', fmt(now) + ' of ' + fmt(duration));
+    $('time', deck).textContent = fmt(now);
+  }
+  function syncCam() {
+    if (!cam.open) return;
+    const playing = !mixer.paused;
+    transport.setAttribute('aria-pressed', String(playing));
+    transport.setAttribute('aria-label', playing ? 'Pause NTSG' : 'Play NTSG');
+    camError.hidden = !mixer.error;
+    syncCamTime();
+    if (playing) startMeters(); else stopMeters();
+  }
+  transport.addEventListener('click', () => {
+    camError.hidden = true;
+    if (mixer.error) mixer.load();
+    setSound(mixer.paused);
+    if (mixer.paused && soundOn) camError.hidden = false;
+  });
+  mixer.addEventListener('playing', syncCam);
+  mixer.addEventListener('pause', syncCam);
+  mixer.addEventListener('error', () => { if (cam.open) { stopMeters(); camError.hidden = false; } });
+  mixer.addEventListener('timeupdate', () => { if (cam.open) syncCamTime(); });
+  seekCam.addEventListener('input', () => {
+    const time = Number(seekCam.value);
+    if (mixer.readyState) { mixer.currentTime = time; syncCamTime(); }
+  });
+
+  mixer.addEventListener('loadedmetadata', () => { if (cam.open) syncCamTime(); });
+  const camView = $('.cam-view', cam);
+  function showCam() {
+    $$('img[data-src]', cam).forEach(img => {
+      const sleeve = img.closest('.cam-sleeve');
+      if (sleeve) img.addEventListener('load', () => { sleeve.hidden = false; }, { once: true });
+      img.addEventListener('error', () => {
+        (sleeve || img).hidden = true;
+        if (!sleeve) $('.cam-photo-credit', cam).hidden = true;
+      }, { once: true });
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+    syncCam();
+  }
+  $$('.cam-print', cam).forEach((button, i) => button.addEventListener('click', () => {
+    const src = $('img', button), full = $('img', camView);
+    if (!src.naturalWidth) return;
+    full.src = src.currentSrc;
+    full.alt = src.alt;
+    $$('p', camView).forEach((p, n) => { p.hidden = n !== i; });
+    camView.showModal();
+  }));
+  $('.rm-x', camView).addEventListener('click', () => camView.close());
+  camView.addEventListener('click', e => { if (e.target === camView) camView.close(); });
+
   // Reserve the hall before the door moves. Only one room can own the
   // modal, the scroll lock and the return focus, including during exit.
   let visit = null;
@@ -1542,7 +1730,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (visit || dlg.open || !dlg.showModal) return;
     const current = visit = { door, dlg, closing: false, reveal: null };
     door.classList.add('is-ajar');
-    const portrait = $('.rm-media img, .rm-name .wall img', dlg);
+    const portrait = $('.rm-media img, .cam-print img, .rm-name .wall img', dlg);
     if (portrait) portrait.loading = 'eager';
     current.timer = after(reduce ? 0 : 240, () => {
       if (visit !== current) return;
@@ -1551,7 +1739,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       dlg.showModal();
       dlg.scrollTop = 0;
       if (dlg === $('#rm-deedee')) reelOn();
-      if (dlg === $('#rm-cameron')) startMeters();
+      if (dlg === cam) showCam();
       $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
       picks.forEach(k => { if (k.room === dlg) k.ready(); });
       if (!reduce && dlg.animate) {
@@ -1570,7 +1758,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     const done = () => {
       if (visit !== current) return;
       if (dlg === $('#rm-deedee')) reelOff();
-      if (dlg === $('#rm-cameron')) stopMeters();
+      if (dlg === cam) stopMeters();
       picks.forEach(k => { if (k.room === dlg) k.away(); });
       if (dlg.open) dlg.close();
       reveal?.cancel();

@@ -10,33 +10,46 @@
   const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   const sizes = ['S','M','L','XL','2XL','3XL'];
   const previews = [
-    [8, 'Blackout Trucker', 'Black rope & mesh'],
-    [13, '1990 Washed Hoodie', 'Vintage charcoal'],
-    [23, 'City Lights Tee', 'Minneapolis in purple'],
+    [28, 'Letterman Trucker', 'Black, cream & gold'],
+    [32, 'Black Varsity Zip Hoodie', 'Black · No. 90 sleeve'],
+    [39, 'Record Crate Tee', 'Black · Worn vinyl sleeve'],
     [3, 'The Iconic Socks', '“Pull my man’s sock up!”'],
-    [12, 'Blackout Hoodie', 'Black on black'],
-    [9, '1990 Trucker', 'Ivory & black'],
+    [30, 'Minneapolis Fitted Cap', 'Black · Green underbrim'],
+    [34, '1990 Campus Hoodie', 'Washed black · Varsity lettering'],
     [7, 'Red Label Beanie', 'Black rib knit'],
-    [21, 'Minneapolis Tee', 'Washed black & cream'],
-    [16, 'Blackout Beanie', 'Tonal script'],
-    [0, 'Signature Trucker', 'Black & cream'],
-    [14, 'Pass the Mic Hoodie', 'Black & bronze'],
-    [20, 'Blackout Tee', 'Tonal script'],
-    [18, 'Varsity Beanie', 'Burgundy & cream'],
-    [10, 'Red Label Trucker', 'Gold rope & mesh'],
-    [1, 'Signature Hoodie', 'Black & cream'],
+    [40, 'Boombox Tee', 'Washed black · Chrome & red'],
+    [9, '1990 Trucker', 'Ivory & black'],
+    [33, 'Midnight Hoodie', 'Tonal black monogram'],
+    [36, 'Home Plate Jersey', 'Black · Cream piping'],
+    [24, 'Silver Rope Trucker', 'Black · Raised cream lettering'],
+    [15, 'Maroon Varsity Zip Hoodie', 'Maroon · Striped cuffs'],
     [17, 'Fisherman Beanie', 'Natural & red'],
-    [22, 'Pass the Mic Tee', 'Black & gold'],
-    [15, 'Varsity Zip Hoodie', 'Washed burgundy'],
-    [11, 'Varsity Trucker', 'Burgundy corduroy'],
-    [19, 'North Star Beanie', 'Striped pom knit']
+    [38, 'Class of ’90 Tee', 'Washed black · Red numerals'],
+    [31, 'Checkered Flag Trucker', 'Flame brim · Black mesh'],
+    [35, 'Redline Hoodie', 'Black · Album lettering'],
+    [26, 'North Star Trucker', 'Forest green · Tan mesh'],
+    [41, 'Admit One Tee', 'Black · Minneapolis 1990'],
+    [16, 'Blackout Beanie', 'Tonal script'],
+    [25, 'Studio Cap', 'Washed black · Contrast stitch'],
+    [43, 'Finish Line Tee', 'Black · Checkered sleeves'],
+    [8, 'Blackout Trucker', 'Black rope & mesh'],
+    [18, 'Varsity Beanie', 'Burgundy & cream'],
+    [29, 'Twin Star Trucker', 'Cream · Red mesh & rope'],
+    [42, 'Drumline Tee', 'Black · Gold sticks'],
+    [1, 'Signature Hoodie', 'Black & cream'],
+    [27, 'Hideaway Trucker', 'Sand · Leather patch'],
+    [10, 'Red Label Trucker', 'Gold rope & mesh'],
+    [19, 'North Star Beanie', 'Striped pom knit'],
+    [37, 'Redline Tee', 'Black · Album lettering'],
+    [0, 'Signature Trucker', 'Black & cream'],
+    [11, 'Varsity Trucker', 'Burgundy corduroy']
   ].map(([key, name, note]) => {
-    const choices = /Hoodie|Tee/.test(name) ? sizes : /Socks/.test(name) ? ['S','M','L','XL'] : ['One size'];
+    const choices = /Hoodie|Tee|Jersey/.test(name) ? sizes : /Socks/.test(name) ? ['S','M','L','XL'] : ['One size'];
     return { name, note, image: 'assets/img/stagewear-' + key + '.webp',
       variants: choices.map(s => ({id: 'sample-' + key + '-' + s, name: s, available: true})) };
   });
   const category = name => /beanie|knit hat/i.test(name) ? 'Beanies' : /hat|cap|trucker/i.test(name) ? 'Hats'
-    : /hood|sweatshirt/i.test(name) ? 'Hoodies' : /tee|shirt/i.test(name) ? 'Tees' : /sock/i.test(name) ? 'Socks' : 'More';
+    : /hood|sweatshirt/i.test(name) ? 'Hoodies' : /tee|shirt|jersey/i.test(name) ? 'Tees' : /sock/i.test(name) ? 'Socks' : 'More';
   const el = (tag, cls, content) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -60,6 +73,97 @@
     b.type = 'button';
     b.addEventListener('click', fn);
     return b;
+  }
+  // Keep the product in the collection. Its photo opens a second, full-width
+  // row right below it, with the same selection and the same bag.
+  let inspecting;
+  function inspectPicture(p) {
+    const img = photo(p), hint = el('span','inspect-hint');
+    img.loading = 'eager';
+    img.draggable = false;
+    let zoom = false, x = 0, y = 0, drag = null, moved = false;
+    const picture = button('','inspect-picture', e => {
+      if (moved && e.detail) return;
+      zoom = !zoom;
+      const rect = picture.getBoundingClientRect();
+      const point = zoom && e.detail && e.target !== hint;
+      pan(point ? 100 - 200 * (e.clientX - rect.left) / rect.width : 0,
+          point ? 100 - 200 * (e.clientY - rect.top) / rect.height : 0);
+      label();
+    });
+    function pan(dx,dy) {
+      x = Math.max(-50,Math.min(50,dx));
+      y = Math.max(-50,Math.min(50,dy));
+      img.style.transform = 'translate(' + x + '%, ' + y + '%) scale(' + (zoom ? 2 : 1) + ')';
+    }
+    function label() {
+      picture.setAttribute('aria-pressed',String(zoom));
+      picture.setAttribute('aria-label', p.name + (zoom ? '. Drag or use arrow keys to pan. Activate for full view.' : '. Zoom in.'));
+      hint.textContent = zoom ? 'Full view' : 'Zoom in';
+    }
+    picture.append(img,hint);
+    label();
+    picture.addEventListener('pointerdown', e => {
+      moved = false;
+      if (!zoom || !e.isPrimary || e.button !== 0 || e.target === hint) return;
+      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, startX:x, startY:y};
+      picture.setPointerCapture(e.pointerId);
+    });
+    picture.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.hypot(dx,dy) < 5) return;
+      moved = true;
+      picture.classList.add('panning');
+      pan(drag.startX + 100 * dx / picture.clientWidth, drag.startY + 100 * dy / picture.clientHeight);
+    });
+    picture.addEventListener('lostpointercapture', () => { drag = null; picture.classList.remove('panning'); });
+    picture.addEventListener('keydown', e => {
+      if (!zoom || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      pan(x + (e.key === 'ArrowLeft' ? 12 : e.key === 'ArrowRight' ? -12 : 0),
+          y + (e.key === 'ArrowUp' ? 12 : e.key === 'ArrowDown' ? -12 : 0));
+    });
+    return picture;
+  }
+  function inspect(p,tile,trigger,original) {
+    const restore = node => {
+      node.focus({preventScroll:true});
+      node.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    if (inspecting?.trigger === trigger) { inspecting.close(); return; }
+    inspecting?.close(false);
+    const panel = el('li','shop-inspect'), body = el('div','inspect-copy');
+    const picture = inspectPicture(p);
+    panel.id = 'shop-design';
+    trigger.setAttribute('aria-expanded','true');
+    trigger.setAttribute('aria-controls',panel.id);
+    body.append(el('span','inspect-kind',p.family),el('h3','',p.name));
+    const current = orderControls(p,body);
+    const sync = (from,to) => { to.select.value = from.select.value; to.update(); };
+    const follow = () => sync(original,current);
+    follow();
+    original.select.addEventListener('change',follow);
+    current.select.addEventListener('change',() => sync(current,original));
+    function close(returnToTile = true) {
+      original.select.removeEventListener('change',follow);
+      trigger.setAttribute('aria-expanded','false');
+      trigger.removeAttribute('aria-controls');
+      panel.remove();
+      inspecting = null;
+      if (returnToTile) { window.ScrollTrigger?.refresh(); restore(trigger); }
+    }
+    body.append(button('← Back to styles','inspect-return',() => close()));
+    panel.append(picture,body);
+    panel.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && e.target.tagName !== 'SELECT') { e.preventDefault(); close(); }
+    });
+    // Dense grid flow keeps the other cards in this row in place, even on rotation.
+    tile.after(panel);
+    inspecting = {trigger,close};
+    window.ScrollTrigger?.refresh();
+    picture.focus({preventScroll:true});
+    panel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
   function change(id, delta) {
     if (busy) return;
@@ -135,14 +239,7 @@
       submit.textContent = 'Secure checkout ↗';
     }
   });
-  function show(expanded = false) {
-    const list = catalog.filter(p => filter === 'All' || p.family === filter);
-    const shown = expanded ? list : list.slice(0,8);
-    grid.replaceChildren();
-    for (const p of shown) {
-      const tile = el('li','shop-tile');
-      const image = el('div','tile-photo');
-      image.append(photo(p));
+  function orderControls(p,host) {
       const detail = el('p','tile-note',p.note || (/sock/i.test(p.name) ? '“Pull my man’s sock up!”' : ''));
       const controls = el('div','shop-actions');
       const choices = p.variants.filter(v => v.available);
@@ -188,7 +285,22 @@
       if (!choices.length) { add.textContent = 'Sold out'; add.disabled = true; }
       if (choices.length > 1) controls.append(select);
       controls.append(add);
-      tile.append(image,el('h3','',p.name),detail,controls);
+      host.append(detail,controls);
+      return {select,update};
+  }
+  function show(expanded = false) {
+    const list = catalog.filter(p => filter === 'All' || p.family === filter);
+    const shown = expanded ? list : list.slice(0,8);
+    inspecting?.close(false);
+    grid.replaceChildren();
+    for (const p of shown) {
+      const tile = el('li','shop-tile');
+      const image = button('','tile-photo',() => inspect(p,tile,image,original));
+      image.setAttribute('aria-expanded','false');
+      image.setAttribute('aria-label','Inspect ' + p.name);
+      image.append(photo(p),el('span','inspect-icon'));
+      tile.append(image,el('h3','',p.name));
+      const original = orderControls(p,tile);
       grid.append(tile);
     }
     const more = find('.shop-more');

@@ -91,3 +91,62 @@
 @media (max-width:390px) {
   .shop-actions select:has(option:disabled:first-child) { min-width:56px }
 }
+
+/* Inspect a design in the same grid. A new row opens below the selected item. */
+#shop-grid { grid-auto-flow:row dense }
+button.tile-photo { display:block; width:100%; padding:0; border:0; color:#ffe2af; cursor:zoom-in }
+.tile-photo[aria-expanded=true]::after { border:2px solid #e6bd80 }
+.inspect-icon,.inspect-hint {
+  position:absolute; display:flex; justify-content:center; align-items:center;
+  color:#ffebc9; background:#130b08dc; border:1px solid #e9c39777; border-radius:40px;
+  box-shadow:0 2px 8px #15050159; transition:background .15s,color .15s;
+}
+.inspect-icon { bottom:10px; right:10px; width:33px; height:33px }
+.inspect-icon::before,.inspect-icon::after { content:''; position:absolute; width:13px; height:1.5px; background:currentColor; border-radius:1px }
+.inspect-icon::after { transform:rotate(90deg) }
+.tile-photo[aria-expanded=true] .inspect-icon::after { display:none }
+.tile-photo:is(:hover,:focus-visible,[aria-expanded=true]) .inspect-icon,
+.inspect-picture:focus-visible .inspect-hint { background:#f5d6a5; color:#2f150f }
+.shop-inspect {
+  grid-column:1/-1; display:grid; align-items:center; justify-content:center;
+  grid-template-columns:minmax(0,min(53%,620px,68svh)) minmax(220px,380px);
+  padding:clamp(14px,2.3vw,40px); gap:clamp(24px,5vw,90px);
+  background:radial-gradient(ellipse at 8% 10%,#54271964,transparent 68%),#18100e;
+  border-block:1px solid #d7b47e48; scroll-margin-block:12px;
+}
+.inspect-picture {
+  display:block; position:relative; width:100%; aspect-ratio:1; overflow:hidden;
+  border:1px solid #e6bf8338; border-radius:4px; cursor:zoom-in; background:#211713;
+  box-shadow:0 10px 30px #08050350; user-select:none; -webkit-user-select:none;
+}
+.inspect-picture img { width:100%; height:100%; object-fit:contain; pointer-events:none }
+.inspect-picture[aria-pressed=true] { cursor:grab; touch-action:pinch-zoom }
+.inspect-picture.panning { cursor:grabbing }
+.inspect-hint { bottom:12px; right:12px; min-height:40px; padding:0 16px; font:600 13px/1.1 var(--sans) }
+.inspect-copy { min-width:0 }
+.inspect-kind { font:600 11px/1.4 var(--sans); letter-spacing:.19em; text-transform:uppercase; color:#d4aa74 }
+.inspect-copy h3 { margin:10px 0; font:500 clamp(32px,3.5vw,64px)/1.02 var(--display); letter-spacing:-.04em; text-wrap:balance }
+.inspect-copy .tile-note { margin-bottom:24px; font-size:clamp(15px,1.3vw,20px) }
+.inspect-copy .shop-actions { gap:10px }
+.inspect-copy .shop-add { color:#251308; background:linear-gradient(#ffe4ba,#d3ab75); border-color:#e1bd86 }
+.inspect-copy .shop-add,.inspect-copy .shop-actions select { min-height:48px; font-size:16px; padding:8px 10px }
+.inspect-return { display:block; color:#e4cbac; min-height:44px; margin-top:12px; font:600 14px/1.2 var(--sans) }
+.inspect-return:hover { color:#fff }
+@media (prefers-reduced-motion:no-preference) {
+  .inspect-picture:not(.panning) img { transition:transform .28s var(--ease) }
+  .shop-inspect { animation:inspect-reveal .24s ease-out both }
+  @keyframes inspect-reveal { from { opacity:.35 } to { opacity:1 } }
+}
+@media(max-width:640px) {
+  .shop-inspect { grid-template-columns:minmax(0,1fr); padding:12px; gap:16px }
+  .inspect-picture { width:min(100%,56svh); justify-self:center }
+  .inspect-copy h3 { font-size:clamp(26px,7vw,35px); margin:4px 0 }
+  .inspect-copy .tile-note { margin:6px 0 14px }
+  .inspect-return { margin-top:6px }
+  .inspect-icon { width:29px; height:29px; bottom:7px; right:7px }
+}
+@media(max-width:360px) {
+  .inspect-copy .shop-actions:has(select) { display:flex }
+  .inspect-copy .shop-actions select { width:32% }
+  .inspect-copy .shop-add { font-size:14px; padding:6px }
+}

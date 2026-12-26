@@ -264,11 +264,12 @@
         </div>
         <div class="lab-side" data-side="chica">
           <span class="fizz" aria-hidden="true"></span>
-          <a href="assets/mi-chica-verse.mp3?v=2a4f0354" data-play="chica" data-cursor="Play"><span class="sr-only">Play </span>
+          <a href="assets/mi-chica-verse.mp3?v=6edcc0a5" data-play="chica" data-cursor="Play"><span class="sr-only">Play </span>
             <span class="lab-record vinyl-disc" aria-hidden="true">
-              <i class="lab-label"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="40" text-anchor="middle">Noah S.</text></svg></i>
+              <i class="lab-label"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="40" text-anchor="middle" textLength="82" lengthAdjust="spacingAndGlyphs">Kool Skool</text></svg></i>
             </span>
-            <span class="lab-meta"><b>Mi Mujer</b> <small><span class="lab-by">Noah S.</span> · <span class="lab-bonus">Bonus cut · </span>Third verse</small></span>
+            <span class="lab-meta"><b>Mi Mujer</b> <small><span class="lab-by">Kool Skool</span> · “My Girl”</small>
+              <small class="release-note">Third verse in Spanish</small></span>
             <span class="lab-time num">1:36</span>
             <span class="pre-go" aria-hidden="true"><i></i></span>
           </a>
@@ -302,12 +303,12 @@
   </section>
 
   <section class="finale" id="end" aria-label="Back on stage">
-    <div class="finale-art" id="finale-art" aria-hidden="true">
-      <div class="stomp" id="stomp">
+    <div class="finale-art" id="finale-art">
+      <button type="button" class="stomp" id="stomp" aria-label="Press the wah pedal" data-cursor="Press">
         <i class="stomp-glow"></i>
         <img class="stomp-base" src="assets/img/pedal-900.webp" srcset="assets/img/pedal-600.webp 600w, assets/img/pedal-900.webp 900w, assets/img/pedal-1254.webp 1254w" sizes="(max-width: 767px) 92vw, 78vh" width="1254" height="1254" loading="eager" fetchpriority="low" decoding="sync" alt="">
         <img class="stomp-foot" id="stomp-foot" src="assets/img/pedal-900.webp" srcset="assets/img/pedal-600.webp 600w, assets/img/pedal-900.webp 900w, assets/img/pedal-1254.webp 1254w" sizes="(max-width: 767px) 92vw, 78vh" width="1254" height="1254" loading="eager" fetchpriority="low" decoding="sync" alt="">
-      </div>
+      </button>
     </div>
     <div class="finale-copy">
       <p class="finale-line reveal-mask"><span class="reveal-in split">Press <em>play.</em></span></p>
@@ -324,25 +325,28 @@
     <div class="ride">
       <img class="footer-mark" id="footer-mark" src="assets/img/wordmark-1196.webp" width="1196" height="438" alt="Kool Skool" loading="eager" fetchpriority="low">
       <p class="foot-credits"><span>Kool Skool</span><span>Minneapolis, Minnesota</span><span>Capitol Records · 1990</span></p>
-      <div class="foot-signatures" role="group" aria-label="Contact and downloads">
-        <span class="drive-scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></span>
-        <button type="button" class="signature stage-contact" data-contact data-cursor="Write">
-          <span class="sr-only">Contact Us</span>
-          <svg class="radio-script" viewBox="0 0 128 36" aria-hidden="true" focusable="false">
-            <text x="64" y="26" text-anchor="middle" textLength="108" lengthAdjust="spacingAndGlyphs" transform="rotate(-3 64 17)">Contact Us</text>
-          </svg><span class="tune-knob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg></span>
+      <div class="ks-tuner" role="group" aria-label="Kool Skool radio">
+        <div class="ks-glass" aria-hidden="true"></div>
+        <button type="button" class="ks-left" data-contact data-fm="89.9">
+          <b>Contact Us</b><span class="ks-knob" aria-hidden="true"><i></i></span>
         </button>
-        <a class="signature" href="assets/campaign/kool-skool-social-kit.zip?v=ed99457a" download data-cursor="Get">
-        <span class="sr-only">Campaign Kit</span>
-          <svg class="radio-script" viewBox="0 0 128 36" aria-hidden="true" focusable="false">
-            <text x="64" y="26" text-anchor="middle" textLength="115" lengthAdjust="spacingAndGlyphs" transform="rotate(-3 64 17)">Campaign Kit</text>
-          </svg><span class="tune-knob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v15M5 10l7 7 7-7M3 22h18"/></svg></span><small class="sr-only"> Download ZIP</small>
-      </a>
+        <a class="ks-right" href="assets/campaign/kool-skool-social-kit.zip?v=ed99457a" download data-fm="106.7" aria-label="Download Campaign Kit ZIP">
+          <b>Campaign Kit</b><span class="ks-knob" aria-hidden="true"><i></i></span>
+        </a>
+        <div class="ks-band">
+          <div class="ks-print" aria-hidden="true">
+            <div class="ks-fm"><strong>FM</strong><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+            <div class="ks-grads"></div>
+            <div class="ks-am"><strong>AM</strong><span>540</span><span>600</span><span>800</span><span>1000</span><span>1300</span><span>1600</span></div>
+            <i class="ks-needle"></i>
+          </div>
+          <input class="ks-wheel" type="range" min="88" max="108" step="0.1" value="92.5" aria-label="Radio tuning dial" aria-valuetext="92.5 FM">
+        </div>
+        <a class="ks-social ks-0" data-fm="95.5" href="https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M14 22v-9h3.2l.6-3.7H14V7c0-1.2.6-2 2.1-2H18V2a25 25 0 0 0-3.1-.3C11.7 1.7 10 3.6 10 6.8v2.5H7V13h3v9Z"/></svg></span>Facebook</span></a>
+        <a class="ks-social ks-1" data-fm="101.3" href="https://www.instagram.com/koolskool27/" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r=".6"/></svg></span>Instagram</span></a>
       </div>
     </div>
-    <nav class="panel-switches" aria-label="Radio presets and stage">
-      <a href="https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M14 22v-9h3.2l.6-3.7H14V7c0-1.2.6-2 2.1-2H18V2a25 25 0 0 0-3.1-.3C11.7 1.7 10 3.6 10 6.8v2.5H7V13h3v9Z"/></svg></span>Facebook</span></a>
-      <a href="https://www.instagram.com/koolskool27/" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r=".6"/></svg></span>Instagram</span></a>
+    <nav class="panel-switches" aria-label="Stage navigation">
       <a href="#stage" data-cursor="Up">Back to the stage<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a>
     </nav>
   </div>
@@ -393,7 +397,7 @@
     <li><button type="button" data-track="album"><span class="amp-n num">3</span><span class="amp-name">The 1990 album</span><span class="amp-kind">11 tracks</span><span class="tally" data-tally="album" hidden></span></button></li>
     <li class="amp-new"><button type="button" data-track="ntsg"><span class="fizz" aria-hidden="true"><i style="--x:14%;--y:4%;--s:5px;--d:3.6s;--t:-0.4s;--r:34px;--w:2px;--o:0.74"></i><i style="--x:25%;--y:22%;--s:4px;--d:3.1s;--t:-1.7s;--r:28px;--w:2px;--o:0.78"></i><i style="--x:33%;--y:0%;--s:7px;--d:4.2s;--t:-2.9s;--r:40px;--w:3px;--o:0.62"></i><i style="--x:48%;--y:16%;--s:4px;--d:3.3s;--t:-0.9s;--r:30px;--w:2px;--o:0.76"></i><i style="--x:63%;--y:2%;--s:6px;--d:3.9s;--t:-2.2s;--r:36px;--w:3px;--o:0.68"></i><i style="--x:78%;--y:24%;--s:4px;--d:3.0s;--t:-1.3s;--r:26px;--w:2px;--o:0.78"></i><i style="--x:92%;--y:6%;--s:6px;--d:4.4s;--t:-3.5s;--r:38px;--w:3px;--o:0.64"></i></span><span class="amp-n num">4</span><span class="amp-name"><span class="amp-tag">Pre-release, and it’s bubbl’n.</span>NTSG</span><span class="amp-kind num">3:57</span><span class="tally" data-tally="ntsg" hidden></span></button></li>
     <li><button type="button" data-track="ucul"><span class="amp-n num">5</span><span class="amp-name">UCUL</span><span class="amp-kind">Preview</span></button></li>
-    <li><button type="button" data-track="chica"><span class="amp-n num">6</span><span class="amp-name">Mi Mujer</span><span class="amp-kind">Noah S. · Third verse</span></button></li>
+    <li><button type="button" data-track="chica"><span class="amp-n num">6</span><span class="amp-name">Mi Mujer</span><span class="amp-kind">Kool Skool · Spanish verse</span></button></li>
   </ol>
   <a class="amp-direct" id="amp-direct" href="https://www.youtube.com/watch?v=vNKbYl4hFVw" target="_blank" rel="noopener">Open on YouTube<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></a>
 </aside>
@@ -477,3 +481,5 @@
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="stage-audio.js"></script>
 <script src="app.js"></script>
+
+<script src="tuner.js"></script>

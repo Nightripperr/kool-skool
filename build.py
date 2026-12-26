@@ -112,6 +112,7 @@ if GTAG_ID:
 site_body = body.replace('<script src="app.js"></script>', f'<script src="app.js?v={stamp("app.js")}"></script>')
 assert site_body != body, "app.js script tag not found"
 site_body = site_body.replace('src="stage-audio.js"', f'src="stage-audio.js?v={stamp("stage-audio.js")}"')
+site_body = site_body.replace('src="tuner.js"', f'src="tuner.js?v={stamp("tuner.js")}"')
 assert LINEUP in site_body, "Keep the public lineup and search description in sync"
 site = f"""<!doctype html>
 <html lang="en">
@@ -146,6 +147,7 @@ site = f"""<!doctype html>
 <link rel="preload" as="image" href="assets/img/mygirl-900.webp" imagesrcset="assets/img/mygirl-900.webp 900w, assets/img/mygirl-1600.webp 1600w" imagesizes="(max-width: 767px) 88vw, 46vw">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css?v={stamp('styles.css')}">
+<link rel="stylesheet" href="tuner.css?v={stamp('tuner.css')}">
 </head>
 <body>
 {site_body}
@@ -158,6 +160,7 @@ artifact = f"""<title>Kool Skool</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tuner.css">
 <script>window.KS_NO_EMBED = true;</script>
 {body}
 """
@@ -227,7 +230,7 @@ open("llms.txt", "w", encoding="utf-8").write(f"""# Kool Skool
 - Jesse Johnson brought the band to Capitol Records. The first single from their 1990 debut was "My Girl".
 - Singles: "My Girl" (1990), "You Can't Buy My Love" (1990)
 - Sound: R&B, funk and new jack swing
-- In the lab: preview Kool Skool’s new single UCUL, hear the NTSG pre-release with Cam Deezy & C Dizzle, and hear Noah S. on the third verse of his song Mi Mujer. Watch Treasure Love by A Bizzle and Craig D and BOFETON by Noah S.
+- In the lab: preview Kool Skool’s new single UCUL, hear the NTSG pre-release with Cam Deezy & C Dizzle, and hear “Mi Mujer,” the Spanish third verse of Kool Skool’s “My Girl.” Watch Treasure Love by A Bizzle and Craig D and BOFETON by Noah S.
 - Kool Skool is a Minneapolis band; Craig "Dizzle" Dion is Minneapolis bred
 - Before it was Kool Skool, the band was Da Krash
 

@@ -266,30 +266,19 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-from { font: 400 clamp(22px, 1.8vw, 27px)/1.2 var(--brush); margin-top: -4px; }
 .rm-copy p.bio { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.62; color: var(--bone); max-width: 54ch; text-wrap: pretty; }
 /* A portrait in the spotlight, framed by the stage curtains. */
-.rm-name { position: relative; isolation: isolate; overflow: clip; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 3.6svh, 40px); padding: calc(68px + env(safe-area-inset-top,0px)) var(--gutter-r) calc(50px + env(safe-area-inset-bottom,0px)) var(--gutter-l); text-align: center;
+.rm-name.rm-wall { position: relative; isolation: isolate; overflow: clip; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: calc(28px + env(safe-area-inset-top,0px)) max(10px, env(safe-area-inset-right,0px)) calc(25px + env(safe-area-inset-bottom,0px)) max(10px, env(safe-area-inset-left,0px)); text-align: center;
   background: radial-gradient(ellipse 40% 75% at 50% -5%, #e3b26238, transparent), radial-gradient(ellipse 55% 10% at 50% 86%, #edad5d16, transparent), #0c0908; }
 .rm-name::before, .rm-name::after { content: ""; position: absolute; z-index: -1; inset: -4% auto -4% -2%; width: 22%; transform: skewX(-5deg);
   background: linear-gradient(90deg, #08050486, transparent 58%, #0c0908ae), linear-gradient(#0c0908bd, #18090566 40%, #0c0908df 98%), url(assets/img/velvet-l.webp) center / 100% 100%; }
 .rm-name::after { left: auto; right: -2%; transform: scaleX(-1) skewX(-5deg); }
-.rm-name .rm-media {
-  --ar: 1478 / 1500;
-  width: min(84vw, 70svh, 750px); border-radius: 2px; transform: rotate(-1.45deg);
-  box-shadow: 0 0 0 5px #ebddc4, 0 0 0 6px #8d7952, 0 16px 42px #080302e0;
-}
-.rm-name .rm-media img { object-fit: contain; }
 .rm-name h2 {
   display: flex; align-items: baseline; gap: .14em; font-size: clamp(38px, min(10vw, 6.7svh), 72px);
   line-height: 1; text-shadow: 0 2px 14px #0c0908;
 }
 .rm-name h2 em { font: 400 1.02em/1 var(--brush); transform: rotate(-4deg); }
 .rm-name .name-rule { display: flex; align-items: center; gap: 12px; margin-top: -8px; }
-.rm-name .rd-star { position: static; width: 16px; height: auto; transform: none; }
 .rm-name .name-rule::before, .rm-name .name-rule::after { content: ""; width: min(22vw, 126px); height: 1px; background: linear-gradient(90deg, transparent, #ecd391bb); }
 .rm-name .name-rule::after { transform: scaleX(-1); }
-@media (max-height: 650px) {
-  .rm-name { padding-block: 45px 25px; gap: 18px; }
-  .rm-name .rm-media { width: min(78vw, max(42svh, calc(100svh - 178px))); }
-}
 @media (max-width: 820px) {
   .rm-in { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; }
   .rm-media { width: min(100%, calc(52svh * var(--ar, 0.7087))); }
@@ -658,6 +647,37 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   .scene, .door, .slot-plate, .rd, .flood, html.is-through .flood { transition-duration: 0.01s; transition-delay: 0s; }
   .alley.is-through .scene { transform: none; }
 }
+
+/* D Mizzle’s photo wall keeps the full print in its frame. */
+#rm-dmizzle .name-rule { margin: 2px 0 0; font-size: 12px; letter-spacing: .14em; color: var(--gold); }
+#rm-dmizzle .wall {
+  width: min(100%, 900px); height: clamp(215px, min(126vw, 100svh - 245px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)), 820px);
+  gap: 0; margin: 0; padding: 0; flex: none;
+}
+#rm-dmizzle .wall li {
+  display: flex; align-items: center; justify-content: center; flex: 0 0 100%; min-width: 0; height: 100%;
+  padding: 14px 16px 20px; background: none; box-shadow: none; border-radius: 0;
+}
+#rm-dmizzle .wall img {
+  flex: none; width: auto; height: auto; max-height: 100%; max-width: 100%; object-fit: contain;
+  transform: rotate(-.7deg); box-shadow: 0 0 0 5px #ebddc4, 0 0 0 6px #8d7952, 0 12px 28px #080302df;
+}
+#rm-dmizzle .wall li:nth-child(even) img { transform: rotate(.65deg); }
+#rm-dmizzle .rm-wall-tools { width: min(100%, 535px); gap: clamp(4px, 1.6vw, 20px); padding: 0; }
+#rm-dmizzle .rm-wall-btn { display: grid; flex: none; }
+.dm-strip { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, 1.2vw, 10px); }
+.dm-strip button { min-height: 44px; aspect-ratio: 1; width: 100%; display: grid; place-items: center; }
+.dm-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; opacity: .65; border: 2px solid #edd9ac88; transition: opacity .2s; }
+.dm-strip button:hover img, .dm-strip [aria-current="true"] img { opacity: 1; border-color: #fbe7bd; }
+.dm-strip [aria-current="true"] img { box-shadow: 0 0 0 1px #bf8d45, 0 1px 14px #d3954238; }
+@media (max-height: 570px) and (min-width: 570px) {
+  #rm-dmizzle .rm-name { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 32%); grid-template-rows: 1fr auto 1fr; justify-items: center; padding-block: 10px; }
+  #rm-dmizzle .wall { grid-area: 1 / 1 / 4 / 2; height: calc(100svh - 20px); }
+  #rm-dmizzle h2 { align-self: end; }
+  #rm-dmizzle .name-rule::before, #rm-dmizzle .name-rule::after { width: min(9vw, 84px); }
+  #rm-dmizzle .rm-wall-tools { align-self: start; gap: 5px; }
+  #rm-dmizzle .dm-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+}
 </style>
 </head>
 <body>
@@ -972,7 +992,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     <div class="rm-copy">
       <p class="rm-from gold"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Guest artist · Puerto Rico</p>
       <h2 class="h" id="rm-noah-h">Noah <em>S.</em></h2>
-      <p class="bio">Noah S. is on the mic for “BOFETON,” a new track he’s working on with Craig D. Hear 42 seconds here, then head to the Lab for the third verse of his song “Mi Mujer.”</p>
+      <p class="bio">Noah S. is on the mic for “BOFETON,” a new track he’s working on with Craig D. Hear 42 seconds here. At Kool Skool’s live show, Noah will sing the third verse of “My Girl” in Spanish.</p>
       <div class="clip-track" data-peaks="554111358565a958ba5989985889bb87968686872a9ab88648745729565c3bfdbffbcf8bbc789654433211111111">
         <div class="clip-info">BOFETON<span>0:00 / 0:42</span></div>
         <label class="clip-wave">
@@ -1010,12 +1030,22 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
 
 <dialog class="rm" id="rm-dmizzle" aria-labelledby="rm-dmizzle-h">
   <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  <div class="rm-name">
-    <figure class="rm-media">
-      <img src="assets/img/d-mizzle-keyboard.webp" width="1478" height="1500" loading="lazy" decoding="async" alt="D Mizzle at the keyboard">
-    </figure>
+  <div class="rm-name rm-wall">
     <h2 class="h" id="rm-dmizzle-h">D <em>Mizzle</em></h2>
-    <span class="name-rule" aria-hidden="true"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg></span>
+    <span class="name-rule rm-wall-count" aria-live="polite" aria-atomic="true"><span><span class="sr">Photo </span><b class="wall-n">1</b> / 6</span></span>
+    <ul class="wall" tabindex="0" aria-label="D Mizzle photos. Swipe or use the arrow keys.">
+      <li><img src="assets/img/d-mizzle-keyboard.webp" width="1478" height="1500" loading="lazy" decoding="async" alt="D Mizzle at the keyboard"></li>
+      <li><img src="assets/img/d-mizzle-portrait.webp" width="2048" height="1954" loading="lazy" decoding="async" alt="D Mizzle resting his chin on his hand in a backwards cap"></li>
+      <li><img src="assets/img/d-mizzle-shades.webp" width="1786" height="2048" loading="lazy" decoding="async" alt="D Mizzle in mirrored sunglasses and a black hoodie"></li>
+      <li><img src="assets/img/d-mizzle-jacket.webp" width="1536" height="2048" loading="lazy" decoding="async" alt="D Mizzle in a bomber jacket and two-tone cap"></li>
+      <li><img src="assets/img/d-mizzle-eagles.webp" width="1898" height="1717" loading="lazy" decoding="async" alt="D Mizzle in a light blazer with his Eagles cap tilted down"></li>
+      <li><img src="assets/img/d-mizzle-suit.webp" width="1536" height="2048" loading="lazy" decoding="async" alt="D Mizzle standing outdoors in a light blazer and dark trousers"></li>
+    </ul>
+    <div class="rm-wall-tools">
+      <button type="button" class="rm-wall-btn wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+      <div class="dm-strip" role="group" aria-label="Choose a photo"></div>
+      <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+    </div>
   </div>
 </dialog>
 
@@ -1512,7 +1542,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (visit || dlg.open || !dlg.showModal) return;
     const current = visit = { door, dlg, closing: false, reveal: null };
     door.classList.add('is-ajar');
-    const portrait = $('.rm-media img', dlg);
+    const portrait = $('.rm-media img, .rm-name .wall img', dlg);
     if (portrait) portrait.loading = 'eager';
     current.timer = after(reduce ? 0 : 240, () => {
       if (visit !== current) return;
@@ -1632,30 +1662,45 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     clip.addEventListener('ended', stop);
   });
 
-  // the photos on the walls of Craig's room: each a row, swiped on a phone, arrows on a computer
+  // Photo walls respond to swipes, arrow keys and buttons.
   $$('.wall').forEach(wall => {
     const box = wall.closest('.rm-wall'), shots = $$('li', wall), nEl = $('.wall-n', box), prev = $('.wall-prev', box), next = $('.wall-next', box);
     let at = 0, tick = 0;
     const mid = () => wall.scrollLeft + wall.clientWidth / 2;
     const centre = li => li.offsetLeft + li.offsetWidth / 2;
+    const go = li => wall.scrollTo({ left: centre(li) - wall.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    const strip = $('.dm-strip', box);
+    const thumbs = strip ? shots.map((li, i) => {
+      const button = document.createElement('button');
+      const preview = $('img', li).cloneNode(false);
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Photo ' + (i + 1) + ', ' + preview.alt);
+      preview.alt = '';
+      button.append(preview);
+      button.addEventListener('click', () => go(li));
+      strip.append(button);
+      return button;
+    }) : [];
     const mark = () => {
       const end = wall.scrollWidth - wall.clientWidth, m = mid();
       let best = 0, gap = Infinity;
       shots.forEach((li, i) => { const g = Math.abs(centre(li) - m); if (g < gap) { gap = g; best = i; } });
       // on a wide screen several photos show at once: at either end of the row, count from that end
       if (wall.scrollLeft <= 2) best = 0; else if (wall.scrollLeft >= end - 2) best = shots.length - 1;
+      thumbs.forEach((button, i) => button.setAttribute('aria-current', String(i === best)));
       at = best; nEl.textContent = best + 1; prev.disabled = wall.scrollLeft <= 2; next.disabled = wall.scrollLeft >= end - 2;
     };
     // step to the next photo that is not already in the middle of the screen
     const step = dir => {
       const m = mid();
       const li = dir > 0 ? shots.find(x => centre(x) > m + 8) : shots.slice().reverse().find(x => centre(x) < m - 8);
-      if (li) wall.scrollTo({ left: centre(li) - wall.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+      if (li) go(li);
     };
     wall.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(mark); }, { passive: true });
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
-    wall.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+    const keys = strip ? wall.closest('dialog') : wall;
+    keys.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
   });
 
   $('#hand-back').addEventListener('click', () => { location.replace(location.pathname + location.search); });

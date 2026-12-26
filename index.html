@@ -37,7 +37,7 @@
 <link rel="preload" as="image" href="assets/img/mygirl-900.webp" imagesrcset="assets/img/mygirl-900.webp 900w, assets/img/mygirl-1600.webp 1600w" imagesizes="(max-width: 767px) 88vw, 46vw">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css?v=f19ec62a">
-<link rel="stylesheet" href="tuner.css?v=1">
+<link rel="stylesheet" href="tuner.css?v=2612b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -367,9 +367,22 @@
       <img class="footer-mark" id="footer-mark" src="assets/img/wordmark-1196.webp" width="1196" height="438" alt="Kool Skool" loading="eager" fetchpriority="low">
       <p class="foot-credits"><span>Kool Skool</span><span>Minneapolis, Minnesota</span><span>Capitol Records · 1990</span></p>
       <div class="ks-tuner" role="group" aria-label="Kool Skool radio">
-        <div class="ks-glass" aria-hidden="true"><div class="ks-band"><span style="left:0%">88</span><span style="left:20%">92</span><span style="left:40%">96</span><span style="left:60%">100</span><span style="left:80%">104</span><span style="left:100%">108</span><i></i></div></div>
-        <button type="button" class="ks-left" data-contact data-fm="89.9" data-cursor="Write"><b>Contact Us</b><i></i></button>
-        <a class="ks-right" href="assets/campaign/kool-skool-social-kit.zip?v=ed99457a" download data-fm="106.7" data-cursor="Get" aria-label="Download Campaign Kit ZIP"><b>Campaign Kit</b><i></i></a>
+        <div class="ks-glass" aria-hidden="true"></div>
+        <button type="button" class="ks-left" data-contact data-fm="89.9">
+          <b>Contact Us</b><span class="ks-knob" aria-hidden="true"><i></i></span>
+        </button>
+        <a class="ks-right" href="assets/campaign/kool-skool-social-kit.zip?v=ed99457a" download data-fm="106.7" aria-label="Download Campaign Kit ZIP">
+          <b>Campaign Kit</b><span class="ks-knob" aria-hidden="true"><i></i></span>
+        </a>
+        <div class="ks-band">
+          <div class="ks-print" aria-hidden="true">
+            <div class="ks-fm"><strong>FM</strong><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+            <div class="ks-grads"></div>
+            <div class="ks-am"><strong>AM</strong><span>540</span><span>600</span><span>800</span><span>1000</span><span>1300</span><span>1600</span></div>
+            <i class="ks-needle"></i>
+          </div>
+          <input class="ks-wheel" type="range" min="88" max="108" step="0.1" value="92.5" aria-label="Radio tuning dial" aria-valuetext="92.5 FM">
+        </div>
         <a class="ks-social ks-0" data-fm="95.5" href="https://www.facebook.com/share/1A61zEdjDb/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M14 22v-9h3.2l.6-3.7H14V7c0-1.2.6-2 2.1-2H18V2a25 25 0 0 0-3.1-.3C11.7 1.7 10 3.6 10 6.8v2.5H7V13h3v9Z"/></svg></span>Facebook</span></a>
         <a class="ks-social ks-1" data-fm="101.3" href="https://www.instagram.com/koolskool27/" target="_blank" rel="noopener"><span class="radio-key"><span class="preset-dial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.3" r=".6"/></svg></span>Instagram</span></a>
       </div>
@@ -510,6 +523,6 @@
 <script src="stage-audio.js?v=42d83029"></script>
 <script src="app.js?v=f33619ec"></script>
 
-<script src="tuner.js?v=1"></script>
+<script src="tuner.js?v=2612b"></script>
 </body>
 </html>

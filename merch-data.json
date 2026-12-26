@@ -1,0 +1,192 @@
+[
+  {
+    "id": 44,
+    "name": "Backstage Pick Hoodie",
+    "type": "Hoodies",
+    "description": "A small black and gold guitar pick over the heart on a black pullover.",
+    "fourthwallId": "b40b76d5-dd03-4a92-b5fe-21e295ef6099"
+  },
+  {
+    "id": 1,
+    "name": "Signature Hoodie",
+    "type": "Hoodies",
+    "description": "The original Kool Skool script in cream across the chest of a black heavyweight pullover.",
+    "fourthwallId": "179768ba-438b-454b-af60-2c25fc7c31d0"
+  },
+  {
+    "id": 51,
+    "name": "First Press Hoodie",
+    "type": "Hoodies",
+    "description": "A washed black pullover with the red and cream album artwork across the chest, just above the pouch pocket."
+  },
+  {
+    "id": 65,
+    "name": "Varsity 90 Tee",
+    "type": "Tees",
+    "description": "Washed black with the debut year in deep red and cream beneath an arched Kool Skool name.",
+    "tile": 1
+  },
+  {
+    "id": 60,
+    "name": "Washed Script Hoodie",
+    "type": "Hoodies",
+    "description": "Tonal lettering across the chest of a washed charcoal pullover.",
+    "tile": 0
+  },
+  {
+    "id": 64,
+    "name": "KS Collar Tee",
+    "type": "Tees",
+    "description": "A small cream KS over the heart with matching piping at the collar.",
+    "tile": 0
+  },
+  {
+    "id": 61,
+    "name": "Club Zip Hoodie",
+    "type": "Hoodies",
+    "description": "Black zip front, a cream varsity monogram and a single stripe at each cuff.",
+    "tile": 1
+  },
+  {
+    "id": 66,
+    "name": "Red Label Pocket Tee",
+    "type": "Tees",
+    "description": "A small red Kool Skool label on the chest pocket of a washed black tee.",
+    "tile": 2
+  },
+  {
+    "id": 62,
+    "name": "Letterman Hooded Jacket",
+    "type": "Jackets",
+    "description": "A black snap front with contrasting sleeves, a maroon KS patch and double stripes at the hem.",
+    "tile": 2
+  },
+  {
+    "id": 67,
+    "name": "After Dark Tee",
+    "type": "Tees",
+    "description": "Tonal Kool Skool script across the front of a black drop-shoulder tee.",
+    "tile": 3
+  },
+  {
+    "id": 63,
+    "name": "Studio Half Zip",
+    "type": "Hoodies",
+    "description": "Washed charcoal with a brass ring pull and a small script patch over the heart.",
+    "tile": 3
+  },
+  {
+    "id": 0,
+    "name": "Signature Trucker",
+    "type": "Hats",
+    "description": "Cream Kool Skool script above a curved black brim with a breathable mesh back."
+  },
+  {
+    "id": 15,
+    "name": "Maroon Varsity Zip Hoodie",
+    "type": "Hoodies",
+    "description": "Burgundy fleece, a full zip and cream varsity initials on the chest."
+  },
+  {
+    "id": 3,
+    "name": "The Iconic Socks",
+    "type": "Socks",
+    "description": "“Pull my man’s sock up!” Black crew socks with stacked cream lettering."
+  },
+  {
+    "id": 18,
+    "name": "Varsity Beanie",
+    "type": "Beanies",
+    "description": "Cream varsity initials on a deep burgundy ribbed cuff."
+  },
+  {
+    "id": 9,
+    "name": "1990 Trucker",
+    "type": "Hats",
+    "description": "Black script and a flash of red on a white front panel."
+  },
+  {
+    "id": 37,
+    "name": "Redline Tee",
+    "type": "Tees",
+    "description": "Cream album lettering and a red shadow on a heavyweight black tee."
+  },
+  {
+    "id": 16,
+    "name": "Blackout Beanie",
+    "type": "Beanies",
+    "description": "A black ribbed cuff with a tonal Kool Skool signature."
+  },
+  {
+    "id": 40,
+    "name": "Boombox Tee",
+    "type": "Tees",
+    "description": "A chrome boombox on a washed black heavyweight tee."
+  },
+  {
+    "id": 35,
+    "name": "Redline Hoodie",
+    "type": "Hoodies",
+    "description": "Red and cream lettering from the album on a black pullover."
+  },
+  {
+    "id": 10,
+    "name": "Red Label Trucker",
+    "type": "Hats",
+    "description": "A red and gold badge on an all-black trucker."
+  },
+  {
+    "id": 32,
+    "name": "Black Varsity Zip Hoodie",
+    "type": "Hoodies",
+    "description": "A black full-zip with a varsity KS on the chest."
+  },
+  {
+    "id": 42,
+    "name": "Drumline Tee",
+    "type": "Tees",
+    "description": "A snare drum and crossed sticks on black cotton."
+  },
+  {
+    "id": 7,
+    "name": "Red Label Beanie",
+    "type": "Beanies",
+    "description": "Black ribbed knit with a bold red mark on the cuff."
+  },
+  {
+    "id": 8,
+    "name": "Blackout Trucker",
+    "type": "Hats",
+    "description": "Tonal black script on a black mesh trucker."
+  },
+  {
+    "id": 30,
+    "name": "Minneapolis Fitted Cap",
+    "type": "Hats",
+    "description": "Minneapolis lettering on a fitted six-panel cap."
+  },
+  {
+    "id": 29,
+    "name": "Twin Star Trucker",
+    "type": "Hats",
+    "description": "A pair of stars flanking an oval badge on a mesh trucker."
+  },
+  {
+    "id": 19,
+    "name": "North Star Beanie",
+    "type": "Beanies",
+    "description": "Red and cream stripes, knit Kool Skool lettering and a two-tone pom on a black beanie."
+  },
+  {
+    "id": 36,
+    "name": "Home Plate Jersey",
+    "type": "Tees",
+    "description": "A black button-front baseball jersey with contrast piping and Kool Skool script."
+  },
+  {
+    "id": 24,
+    "name": "Silver Rope Trucker",
+    "type": "Hats",
+    "description": "Cream lettering, a red underline and a silver cord across the brim."
+  }
+]

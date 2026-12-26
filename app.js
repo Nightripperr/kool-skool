@@ -1067,47 +1067,37 @@
     }, { passive: true });
   }
   magnetic($('#finale-cta'), 0.28, 60);
-  magnetic($('#look-prev'), 0.4, 40);
-  magnetic($('#look-next'), 0.4, 40);
 
-  // Keep the portrait player available even if a motion library fails to load.
   initStudioPlayer();
-  // Opening the drapes is independent of rail travel. A direct visit to
-  // #stagewear gets the same reveal without another screen of scrolling.
+  // The curtain opens on one studio image. A deliberate close lasts until
+  // the section has left the screen, even while the visitor scrolls.
   const wear = $('#lookbook-pin'), draw = $('#draw-curtain');
   if (wear && draw) {
-    const label = $('span', draw), preview = $('#look-window'), arrows = $('.lookbook-ui');
-    let closedAt = null;
-    function showLooks(visible) {
-      wear.classList.toggle('curtain-open', visible);
-      draw.setAttribute('aria-expanded', String(visible));
-      label.textContent = visible ? 'Close curtains' : 'Open curtains';
-      preview.inert = arrows.inert = !visible;
-      if (visible) closedAt = null;
+    const label = $('span', draw), preview = $('#look-window');
+    let manuallyClosed = false;
+    function showCollection(open) {
+      wear.classList.toggle('curtain-open', open);
+      draw.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close curtains' : 'Open curtains';
+      preview.inert = !open;
     }
     wear.classList.add('curtain-live');
     draw.hidden = false;
     draw.addEventListener('click', () => {
-      const closing = wear.classList.contains('curtain-open');
-      showLooks(!closing);
-      if (closing) closedAt = window.scrollY;
+      manuallyClosed = wear.classList.contains('curtain-open');
+      showCollection(!manuallyClosed);
     });
     if (!reduce && 'IntersectionObserver' in window) {
-      showLooks(false);
-      const threshold = Math.min(0.42, innerHeight * 0.55 / Math.max(1, wear.offsetHeight));
+      showCollection(false);
       new IntersectionObserver(entries => {
         const entry = entries[entries.length - 1];
-        if (entry.intersectionRatio >= threshold && closedAt === null) showLooks(true);
+        if (entry.intersectionRatio >= .16 && !manuallyClosed) showCollection(true);
         if (!entry.isIntersecting && !wear.contains(document.activeElement)) {
-          closedAt = null;
-          showLooks(false);
+          manuallyClosed = false;
+          showCollection(false);
         }
-      }, { threshold: [0, threshold] }).observe(wear);
-      // Never leave a visitor scrolling through a pinned but invisible rail.
-      window.addEventListener('scroll', () => {
-        if (closedAt !== null && Math.abs(window.scrollY - closedAt) > 100) showLooks(true);
-      }, { passive: true });
-    } else showLooks(true);
+      }, {threshold:[0,.16]}).observe(wear);
+    } else showCollection(true);
   }
   if (!hasGsap) return;
 
@@ -1193,38 +1183,20 @@
     }, { passive: true });
   }
 
-  /* ---------- shared velocity loop: ticker speed, vinyl spin, image skew, parallax ---------- */
+  /* ---------- shared velocity loop: ticker speed and vinyl spin ---------- */
   // each record is a still pressing under a fixed light with one layer that turns: the label and the dust
   const spin1 = $('#vinyl .vinyl-spin');
   const setVinyl = spin1 ? gsap.quickSetter(spin1, 'rotation', 'deg') : null;
   const setDisc2 = $$('#gf-rig .vinyl-spin').map(el => gsap.quickSetter(el, 'rotation', 'deg'));
-  const lookImgs = $$('.look-img');
-  const setSkews = lookImgs.map(el => gsap.quickSetter(el, 'skewX', 'deg'));
-  const shifts = $$('.look-shift');
-  const fixedFrames = shifts.map(el => el.closest('[data-gallery="drums"], [data-merch-id]'));
-  const setShifts = shifts.map(el => gsap.quickSetter(el, 'xPercent'));
-  const setFocus = lookImgs.map(el => gsap.quickSetter(el, 'scale'));
-  let vinylRot = 0, winVel = 0, lastWinX = 0;
-  const lookWin = $('#look-window');
+  let vinylRot = 0;
   if (!reduce) gsap.ticker.add((time, delta) => {
     vel += (rawVel - vel) * 0.12;
     rawVel *= 0.82;
-    if (lookWin) { const x = lookWin.scrollLeft; winVel += ((x - lastWinX) - winVel) * 0.2; lastWinX = x; }
-    const speed = Math.min(Math.abs(vel) + Math.abs(winVel), 90);
+    const speed = Math.min(Math.abs(vel), 90);
     // idling it barely turns; with a song on it runs at 33 and a third; scrolling gives it a shove
     vinylRot = (vinylRot + (playing ? 200 : 22) * Math.min(delta, 100) / 1000 + speed * 0.22) % 360;
     if (setVinyl) setVinyl(vinylRot);
     setDisc2.forEach(set => set(vinylRot));
-    const skew = clamp((vel + winVel) * 0.03, -1.8, 1.8);
-    setSkews.forEach(s => s(skew));
-    const vw = innerWidth;
-    shifts.forEach((el, i) => {
-      const r = el.parentNode.getBoundingClientRect();
-      if (r.right < 0 || r.left > vw) return;
-      const p = clamp((r.left + r.width / 2) / vw);
-      if (!fixedFrames[i]) setShifts[i]((p - 0.5) * 9);
-      setFocus[i](1 - Math.abs(p - 0.5) * 0.09);
-    });
   });
 
   /* ---------- the record: a 3D jacket you can turn ---------- */
@@ -1255,34 +1227,8 @@
   const mm = gsap.matchMedia();
 
   mm.add({ desktop: '(min-width: 768px)', phone: '(max-width: 767px)', short: '(max-height: 639px)', motion: '(prefers-reduced-motion: no-preference)' }, ctx => {
-    const { desktop, motion, short } = ctx.conditions;
-    const win = $('#look-window'), rail = $('#look-rail'), looks = $$('.look');
-    const idx = $('#look-index'), track = $('#look-track'), prev = $('#look-prev'), next = $('#look-next'), hint = $('#lookbook-hint');
-    const setLook = p => {
-      track && track.style.setProperty('transform', `scaleX(${(0.05 + clamp(p) * 0.95).toFixed(3)})`);
-      const i = Math.round(clamp(p) * (looks.length - 1));
-      if (idx) idx.textContent = String(i + 1).padStart(2, '0');
-      const fits = rail.scrollWidth <= win.clientWidth + 1;
-      if (prev) prev.disabled = fits || p < 0.02;
-      if (next) next.disabled = fits || p > 0.98;
-      return i;
-    };
-    const nativeLooks = () => {
-      const update = () => setLook(win.scrollLeft / Math.max(1, win.scrollWidth - win.clientWidth));
-      const go = dir => win.scrollBy({ left: dir * (looks[1].offsetLeft - looks[0].offsetLeft), behavior: motion ? 'smooth' : 'instant' });
-      const back = () => go(-1), forward = () => go(1);
-      win.addEventListener('scroll', update, { passive: true });
-      prev.addEventListener('click', back);
-      next.addEventListener('click', forward);
-      update();
-      if (hint) hint.textContent = desktop ? 'Use the arrows to see the collection' : 'Swipe through the collection';
-      return () => {
-        win.removeEventListener('scroll', update);
-        prev.removeEventListener('click', back);
-        next.removeEventListener('click', forward);
-      };
-    };
-    if (!motion) return nativeLooks();
+    const { desktop, motion } = ctx.conditions;
+    if (!motion) return;
 
     // Push in on the pedal while the record section slides over the stage.
     const stageTL = gsap.timeline({ scrollTrigger: { trigger: '#stage', start: 'top top', end: 'bottom bottom', scrub: true } });
@@ -1437,51 +1383,7 @@
     }
     gsap.fromTo('#footer-mark', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
-    // Merch. Large screens track the vertical scroll, smaller ones swipe.
-    const tiltEvents = new AbortController();
-    ctx.add(() => () => tiltEvents.abort());
-    if (fine) looks.forEach(look => {
-      const a = look.firstElementChild, img = $('.look-img', look);
-      const ry = gsap.quickTo(img, 'rotationY', { duration: 0.6, ease: 'power2.out' });
-      const rx = gsap.quickTo(img, 'rotationX', { duration: 0.6, ease: 'power2.out' });
-      a.addEventListener('pointermove', e => {
-        const r = img.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        ry((px - 0.5) * 12); rx((0.5 - py) * 9);
-        img.style.setProperty('--sx', `${(px * 100).toFixed(1)}%`); img.style.setProperty('--sy', `${(py * 100).toFixed(1)}%`);
-      }, { passive: true, signal: tiltEvents.signal });
-      a.addEventListener('pointerleave', () => { ry(0); rx(0); }, { signal: tiltEvents.signal });
-    });
-    if (desktop && !short) {
-      win.scrollLeft = 0;
-      const dist = () => Math.max(0, rail.scrollWidth - win.clientWidth);
-      const tween = gsap.to(rail, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: {
-          trigger: '#stagewear', start: 'top top', end: () => '+=' + Math.max(1, dist()),
-          pin: true, scrub: 0.65, invalidateOnRefresh: true, anticipatePin: 1,
-          onUpdate: st => setLook(st.progress),
-          onRefresh: st => setLook(st.progress)
-        }
-      });
-      const go = dir => {
-        const st = tween.scrollTrigger;
-        const i = clamp(Math.round(st.progress * (looks.length - 1)) + dir, 0, looks.length - 1);
-        scrollTo(st.start + (i / (looks.length - 1)) * (st.end - st.start), { duration: 0.85 });
-      };
-      const back = () => go(-1), forward = () => go(1);
-      prev.addEventListener('click', back);
-      next.addEventListener('click', forward);
-      setLook(tween.scrollTrigger.progress);
-      if (hint) hint.textContent = 'Scroll through the looks';
-      return () => {
-        prev.removeEventListener('click', back);
-        next.removeEventListener('click', forward);
-      };
-    }
-    return nativeLooks();
   });
-  // the merch pin is created after the triggers below it, so refresh in page order or their starts miss its spacing
   if (hasGsap) ScrollTrigger.sort();
 
   /* ---------- "bubbl'n": the gold bubbles in Craig's note rest while the note is off screen ---------- */

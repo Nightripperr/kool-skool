@@ -1,8 +1,8 @@
 /* The curtain opens on a small collection, with more pieces on request. */
 #merch-dialog {
   --pad:clamp(18px,3.1vw,48px); --gold:#eac78d; --muted:#cebdad;
-  padding:0; width:min(1230px,95vw); height:min(92dvh,1060px); max-height:94dvh;
-  margin:auto; color:var(--ivory); background:#120f0e; font:1rem/1.45 var(--sans);
+  padding:0; width:min(1230px,95vw); height:auto; max-height:92dvh;
+  margin:auto; color:var(--ivory); background:#0e0d0c; font:1rem/1.45 var(--sans);
   border:1px solid #bd96634d; border-radius:12px;
   overscroll-behavior:contain; overflow-y:auto; scrollbar-color:#79614a #151211;
   scroll-padding:105px 0 24px; cursor:auto;
@@ -16,23 +16,23 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 #merch-dialog svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .ks-top {
   display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);
-  position:sticky;top:0;z-index:4;padding:17px var(--pad);
-  background:linear-gradient(90deg,#220b09b3,#36060452,#130806cc),url(assets/img/velvet-l.webp) center 43%/cover,#46120e;
+  position:sticky;top:0;z-index:4;padding:clamp(12px,1.8dvh,18px) var(--pad);
+  background:#000;
   border-bottom:1px solid #e7bd7938;box-shadow:0 6px 25px #0003;
 }
 #ks-shop-title {display:flex;gap:.22em;align-items:center;margin-right:auto;font:500 clamp(1.65rem,3.3vw,3rem)/1 var(--display);letter-spacing:-.055em}
-#ks-shop-title img {width:clamp(112px,15vw,185px);height:auto}
+#ks-shop-title img {width:clamp(112px,15vw,172px);height:auto}
 .ks-bag,.ks-x,.ks-main,.ks-back,.ks-filter,.ks-qty,.ks-sizes,.ks-notice {display:flex;align-items:center;gap:10px}
-.ks-bag,.ks-x {height:44px;border-radius:100px;justify-content:center;border:1px solid #efd7ab61;background:#120a0799}
+.ks-bag,.ks-x {height:44px;border-radius:100px;justify-content:center;border:1px solid #efd7ab61;background:#000}
 .ks-bag {padding:0 13px 0 17px}
 .ks-bag b {min-width:1.6em;padding:3px 6px;border-radius:50%;font-size:.875rem;color:#241810;background:var(--ivory)}
 .ks-x {width:44px;flex-shrink:0}
 .ks-content {padding:0 var(--pad) var(--pad)}
-.ks-filter {gap:4px;flex-wrap:wrap;padding:22px 0 19px}
+.ks-filter {gap:4px;flex-wrap:wrap;padding:clamp(12px,2.2dvh,24px) 0}
 .ks-filter button,.ks-sizes button {padding:9px 18px;min-height:42px;color:var(--muted);font-size:.95rem;border-radius:30px}
 .ks-filter [aria-pressed=true],.ks-sizes [aria-pressed=true] {color:var(--ink);background:var(--ivory)}
 .ks-filter span {margin-left:auto;color:var(--muted);font-size:.91rem}
-.ks-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(23px,2.6vw,42px) clamp(12px,1.6vw,24px)}
+.ks-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(23px,2.6vw,42px) clamp(12px,1.6vw,24px)}
 #merch-dialog .ks-tile {display:block;width:100%;text-align:left}
 .ks-img {display:block;border-radius:6px;background:#241e1a;aspect-ratio:1;overflow:hidden;position:relative}
 .ks-img::after {content:"";position:absolute;inset:0;border:1px solid #fff1;border-radius:inherit;pointer-events:none}
@@ -42,7 +42,28 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 .ks-name {font-weight:640;line-height:1.25;font-size:clamp(1rem,1.3vw,1.18rem);letter-spacing:-.018em;margin:14px 0 4px;text-wrap:balance}
 .ks-price {font-size:.92rem;color:var(--muted);font-weight:450}
 .ks-live,.ks-copy .ks-price {color:var(--gold)}
-.ks-end {display:grid;justify-items:center;gap:10px;margin-top:38px;border-top:1px solid var(--line);padding-top:28px;color:var(--muted);font-size:.9rem}
+.ks-end {display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,38px);padding-top:clamp(16px,3dvh,34px);color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.ks-end span {min-width:88px;text-align:center}
+.ks-end button {display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:112px;padding:8px 14px;color:var(--ivory);border-radius:32px;border:1px solid var(--line-strong)}
+#merch-dialog .ks-end button:enabled:hover {color:var(--ink);background:var(--gold);border-color:var(--gold)}
+#merch-dialog .ks-end svg {width:14px;height:14px}
+#merch-dialog .ks-content:has(.ks-grid) {padding-bottom:clamp(16px,3dvh,34px)}
+#merch-dialog .ks-tile svg {display:none}
+@media(min-width:691px){
+ #merch-dialog:has(.ks-grid) {width:clamp(730px,min(94vw,160dvh - 74px),1190px);max-width:95vw}
+ .ks-grid {gap:clamp(15px,2vw,33px)}
+ .ks-grid:has(li:only-child) {display:flex;justify-content:center}
+ .ks-grid:has(li:only-child) li {width:32%}
+ .ks-grid:has(li:nth-child(2):last-child) {display:flex;justify-content:center}
+ .ks-grid:has(li:nth-child(2):last-child) li {width:32%}
+}
+@media(min-width:691px) and (max-height:775px){
+ #merch-dialog:has(.ks-grid) {width:min(94vw,max(720px,calc(240dvh - 730px)))}
+ .ks-top {padding-block:10px}
+ #ks-shop-title img {max-width:136px}
+ .ks-filter {padding:10px 0}
+ .ks-name {margin-top:9px}
+}
 .ks-main {justify-content:center;background:var(--ivory);color:var(--ink);padding:12px 26px;border-radius:40px;min-height:50px;font-size:1rem}
 #merch-dialog .ks-main {font-weight:660}
 .ks-back {font-size:.97rem;color:var(--muted);gap:6px;min-height:64px}
@@ -94,7 +115,6 @@ html:has(#merch-dialog[open]) {overflow:hidden}
   .ks-top {padding-block:calc(12px + env(safe-area-inset-top)) 12px}
   .ks-bag {gap:7px;padding:0 9px 0 13px}
   .ks-bag span {display:none}
-  .ks-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
   .ks-name {font-size:1rem;margin:10px 0 3px}
   .ks-filter {padding:14px 0;gap:3px;justify-content:space-between}
   .ks-filter button {font-size:.91rem;padding:7px 10px;min-height:40px}
@@ -109,7 +129,16 @@ html:has(#merch-dialog[open]) {overflow:hidden}
   .ks-line {grid-template-columns:74px 1fr;gap:0 13px;position:relative}
   .ks-line>strong {position:absolute;right:0;top:18px}
   .ks-line>div>strong {padding-right:58px}
-  .ks-end {margin-top:28px;padding-top:22px}
+  .ks-end {gap:6px;font-size:.85rem}
+  .ks-end button {gap:3px;min-width:0;padding:8px 12px;font-size:.85rem}
+  .ks-grid {grid-template-columns:1fr;gap:0}
+  #merch-dialog .ks-tile {display:grid;grid-template-columns:clamp(86px,min(32vw,16dvh),140px) minmax(0,1fr) 16px;column-gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+  .ks-tile .ks-img {grid-area:1/1/3/2;width:100%}
+  .ks-tile .ks-name {grid-area:1/2;align-self:end;margin:0 0 5px}
+  .ks-tile .ks-price {grid-area:2/2;align-self:start}
+  #merch-dialog .ks-tile svg {display:block;grid-area:1/3/3/4;color:var(--gold);width:16px}
+  #merch-dialog .ks-content:has(.ks-grid) {padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+
 }
 @media (max-width:485px) {
   .ks-filter {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
@@ -125,10 +154,8 @@ html:has(#merch-dialog[open]) {overflow:hidden}
   #merch-dialog[open],#merch-dialog * {transition:none!important;animation:none!important}
 }
 /* Keep the original paired drops as supplied, framing one garment at a time. */
-.look [data-merch-id] .look-shift {display:grid;place-items:center;container-type:size}
-.ks-preview {display:block;width:min(100cqw,100cqh);aspect-ratio:1;overflow:hidden;position:relative}
 .ks-hero.ks-cut {position:relative;aspect-ratio:1;width:min(100%,46dvh);margin:auto}
-.ks-grid .ks-cut img,.look [data-merch-id] .ks-cut img,.ks-detail .ks-cut img {
+.ks-grid .ks-cut img,.ks-detail .ks-cut img {
   position:absolute;display:block;width:202%;height:202%;max-width:none;max-height:none;
   object-fit:fill;top:var(--top,-.5%);left:var(--left,-.5%);
 }
@@ -141,66 +168,39 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 @media(min-width:801px){.ks-hero.ks-cut {width:100%}}
 @media(max-width:800px){.ks-hero.ks-cut{width:min(100%,45dvh)}}
 
-/* Five stops from the studio to the drive home. */
-#look-rail [data-look-ids] .look-shift {display:block;container-type:normal}
-#look-rail [data-look-ids] img {display:block;object-fit:cover;object-position:50% 50%}
-#look-rail [data-look-ids] .look-img::before {display:none}
-#look-rail [data-look-ids]:hover img {transform:scale(1.035)}
-#look-rail [data-look-ids] .look-caption strong {white-space:nowrap}
-#look-rail [data-look-ids] .look-caption span {font-size:13px;line-height:1.2}
-.ks-scene {
- display:grid;grid-template-columns:minmax(0,1.06fr) minmax(315px,1fr);
- align-items:center;gap:clamp(24px,4vw,64px);padding-top:clamp(16px,3dvh,38px)
-}
-.ks-still {width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;max-height:min(72dvh,770px);border-radius:4px}
-.ks-set-title {display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:clamp(10px,1.9dvh,24px)}
-#merch-dialog .ks-set-title h3 {font:500 clamp(30px,3.65vw,56px)/1.05 var(--display);letter-spacing:-.05em}
-.ks-set-title span {color:var(--gold);font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
-.ks-set {grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
-#merch-dialog .ks-set .ks-tile {
- display:grid;grid-template-columns:clamp(56px,8.5dvh,93px) minmax(0,1fr) auto;grid-template-rows:1fr 1fr;
- align-items:center;column-gap:clamp(12px,1.35vw,22px);padding:clamp(6px,1dvh,13px) 5px clamp(6px,1dvh,13px) 0;
- border-top:1px solid var(--line)
-}
-.ks-set .ks-img {grid-area:1/1/3/2;width:100%}
-.ks-set .ks-name {grid-area:1/2;align-self:end;margin:0}
-.ks-set .ks-price {grid-area:2/2;align-self:start;margin-top:3px;font-size:.87rem}
-#merch-dialog .ks-set svg {grid-area:1/3/3/4;color:var(--gold);width:16px}
-.ks-pieces .ks-main {margin-top:clamp(16px,2.7dvh,35px);width:100%}
-@media(max-width:760px) {
- .ks-scene {display:flex;flex-direction:column;gap:22px}
- .ks-still {max-height:45dvh;max-width:36dvh}
- .ks-pieces {width:100%}
- #merch-dialog .ks-set .ks-tile {grid-template-columns:62px minmax(0,1fr) auto;grid-template-rows:auto auto;padding:9px 0}
-}
-@media (min-width:768px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
-  .lookbook-rail .look {width:clamp(265px,68svh - 157px,550px)}
-}
-@media (max-width:767px) {
- .look [data-look-ids] .look-img {aspect-ratio:4/5}
- .look [data-look-ids] .look-caption {flex-direction:row;align-items:baseline}
-}
-@media (max-height:639px),(prefers-reduced-motion:reduce) {
- .look [data-look-ids] .look-img {aspect-ratio:4/5}
- .look [data-look-ids] {height:auto;grid-template-rows:auto auto}
-}
 
-/* A die-cut concert ticket with two separately moving pieces. */
-#lookbook-note {display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
-#lookbook-hint {display:block;margin:0;grid-area:1/1;justify-self:start}
-#draw-curtain {justify-self:start;grid-area:1/1;z-index:1;border:0;background:none;box-shadow:none;padding:0 6px;min-height:44px;font-size:14px;color:#e6cda7;gap:8px}
-#lookbook-note #lookbook-hint {display:none}
-.ks-instruments {grid-area:1/3;justify-self:end;display:flex;gap:clamp(12px,1.5vw,26px)}
-.ks-instruments a {display:flex;align-items:center;gap:8px;min-height:44px;color:#e6cda7;font-size:14px}
-.ks-instruments img {display:block;width:36px;height:36px;object-fit:cover;border-radius:50%;border:1px solid #e7bd7970;transition:transform .35s var(--ease),border-color .35s}
-.ks-instruments a:is(:hover,:focus-visible) img {transform:scale(1.12);border-color:var(--ivory)}
-.ks-instruments a:is(:hover,:focus-visible) {color:var(--ivory)}
+/* One studio photograph, with the ticket over the quiet side of the frame. */
+#lookbook-pin {display:block;min-height:0;height:auto;padding:0;isolation:isolate}
+#look-window {position:relative;z-index:1;overflow:hidden;scroll-snap-type:none}
+.ks-collection {display:block;position:relative;width:100%;overflow:hidden;background:#090706}
+.ks-collection img {display:block;width:100%;height:auto;max-height:100svh;object-fit:cover;object-position:50% 45%}
+.ks-collection::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0503026b,transparent 42%),linear-gradient(0deg,#090705da,transparent 15%)}
+.ks-collection:focus-visible {outline-offset:-6px}
+.ks-feature {position:absolute;top:48%;left:var(--gutter-l);translate:0 -50%;width:min(30vw,448px);pointer-events:none;display:grid;gap:clamp(20px,3.35vw,52px);justify-items:center}
+.ks-feature .lookbook-head {display:block;width:100%;padding:0}
+#wear-h {margin:0;line-height:1;font-size:clamp(52px,6vw,96px)}
+#wear-h .reveal-in {display:grid;justify-items:center;gap:0}
+#wear-h .merch-mark {width:100%;height:auto;translate:none}
+#wear-h em {font-size:.99em;margin-top:-.09em}
+#lookbook-note {display:flex;align-items:center;justify-content:center;padding:0;width:100%;pointer-events:auto}
+.ks-foot {position:absolute;z-index:7;left:var(--gutter-l);bottom:clamp(14px,2.3vw,36px);display:flex;gap:clamp(12px,1.6vw,30px);align-items:center}
+#draw-curtain {display:inline-flex;align-items:center;color:#f4dcba;background:none;border:0;box-shadow:none;min-height:44px;padding:0;gap:8px;font:550 14px/1.35 var(--sans)}
+#draw-curtain[hidden] {display:none}
+#draw-curtain svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ks-instruments {display:flex;align-items:center;gap:clamp(12px,1.35vw,24px);padding-left:clamp(12px,1.6vw,30px);border-left:1px solid #ffe6b745}
+.ks-instruments a {display:flex;align-items:center;gap:7px;min-height:44px;color:#f4dcba;font-size:14px}
+.ks-instruments img {display:block;width:30px;height:30px;border-radius:50%;border:1px solid #ead0ac77;object-fit:cover}
+.ks-instruments a:hover,#draw-curtain:hover {color:#fff}
+.set-peek img[data-peek="merch"] {object-position:75% 50%}
+@media(min-width:768px) and (min-aspect-ratio:2/1) {
+ .ks-collection img {width:auto;height:100svh;margin-left:auto;mask-image:linear-gradient(90deg,transparent,black 32%)}
+}
 #lookbook-note .ks-ticket {
   --stock:linear-gradient(113deg,#cd9148,#ffe4ac 24%,#e5b363 61%,#ffe8b4 90%,#c68b45);
   --notch:radial-gradient(circle at 0 50%,transparent 6px,#000 6.7px);
-  grid-area:1/2;position:relative;display:flex;gap:0;align-items:stretch;justify-content:center;
+  position:relative;display:flex;gap:0;align-items:stretch;justify-content:center;
   background:none;box-shadow:none;padding:0;max-width:none;border-radius:0;
-  width:clamp(330px,29vw,408px);height:clamp(66px,8.7svh,82px);transform:rotate(-1.5deg);
+  width:min(100%,385px);height:auto;aspect-ratio:4.8/1;flex:none;transform:rotate(-1.5deg);
   cursor:pointer;color:#31150b;filter:drop-shadow(1px 3px 0 #845827) drop-shadow(1px 5px 6px #0009);
   transition:transform .3s var(--spring),filter .3s ease;
 }
@@ -220,7 +220,7 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 .ks-pass-title,.ks-stub {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
 .ks-pass-title {flex:1;padding-right:3px}
 .ks-ticket small {font:700 clamp(8px,.66vw,10px)/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em}
-.ks-pass-title strong {font:700 clamp(22px,2.05vw,29px)/1 var(--display);letter-spacing:-.05em;text-shadow:0 1px #fff5}
+.ks-pass-title strong {font:700 clamp(18px,2.05vw,27px)/1 var(--display);letter-spacing:-.05em;text-shadow:0 1px #fff5}
 .ks-ticket .ks-stub {width:20%;border-radius:0 3px 3px 0;mask-image:radial-gradient(circle at 100% 50%,transparent 6px,#000 6.7px);transform-origin:0 85%;padding-right:3px;transition:transform .32s var(--spring);border-left:2px dashed #533018b0;gap:6px}
 .ks-ticket .ks-stub small {font-size:clamp(7px,.57vw,9px);letter-spacing:.065em;color:#831e13}
 .ks-ticket .ks-stub svg {width:34px;height:14px;stroke-width:2}
@@ -232,65 +232,39 @@ html:has(#merch-dialog[open]) {overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  .ks-ticket.ks-torn .ks-stub {animation:ks-rip .3s ease-in both}
  @keyframes ks-rip {30% {transform:rotate(8deg)}100% {transform:translate(36px,25px) rotate(34deg);opacity:0}}
- #merch-dialog.ks-encore[open] {animation:none}
- #merch-dialog.ks-encore::before,#merch-dialog.ks-encore::after {
-  content:"";position:absolute;top:0;height:100%;width:50.5%;z-index:6;pointer-events:none;
-  background:#470704 url(assets/img/velvet-l.webp) 50% 50%/cover;box-shadow:0 0 35px #000b;
-  transform-origin:left;left:0;animation:ks-lift .76s .03s cubic-bezier(.67,.03,.17,.99) both;
- }
- #merch-dialog.ks-encore::after {left:auto;right:0;background-image:url(assets/img/velvet-r.webp);transform-origin:right;animation-delay:.055s}
- @keyframes ks-lift {0% {transform:scaleX(1)}92% {opacity:1}100% {transform:scaleX(0);opacity:0}}
 }
-@media(max-width:920px){
- .ks-instruments a {flex-direction:column;gap:4px;font-size:12px}
- #lookbook-note {gap:10px}
- #lookbook-note #draw-curtain {font-size:13px;padding-inline:0}
-}
-/* On laptops the docked player sits in the bottom right. Group the
-   curtain and instrument controls on the left, clear of the ticket. */
-@media (min-width:1000px) {
- #lookbook-note {grid-template-columns:1fr auto 1fr;grid-template-rows:1fr 1fr;row-gap:0}
- #lookbook-note .ks-ticket {grid-area:1/2/3/3}
- #lookbook-note #draw-curtain {grid-area:1/1;padding:0;min-height:36px}
- .ks-instruments {grid-area:2/1;justify-self:start}
- .ks-instruments a {min-height:38px;gap:6px}
- .ks-instruments img {width:29px;height:29px}
-}
-@media (min-width:1250px) {
- #lookbook-note {grid-template-columns:auto auto minmax(0,1fr) auto 1fr;grid-template-rows:auto;column-gap:0}
- #lookbook-note #draw-curtain {grid-area:1/1;padding-right:22px}
- .ks-instruments {grid-area:1/2;padding-inline:20px;border-left:1px solid var(--line-strong)}
- #lookbook-note .ks-ticket {position:absolute;grid-area:auto;inset-inline-start:50%;translate:-50% 0;top:0}
- #lookbook-note {min-height:clamp(66px,8.7svh,82px)}
-}
-@media (min-width:768px) and (max-width:999px) {
- .lookbook-pin {padding-bottom:106px}
- .ks-instruments a {flex-direction:column;gap:4px;font-size:12px}
- .lookbook-rail .look {width:clamp(246px,61svh - 170px,460px)}
+@media(min-width:768px) and (max-width:970px){
+ .ks-feature {width:32vw}
+ .ks-ticket small {font-size:6px;letter-spacing:.04em}
+ .ks-ticket .ks-stub small {font-size:5.5px}
+ .ks-ticket .ks-stub svg {width:25px}
+ .ks-foot,.ks-instruments {gap:12px}
+ .ks-instruments a,#draw-curtain {font-size:13px}
 }
 @media(max-width:767px){
- #lookbook-note {grid-template-columns:1fr 1fr;row-gap:14px}
- #lookbook-note .ks-ticket {grid-area:1/1/2/-1;justify-self:center}
- #draw-curtain {grid-area:2/1}
- .ks-instruments {grid-area:2/2}
- .ks-instruments a {flex-direction:row;gap:5px;font-size:13px}
- .ks-instruments img {width:26px;height:26px}
+ #lookbook-pin {padding-bottom:calc(146px + env(safe-area-inset-bottom));background:#0a0807}
+ #look-window {display:flex;flex-direction:column;align-items:center}
+ .ks-collection img {height:min(95vw,570px);max-height:none;object-fit:cover;object-position:98% 50%}
+ .ks-collection::after {background:linear-gradient(0deg,#0a0807,transparent 13%)}
+ .ks-feature {display:contents}
+ .ks-feature .lookbook-head {order:-1;padding:28px 12px 14px}
+ #wear-h {font-size:clamp(34px,11.5vw,66px)}
+ #wear-h .reveal-in {display:flex;align-items:center;gap:.22em;justify-content:center}
+ #wear-h .merch-mark {width:3.6em;translate:0 -.04em}
+ #wear-h em {margin-top:.18em}
+ #lookbook-note {margin:6px 0 12px}
+ #lookbook-note .ks-ticket {height:auto;width:min(82%,350px)}
+ .ks-ticket small {font-size:clamp(6px,1.9vw,8px);letter-spacing:.04em}
+ .ks-ticket .ks-stub small {font-size:clamp(5.5px,1.63vw,7px)}
+ .ks-pass-title strong {font-size:clamp(18px,5.3vw,23px)}
+ .ks-foot {position:relative;left:auto;bottom:auto;justify-content:center;gap:14px;margin-top:8px}
+ .ks-instruments {gap:14px;padding-left:14px}
+ .ks-instruments img {width:24px;height:24px}
+ .ks-instruments a,#draw-curtain {font-size:13px}
+ .ks-instruments a {gap:5px}
+ .lookbook-pin .curtain-title {font-size:12.4vw}
 }
-@media(max-width:560px){
- #lookbook-note {grid-template-columns:auto auto;justify-content:space-between;gap:11px 4px}
- #lookbook-note .ks-ticket {width:min(100%,360px);flex:none;height:68px}
- #lookbook-note #draw-curtain {font-size:13px;min-height:44px}
- #lookbook-note #draw-curtain svg {display:block}
- .ks-pass-title strong {font-size:clamp(19px,5.95vw,23px)}
- .ks-ticket small {font-size:clamp(7px,2.12vw,9px);letter-spacing:.035em}
- .ks-ticket .ks-stub small {font-size:clamp(6px,1.82vw,7.3px)}
-}
-@media(max-width:374px){.ks-instruments img {display:none}.ks-instruments a {font-size:12px;text-decoration:underline;text-underline-offset:3px}}
-@media (forced-colors:active){
- #lookbook-note .ks-ticket {border:1px solid ButtonText}
-}
-@media (min-width:1150px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
- .lookbook-rail .look {width:clamp(270px,28.5vw,58svh - 90px)}
-}
+@media(max-width:360px){.ks-instruments img {display:none}}
+@media(forced-colors:active){#lookbook-note .ks-ticket {border:1px solid ButtonText}}
 .ks-img:has(img[src^="https://imgproxy.fourthwall"]),.ks-hero:has(img[src^="https://imgproxy.fourthwall"]) {background:radial-gradient(ellipse at 45% 36%,#a17a5c 0%,#51392b 45%,#231915 76%,#170d0c 100%)}
 .ks-img img[src^="https://imgproxy.fourthwall"],.ks-hero img[src^="https://imgproxy.fourthwall"] {filter:drop-shadow(2px 9px 8px #08040280)}

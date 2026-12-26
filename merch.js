@@ -195,7 +195,15 @@
   const dialog = document.getElementById('merch-dialog');
   if (!dialog || !designs.length) return;
   const api = window.KSCheckout;
-  const batch = 8;
+  // One mixed row at a time. Keep the two available hoodies on the first
+  // two pages, with a different headpiece and graphic on each page.
+  const batch = 3;
+  const sequence = [
+    1, 29, 40,   44, 18, 64,   51, 0, 3,   62, 9, 42,   15, 16, 66,
+    60, 10, 37,  61, 7, 67,    63, 30, 65, 35, 8, 36,   32, 19, 24
+  ];
+  const rank = new Map(sequence.map((id,n) => [id,n]));
+  const collection = designs.slice().sort((a,b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
   const key = 'koolskool:merch-bag:v1';
   const dollars = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
   const money = amount => dollars.format(amount);
@@ -206,13 +214,16 @@
   const icon = (path) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
   const bagIcon = icon('M5 8h14l1.5 13h-17L5 8Zm3 2V6a4 4 0 0 1 8 0v4');
   const back = icon('m14 5-7 7 7 7');
-  let look = null, entering = false;
+  let entering = false;
   let live = new Map(), options = new Map(), bag = new Map();
-  let page = 'grid', group = 'All', shown = batch, item, choice, gridY = 0;
+  let page = 'grid', group = 'All', offset = 0, item, choice, gridY = 0;
   let state = 'initial', error = '', warning = '', busy = false, attempt = 0, flight;
   const total = () => [...bag.values()].reduce((n,q) => n+q,0);
   const available = p => live.get(p.id)?.variants.filter(v => v.available) || [];
-  const art = (p,v) => esc(v?.image || live.get(p.id)?.image || 'assets/img/stagewear-'+(p.tile==null?p.id:p.type.toLowerCase())+'.webp');
+  // Use consistent campaign photography while browsing. Show the actual
+  // Fourthwall product on the size selector and in the bag.
+  const preview = p => 'assets/img/stagewear-'+(p.tile==null?p.id:p.type.toLowerCase())+'.webp';
+  const art = (p,v) => esc(v?.image || live.get(p.id)?.image || preview(p));
   const artClass = p => p.tile==null || live.has(p.id) ? '' : 'ks-cut ks-cut-'+p.tile;
   const focus = el => el?.focus({preventScroll:true});
   const max = v => Math.min(99, v.limit ?? 99);
@@ -222,7 +233,7 @@
 
   dialog.innerHTML = `
     <div class="ks-top">
-      <h2 id="ks-shop-title"><img alt="Kool Skool" src="assets/img/wordmark-320.webp" width="320" height="117"><em>Merch.</em></h2>
+      <h2 id="ks-shop-title"><img alt="Kool Skool" src="assets/img/wordmark-640.webp" width="640" height="234"><em>Merch.</em></h2>
       <button type="button" class="ks-bag" data-bag>${bagIcon}<span>Bag</span><b>0</b></button>
       <button type="button" aria-label="Close shop" class="ks-x" data-dismiss>${icon('M5 5l14 14M19 5 5 19')}</button>
     </div>
@@ -248,33 +259,8 @@
   }
 
   function grid() {
-    const rows = look ? look.pieces : designs.filter(p => group === 'All' || p.type === group)
-      .sort((a,b) => Number(!!available(b).length) - Number(!!available(a).length));
-    const count = rows.length, extra = Math.min(batch, count - shown);
-    if (look) {
-      pane.innerHTML = `
-        <div class="ks-scene">
-          <img class="ks-still" src="${esc(look.photo)}" alt="${esc(look.description)}">
-          <div class="ks-pieces">
-            <div class="ks-set-title">
-              <h3 tabindex="-1">${esc(look.title)}</h3>
-              <span>Look ${esc(look.number)}</span>
-            </div>
-            ${retry()}
-            <ul class="ks-grid ks-set" aria-label="Pieces in this look">
-              ${rows.map(p=>`
-                <li><button class="ks-tile" data-detail="${p.id}">
-                  <span class="ks-img ${artClass(p)}"><img src="${art(p)}" alt=""></span>
-                  <span class="ks-name">${esc(p.name)}</span>
-                  <span class="ks-price${available(p).length?' ks-live':''}">${priceText(p)}</span>
-                  ${icon('m9 5 7 7-7 7')}
-                </button></li>`).join('')}
-            </ul>
-            <button class="ks-main" data-catalog>Shop all ${designs.length} designs ${icon('M3 12h18m-7-7 7 7-7 7')}</button>
-          </div>
-        </div>`;
-      return;
-    }
+    const rows = collection.filter(p => group === 'All' || p.type === group);
+    const count = rows.length;
     pane.innerHTML = `
       <div class="ks-filter" role="group" aria-label="Filter merchandise">
         ${categories.map(type => `<button data-type="${type}" aria-pressed="${group===type}">${type}</button>`).join('')}
@@ -282,16 +268,19 @@
       </div>
       ${retry()}
       <ul class="ks-grid" aria-label="Merchandise">
-        ${rows.slice(0,shown).map(p => `
+        ${rows.slice(offset,offset+batch).map(p => `
           <li><button class="ks-tile" data-detail="${p.id}">
-            <span class="ks-img ${artClass(p)}"><img loading="lazy" decoding="async" src="${art(p)}" alt=""></span>
+            <span class="ks-img ${artClass(p)}"><img decoding="async" src="${esc(preview(p))}" alt=""></span>
             <span class="ks-name">${esc(p.name)}</span>
             <span class="ks-price${available(p).length?' ks-live':''}">${priceText(p)}</span>
+            ${icon('m9 5 7 7-7 7')}
           </button></li>`).join('')}
       </ul>
-      <div class="ks-end">${extra>0?`<button class="ks-main" data-more>Show ${extra} more</button>`:''}
-        <span>${Math.min(shown,count)} of ${count}</span>
-      </div>`;
+      ${count>batch?`<nav class="ks-end" aria-label="Browse merchandise">
+        <button data-step="-1" ${offset===0?'disabled':''}>${back} Previous</button>
+        <span>${offset+1}–${Math.min(offset+batch,count)} of ${count}</span>
+        <button data-step="1" ${offset+batch>=count?'disabled':''}>Next ${icon('m10 5 7 7-7 7')}</button>
+      </nav>`:''}`;
   }
   function detail() {
     const p = item, choices = live.get(p.id)?.variants || [], buy = available(p);
@@ -299,7 +288,7 @@
     const v = buy.find(x => x.id === choice);
     const canAdd = v && (bag.get(v.id)||0) < max(v);
     pane.innerHTML = `
-      <button data-all class="ks-back">${back} ${look ? esc(look.title) : 'All merch'}</button>
+      <button data-all class="ks-back">${back} ${group==='All'?'All merch':esc(group)}</button>
       <div class="ks-detail">
         <div class="ks-hero ${artClass(p)}"><img src="${art(p,v)}" alt="${esc(p.name)}"></div>
         <div class="ks-copy">
@@ -313,7 +302,7 @@
             ${choices.map(x=>`<button data-variant="${esc(x.id)}" aria-pressed="${x===v}" ${x.available?'':'disabled'}>${esc(x.label)}</button>`).join('')}
           </div>
           <button data-add class="ks-main" ${canAdd?'':'disabled'}>${!v?'Select an option':canAdd?'Add to bag':'Maximum in bag'}</button>` :
-            '<button class="ks-main" data-catalog>Shop all '+designs.length+' designs</button>'}
+            '<button class="ks-main" data-all>Continue browsing</button>'}
         </div>
       </div>`;
   }
@@ -363,7 +352,7 @@
     if (where !== 'grid') focus(find('h3'));
     else {
       const tile = item && find('[data-detail="'+item.id+'"]');
-      focus(tile || find('.ks-set-title h3') || find('[data-type][aria-pressed="true"]'));
+      focus(tile || find('[data-type][aria-pressed="true"]'));
       if (tile) tile.scrollIntoView({block:'nearest'});
     }
   }
@@ -394,7 +383,7 @@
       flight=null;
       if (!dialog.open) return;
       const active = document.activeElement;
-      const restore = ['detail','type','all','more'].find(k=>active?.dataset?.[k] !== undefined);
+      const restore = ['detail','type','all','step'].find(k=>active?.dataset?.[k] !== undefined);
       const oldY = dialog.scrollTop;
       render();
       dialog.scrollTop=oldY;
@@ -428,22 +417,15 @@
   }
   function open(trigger, direct) {
     if (dialog.open) return;
-    const selected=trigger?.dataset.lookIds;
-    const scene=selected && trigger.querySelector('.look-shift img');
-    look = scene ? {
-      pieces:selected.split(',').map(byId).filter(Boolean),
-      title:trigger.dataset.lookTitle, number:trigger.dataset.lookNumber,
-      photo:scene.getAttribute('src'), description:scene.alt
-    } : null;
-    item=look ? null : direct;
+    item=direct;
     page=item?'detail':'grid';
-    group='All'; shown=batch; gridY=0; choice=null; error='';
+    group='All'; offset=0; gridY=0; choice=null; error='';
     if (state!=='ready') load();
     render();
     if (window.KSMerchOpen) window.KSMerchOpen(trigger);
     else dialog.showModal();
     dialog.scrollTop=0;
-    focus(item || look ? find('h3') : find('[data-type="All"]'));
+    focus(item ? find('h3') : find('[data-type="All"]'));
   }
   function close() {
     if (window.KSMerchClose) window.KSMerchClose();
@@ -452,7 +434,6 @@
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.addEventListener('close',()=>{
     busy=false; attempt++;
-    dialog.classList.remove('ks-encore');
     document.querySelector('.ks-ticket')?.classList.remove('ks-torn');
     if (location.hash==='#shop') history.replaceState(history.state,'','#stagewear');
   });
@@ -463,24 +444,18 @@
     if ('dismiss' in d) return close();
     if (busy) return;
     if ('retry' in d) { load(); render(); focus(find('h3') || find('[data-type="All"]')); }
-    else if ('catalog' in d) {
-      look=null; group='All'; shown=batch; item=null; gridY=0;
-      page='grid'; render(); dialog.scrollTop=0;
-      focus(find('[data-type="All"]'));
-    } else if ('all' in d) go('grid');
+    else if ('all' in d) go('grid');
     else if ('bag' in d) go('bag');
     else if ('type' in d) {
-      group=d.type; shown=batch; gridY=0; item=null;
+      group=d.type; offset=0; gridY=0; item=null;
       render(); dialog.scrollTop=0;
       focus(find('[data-type][aria-pressed="true"]'));
       say(find('.ks-filter span').textContent+' in '+group);
-    } else if ('more' in d) {
-      const first = shown;
-      shown+=batch;
-      grid();
-      const added=dialog.querySelectorAll('[data-detail]')[first];
-      focus(added);
-      added?.scrollIntoView({block:'start'});
+    } else if ('step' in d) {
+      offset+=Number(d.step)*batch;
+      item=null; gridY=0; grid(); dialog.scrollTop=0;
+      const adjacent=find('[data-step="'+d.step+'"]:enabled');
+      focus(adjacent || find('[data-step]:enabled'));
       say(find('.ks-end span').textContent+' displayed');
     } else if ('detail' in d) {
       item=byId(d.detail); choice=null; go('detail');
@@ -517,9 +492,7 @@
       window.setTimeout(() => {
         entering = false;
         if (document.querySelector('dialog[open]')) { trigger.classList.remove('ks-torn'); return; }
-        dialog.classList.add('ks-encore');
         open(trigger);
-        window.setTimeout(()=>dialog.classList.remove('ks-encore'),900);
       },245);
       return;
     }

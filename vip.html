@@ -1321,7 +1321,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
         <div class="encore-actions">
           <a class="encore-save" id="save-pass" download="Kool-Skool-Backstage.png" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-            Save my pass
+            <span>Preparing pass…</span>
           </a>
           <button type="button" id="sign-pass" aria-expanded="false" aria-controls="encore-sign">Add my name</button>
           <form id="encore-sign" hidden autocomplete="off">
@@ -1891,15 +1891,18 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       }
       ctx.restore();
     }
-    let resources, update, revision = 0, lastURL;
+    let resources, preparing, update, revision = 0, lastURL;
     const prepare = () => {
       if (!pass || !ctx) return;
       sign.textContent = (pass.name || '').trim() ? 'Edit my name' : 'Add my name';
       if (field.value !== nameIn.value) field.value = nameIn.value;
       const seq = ++revision;
+      const caption = $('span',download);
       download.removeAttribute('href');
       download.setAttribute('aria-disabled','true');
       clearTimeout(update);
+      clearTimeout(preparing);
+      preparing = setTimeout(() => { caption.textContent = 'Preparing pass…'; },350);
       update = setTimeout(async () => {
         resources ||= Promise.all([loadImage('legacy-encore.webp'),loadImage('wordmark-1196.webp'),
           document.fonts?.load('700 192px "KS Sans"').catch(() => {}),
@@ -1909,7 +1912,9 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
         paint(art);
         canvas.toBlob(blob => {
           if (seq !== revision) return;
+          clearTimeout(preparing);
           if (!blob) {
+            caption.textContent = 'Download unavailable';
             const status = $('#save-status');
             status.classList.remove('sr');
             status.textContent = 'The pass couldn’t be saved. Try refreshing the page.';
@@ -1918,6 +1923,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           if (lastURL) URL.revokeObjectURL(lastURL);
           lastURL = URL.createObjectURL(blob);
           download.href = lastURL;
+          caption.textContent = 'Save my pass';
           download.removeAttribute('aria-disabled');
         }, 'image/png');
       },100);

@@ -1048,9 +1048,9 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 /* ---------- the player: an amp with a wah pedal ---------- */
 .amp {
   position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 95;
-  width: 424px; max-width: calc(100vw - 40px);
-  display: grid; gap: 12px; padding: 14px;
-  border-radius: 18px;
+  width: 382px; max-width: calc(100vw - 40px);
+  display: grid; gap: 10px; padding: 12px;
+  border-radius: 16px;
   background: rgba(14, 11, 10, 0.86);
   border: 1px solid var(--line);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(239, 228, 207, 0.06);
@@ -1062,10 +1062,10 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 #amp-dock[aria-expanded="true"] svg:first-child, #amp-dock[aria-expanded="false"] svg:last-child { display: none; }
 .amp:not(.is-sound) .amp-screen:has(> div#yt-host:empty):has(.amp-note[hidden]) { display: none; }
 .amp.is-wide { width: min(960px, calc(100vw - 40px)); }
-.amp-top { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+.amp-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 /* the wah pedal is the campaign artwork: the loafer, socks and trousers on the red pedal.
    Pressing it (and playing) pushes the foot down; the LED under the heel lights up. */
-.pedal { position: relative; width: 132px; height: 128px; display: block; }
+.pedal { position: relative; width: 118px; height: 114px; display: block; }
 .pedal-art {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
   transform-origin: 48% 92%; transform: translateY(0) rotate(0deg);
@@ -1122,11 +1122,31 @@ a.song:hover { color: var(--red-hot); background-size: 100% 2px; }
 .is-playing .t-play { display: none; }
 .is-playing .t-pause { display: flex; }
 .amp-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font-size: 11px; color: var(--dust); }
-.amp-scrub { position: relative; height: 18px; width: 100%; display: block; }
-.amp-scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-strong); }
-.amp-scrub i { position: absolute; left: 0; top: 50%; height: 2px; width: 100%; margin-top: -0.5px; background: var(--red); transform: scaleX(var(--p, 0)); transform-origin: left; }
-.amp-scrub::after { content: ""; position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--ivory); opacity: 0; transition: opacity 0.2s; }
-.amp-scrub:hover::after { opacity: 1; }
+.amp-bar .num { font-variant-numeric: tabular-nums; }
+.amp-scrub {
+  appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0;
+  border: 0; background: linear-gradient(to right, #e5c27c calc(var(--played, 0) * 100%), #fff3 0) center / 100% 3px no-repeat;
+  cursor: pointer; touch-action: pan-y;
+}
+.amp-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #ffeaba;
+  background: linear-gradient(#fff0c6, #bf8f48); box-shadow: 0 1px 5px #000;
+}
+.amp-scrub::-moz-range-thumb {
+  width: 10px; height: 10px; border-radius: 50%; border: 1px solid #ffeaba;
+  background: linear-gradient(#fff0c6, #bf8f48); box-shadow: 0 1px 5px #000;
+}
+.amp-scrub:disabled { opacity: .48; cursor: default; }
+.amp-scrub:focus-visible { outline: 1px solid #f4dd9d; outline-offset: 2px; border-radius: 4px; }
+.amp .dial:hover, .amp .dial:hover > * { transform: none; }
+.amp .dial:active { transform: translateY(1px) scale(.94); }
+#amp-toggle { position: relative; }
+#amp-toggle::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(#f6d38c calc(var(--played, 0) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 90%, #000 94%);
+  mask: radial-gradient(closest-side, transparent 90%, #000 94%);
+}
 .amp-list { display: grid; border-top: 1px solid var(--line); }
 .amp-list button { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--bone); transition: color 0.3s, padding 0.35s var(--ease); }
 .amp-list button:hover { color: var(--ivory); padding-left: 8px; }
@@ -1335,7 +1355,7 @@ dialog::backdrop { background: rgba(5, 4, 3, 0.86); -webkit-backdrop-filter: blu
     padding: 12px; gap: 10px; border-radius: 16px; transform-origin: 50% 100%;
   }
   .amp.is-wide { width: auto; }
-  .pedal { width: 104px; height: 100px; }
+  .pedal { width: 94px; height: 90px; }
   .amp-title { font-size: 18px; }
   .vu { margin-top: 8px; height: 23px; }
   .amp-list button { padding: 8px 2px; }
@@ -1959,11 +1979,12 @@ html:not(.js) .lookbook-arrows { display: none; }
 
 /* The pedal stays in the corner even before the first song starts. */
 .amp.is-docked {
-  width: 308px; max-width: calc(100vw - 28px); left: auto;
+  width: 278px; max-width: calc(100vw - 28px); left: auto;
   grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
-  gap: 8px; padding: 7px 12px 7px 9px; border-radius: 15px; overflow: visible;
-  background: linear-gradient(115deg, #36251f80, transparent 60%), rgba(14, 11, 10, .93);
-  box-shadow: 0 9px 28px #0008, inset 0 1px #f4dd9d21;
+  gap: 5px; padding: 6px 9px 6px 7px; border-radius: 14px; overflow: visible;
+  background: linear-gradient(110deg, #6750392e, transparent 64%), rgba(12, 11, 10, .95);
+  border-color: #e7ca8a42;
+  box-shadow: 0 8px 24px #0008, inset 0 1px #fff2ce1f, inset 0 -1px 2px #000a;
 }
 #intro.is-live ~ .amp.is-docked { opacity: 0; visibility: hidden; }
 .amp.is-docked .amp-top, .amp.is-docked .amp-transport { display: contents; }
@@ -1971,21 +1992,24 @@ html:not(.js) .lookbook-arrows { display: none; }
 .amp.is-docked .amp-kicker, .amp.is-docked .amp-screen, .amp.is-docked .amp-bar,
 .amp.is-docked .amp-direct, .amp.is-docked .amp-list, .amp.is-docked .amp-actions > :not(#amp-dock),
 .amp.is-docked .amp-transport > :not(#amp-toggle) { display: none; }
-.amp.is-docked .pedal { width: 58px; height: 56px; }
-.amp.is-docked .amp-title { font-size: 20px; display: block; line-height: 1.1; overflow: visible; }
-.amp.is-docked .amp-meta { overflow-wrap: anywhere; text-wrap: balance; }
-.amp.is-docked .vu { height: 8px; margin-top: 2px; gap: 2px; }
+.amp.is-docked .pedal { width: 52px; height: 50px; }
+.amp.is-docked .amp-title { font-size: 18px; line-height: 1.04; }
+.amp.is-docked .amp-sub { line-height: 1.18; }
+.amp.is-docked .amp-meta { overflow-wrap: anywhere; text-wrap: balance; gap: 1px; }
+.amp.is-docked .vu { position: absolute; bottom: 3px; left: 65px; right: 104px; height: 6px; margin-top: 0; gap: 2px; }
 .amp.is-docked #amp-dock { width: 40px; height: 44px; color: #ecd391; }
 .amp.is-docked #amp-dock svg { width: 19px; height: 19px; }
 .amp.is-docked #amp-toggle { width: 44px; height: 44px; border-width: 2px; }
 .amp.is-docked .t-play { border-width: 7px 0 7px 11px; }
 @media (max-width: 767px) {
-  .amp.is-docked { width: min(244px, calc(100vw - 72px)); gap: 2px; padding: 4px 6px; border-radius: 13px; }
-  .amp.is-docked .pedal { width: 43px; height: 42px; }
-  .amp.is-docked .amp-title { font-size: 17px; }
+  .amp.is-docked { width: min(220px, calc(100vw - 72px)); gap: 2px; padding: 5px 7px 5px 4px; border-radius: 13px; }
+  .amp.is-docked .pedal { width: 42px; height: 44px; }
+  .amp.is-docked .amp-title { font-size: 16px; }
+  .amp.is-docked .amp-meta { gap: 2px; }
   .amp.is-docked .amp-sub { font-size: 11px; }
   .amp.is-docked .vu { display: none; }
   .amp.is-docked #amp-toggle { width: 42px; height: 42px; }
+  .amp.is-docked #amp-dock { width: 38px; }
   .pill.is-open ~ .amp.is-docked { visibility: hidden; }
 }
 @media (min-width: 768px) and (max-width: 1200px) {

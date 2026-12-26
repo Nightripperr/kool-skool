@@ -370,8 +370,8 @@
     const screen = $('#amp-screen'); if (screen) screen.style.setProperty('--screen', t.ratio || '16 / 9');   // no black bars: the frame fits the video
     $$('button[data-track]', ampList).forEach(b => b.setAttribute('aria-current', String(b.dataset.track === key)));
     $$('.track, .lab-audio a, #hype').forEach(a => a.classList.toggle('is-current', a.dataset.play === key));
-    ampScrub.style.setProperty('--p', 0);
-    ampCur.textContent = '0:00'; ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
+    paintTransport(0, 0);
+    ampDur.textContent = t.dur ? fmt(t.dur) : '–:––';
     heard = 0; lastAt = 0; counted = false;
     lab?.sync();
   }
@@ -516,19 +516,29 @@
     if (hasGsap) gsap.ticker.add((t, delta) => vuFrame(delta / 1000));
     else { let last = performance.now(); setInterval(() => { const n = performance.now(); vuFrame((n - last) / 1000); last = n; }, 60); }
   }
+  function paintTransport(cur, dur) {
+    const ready = Number.isFinite(dur) && dur > 0;
+    const time = clamp(cur || 0, 0, ready ? dur : 0);
+    amp.style.setProperty('--played', ready ? (time / dur).toFixed(5) : '0');
+    ampScrub.disabled = !ready;
+    ampScrub.max = ready ? Math.ceil(dur) : 1;
+    ampScrub.value = Math.round(time);
+    ampScrub.setAttribute('aria-valuetext', ready ? fmt(time) + ' of ' + fmt(dur) : 'Track not loaded');
+    ampCur.textContent = fmt(time);
+  }
   function tick() {
     let cur, dur;
     if (isSound()) {
       if (!sound) return;
       cur = sound.currentTime || 0;
-      dur = sound.duration > 0 && isFinite(sound.duration) ? sound.duration : (TRACKS[current].dur || 0);
+      dur = Number.isFinite(sound.duration) ? sound.duration : 0;
     } else {
       if (!yt || ytState !== 'ready' || typeof yt.getCurrentTime !== 'function') return;
       cur = yt.getCurrentTime() || 0; dur = yt.getDuration() || 0;
     }
-    ampCur.textContent = fmt(cur);
-    ampDur.textContent = dur ? fmt(dur) : '–:––';
-    ampScrub.style.setProperty('--p', dur ? clamp(cur / dur).toFixed(4) : 0);
+    paintTransport(cur, dur);
+    const length = dur || TRACKS[current].dur;
+    ampDur.textContent = length ? fmt(length) : '–:––';
     lab?.draw();
     // a song counts as played once five seconds of it have really played (jumping along the bar adds nothing).
     // The play goes to the counter on the song, the band's stats page and Google Analytics.
@@ -828,7 +838,7 @@
     $('#amp-stop').addEventListener('click', () => {
       if (isSound()) { if (sound) { sound.pause(); try { sound.currentTime = 0; } catch (e) { /* not loaded yet */ } } }
       else if (yt && ytState === 'ready') { try { yt.pauseVideo(); yt.seekTo(0, true); } catch (e) { /* player gone */ } }
-      setPlaying(false); ampScrub.style.setProperty('--p', 0); ampCur.textContent = '0:00';
+      setPlaying(false); paintTransport(0, ampScrub.disabled ? 0 : Number(ampScrub.max));
       heard = 0; lastAt = 0; counted = false;
     });
     ampDock.addEventListener('click', () => {
@@ -845,15 +855,22 @@
       if (!b) return;
       if (b.dataset.track === current && (isSound() || ytState === 'ready')) toggle(b); else play(b.dataset.track, b);
     });
-    ampScrub.addEventListener('click', e => {
-      const r = ampScrub.getBoundingClientRect();
+    ampScrub.addEventListener('input', () => {
+      const next = ampScrub.valueAsNumber;
       if (isSound()) {
-        if (sound && sound.duration > 0 && isFinite(sound.duration)) { sound.currentTime = clamp((e.clientX - r.left) / r.width) * sound.duration; tick(); }
+        if (!sound || !Number.isFinite(sound.duration)) return;
+        sound.currentTime = Math.min(next, sound.duration);
+        lastAt = sound.currentTime;
+        tick();
         return;
       }
       if (!yt || ytState !== 'ready') return;
       const dur = yt.getDuration() || 0;
-      if (dur) { yt.seekTo(clamp((e.clientX - r.left) / r.width) * dur, true); tick(); }
+      if (dur) {
+        lastAt = Math.min(next, dur);
+        yt.seekTo(lastAt, true);
+        paintTransport(lastAt, dur);
+      }
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !amp.classList.contains('is-docked') && !$('dialog[open]')) closeAmp();

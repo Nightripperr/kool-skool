@@ -10,72 +10,91 @@
   height:var(--panel-h);
   background:var(--photo) center bottom / calc(1691 * var(--p)) 100% no-repeat;
   mask-image:linear-gradient(transparent,#000 16%,#000 95%,transparent);
+  /* Level the *photo* once. Its knob centers are (495,144) and (1231,131).
+     The corrected axis meets the center of the photo at y = 137.81. */
+  transform-origin:50% 50%;
+  transform:skewY(1.01deg);
+  transform:skewY(atan2(calc(13 * var(--v)),calc(736 * var(--p))));
+  pointer-events:none;
 }
 .ks-tuner {
   position:absolute; isolation:isolate; bottom:0; left:50%; translate:-50% 0;
   width:calc(940 * var(--p)); height:var(--panel-h);
-  --station:22.5%; --sweep:-34.375deg; --gleam:36%;
+  --station:22.5%; --sweep:0deg; --gleam:36%;
+  --label-h:max(44px,calc(48 * var(--v)));
+  --label-top:calc(72 * var(--v) - var(--label-h) / 2);
+  --knob-axis:calc(137.81 * var(--v));
   --spring:cubic-bezier(.24,.73,.28,1.12);
   color:#f6ce92; font-family:var(--sans); user-select:none;
+}
+.ks-tuner::before {
+  content:""; position:absolute; left:50%; translate:-50% 0; width:100vw; z-index:-1;
+  bottom:-9%; height:19%; background:linear-gradient(transparent,#0c0705 61%); pointer-events:none;
 }
 .ks-tuner [data-fm] {
   position:absolute; display:flex; align-items:center; justify-content:center;
   text-decoration:none; margin:0; padding:0; border:0; background:none; color:inherit;
   outline-offset:0; scroll-margin-block:100px 190px;
+  left:calc(var(--column) * var(--p)); width:calc(257 * var(--p));
 }
+.ks-tuner :is(.ks-left,.ks-0) { --column:215; }
+.ks-tuner :is(.ks-right,.ks-1) { --column:478; }
 .ks-glass {
-  position:absolute; inset:18.5% 20.8% 35% 21.6%; transform:rotate(-.72deg);
+  position:absolute; left:calc(204 * var(--p)); width:calc(542 * var(--p)); top:18.5%; bottom:35%;
   background:radial-gradient(ellipse at 50% 160%,#e8913821,transparent 78%),
     linear-gradient(176deg,#e5b77a10 0%,#fdf9dd06 43%,transparent 44%),
     linear-gradient(90deg,#1b0b0190,transparent 21% 80%,#18080175);
   border-radius:2% / 9%; overflow:hidden;
-  box-shadow:inset 0 3px 7px #000b,inset 0 -2px 3px #0b0400,inset 0 0 0 1px #dfa87336,0 1px 1px #fdb55f1f;
+  box-shadow:inset 0 3px 7px #000b,inset 0 -2px 3px #0b0400,inset 0 0 0 1px #dfa87336,0 1px 1px #fdb55f33;
+}
+.ks-glass::before {
+  content:""; position:absolute; left:50%; top:5%; height:30%; width:1px;
+  background:linear-gradient(transparent,#d49d617a,transparent);
 }
 .ks-glass::after {
   content:""; position:absolute; inset:-20% auto -20% var(--gleam); width:50%; translate:-50% 0;
   background:linear-gradient(112deg,transparent 18%,#ffd9990f 48%,#ffe7bf05 57%,transparent 88%);
   transition:left .55s ease-out;
 }
-.ks-tuner .ks-left,.ks-tuner .ks-right { top:18%; height:18.5%; width:28%; }
-.ks-left {left:22%}
-.ks-right {left:50%}
+.ks-tuner .ks-left,.ks-tuner .ks-right { top:var(--label-top); height:var(--label-h); }
 .ks-tuner b {
   position:relative;display:flex;align-items:center;justify-content:center;gap:.55em; white-space:nowrap;
   font:650 clamp(10px,calc(20.5 * var(--p)),32px)/1 var(--sans); text-transform:uppercase; letter-spacing:.12em;
-  transform:rotate(-.72deg); text-shadow:0 -1px 1px #030100,0 1px #6a331290,0 0 5px #eb932771;
+  text-shadow:0 -1px 1px #030100,0 1px #6a331290,0 0 5px #eb932771;
   color:#ecc48a;transition:color .22s,translate .18s,filter .2s;
 }
-.ks-left b {margin-top:2%}
 .ks-tuner b::before {
   content:"";width:.42em;height:.42em;border-radius:50%;background:#76311d;
   box-shadow:inset 0 1px 2px #110600,0 1px 1px #f19f5545;transition:.22s
 }
-.ks-left b::after {content:"";position:absolute;left:117%;height:95%;width:1px;background:linear-gradient(transparent,#d49d6166,transparent)}
 .ks-tuner [data-fm]:is(:focus-visible,.tuned,:active) b::before {
   background:#ffe497;box-shadow:0 0 3px #ffad32,0 0 8px #ff7213;
 }
-.ks-tuner [data-fm]:is(:focus-visible,.tuned,:active) b {color:#ffe4ac;filter:drop-shadow(0 0 4px #ed8d294a);translate:0 -1px}
+.ks-tuner [data-fm]:is(:focus-visible,.tuned,:active) b {color:#ffe4ac;filter:drop-shadow(0 0 4px #ed8d294a)}
 .ks-tuner [data-fm]:is(:active,.latched) b {translate:0 1px}
-/* Attached dial faces and traveling ivory index marks. Reflections stay on the bezel. */
+/* The lettering and both engravings stay upright. Only the ivory indices turn. */
 .ks-knob {
-  position:absolute;width:calc(102 * var(--p));aspect-ratio:1;border-radius:50%;top:calc(97 * var(--v));translate:-50% -50%;
-  left:calc(-88 * var(--p));--delta:-1;--zero:-30deg;--photo-x:-443;--photo-y:-93;
-  --turn:calc(var(--sweep) * -.59);
+  --cx:495; --cy:144;
+  position:absolute;width:calc(102 * var(--p));aspect-ratio:1;border-radius:50%;translate:-50% -50%;
+  top:calc(var(--knob-axis) - var(--label-top));
+  left:calc((var(--cx) - 375.5 - var(--column)) * var(--p));
 }
-.ks-right .ks-knob {
-  top:calc(84 * var(--v));left:calc(386 * var(--p));--delta:1;--zero:27deg;--photo-x:-1181;--photo-y:-80;
-  --turn:var(--sweep);
-}
+.ks-right .ks-knob { --cx:1231; --cy:131; }
 .ks-knob::before{content:"";position:absolute;inset:-20%;border-radius:50%}
 .ks-knob i {
   position:absolute;inset:0;border-radius:50%;display:block;
-  background:var(--photo) calc(var(--photo-x) * var(--p)) calc(var(--photo-y) * var(--p)) / calc(1691 * var(--p)) auto no-repeat;
+  background:var(--photo) calc((51 - var(--cx)) * var(--p)) calc((51 - var(--cy)) * var(--p)) / calc(1691 * var(--p)) auto no-repeat;
   box-shadow:inset 0 1px 1px #ffd59845,inset 0 -3px 4px #11070195,0 2px 4px #0c0302a8;
-  transform:rotate(calc(.095 * var(--turn)));transition:transform .55s var(--spring),scale .22s,translate .23s,filter .25s,box-shadow .2s;
+  transition:scale .22s,translate .23s,filter .25s,box-shadow .2s;
+}
+.ks-knob i::before {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(#ffc5884a 0deg 1deg,#170b0677 2deg 3deg,transparent 3deg 6deg);
+  mask-image:radial-gradient(circle closest-side,transparent 89%,#000 91% 96%,transparent 98%);
 }
 .ks-knob i::after {
   content:"";position:absolute;inset:0;border-radius:50%;
-  transform:rotate(calc(var(--turn) * .905 + var(--zero)));
+  transform:rotate(var(--sweep));
   background:linear-gradient(#ffe3af,#c57736) center 4% / 3.2% 10% no-repeat;
   filter:drop-shadow(0 0 1px #fa983e80);transition:transform .56s var(--spring);
 }
@@ -83,7 +102,7 @@
 .ks-tuner [data-fm]:is(:active,.latched) .ks-knob i {
   scale:.914;translate:0 3%;filter:brightness(.8);box-shadow:0 0 0 3px #100502,inset 0 5px 8px #140801bf;transition-duration:.065s
 }
-.ks-band {position:absolute;left:22.2%;right:21.5%;top:36.7%;height:27.3%;transform:rotate(-.72deg)}
+.ks-band {position:absolute;left:calc(210 * var(--p));width:calc(530 * var(--p));top:36.7%;height:27.3%}
 .ks-print {position:absolute;inset:5% 7.3% 9% 12.7%;pointer-events:none}
 .ks-fm,.ks-am {
   display:flex;justify-content:space-between;align-items:center;position:absolute;left:0;right:0;
@@ -118,11 +137,9 @@
 .ks-band:has(:focus-visible),.ks-tuner [data-fm]:focus-visible{outline:2px solid #ffda96;outline-offset:1px;border-radius:4px}
 .ks-tuner :focus-visible .ks-knob {outline:2px solid #ffda96;outline-offset:3px}
 .ks-tuner:is(.dragging,.starting) .ks-needle,.ks-tuner:is(.dragging,.starting) .ks-knob i,.ks-tuner:is(.dragging,.starting) .ks-knob i:after{transition:none}
-.ks-tuner.starting{--station:5%!important;--sweep:-56deg!important}
+.ks-tuner.starting{--station:5%!important;--sweep:-14deg!important}
 /* Keys have a fixed well, a moving face and a short, spring-loaded return. */
-.ks-tuner .ks-social {top:68.3%;width:27.5%;height:21.4%;transform:rotate(-.65deg);perspective:470px}
-.ks-tuner .ks-0 {left:22.8%;margin-top:.3%}
-.ks-tuner .ks-1 {left:50.5%}
+.ks-tuner .ks-social {top:68.3%;height:21.4%}
 .ks-tuner .ks-social::before {
   content:'';position:absolute;inset:5% 0 1%;border-radius:5px;background:#090402;
   box-shadow:0 1px 1px #92563369,inset 0 4px 6px #000;
@@ -131,42 +148,41 @@
   position:relative;width:98%;height:82%;gap:.47em;
   font:600 clamp(11px,calc(19 * var(--p)),27px)/1 var(--sans);letter-spacing:.045em;
   color:#eac18a;text-shadow:0 -1px 1px #060100,0 1px 0 #f6c38a1f;
-  background:linear-gradient(177deg,#69412b 0%,#372316 11%,#22150e 45%,#1c110a 73%,#322016 94%,#130a06 100%);
+  background:linear-gradient(90deg,#12080275,transparent 13% 87%,#12080275),
+    linear-gradient(#8a5835 0%,#3d2719 10%,#28190f 43%,#1c110a 76%,#362115 94%,#130a06 100%);
   border:1px solid #1b0d05;border-radius:5px;
   box-shadow:inset 0 1px 1px #d9a86a8a,inset 1px 0 #ffc07c2e,inset 0 -2px #0b0503ac,0 3px 0 #120804,0 5px 5px #040201ba;
-  transform:translateY(-4%) rotateX(4deg);
+  transform:translateY(-4%);
   transition:transform .27s var(--spring),box-shadow .2s,filter .21s,color .2s;
 }
 .ks-tuner .radio-key::after{content:"";position:absolute;bottom:5%;left:42%;width:16%;height:1px;background:#8e582f47}
-.ks-tuner .preset-dial{transition:transform .34s var(--spring)}
+.ks-tuner .preset-dial{transition:filter .3s}
 .ks-tuner svg{width:1.08em;height:1.08em;fill:none;stroke:currentColor;stroke-width:1.8}
-.ks-tuner .tuned .preset-dial{transform:translateY(-6%) rotate(-5deg)}
-.ks-tuner .tuned .radio-key{color:#ffdfa3;transform:translateY(1%) rotateX(1deg);filter:brightness(1.13)}
+.ks-tuner .tuned .preset-dial{filter:drop-shadow(0 0 3px #ff963480)}
+.ks-tuner .tuned .radio-key{color:#ffdfa3;filter:brightness(1.13)}
 .ks-tuner .tuned .radio-key::after{background:#ffba63;box-shadow:0 0 5px #f57818}
 .ks-tuner .ks-social:is(:active,.latched) .radio-key{
-  transform:translateY(9%) translateZ(-12px) rotateX(-7deg) scaleY(.92);
+  transform:translateY(9%) scale(.98,.92);
   filter:brightness(.86);box-shadow:inset 0 4px 8px #090200e0,0 1px 1px #ec9f4938;transition-duration:.066s;
 }
 @media(max-width:680px) {
   .footer .ride{height:clamp(458px,94vw,640px);--v:.74px}
-  .ks-tuner .ks-left,.ks-tuner .ks-right{top:14%;height:22.7%}
+  .ks-tuner{--label-h:44px}
   .ks-tuner b{font-size:clamp(9px,2.9vw,14px);letter-spacing:.046em;gap:.36em}
-  .ks-tuner .ks-left b::after{left:110%}
   .ks-tuner .ks-social {top:67%;height:24%}
   .ks-tuner .radio-key {font-size:clamp(11px,3.15vw,14px);letter-spacing:.005em;gap:.28em}
   .ks-tuner .ks-print strong{right:106%;font-size:.82em}
   .ks-tuner .ks-print{left:15%;right:8%}
   .ks-wheel{left:calc(15% - 9px);width:calc(77% + 18px)}
-  .ks-knob{top:calc(107 * var(--v))}
-  .ks-right .ks-knob{top:calc(94 * var(--v))}
   /* Mask out stretched knobs with circular, undistorted crops of the same hardware. */
   .ks-knob::before{
     inset:auto;top:50%;left:50%;width:calc(183 * var(--p));height:calc(215 * var(--v));translate:-50% -50%;
-    background:var(--photo) calc((var(--photo-x) + 40.5) * var(--p)) calc((var(--photo-y) - 51) * var(--p) + 107.5 * var(--v)) / calc(1691 * var(--p)) auto no-repeat,#100a07;
-    mask-image:radial-gradient(ellipse,#000 63%,transparent 96%);
+    background:var(--photo) calc((91.5 - var(--cx)) * var(--p)) calc(107.5 * var(--v) - var(--cy) * var(--p)) / calc(1691 * var(--p)) auto no-repeat,#100a07;
+    mask-image:radial-gradient(ellipse closest-side,#000 75%,transparent 99%);
     border-radius:0;pointer-events:none
   }
-  .ks-knob i::before{position:absolute;content:"";inset:-17%}
+  .ks-knob i{outline:1px solid #a4673c44}
+  .ks-knob::after{content:"";position:absolute;inset:-20%;border-radius:50%}
 }
 @media(max-width:370px) {
   .ks-tuner b{letter-spacing:0;font-size:9px}

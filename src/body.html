@@ -34,6 +34,7 @@
         <li><a href="#stage" data-section="stage" data-peek="stage"><span class="set-name">Stage</span><span class="set-note">My Girl, on the pedal</span></a></li>
         <li><a href="#record" data-section="record" data-peek="record"><span class="set-name">Record</span><span class="set-note">The 1990 album</span></a></li>
         <li><a href="#stagewear" data-section="stagewear" data-peek="merch"><span class="set-name">Merch</span><span class="set-note">Behind the curtain</span></a></li>
+        <li><a href="#shop" data-section="shop" data-peek="shop"><span class="set-name">Store</span><span class="set-note">Hats, hoodies &amp; more</span></a></li>
         <li><a href="#notes" data-section="notes" data-peek="notes"><span class="set-name">Liner notes</span><span class="set-note">Mpls to Capitol</span></a></li>
         <li><a href="#lab" data-section="lab" data-peek="stage"><span class="set-name">In the lab</span><span class="set-note">New music</span></a></li>
       </ol>
@@ -41,6 +42,7 @@
         <img data-peek="stage" src="assets/img/hero-900.webp" width="900" height="407" alt="" loading="lazy" decoding="async">
         <img data-peek="record" src="assets/img/cover-600.webp" width="600" height="600" alt="" loading="lazy" decoding="async">
         <img data-peek="merch" src="assets/img/sweats-560.webp" width="560" height="700" alt="" loading="lazy" decoding="async">
+        <img data-peek="shop" src="assets/img/stagewear-0.webp" width="627" height="627" alt="" loading="lazy" decoding="async">
         <img data-peek="notes" src="assets/img/notes-600.webp" width="600" height="600" alt="" loading="lazy" decoding="async">
       </div>
       <div class="set-foot">
@@ -150,11 +152,39 @@
           <li class="look"><a href="assets/img/drums-2400.webp?v=270b5242" data-gallery="drums" data-preview="assets/img/drums-1600.webp?v=11ce26fb" data-caption="The drum kit" data-cursor="View" aria-label="Open the drum kit photograph"><figure><div class="look-img" style="background-image:url('{{lqip:drums}}')"><span class="look-shift"><img src="assets/img/drums-800.webp?v=77dab37f" srcset="assets/img/drums-560.webp?v=572e11f6 560w, assets/img/drums-800.webp?v=77dab37f 800w, assets/img/drums-1120.webp?v=266eb558 1120w, assets/img/drums-1600.webp?v=11ce26fb 1600w" sizes="(max-width: 767px) 90vw, 36vw" width="1120" height="1400" loading="lazy" decoding="async" alt="A red sparkle Kool Skool four-piece kit with a pearl snare, one rack tom, a floor tom, bronze cymbals and two red-handled Kool Skool drumsticks on the snare."></span><span class="look-sheen" aria-hidden="true"></span><span class="look-open" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 13 13 3M6 3h7v7"/></svg></span></div><figcaption><strong>The drum kit</strong><span>Red sparkle kit and signature sticks</span></figcaption></figure></a></li>
         </ul>
       </div>
-      <p class="lookbook-note" id="lookbook-note"><span>Collection concepts</span><span id="lookbook-hint">Scroll to move through the collection</span></p>
+      <p class="lookbook-note" id="lookbook-note"><a class="shop-link" href="#shop">Visit the store ↓</a><span id="lookbook-hint">Scroll to move through the collection</span></p>
       <div class="curtain" id="curtain" aria-hidden="true">
         <i class="drape drape-l"></i><i class="drape drape-r"></i>
         <i class="curtain-spot"></i>
         <span class="curtain-title"><img class="merch-mark" src="assets/img/wordmark-640.webp" width="640" height="234" alt=""><em>Merch.</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="ks-shop" aria-labelledby="shop-title">
+    <div class="ks-shelf">
+      <div class="shop-top">
+        <div>
+          <p class="kicker">Kool Skool &nbsp; / &nbsp; Minneapolis</p>
+          <h2 id="shop-title" class="h-display">The <em>Store.</em></h2>
+        </div>
+        <p id="shop-intro" role="status">Collection preview. Pick your favorites and ask the band about availability.</p>
+      </div>
+      <div class="shop-tools">
+        <div id="shop-filter" role="group" aria-label="Filter merchandise"></div>
+        <a href="#shop-bag" class="bag-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><span id="shop-count">Bag (0)</span></a>
+      </div>
+      <ul id="shop-grid"></ul>
+      <noscript><p>Turn on JavaScript to see the collection or <a href="mailto:koolskoolmusic@gmail.com">email Kool Skool</a>.</p></noscript>
+      <div id="shop-bag" tabindex="-1">
+        <h3>Your bag</h3>
+        <p class="bag-empty">Your bag is empty.</p>
+        <ul id="bag-lines"></ul>
+        <div class="bag-foot" hidden>
+          <p id="bag-info"></p>
+          <button type="button" class="bag-submit">Ask about availability</button>
+        </div>
+        <p id="shop-feedback" role="status"></p>
       </div>
     </div>
   </section>
@@ -191,7 +221,7 @@
 
   <section class="next" id="next" aria-labelledby="next-h">
     <div class="next-inner">
-      <div class="house-view" aria-hidden="true"><img src="assets/img/house-lights.jpg" width="1671" height="941" alt="" loading="lazy" decoding="async"></div>
+      <div class="house-view" aria-hidden="true"><img src="assets/img/legacy-encore.webp" width="1881" height="836" alt="" loading="lazy" decoding="async"></div>
       <div class="center-stage">
       <header class="next-head">
         <p class="venue">Minneapolis, Minnesota</p>
@@ -350,7 +380,7 @@
       <a href="#stage" data-cursor="Up">Back to the stage<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a>
     </nav>
   </div>
-  <a class="stage-door" href="vip.html" rel="nofollow" aria-label="Stage door" data-cursor="Knock"><i aria-hidden="true"></i></a>
+  <a class="stage-door" href="vip.html?v=6c4eceb8" rel="nofollow" aria-label="Stage door" data-cursor="Knock"><i aria-hidden="true"></i></a>
 </footer>
 
 <aside class="amp is-docked" id="amp" aria-label="Music player">
@@ -483,3 +513,5 @@
 <script src="app.js"></script>
 
 <script src="tuner.js"></script>
+<script src="fourthwall.js"></script>
+<script src="shop.js"></script>

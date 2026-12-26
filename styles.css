@@ -677,7 +677,7 @@ em { font-style: italic; }
 .facts dd { font-size: 15px; }
 .notes-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
 
-/* House Lights. The central billing and both wings share a single stage. */
+/* From the drum riser. Keep the copy above the audience at every aspect ratio. */
 .next {
   --brush:"KS Brush",var(--display); --gap:clamp(24px,3vw,68px);
   --stage:1fr 1.32fr 1fr;
@@ -687,12 +687,21 @@ em { font-style: italic; }
   display:grid;grid-template-columns:var(--stage);column-gap:var(--gap);
   width:min(92%,2040px);margin:auto;padding-block:clamp(62px,6.8vw,164px) clamp(46px,4.7vw,110px);
 }
-.house-view {position:absolute;inset:0;z-index:-1;pointer-events:none}
-.house-view img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.house-view::after {content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#0c050333,#17050240 12%,#16060338 40%,#12040318 68%,#0d0503ab 94%,#100907),
-    linear-gradient(90deg,#100503b5 0%,#130604b5 27%,transparent 38% 62%,#130604b5 73%,#100503b5),
-    radial-gradient(ellipse 35% 30% at 50% 54%,#200604bf,transparent);}
+
+.house-view {
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background: radial-gradient(ellipse 55% 48% at 50% 27%,#53180e66,transparent),
+    radial-gradient(ellipse 26% 70% at 0 65%,#8a220d4f,transparent),
+    radial-gradient(ellipse 26% 70% at 100% 65%,#8a220d4f,transparent),#0c0503;
+}
+.house-view img {
+  display:block; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  width:100%; max-width:none; height:auto; mask-image:linear-gradient(transparent,#000 48%);
+}
+.house-view::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(transparent 97%,#0d07049c);
+}
 .center-stage {grid-area:1/2;position:relative;z-index:1;text-align:center;align-self:center}
 .next .venue {display:flex;align-items:center;justify-content:center;gap:1.05em;color:#ffd197;letter-spacing:.19em;font:600 clamp(11px,.89vw,17px)/1.3 var(--sans);text-transform:uppercase}
 .next .venue:before,.next .venue:after {content:"";width:2.35em;height:1px;background:currentColor}
@@ -753,11 +762,9 @@ em { font-style: italic; }
   .next h2 {font-size:6.46vw}
   .next .venue {font-size:10px;letter-spacing:.1em;gap:.75em}
   .next .venue:before,.next .venue:after {width:1.6em}
-  .house-view img {object-fit:fill;position:absolute;top:50%;transform:translateY(-50%);height:min(100%,75vw);mask-image:linear-gradient(transparent,#000 11% 88%,transparent)}
 }
 @media(max-width:767px){
   .next-inner {display:block;width:min(90%,830px);padding-block:70px 36px}
-  .next .house-view img {object-position:center 57%}
   .next h2 {font-size:clamp(62px,11vw,92px);margin-block:.26em .33em}
   .next .lede {max-width:52ch;font-size:clamp(16px,2vw,18px)}
   .next .show-links {flex-direction:row;gap:5vw;margin-top:14px}
@@ -767,8 +774,6 @@ em { font-style: italic; }
 }
 @media(max-width:700px){
   .next-inner {width:min(89%,510px);padding-block:60px 36px}
-  .next .house-view {background:#120704}
-  .next .house-view img {height:100%;object-position:center;object-fit:cover}
   .next .venue {font-size:10px}
   .next h2 {font-size:clamp(56px,15.8vw,82px)}
   .next .lede {line-height:1.43}
@@ -785,12 +790,12 @@ em { font-style: italic; }
   .next .bill-bio {margin-top:.55em;line-height:1.46}
   .next .bill-note {text-align:left;margin-top:20px;text-wrap:pretty}
 }
+
+.next-inner { padding-bottom:max(198px,22vw); }
+.next .bill-note { margin-top:clamp(25px,3.3vw,70px); }
 @media(max-width:767px) {
-  .next .house-view img {height:100%;object-position:50% 50%}
-  .next .house-view::before {content:"";position:absolute;inset:0 0 auto;height:clamp(350px,88vw,610px);
-    background:linear-gradient(#16040330,#1c0604a1 57%,transparent),url(assets/img/house-lights.jpg) center / 110% 100% no-repeat;
-    mask-image:linear-gradient(black 69%,transparent)}
-  .next .house-view:after {background:linear-gradient(#10060311 0%,#20050348 21%,#1e0504b0 37%,#120303c2 70%,#0e0605a0 86%,#100907)}
+  .next-inner {padding-bottom:max(150px,31vw)}
+  .house-view img {width:max(115%,500px)}
 }
 @media (forced-colors:active) {
  .next h2>span,.next h2 em,.next #bill .bill-name {-webkit-text-fill-color:CanvasText;color:CanvasText}

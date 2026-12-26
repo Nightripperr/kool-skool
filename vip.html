@@ -43,7 +43,6 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--ink); scroll-behavior: smooth; }
-html.dialog-open { overflow: hidden; }
 @media (hover: hover) { html { scrollbar-gutter: stable; } }
 body { margin: 0; min-height: 100svh; background: var(--ink); color: var(--ivory); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
 img, video { display: block; max-width: 100%; height: auto; }
@@ -244,11 +243,8 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 }
 
 /* ---------- a room ---------- */
-.rm { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; color: var(--ivory);
+.rm { position: relative; overflow: clip; color: var(--ivory);
   background: radial-gradient(70% 55% at 28% 12%, rgba(244, 221, 157, 0.13), transparent 62%), #0c0908; }
-.rm::backdrop { background: transparent; }
-.rm-x { position: fixed; z-index: 2; top: calc(12px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 8, 7, 0.6); box-shadow: inset 0 0 0 1px rgba(239, 228, 207, 0.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.rm-x svg { width: 15px; height: 15px; stroke: var(--ivory); fill: none; stroke-width: 1.6; stroke-linecap: round; }
 .rm-in { min-height: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; padding: calc(76px + env(safe-area-inset-top, 0px)) var(--gutter-r) calc(56px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); }
 .rm-media { position: relative; justify-self: center; width: min(100%, calc(74svh * var(--ar, 0.7087))); aspect-ratio: var(--ar, 0.7087); border-radius: 14px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1.5px #ecd391, 0 0 0 4.5px rgba(10, 8, 7, 0.92), 0 0 0 5.5px rgba(236, 211, 145, 0.26), 0 30px 70px rgba(0, 0, 0, 0.6); }
 .rm-media video, .rm-media img { width: 100%; height: 100%; object-fit: cover; }
@@ -333,7 +329,7 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   background: #100b08; isolation: isolate; --cam-rule: #dfb87855;
 }
 #rm-cameron::before {
-  content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
   background: linear-gradient(90deg,#1c100867, #0f0a07e0 58%,#100a08ea),
     linear-gradient(0deg,#160e09ad,transparent 45%,#0b08045c), url(assets/img/lab-studio.webp) center / cover;
 }
@@ -352,32 +348,11 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 #rm-cameron h2 { margin: 13px 0 0; font-size: clamp(56px,6.58vw,94px); }
 #rm-cameron h2 em { font: 400 1.08em/.9 var(--brush); display: inline-block; transform: rotate(-5deg); letter-spacing: 0; }
 .cam-studio { grid-area: studio; min-width: 0; display: grid; justify-items: center; gap: 27px; }
-.cam-prints { width: min(96%, 57svh, 448px); position: relative; margin: 0 0 5px; }
-.cam-print {
-  display: block; position: relative; padding: 6px; width: 74%; margin: 0 auto 0 5%; transform: rotate(-3deg);
-  background: linear-gradient(140deg,#f4ebd9,#cebfa8 78%,#efe2cb);
-  box-shadow: 0 0 0 1px #352210aa, 0 5px 8px #0a050392, 4px 20px 45px #050302be;
-  transition: transform .35s var(--ease); cursor: zoom-in;
-}
-.cam-print img { width: 100%; height: auto; object-fit: contain; }
-.cam-print::after {
-  content: ""; position: absolute; inset: 6px;
-  background: linear-gradient(117deg,#ffedc021,transparent 51%);
-  box-shadow: inset 0 0 22px #22160925;
-}
-.cam-print.cam-sleeve { position: absolute; width: 48%; margin: 0; bottom: 2%; right: 0; transform: rotate(6deg); }
-.cam-print.cam-sleeve img { aspect-ratio: 1; }
-.cam-print:hover, .cam-print:focus-visible { transform: rotate(-1deg) translateY(-4px); }
-.cam-print.cam-sleeve:is(:hover,:focus-visible) { transform: rotate(3deg) translateY(-4px); }
-.cam-print .cam-zoom {
-  position: absolute; top: 12px; right: 12px; background: #170f09c9; color: var(--ivory);
-  width: 28px; height: 28px; padding: 6px; border-radius: 50%; box-shadow: 0 0 0 1px #f4dfb645;
-}
 #rm-cameron [hidden] { display: none; }
 #rm-cameron .rm-copy { grid-area: story; gap: clamp(15px,2.15vh,24px); align-self: start; }
 #rm-cameron .bio { font-size: clamp(16px,1.26vw,18px); max-width: 55ch; line-height: 1.5; color: #e4dacb; }
 #rm-cameron .bio strong { font-weight: 600; color: var(--gold-hi); }
-#rm-cameron .bio a, .cam-view a { text-decoration: underline; text-decoration-color: #cea661; text-underline-offset: .2em; }
+#rm-cameron .bio a { text-decoration: underline; text-decoration-color: #cea661; text-underline-offset: .2em; }
 #rm-cameron a:hover, #rm-cameron a:focus-visible { color: var(--gold); }
 .cam-credit {
   position: relative; display: grid; align-items: center; grid-template-columns: auto 1fr; width: 100%;
@@ -399,15 +374,6 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .cam-press b { font: 500 clamp(19px,1.5vw,24px)/1.15 var(--display); display: block; margin-bottom: 6px; }
 .cam-press small { display: block; font-size: 13px; line-height: 1.4; color: #ccbfae; }
 .cam-press .cam-out { top: calc(50% - 8px); }
-.cam-view {
-  border: 0; margin: auto; padding: 0; color: var(--ivory); background: transparent;
-  width: 100%; height: 100%; max-width: none; max-height: none;
-}
-.cam-view::backdrop { background: #0a0705f7; }
-.cam-view[open] { display: grid; place-content: center; justify-items: center; gap: 14px; }
-.cam-view img { max-width: 92vw; max-height: calc(100svh - 164px); height: auto; object-fit: contain; border: 4px solid #efe4cf; }
-.cam-view p { max-width: 90vw; text-align: center; color: var(--gold); font-size: 15px; }
-.cam-view a { font-weight: 600; }
 .cam-deck {
   width: min(100%,456px); border-radius: 8px; border: 1px solid #a27d54; position: relative;
   background: repeating-linear-gradient(0deg,#ffedbf08 0 1px,transparent 1px 3px),linear-gradient(#463c32,#2e2722 46%,#1d1916);
@@ -418,41 +384,93 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   box-shadow: inset 0 -1px 0 #090604, 0 1px 0 #dcb5833b; background: transparent;
 }
 .cam-deck .vu-window { justify-self: center; max-width: 152px; }
-.cam-controls { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 13px 5% 10px; }
-.cam-controls b { font-size: 16px; color: #ffedc6; margin-right: .45em; letter-spacing: .04em; }
-.cam-now { color: #ddc7ab; font-size: 13px; line-height: 1.35; }
-.cam-controls time { font: 13px/1.1 ui-monospace, monospace; color: #ffcf78; font-variant-numeric: tabular-nums; }
-.cam-transport {
-  width: 47px; height: 47px; display: grid; place-items: center; border-radius: 50%; color: #ffe4a6;
-  border: 2px solid transparent;
-  background: radial-gradient(circle at 50% 0,#845334,#371c12 65%,#21160e) padding-box,
-    conic-gradient(#e5c68c,#73502c,#fff1ca,#80512f,#f2d790,#e5c68c) border-box;
-  box-shadow: inset 0 0 0 3px #190a05, 0 3px 3px #090604,0 0 0 2px #120d0a;
-  transition: transform .12s, box-shadow .12s;
+/* Recessed cassette bay, brushed aluminum strip and sprung transport keys. */
+.cam-deck {
+  --tape-progress: 0; padding: 0 0 18px; text-align: left;
+  background: repeating-linear-gradient(0deg,#ffedbf08 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#0b06045c,transparent 4% 96%,#0b06045c),linear-gradient(#584737,#2f2620 33%,#271f19 66%,#3c3025);
 }
-.cam-transport:active { transform: translateY(2px) scale(.94); box-shadow: inset 0 3px 9px #120703,0 0 0 2px #090604; }
-.cam-transport::before { content: ""; margin-left: 3px; border-block: 7px solid transparent; border-left: 11px solid; }
-.cam-transport[aria-pressed="true"]::before { width: 12px; height: 14px; margin: 0; border: 0; border-inline: 4px solid; }
+.cam-deck .tape {
+  margin: 12px 5% 0; padding: 7px 8px 10px; border-radius: 5px;
+  background: linear-gradient(160deg,#302722 0%,#100c09 78%,#27211c);
+  box-shadow: inset 0 2px 0 #6f5b49, inset 0 0 0 3px #1d1813,0 0 0 2px #100d0a,0 2px 0 2px #80664e;
+}
+.tape-title {
+  display: flex; align-items: center; gap: clamp(6px,1vw,10px); padding: 5px 3% 7px;
+  border-bottom: 4px solid #bd501d; color: #25150c; border-radius: 2px;
+  box-shadow: 0 2px 0 #e0a253; line-height: 1;
+  background: repeating-linear-gradient(90deg,#6436180d 0 1px,transparent 1px 2px),linear-gradient(120deg,#c9ae7e,#f1dea8 58%,#c5ae7f);
+}
+.tape-title b { letter-spacing: .04em; font-size: clamp(15px,1.35vw,19px); font-weight: 800; }
+.tape-title span { font-size: clamp(10.5px,1vw,13px); font-weight: 600; }
+.tape-title strong { margin-left: auto; font: 700 9px/1.2 var(--sans); letter-spacing: .1em; }
+.tape-slot {
+  display: grid; grid-template-columns: 28% 1fr 28%; align-items: center; margin: 12px 6% 0;
+  position: relative; isolation:isolate; overflow: hidden; border-radius: 999px; aspect-ratio: 5.8;
+  background: linear-gradient(#473628 0%,#8f6b47 48%,#392b20);
+  box-shadow: inset 0 0 7px 3px #160c05,0 0 0 2px #060403,0 1px 0 3px #675744;
+}
+.tape-slot::after { content:''; position:absolute; inset:0; background:linear-gradient(166deg,#fff5c91f 0 30%,transparent 31% 45%,#fff5c90e 45% 59%,transparent 60%); }
+.reel { display:grid; place-items:center; position:relative; height: 100%; }
+.reel::before { content:''; width: 118%; aspect-ratio: 1; position: absolute; border-radius: 50%; background: repeating-radial-gradient(#140b07 0 1px,#271c12 1px 2px); }
+.left-spool::before { transform: scale(calc(1 - var(--tape-progress) * .53)); }
+.right-spool::before { transform: scale(calc(.47 + var(--tape-progress) * .53)); }
+.reel i {
+  position: relative; width: 40%; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: inset 0 1px 3px #32200d,0 0 0 2px #120c08,0 0 0 3px #c8a5696b;
+  background: radial-gradient(circle,#100c09 0 20%,transparent 21% 39%,#ecd4a1 40% 48%,#a79572 49% 56%,#473d2b 57% 60%,#ccb689 62%),
+      repeating-conic-gradient(#efe2be 0 17deg,#100b07 18deg 60deg);
+}
+.tape-ticks { position:relative; display:flex; justify-content:space-between; width:70%; margin:auto; padding-top:8px; color:#fff1c8; font: 700 8px/1 monospace; text-shadow:0 1px 2px #160c05; }
+.tape-ticks::before { content:''; position:absolute; inset:0 0 auto; height:5px; background:repeating-linear-gradient(90deg,#ffefbfab 0 1px,transparent 1px 10%); border-right:1px solid #ffefbfab; }
+@media (prefers-reduced-motion: no-preference) {
+  .reel i { animation: wind 2s linear infinite paused; }
+  .right-spool i { animation-duration: 2.3s; }
+  .cam-deck.rolling .reel i { animation-play-state:running; }
+  @keyframes wind { to { transform: rotate(-360deg); } }
+}
+.cam-clock { display: flex; align-items: center; gap: 12px; padding: 9px 5% 7px; }
+.cam-clock time {
+  display: block; padding: 4px 6px; font: 600 13px/1.1 ui-monospace,monospace; font-variant-numeric: tabular-nums;
+  background: #1a110b; box-shadow: inset 0 2px 4px #0009,0 1px #d7b6874a; border-radius: 3px;
+  color: #ffcf78; text-shadow: 0 0 8px #ef781faa;
+}
+.cam-clock time:last-child { color:#d0b48a; text-shadow:none; }
+.cam-keys { display:grid; grid-template-columns: repeat(2,1fr) 1.42fr repeat(2,1fr); margin:0 5%; gap:3px; padding: 2px; background:#0c0806; border-radius: 5px; box-shadow:0 1px 0 #bfa08088; }
+.cam-keys button {
+  display: grid; justify-items: center; align-content: center; min-width: 0; gap: 2px;
+  color: #372615; border-radius: 3px; height: 48px; margin-bottom: 4px;
+  background: repeating-linear-gradient(0deg,#563a1c0e 0 1px,transparent 1px 2px),linear-gradient(#9b8364,#dec89e 13%,#dfc89e 14%,#b39973 80%,#f2ddb5);
+  box-shadow: inset 0 1px #f6ebbf,0 3px 0 #68533b,0 4px #100b09;
+  transition: box-shadow .1s, transform .1s;
+}
+.cam-keys button:hover { filter: brightness(1.11); }
+.cam-keys button:active, .cam-keys button[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 3px 6px #0008,0 1px #64503a; }
+.cam-keys button.cam-transport { color: #fff1c6; background:linear-gradient(#873622,#cd5331 16%,#a93417 86%,#e98546); box-shadow: inset 0 1px #ffb577,0 3px 0 #671806,0 4px #100b09; }
+.cam-keys svg { display:block; width:21px; height:18px; fill:currentColor; }
+.cam-keys span { font: 700 9px/1.2 var(--sans); letter-spacing:.09em; text-transform:uppercase; }
+.cam-keys [data-key="loop"][aria-pressed="true"] { color:#9b2a12; background:#ffd695; }
+.cam-transport[aria-pressed="false"] path:last-child, .cam-transport[aria-pressed="true"] path:first-child { display:none; }
+.cam-deck .cam-seek { flex:1; min-width:0; height:32px; }
+@media(max-width:375px) { .tape-title strong { display:none; } .cam-keys span { letter-spacing: 0; } }
 .cam-seek { display: block; width: 100%; height: 24px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
 .cam-seek::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right,#f3be69 var(--pos,0%),#0b0705 var(--pos,0%)); box-shadow: 0 1px #dcc1a052; border-radius: 2px; }
 .cam-seek::-webkit-slider-thumb { appearance: none; margin-top: -5px; width: 7px; height: 14px; border-radius: 1px; background: #ffe19b; box-shadow: 0 0 6px #bf6628; }
 .cam-seek::-moz-range-track { height: 4px; background: #100c08; }
 .cam-seek::-moz-range-progress { background: #f3be69; }
 .cam-seek::-moz-range-thumb { height: 13px; width: 7px; border: 0; border-radius: 1px; background: #ffe19b; }
-.cam-error { text-align: center; font-size: 14px; color: var(--gold); margin-bottom: 12px; }
+.cam-error { text-align: center; font-size: 14px; color: var(--gold); margin: 14px 0 0; }
 @media (max-width: 820px) {
   #rm-cameron .rm-in { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "studio" "story"; max-width: 590px; row-gap: 26px; }
   #rm-cameron::before { background: linear-gradient(#0e0a08b5,#100b09f5 78%),url(assets/img/lab-studio.webp) 48% center / cover; }
   #rm-cameron .cam-title { text-align: center; }
   #rm-cameron .cam-tag { justify-content: center; letter-spacing: .11em; }
   #rm-cameron h2 { margin: 8px 0 4px; font-size: clamp(43px,13.2vw,71px); }
-  .cam-prints { width: min(92%,39svh,365px); }
   .cam-studio { gap: 21px; }
   .cam-press { gap: 13px; }
   .cam-press img { width: 32%; }
 }
 @media (max-width: 500px) {
-  .cam-controls { gap: 9px; }
   .cam-press { padding-right: 0; }
   .cam-press .cam-out { display: none; }
   .cam-credit { padding-right: 4px; gap: 12px; }
@@ -522,24 +540,24 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .pk-body { transform: rotateY(var(--ry, 0deg)); }
 .pk-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .pk-back { transform: rotateY(180deg); }
-/* Two tiny pilot lights stay on the face of Craig’s pick as it turns. */
-#rm-craig .pk-front::before, #rm-craig .pk-front::after {
-  content: ""; position: absolute; z-index: 1; top: 12%; left: 42%;
+/* A pair of moving pilot lights on each face of every pick. */
+.pk-face::before, .pk-face::after {
+  content: ""; position: absolute; z-index: 1; top: 9.8%; left: 42%;
   width: 4%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle at 37% 32%, #fffde3 10%, #ffd682 40%, #ff6e22 75%);
   box-shadow: 0 0 0 1px #56200d, 0 0 5px 1px #ffb326, 0 0 12px 3px #ff5227a1;
 }
-#rm-craig .pk-front::after { left: 54%; }
+.pk-face::after { left: 54%; }
 .pk-front img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
 /* the back is the same outline turned over: the pick's own picture is its stencil, and a slightly smaller copy inside leaves a gold rim */
 .pk-ink, .pk-ink::after, .pk-glint { -webkit-mask: var(--pk-img) center / 100% 100% no-repeat; mask: var(--pk-img) center / 100% 100% no-repeat; }
 .pk-ink { transform: scaleX(-1); background: rgba(236, 211, 145, 0.8); }
-.pk-ink::after { content: ""; position: absolute; inset: 1.2%; background: radial-gradient(95% 95% at 65% 22%, #37322d, #161311 60%, #0a0807); }
+.pk-ink::after { content: ""; position: absolute; inset: 1.2%; background: radial-gradient(95% 95% at 65% 22%, #982a20, #55100d 56%, #210805); }
 .pk-back svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pk-name { font-family: var(--display); font-weight: 500; font-size: 23px; letter-spacing: -0.03em; fill: #efe4cf; }
 .pk-role, .pk-for { font-family: var(--brush); font-size: 19px; fill: #e6cd8e; }
-.pk-for { font-size: 16.5px; }
-.pk-no { font-family: var(--sans); font-size: 14.5px; font-variant-numeric: tabular-nums; fill: #efe4cf; }
+.pk-for { font: 600 15px var(--sans); letter-spacing: -.025em; fill: #fff1cc; }
+.pk-no { font-family: var(--sans); font-size: 12.5px; font-variant-numeric: tabular-nums; fill: #efe4cf; }
 .pk-glint { overflow: hidden; pointer-events: none; }
 .pk-back .pk-glint { transform: scaleX(-1); }
 .pk-glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0.12) 62%, transparent); transform: translateX(70%) skewX(-14deg); }
@@ -558,9 +576,9 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 @media (prefers-reduced-motion: no-preference) {
   .dd-screen::before { animation: dd-glow 7s ease-in-out infinite alternate; }
   @keyframes dd-glow { from { opacity: 0.68; } to { opacity: 1; } }
-  #rm-craig .pk-front::before, #rm-craig .pk-front::after { animation: pick-light 2.8s ease-in-out infinite; }
-  #rm-craig .pk-front::after { animation-delay: -1.4s; }
-  @keyframes pick-light { 0%, 82%, 100% { opacity: .28; } 26%, 37% { opacity: 1; } }
+  .pk-face::before, .pk-face::after { animation: pick-light 2.8s ease-in-out infinite; }
+  .pk-face::after { animation-delay: -1.4s; }
+  @keyframes pick-light { 0%, 100% { opacity: .48; transform: translateX(-130%); } 45%,55% { opacity: 1; transform: translateX(130%); } }
   .pk-sway { animation: pk-sway 5.4s ease-in-out infinite alternate; }
   .pk-glint::before { animation: pk-glint 5.4s ease-in-out infinite alternate; }
   .pk.will-toss .pk-toss { opacity: 0; }
@@ -570,14 +588,6 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   @keyframes pk-toss { 0% { opacity: 0; transform: translate(-150px, -230px) rotate(-250deg) scale(0.5); } 12% { opacity: 1; } 62% { transform: translate(8px, 10px) rotate(14deg) scale(1.04); } 80% { transform: translate(-3px, -4px) rotate(-5deg) scale(1); } 100% { opacity: 1; transform: none; } }
 }
 
-/* The wordmark follows the room, while the exit stays within reach. */
-.rm:not(#rm-dmizzle)::after {
-  content: "Backstage"; pointer-events: none; position: absolute; top: calc(18px + env(safe-area-inset-top,0px)); left: var(--gutter-l);
-  height: 30px; padding-left: 99px; text-transform: uppercase; letter-spacing: .25em; font: 600 10px/30px var(--sans); color: #f5dfb3;
-  background: url(assets/img/wordmark-320.webp) left center / 74px auto no-repeat, linear-gradient(#f1d9ab75 0 0) 85px center / 1px 14px no-repeat;
-}
-.rm-x { border: 1px solid #ecd3915c; background: #150e0aa8; box-shadow: 0 4px 14px #0b070645; }
-.rm-x:is(:hover,:focus-visible) { color: var(--gold); background: #39281b; }
 .rm .bio, .dd-id .live-note { color: #e5d8c4; }
 .rm h2 em { color: #f5dc9f; }
 .rm-copy .rm-from { display: flex; gap: 12px; align-items: center; margin: 0; }
@@ -665,7 +675,6 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 }
 @media (max-width: 820px) {
   .rm .rm-in:not(.has-wall) { align-content: center; }
-  .rm:not(#rm-dmizzle)::after { left: var(--gutter-l); }
   #rm-craig .rm-in, #rm-noah .rm-in, #rm-abizzle .rm-in { gap: 36px; max-width: 590px; padding-top: calc(86px + env(safe-area-inset-top,0px)); }
   #rm-craig .rm-media { width: min(77%,calc(49svh * var(--ar))); }
   #rm-craig .rm-copy h2 { font-size: clamp(47px,11vw,72px); }
@@ -700,20 +709,18 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 }
 
 /* ---------- what is on in the room ---------- */
-.mix { max-width: 1280px; margin: 0 auto; padding: clamp(32px, 4vw, 48px) var(--gutter-r) 0 var(--gutter-l); }
-.mix-in { max-width: 760px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 18px; padding: 20px 22px 22px; border-radius: 18px; background: linear-gradient(180deg, #171210, #100c0b); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
-.mix-btn { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#100c0b, #100c0b) padding-box, conic-gradient(from 20deg, #fff5d6, #d2b064 18%, #f6e3a6 34%, #c3a057 50%, #f4dd9d 66%, #cfac60 82%, #fff5d6) border-box; border: 1.5px solid transparent; transition: transform 0.3s var(--ease); }
-.mix-btn:hover { transform: scale(1.05); }
-.mix-btn i { width: 0; height: 0; margin-left: 4px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 14px solid #f4dd9d; }
-.mix-btn[aria-pressed="true"] i { width: 14px; height: 16px; margin: 0; border: 0; background: linear-gradient(90deg, #f4dd9d 0 36%, transparent 36% 64%, #f4dd9d 64%); }
-.mix-what { display: grid; gap: 3px; min-width: 0; }
-.mix-tag { font: 400 clamp(19px, 1.5vw, 23px)/1.2 var(--brush); }
-.mix-what b { font: 500 clamp(26px, 2.6vw, 38px)/1 var(--display); letter-spacing: -0.03em; }
-.mix-what span:last-child { font-size: 14px; color: var(--bone); }
-.mix-line { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
-.mix-bar { height: 3px; border-radius: 2px; background: rgba(239, 228, 207, 0.16); overflow: hidden; }
-.mix-bar i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #cba050, #fff5d6); }
-.mix-time { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--bone); }
+.mix {
+  display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  align-items: center; gap: clamp(30px,5vw,76px); max-width: 1130px;
+  margin: clamp(50px,7vw,106px) auto 0; padding: 0 var(--gutter-r) 0 var(--gutter-l);
+}
+.mix-tag { font: 400 clamp(24px,2.4vw,36px)/1.2 var(--brush); }
+.mix h2 { margin: 8px 0; font-size: clamp(62px,10vw,122px); }
+.mix header > p:last-child { color: var(--bone); font-size: clamp(15px,1.5vw,21px); }
+.mix-in { width: 100%; max-width: 456px; }
+@media (max-width: 800px) {
+  .mix { grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; }
+}
 
 /* ---------- a word to the band, and the way out ---------- */
 .hi { max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) var(--gutter-r) 0 var(--gutter-l); display: grid; justify-items: start; gap: 20px; }
@@ -761,6 +768,105 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   #rm-dmizzle .name-rule::before, #rm-dmizzle .name-rule::after { width: min(9vw, 84px); }
   #rm-dmizzle .rm-wall-tools { align-self: start; gap: 5px; }
   #rm-dmizzle .dm-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+}
+/* A continuous visit. The rail stays with the artist while the page scrolls. */
+#artist-wing[hidden], #artist-wing [hidden] { display: none !important; }
+.artist-wing { position: relative; border-block: 1px solid #c7915080; background: #100a07; }
+.wing-nav, .wing-foot {
+  display: flex; align-items: center; gap: 18px; justify-content: space-between;
+  padding: 7px var(--gutter-r) 7px var(--gutter-l);
+  background: linear-gradient(180deg,#281c15f7, #150e0bf7);
+  color: #f4dca7; border-top: 1px solid #f5ce832b; border-bottom: 1px solid #000;
+  box-shadow: 0 4px 18px #10060277;
+}
+.wing-nav {
+  position: sticky; top: 0; z-index: 12; padding-right: max(72px, var(--gutter-r));
+  padding-top: calc(7px + env(safe-area-inset-top,0px)); backdrop-filter: blur(9px);
+}
+.wing-nav img { width: 86px; height: auto; position: absolute; left: 50%; transform: translateX(-50%); }
+.wing-nav button, .wing-foot button, .wall-view {
+  display: inline-flex; gap: 9px; align-items: center; justify-content: center;
+  font: 600 12px/1.2 var(--sans); letter-spacing: .04em; min-height: 44px; color: #f4dca7;
+}
+.wing-nav button:hover, .wing-foot button:hover, .wall-view:hover { color: #fff8e3; text-shadow: 0 0 12px #f6b34b88; }
+.wing-nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wing-step { display: flex; align-items: center; gap: 4px; color: #f1dfc0; font: 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.wing-step button { width: 44px; border-radius: 50%; }
+.wing-step button:hover { background: #f2ce8b12; }
+.wing-foot { padding-block: 14px; }
+#next-artist { flex-wrap: wrap; gap: 4px 12px; text-align: right; justify-content: flex-end; }
+#next-artist b { font: 400 clamp(21px,2.9vw,35px)/1.2 var(--brush); }
+.rd[aria-expanded="true"] .rd-star { filter: drop-shadow(0 0 8px #fdeb9e); }
+#artist-wing .rm:focus { outline: none; }
+#artist-wing .rm-in, #artist-wing .dd { padding-top: clamp(32px,5vw,64px); }
+#artist-wing .pk { width: min(46vw,184px); }
+#artist-wing .pick-row { min-width: 0; }
+#artist-wing .pick-cue { white-space: normal; }
+#rm-dmizzle > .pick-row { justify-content: center; margin: 0; padding: 24px var(--gutter) 48px; }
+.rm-media video { display: block; }
+#rm-abizzle .rm-media video { object-fit: contain; }
+@media (hover:hover) {
+  .rm-media.is-playing .rm-play:hover { opacity: 1; }
+  .rm-media.is-playing .rm-play:not(:focus-visible) i { transform: scale(.75); }
+}
+@media (max-width: 690px) {
+  .wing-nav img { display: none; }
+  .wing-nav { gap: 0; padding-left: max(12px,env(safe-area-inset-left,0px)); padding-right: max(64px,calc(env(safe-area-inset-right,0px) + 50px)); }
+  .wing-nav button { gap: 5px; }
+  .wing-step { gap: 0; }
+  .wing-foot { padding-inline: var(--gutter); }
+  .wing-foot .wing-hall { flex: none; }
+  #next-artist { gap: 8px; flex-wrap: nowrap; }
+  #next-artist span:first-child { display: none; }
+}
+
+/* A strip for swiping, with a contact sheet for reading straight down. */
+.rm-wall-head { flex-wrap: wrap; }
+.rm-wall-tools { justify-content: center; flex-wrap: wrap; }
+.wall-view { border-bottom: 1px solid #e7bf7766; margin-right: 7px; }
+.wall-expanded .rm-wall-count, .wall-expanded .wall-next, .wall-expanded .wall-prev,
+.wall-expanded .dm-strip, .wall-fits .rm-wall-tools, .wall-fits .wall-view,
+#rm-dmizzle .wall-expanded .rm-wall-tools { display: none; }
+#rm-dmizzle .wall-expanded.rm-name { display: flex; }
+#artist-wing .rm-wall.wall-expanded .wall {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; height: auto;
+  max-width: 1180px; overflow: visible; scroll-snap-type: none; padding: 12px var(--gutter);
+  gap: clamp(24px,3vw,44px); margin: 12px auto 0; align-items: center;
+}
+#artist-wing .rm-wall.wall-expanded .wall li { display: block; width: 100%; height: auto; aspect-ratio: auto; padding: 0; }
+#artist-wing .rm-wall.wall-expanded .wall img { width: 100%; height: auto; max-height: none; object-fit: contain; display: block; }
+#artist-wing .rm-wall.wall-expanded .wall-who { position: static; padding: 12px; }
+#artist-wing .rm-wall:not(.wall-expanded) .rm-wall-btn { display: grid; }
+#rm-cameron .cam-studio { grid-template-columns: minmax(0,1fr); }
+#rm-cameron .rm-wall { width: min(100%,456px); padding: 0; display: flex; flex-direction: column-reverse; }
+#rm-cameron .wall { width: 100%; margin: 0; padding: 0; gap: 0; }
+#rm-cameron .wall li {
+  display: grid; place-items: center; flex: 0 0 100%; height: clamp(260px,40svh,430px);
+  padding: 7px 12px 18px; border-radius: 0; box-shadow: none; background: none;
+}
+#rm-cameron .wall img { width: 100%; height: 100%; object-fit: contain; min-height: 0; filter: drop-shadow(0 9px 8px #06030187); }
+#rm-cameron .wall-who { text-align: center; padding-bottom: 20px; }
+#rm-cameron .rm-wall-head { justify-content: center; padding: 0; gap: 0; }
+#rm-cameron .rm-wall-head h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#artist-wing #rm-cameron .wall-expanded { flex-direction: column; }
+#artist-wing #rm-cameron .wall-expanded .wall { padding: 0; grid-template-columns: 1fr; }
+#artist-wing #rm-cameron .wall-expanded .wall li { max-width: 350px; margin: auto; }
+@media (max-width: 670px) {
+  #artist-wing .rm-wall.wall-expanded .wall { grid-template-columns: 1fr; }
+  .rm-wall-head { display: grid; justify-content: stretch; justify-items: center; text-align: center; }
+  .rm-wall-head h3 { text-wrap: balance; }
+}
+/* The small session sets stay centered even on a cinema-size display. */
+:is(#rm-abizzle,#rm-noah,#rm-deedee) .rm-wall {
+  background: linear-gradient(180deg,#0c0806ba,#0b0807);
+  padding-top: clamp(28px,4vw,52px); border-top: 1px solid #c7995c33;
+}
+:is(#rm-abizzle,#rm-noah,#rm-deedee) .wall { justify-content: safe center; }
+:is(#rm-abizzle,#rm-noah,#rm-deedee) .wall li { max-width: var(--w); }
+:is(#rm-abizzle,#rm-noah,#rm-deedee) .wall-who { color:#f8e7c9; font-weight:600; }
+#artist-wing .wall-expanded .wall li { max-width:none; }
+@media (min-width:900px) {
+  #artist-wing :is(#rm-abizzle,#rm-noah,#rm-deedee) .wall-expanded .wall { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 </style>
 </head>
@@ -855,35 +961,22 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         <li><button type="button" class="rd" aria-label="Two DJs. At sound check."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Two DJs</b></span><span class="rd-tape">At sound check</span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="noah" aria-label="Noah S., guest artist from Puerto Rico. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>Noah S.</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
         <li class="is-in"><button type="button" class="rd" data-room="abizzle" aria-label="A Bizzle, guest artist on Treasure Love. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>A Bizzle</b><small>Guest artist</small></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
-        <li class="is-in"><button type="button" class="rd" data-room="dmizzle" aria-label="D Mizzle. Knock." aria-haspopup="dialog" aria-controls="rm-dmizzle"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>D Mizzle</b></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
+        <li class="is-in"><button type="button" class="rd" data-room="dmizzle" aria-label="D Mizzle. Knock."><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg><span class="rd-plq"><b>D Mizzle</b></span><i class="rd-handle"></i><i class="rd-kick"></i></button></li>
       </ul>
       <div class="hall-floor" aria-hidden="true"></div>
     </section>
 
-    <section class="hi" aria-labelledby="hi-h">
-      <h2 class="h" id="hi-h">Tell the band <em>you made it.</em></h2>
-      <p class="lede">Write to them. Give your pass number so they know you found the door.</p>
-      <a class="btn-red" id="hi-mail" href="mailto:koolskoolmusic@gmail.com?subject=Made%20it%20backstage"><span>Write to the band</span></a>
-      <p class="hi-addr">koolskoolmusic@gmail.com</p>
-    </section>
-
-    <section class="mix" aria-label="What’s on in the room">
-      <div class="mix-in">
-        <button type="button" class="mix-btn" id="mix-btn" aria-pressed="false" aria-label="Play NTSG"><i></i></button>
-        <div class="mix-what"><span class="mix-tag gold">Pre-release, and it’s bubbl’n.</span><b>NTSG</b><span>Cam Deezy &amp; C Dizzle</span></div>
-        <div class="mix-line"><div class="mix-bar" id="mix-bar"><i></i></div><span class="mix-time" id="mix-time">0:00</span></div>
-      </div>
-    </section>
-
-    <footer class="out">
-      <a class="btn-ghost" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg><span>Back to the show</span></a>
-      <button type="button" class="out-back" id="hand-back">Hand back your pass</button>
-    </footer>
-  </div>
-</main>
-
-<dialog class="rm" id="rm-craig" aria-labelledby="rm-craig-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    <section class="artist-wing" id="artist-wing" aria-label="Backstage artists" hidden>
+      <nav class="wing-nav" aria-label="Visit another artist">
+        <button type="button" class="wing-hall"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg>All doors</button>
+        <img src="assets/img/wordmark-320.webp" width="320" height="117" alt="Kool Skool">
+        <div class="wing-step">
+          <button type="button" id="artist-prev"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg></button>
+          <span id="artist-count" aria-live="polite"></span>
+          <button type="button" id="artist-next"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button>
+        </div>
+      </nav>
+<section class="rm" hidden tabindex="-1" id="rm-craig" aria-labelledby="rm-craig-h">
   <div class="rm-in has-wall">
     <figure class="rm-media" style="--ar:0.7087">
       <video id="lab" src="assets/dizzle-backstage.mp4" poster="assets/img/dizzle-backstage-720.webp" width="720" height="1016" playsinline preload="none"></video>
@@ -906,9 +999,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
               <g transform="translate(100 50)" stroke="#ecd391" stroke-width="3.2" stroke-linecap="round"><path d="M-22 15L15-17M22 15L-15-17"/></g><g transform="translate(100 50)" fill="#ecd391"><circle cx="16.5" cy="-18.5" r="2.7"/><circle cx="-16.5" cy="-18.5" r="2.7"/><g stroke="#161311" stroke-width="2.4" paint-order="stroke"><rect x="-6" y="-25" width="12" height="18" rx="6"/><rect x="-2.4" y="-6" width="4.8" height="19" rx="2.2"/></g><rect x="-6" y="-10.4" width="12" height="2.4" fill="#161311"/></g>
               <g text-anchor="middle">
                 <text class="pk-name" x="100" y="92" style="font-size:19.5px">Craig “Dizzle” Dion</text>
-                <text class="pk-role" x="100" y="114">Drums &amp; vocals</text>
-                <text class="pk-no" x="100" y="138">Backstage</text>
-                <text class="pk-for" x="100" y="159"></text>
+                <text class="pk-role" x="100" y="111">Drums &amp; vocals</text>
+                <text class="pk-no" x="100" y="156">Backstage</text>
+                <text class="pk-for" x="100" y="133"></text>
               </g>
             </svg>
             <span class="pk-glint"></span>
@@ -967,10 +1060,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <li style="--ar:1.3333"><img src="assets/img/dizzle-vip-24.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="A synth stacked over an organ, keys in rows."></li>
     </ul>
   </section>
-</dialog>
+</section>
 
-<dialog class="rm" id="rm-deedee" aria-labelledby="rm-deedee-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+<section class="rm" hidden tabindex="-1" id="rm-deedee" aria-labelledby="rm-deedee-h">
   <div class="dd">
     <header class="dd-top">
       <div class="dd-screen">
@@ -1004,9 +1096,9 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
                   <g transform="translate(96 47) rotate(-38)" fill="#ecd391"><ellipse cx="-8" cy="6" rx="11.5" ry="9.5"/><ellipse cx="4.5" cy="1" rx="7.5" ry="7"/><rect x="9" y="-1.7" width="27" height="3.4" rx="1"/><rect x="35" y="-3.6" width="8.5" height="7.2" rx="1.7"/><circle cx="-4.5" cy="4.5" r="2.7" fill="#161311"/></g>
                   <g text-anchor="middle">
                     <text class="pk-name" x="100" y="92">Dee Dee James</text>
-                    <text class="pk-role" x="100" y="114">Lead guitar</text>
-                    <text class="pk-no" x="100" y="138">Backstage</text>
-                    <text class="pk-for" x="100" y="159"></text>
+                    <text class="pk-role" x="100" y="111">Lead guitar</text>
+                    <text class="pk-no" x="100" y="156">Backstage</text>
+                    <text class="pk-for" x="100" y="133"></text>
                   </g>
                 </svg>
                 <span class="pk-glint"></span>
@@ -1027,26 +1119,44 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       </div>
     </div>
   </div>
-</dialog>
+  <section class="rm-wall" aria-label="Dee Dee James photos">
+        <header class="rm-wall-head">
+          <h3 class="h">From the <em>guitar case</em></h3>
+          <div class="rm-wall-tools">
+            <p class="rm-wall-count"><b class="wall-n">1</b> / <span class="wall-total">3</span></p>
+            <button type="button" class="rm-wall-btn wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+          </div>
+        </header>
+        <ul class="wall" tabindex="0" aria-label="Dee Dee James photos. Swipe or use the arrow keys.">
+          <li class="has-who" style="--ar:0.8000"><img src="assets/img/guitar-800.webp" width="800" height="1000" alt="Red Kool Skool guitar on its stand, with picks in the open case" loading="lazy" decoding="async"><p class="wall-who">The Kool Skool guitar</p></li>
+          <li class="has-who" style="--ar:0.7500"><img src="assets/img/dizzle-vip-22.webp" width="1050" height="1400" alt="A hand on a guitar neck in the studio" loading="lazy" decoding="async"><p class="wall-who">On the fretboard</p></li>
+          <li class="has-who" style="--ar:1.0000"><img src="assets/img/cover-600.webp" width="600" height="600" alt="Kool Skool album artwork, a suit opening to reveal the band name" loading="lazy" decoding="async"><p class="wall-who">Kool Skool · Album sleeve</p></li>
+        </ul>
+      </section>
+</section>
 
-<dialog class="rm" id="rm-cameron" aria-labelledby="rm-cameron-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+<section class="rm" hidden tabindex="-1" id="rm-cameron" aria-labelledby="rm-cameron-h">
   <div class="rm-in">
     <header class="cam-title">
       <p class="cam-tag"><svg class="rd-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.8z"/></svg> Producer · Rapper · Songwriter</p>
       <h2 class="h" id="rm-cameron-h">Cameron <em>Dion</em></h2>
     </header>
     <div class="cam-studio">
-      <div class="cam-prints">
-        <button type="button" class="cam-print" aria-label="Enlarge Cameron’s portrait" aria-haspopup="dialog">
-          <img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiling down at a dog on a leash.">
-          <svg class="cam-zoom" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
-        </button>
-        <button type="button" class="cam-print cam-sleeve" hidden aria-label="Enlarge the Dearly Departed artwork" aria-haspopup="dialog">
-          <img data-src="https://i1.sndcdn.com/avatars-000255346483-kexdtn-t500x500.jpg" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Dearly Departed, the black-and-white cover photo from Syndicate Music Group.">
-          <svg class="cam-zoom" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
-        </button>
-      </div>
+      <section class="rm-wall" aria-label="Cameron Dion photos">
+        <header class="rm-wall-head">
+          <h3 class="h"><em>Behind the mix</em></h3>
+          <div class="rm-wall-tools">
+            <p class="rm-wall-count"><b class="wall-n">1</b> / <span class="wall-total">2</span></p>
+            <button type="button" class="rm-wall-btn wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+          </div>
+        </header>
+        <ul class="wall" tabindex="0" aria-label="Cameron Dion photos. Swipe or use the arrow keys.">
+          <li><img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiling down at a dog on a leash."></li>
+          <li class="cam-sleeve has-who"><img data-src="https://i1.sndcdn.com/avatars-000255346483-kexdtn-t500x500.jpg" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><p class="wall-who">Dearly Departed · <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group ↗</a></p></li>
+        </ul>
+      </section>
       <section class="cam-deck" aria-label="NTSG player">
         <div class="vu-pair" aria-hidden="true">
         <svg class="vu-window" viewBox="0 0 240 122" focusable="false">
@@ -1067,20 +1177,36 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
           <circle cx="120" cy="126" r="17" stroke="#766343" stroke-width="2" fill="#211a16"/>
         </svg>
       </div>
-        <div class="cam-controls">
-          <button type="button" class="cam-transport" aria-label="Play NTSG" aria-pressed="false"></button>
-          <div class="cam-now">
-            <b>NTSG</b> Cam Deezy &amp; C Dizzle
-            <input class="cam-seek" type="range" aria-label="Seek in NTSG" aria-valuetext="0:00 of 3:57" min="0" max="237" step="0.1" value="0">
+        <div class="tape">
+          <div class="tape-title"><b>NTSG</b><span>Cam Deezy &amp; C Dizzle</span><strong>STEREO</strong></div>
+          <div class="tape-slot" aria-hidden="true">
+            <div class="reel left-spool"><i></i></div>
+            <div class="tape-ticks"><span>0</span><span>50</span><span>100</span></div>
+            <div class="reel right-spool"><i></i></div>
           </div>
+        </div>
+        <div class="cam-clock">
           <time>0:00</time>
+          <input class="cam-seek" type="range" aria-label="Seek in NTSG" aria-valuetext="0:00 of 3:57" min="0" max="237" step="0.1" value="0">
+          <time>3:57</time>
+        </div>
+        <div class="cam-keys">
+          <button type="button" data-key="start" aria-label="Restart NTSG"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 3h3v14H3zm4 7 13-7v14z"/></svg><span>Start</span></button>
+          <button type="button" data-key="rewind" aria-label="Rewind 10 seconds"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10l10-7v14zm10 0 10-7v14z"/></svg><span>−10 s</span></button>
+          <button type="button" class="cam-transport" aria-label="Play NTSG" aria-pressed="false">
+            <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M6 2l14 8-14 8z"/><path d="M6 3h4v14H6zm8 0h4v14h-4z"/></svg><span>Play</span>
+          </button>
+          <button type="button" data-key="forward" aria-label="Advance 10 seconds"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 3l10 7-10 7zm10 0 10 7-10 7z"/></svg><span>+10 s</span></button>
+          <button type="button" data-key="loop" aria-pressed="false" aria-label="Repeat NTSG"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10V8a4 4 0 0 1 4-4h14l-3-3m3 3-3 3m5 3v2a4 4 0 0 1-4 4H4l3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Loop</span></button>
         </div>
         <p class="cam-error" role="status" hidden>Playback paused. Press play to try again.</p>
       </section>
     </div>
     <div class="rm-copy">
-      <p class="bio">For <strong>“NTSG,”</strong> Cameron went back to a Kool Skool CD and sampled the voice of his father, singer and drummer Craig Dion. They share the track as Cam Deezy &amp; C Dizzle. Cameron also remixed the band’s new single, <strong>“UCUL.”</strong></p>
-      <p class="bio">Growing up in Minneapolis, Cameron got his first keyboard at five. By age twelve, he’d made an instrumental mixtape with a Casio, an old drum kit and a karaoke machine. For a microphone, he rewired a pair of headphones.</p>
+      <p class="bio">For <strong>“NTSG,”</strong> Cameron went back to a Kool Skool CD and sampled the voice of his father, singer and drummer Craig Dion. They share the track as Cam Deezy &amp; C Dizzle. Cameron remixed <strong>“UCUL,”</strong> the new single from Kool Skool.</p>
+      <p class="bio">Cameron grew up in Minneapolis, the son of Kool Skool drummer and singer Craig Dion. He got his first keyboard at five. When he wanted to record on his karaoke machine, he wired a pair of headphones into a microphone. By twelve, he’d made an instrumental mixtape with that machine, a Casio and an old drum kit.</p>
+      <p class="bio">In 2011 he founded <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>, where he makes beats and writes songs. Listen for his signature. He usually slips a producer tag into the first seven bars of a beat.</p>
+      <p class="bio">In a 2023 interview with the <a href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">Minnesota Spokesman-Recorder</a>, Cameron also described working on Mint Condition’s holiday album <cite>Healing Season</cite>.</p>
       <a class="cam-credit" href="https://www.grammy.com/albums/healing-season/" target="_blank" rel="noopener noreferrer">
         <span class="cam-wax" aria-hidden="true"></span>
         <span>
@@ -1090,24 +1216,39 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         </span>
         <svg class="cam-out" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10"/></svg>
       </a>
-      <p class="bio">At <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a>, Cameron often puts his producer tag in the first seven bars of a beat. Through No Locked Doors, he’s helped young people in Minneapolis learn to record music and edit video.</p>
+      <p class="bio">Through No Locked Doors, he’s helped young people in Minneapolis learn to record music and edit video.</p>
       <a class="cam-press" href="https://spokesman-recorder.com/2023/09/29/black-business-spotlight-syndicate-music-group/" target="_blank" rel="noopener noreferrer">
         <img data-src="https://spokesman-recorder.com/wp-content/uploads/2023/09/BBS.SyndicateMusicGroup.CameronNelson.1.09-300x200.jpg" width="300" height="200" referrerpolicy="no-referrer" decoding="async" alt="Cameron in the studio">
         <span><b>Read Cameron’s interview</b><small>Minnesota Spokesman-Recorder</small><small class="cam-photo-credit">Photo by Chris Juhn</small></span>
         <svg class="cam-out" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M4 14 14 4M4 4h10v10"/></svg>
       </a>
+      <div class="pick-row is-left">
+        <p class="pick-cue gold" aria-live="polite">Flip it.</p>
+        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-kool.webp);--pk-ar:0.932;--pk-lean:-9deg" data-who="Cameron Dion" data-role="Producer" aria-label="A Kool Skool guitar pick. Flip it over.">
+        <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
+          <span class="pk-face pk-front"><img src="assets/img/pick-kool.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
+          <span class="pk-face pk-back">
+            <span class="pk-ink"></span>
+            <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
+              <g transform="translate(100 50)" fill="none" stroke="#f3d38b" stroke-width="3"><circle r="18"/><circle r="5"/><path d="M-12 0A12 12 0 0 1 0-12M12 0A12 12 0 0 1 0 12"/></g>
+              <g text-anchor="middle">
+                <text class="pk-name" x="100" y="92">Cameron Dion</text>
+                <text class="pk-role" x="100" y="111">Producer</text>
+                <text class="pk-no" x="100" y="156">Backstage</text>
+                <text class="pk-for" x="100" y="133"></text>
+              </g>
+            </svg>
+            <span class="pk-glint"></span>
+          </span>
+        </span></span></span>
+        </button>
+      </div>
     </div>
   </div>
-  <dialog class="cam-view" aria-label="Cameron Dion photos">
-    <button type="button" class="rm-x" aria-label="Close photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-    <img alt="" referrerpolicy="no-referrer">
-    <p>Cameron Dion</p>
-    <p hidden>Dearly Departed · <a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a></p>
-  </dialog>
-</dialog>
 
-<dialog class="rm" id="rm-noah" aria-labelledby="rm-noah-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+</section>
+
+<section class="rm" hidden tabindex="-1" id="rm-noah" aria-labelledby="rm-noah-h">
   <div class="rm-in">
     <figure class="rm-media" style="--ar:0.56162">
       <video src="assets/bofeton.mp4" poster="assets/img/bofeton.webp" width="720" height="1282" playsinline preload="none" aria-label="Noah S. performing BOFETON"></video>
@@ -1126,12 +1267,47 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         </label>
       </div>
       <span class="rm-advisory" role="img" aria-label="Parental Advisory — Explicit Lyrics"></span>
+      <div class="pick-row is-left">
+        <p class="pick-cue gold" aria-live="polite">Flip it.</p>
+        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-kool.webp);--pk-ar:0.932;--pk-lean:-9deg" data-who="Noah S." data-role="BOFETON" aria-label="A Kool Skool guitar pick. Flip it over.">
+        <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
+          <span class="pk-face pk-front"><img src="assets/img/pick-kool.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
+          <span class="pk-face pk-back">
+            <span class="pk-ink"></span>
+            <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
+              <g transform="translate(100 51)" fill="none" stroke="#f3d38b" stroke-width="3.5" stroke-linecap="round"><rect x="-8" y="-20" rx="8" width="16" height="26"/><path d="M-14-4v3a14 14 0 0 0 28 0v-3M0 13v6M-7 19H7M-8-11h5M-8-5h5"/></g>
+              <g text-anchor="middle">
+                <text class="pk-name" x="100" y="92">Noah S.</text>
+                <text class="pk-role" x="100" y="111">BOFETON</text>
+                <text class="pk-no" x="100" y="156">Backstage</text>
+                <text class="pk-for" x="100" y="133"></text>
+              </g>
+            </svg>
+            <span class="pk-glint"></span>
+          </span>
+        </span></span></span>
+        </button>
+      </div>
     </div>
   </div>
-</dialog>
+  <section class="rm-wall" aria-label="Noah S. photos">
+        <header class="rm-wall-head">
+          <h3 class="h">Behind <em>BOFETON</em></h3>
+          <div class="rm-wall-tools">
+            <p class="rm-wall-count"><b class="wall-n">1</b> / <span class="wall-total">3</span></p>
+            <button type="button" class="rm-wall-btn wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+          </div>
+        </header>
+        <ul class="wall" tabindex="0" aria-label="Noah S. photos. Swipe or use the arrow keys.">
+          <li class="has-who" style="--ar:0.5616"><img src="assets/img/bofeton.webp" width="720" height="1282" alt="Noah S., BOFETON preview" loading="lazy" decoding="async"><p class="wall-who">Noah S. · BOFETON</p></li>
+          <li class="has-who" style="--ar:1.7768"><img src="assets/img/lab-studio.webp" width="1672" height="941" alt="The Kool Skool recording studio" loading="lazy" decoding="async"><p class="wall-who">Inside the studio</p></li>
+          <li class="has-who" style="--ar:0.7500"><img src="assets/img/dizzle-vip-13.webp" width="1050" height="1400" alt="Craig Dion recording at a microphone wearing headphones" loading="lazy" decoding="async"><p class="wall-who">Craig D · At the mic</p></li>
+        </ul>
+      </section>
+</section>
 
-<dialog class="rm" id="rm-abizzle" aria-labelledby="rm-abizzle-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+<section class="rm" hidden tabindex="-1" id="rm-abizzle" aria-labelledby="rm-abizzle-h">
   <div class="rm-in">
     <figure class="rm-media" style="--ar:0.81942">
       <video src="assets/treasure-love.mp4?v=e282a9e2" poster="assets/img/treasure-love.webp?v=6c683f7a" width="1080" height="1318" playsinline preload="none" aria-label="A Bizzle and Craig D performing Treasure Love"></video>
@@ -1149,12 +1325,47 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
           <input type="range" min="0" max="18" step="0.1" value="0" aria-label="Seek in Treasure Love" aria-valuetext="0:00 of 0:18">
         </label>
       </div>
+      <div class="pick-row is-left">
+        <p class="pick-cue gold" aria-live="polite">Flip it.</p>
+        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-kool.webp);--pk-ar:0.932;--pk-lean:-9deg" data-who="A Bizzle" data-role="Treasure Love" aria-label="A Kool Skool guitar pick. Flip it over.">
+        <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
+          <span class="pk-face pk-front"><img src="assets/img/pick-kool.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
+          <span class="pk-face pk-back">
+            <span class="pk-ink"></span>
+            <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
+              <g transform="translate(100 51)" fill="none" stroke="#f3d38b" stroke-width="3.5" stroke-linecap="round"><rect x="-8" y="-20" rx="8" width="16" height="26"/><path d="M-14-4v3a14 14 0 0 0 28 0v-3M0 13v6M-7 19H7M-8-11h5M-8-5h5"/></g>
+              <g text-anchor="middle">
+                <text class="pk-name" x="100" y="92">A Bizzle</text>
+                <text class="pk-role" x="100" y="111">Treasure Love</text>
+                <text class="pk-no" x="100" y="156">Backstage</text>
+                <text class="pk-for" x="100" y="133"></text>
+              </g>
+            </svg>
+            <span class="pk-glint"></span>
+          </span>
+        </span></span></span>
+        </button>
+      </div>
     </div>
   </div>
-</dialog>
+  <section class="rm-wall" aria-label="A Bizzle photos">
+        <header class="rm-wall-head">
+          <h3 class="h">Behind <em>Treasure Love</em></h3>
+          <div class="rm-wall-tools">
+            <p class="rm-wall-count"><b class="wall-n">1</b> / <span class="wall-total">3</span></p>
+            <button type="button" class="rm-wall-btn wall-prev" aria-label="Previous photo" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg></button>
+        <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+          </div>
+        </header>
+        <ul class="wall" tabindex="0" aria-label="A Bizzle photos. Swipe or use the arrow keys.">
+          <li class="has-who" style="--ar:0.8194"><img src="assets/img/treasure-love.webp?v=6c683f7a" width="1080" height="1318" alt="A Bizzle, Treasure Love preview" loading="lazy" decoding="async"><p class="wall-who">A Bizzle · Treasure Love</p></li>
+          <li class="has-who" style="--ar:0.7087"><img src="assets/img/dizzle-backstage-720.webp" width="720" height="1016" alt="Craig Dion in the studio" loading="lazy" decoding="async"><p class="wall-who">Craig D · Producer</p></li>
+          <li class="has-who" style="--ar:0.7500"><img src="assets/img/dizzle-vip-05.webp" width="1050" height="1400" alt="Craig at the studio desk in a leopard-print bandana" loading="lazy" decoding="async"><p class="wall-who">At the mixing desk</p></li>
+        </ul>
+      </section>
+</section>
 
-<dialog class="rm" id="rm-dmizzle" aria-labelledby="rm-dmizzle-h">
-  <button type="button" class="rm-x" aria-label="Leave the room"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+<section class="rm" hidden tabindex="-1" id="rm-dmizzle" aria-labelledby="rm-dmizzle-h">
   <div class="rm-name rm-wall">
     <h2 class="h" id="rm-dmizzle-h">D <em>Mizzle</em></h2>
     <span class="name-rule rm-wall-count" aria-live="polite" aria-atomic="true"><span><span class="sr">Photo </span><b class="wall-n">1</b> / 6</span></span>
@@ -1172,7 +1383,58 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       <button type="button" class="rm-wall-btn wall-next" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
     </div>
   </div>
-</dialog>
+      <div class="pick-row is-left">
+        <p class="pick-cue gold" aria-live="polite">Flip it.</p>
+        <button type="button" class="pk" style="--pk-img:url(assets/img/pick-kool.webp);--pk-ar:0.932;--pk-lean:-9deg" data-who="D Mizzle" data-role="Kool Skool" aria-label="A Kool Skool guitar pick. Flip it over.">
+        <span class="pk-toss"><span class="pk-sway"><span class="pk-body">
+          <span class="pk-face pk-front"><img src="assets/img/pick-kool.webp" alt="" draggable="false" decoding="async"><span class="pk-glint"></span></span>
+          <span class="pk-face pk-back">
+            <span class="pk-ink"></span>
+            <svg viewBox="0 0 200 210" aria-hidden="true" focusable="false">
+              <path d="M100 32l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#f3d38b"/>
+              <g text-anchor="middle">
+                <text class="pk-name" x="100" y="92">D Mizzle</text>
+                <text class="pk-role" x="100" y="111">Kool Skool</text>
+                <text class="pk-no" x="100" y="156">Backstage</text>
+                <text class="pk-for" x="100" y="133"></text>
+              </g>
+            </svg>
+            <span class="pk-glint"></span>
+          </span>
+        </span></span></span>
+        </button>
+      </div>
+</section>
+      <div class="wing-foot">
+        <button type="button" class="wing-hall">All doors</button>
+        <button type="button" id="next-artist"><span>Next artist</span><b></b><span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="hi" aria-labelledby="hi-h">
+      <h2 class="h" id="hi-h">Tell the band <em>you made it.</em></h2>
+      <p class="lede">Write to them. Give your pass number so they know you found the door.</p>
+      <a class="btn-red" id="hi-mail" href="mailto:koolskoolmusic@gmail.com?subject=Made%20it%20backstage"><span>Write to the band</span></a>
+      <p class="hi-addr">koolskoolmusic@gmail.com</p>
+    </section>
+
+    <section class="mix" aria-label="What’s on in the room">
+      <header>
+        <p class="mix-tag gold">Pre-release, and it’s bubbl’n.</p>
+        <h2 class="h">NTSG</h2>
+        <p>Cam Deezy &amp; C Dizzle</p>
+      </header>
+      <div class="mix-in"></div>
+    </section>
+
+    <footer class="out">
+      <a class="btn-ghost" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3 2.5 8 7 13"/></svg><span>Back to the show</span></a>
+      <button type="button" class="out-back" id="hand-back">Hand back your pass</button>
+    </footer>
+  </div>
+</main>
+
+
 
 <i class="flood" aria-hidden="true"></i>
 <div class="burst" id="burst" aria-hidden="true"></div>
@@ -1231,7 +1493,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   const stageDoor = window.frameElement?.stageDoor;
   const audio = stageDoor?.audio || window.createStageAudio();
   const { mixer } = audio;
-  const woodKnock = $('#wood-knock'), soundBtn = $('#sound'), mixBtn = $('#mix-btn');
+  const woodKnock = $('#wood-knock'), soundBtn = $('#sound');
   let soundOn = true;
   let opened = false;         // which side of the door the listener is on
   audio.outside();
@@ -1247,23 +1509,18 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (on) audio.play();
     else { mixer.pause(); woodKnock.pause(); }
   }
-  soundBtn.addEventListener('click', () => setSound(!soundOn));
+  soundBtn.addEventListener('click', () => {
+    const clip = $$('.rm-media video').find(video => !video.paused);
+    if (clip || reelLoud) {
+      setSound(false);
+      clip?.pause();
+      if (reelLoud) reelHush();
+    } else setSound(!soundOn);
+  });
   // a phone can put the sound to sleep when the page goes to the background: wake it on the way back
   const wake = () => { if (soundOn && !mixer.paused) audio.wake(); };
   document.addEventListener('visibilitychange', wake); addEventListener('pointerdown', wake, { passive: true });
-  mixBtn.addEventListener('click', () => setSound(mixer.paused));
-  function mixState() {
-    const on = !mixer.paused;
-    mixBtn.setAttribute('aria-pressed', String(on));
-    mixBtn.setAttribute('aria-label', on ? 'Pause NTSG' : 'Play NTSG');
-  }
-  mixer.addEventListener('playing', mixState); mixer.addEventListener('pause', mixState);
   const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  mixer.addEventListener('timeupdate', () => {
-    const d = mixer.duration || 237;
-    $('#mix-bar').style.setProperty('--p', (mixer.currentTime / d).toFixed(4));
-    $('#mix-time').textContent = fmt(mixer.currentTime);
-  });
   // the light round the door moves with the bass on the other side of it
   const scene = $('#scene');
   let beat = 0, level = 0.6;
@@ -1336,6 +1593,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     nameEl.classList.toggle('is-blank', !nm);
     nameEl.style.setProperty('--fs', nm.length > 18 ? 0.56 : nm.length > 13 ? 0.72 : nm.length > 9 ? 0.86 : 1);
     passEl.setAttribute('aria-label', 'Your backstage pass. All access.' + (pass.n ? ' Number ' + pass.n + '.' : '') + (nm ? ' Signed ' + nm + '.' : ''));
+    document.dispatchEvent(new Event('passchange'));
     $('#hi-mail').href = 'mailto:koolskoolmusic@gmail.com?subject=' + encodeURIComponent('Made it backstage' + (pass.n ? ', pass No. ' + pad(pass.n) : ''));
   }
   nameIn.addEventListener('input', () => { if (!pass) return; pass.name = nameIn.value.slice(0, 24); drawPass(); kick((Math.random() - 0.5) * 0.5); });
@@ -1389,7 +1647,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     scrollTo({ top: 0, behavior: 'instant' });
     nameIn.value = '';
     drawPass();
-    mixState();
+    syncCam();
     hang();
     after(60, () => root.classList.remove('is-through'));
     if (!reduce && fall.animate) { fall.animate([{ transform: 'translateY(-118%)' }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'cubic-bezier(0.22, 1.2, 0.36, 1)' }); th = 0.34; om = -0.6; }
@@ -1406,8 +1664,6 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   }
 
   /* ---------- the hall and its rooms ---------- */
-  const hole = r => `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 4px)`;
-  const full = 'inset(0px 0px 0px 0px round 0px)';
   // Dee Dee's room: a few moments of The Dirty Muggs' reel, played from their own YouTube, and only while his room is open. It is silent until its sound is asked for.
   // data-cuts lists the moments to show, in seconds, in the order they play (three at most). There is a player for each, all out of sight but the one whose
   // moment it is. While it is out of sight a player is sent back a few seconds before its moment, runs up to it, and is brought into sight as it gets there.
@@ -1574,12 +1830,13 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
   }
   // a pick to keep in a room: the band's own. The back carries the visitor's own pass number, and their name if they signed
   const picks = $$('.pk').map(pk => {
-    const body = $('.pk-body', pk), cue = $('.pick-cue', pk.parentNode), noEl = $('.pk-no', pk), forEl = $('.pk-for', pk), room = pk.closest('dialog');
+    const body = $('.pk-body', pk), cue = $('.pick-cue', pk.parentNode), noEl = $('.pk-no', pk), forEl = $('.pk-for', pk), room = pk.closest('.rm');
     let ang = 0, vel = 0, aim = 0, spin = 0, prev = 0, grab = null, dragged = false, opened = 0, toss = 0;
     const show = () => body.style.setProperty('--ry', ang.toFixed(1) + 'deg');
     const face = () => {
       const back = Math.abs(Math.round(aim / 180)) % 2 === 1;
-      cue.textContent = back ? 'That one’s yours.' : 'Flip it.';
+      cue.textContent = back ? 'Yours to keep.' : 'Flip your pick.';
+      pk.setAttribute('aria-pressed', String(back));
       pk.setAttribute('aria-label', back ? 'The back of the pick: ' + pk.dataset.who + ', ' + pk.dataset.role + ', ' + noEl.textContent + (forEl.textContent ? ', ' + forEl.textContent : '') + '. Flip it back.' : 'A Kool Skool guitar pick. Flip it over.');
     };
     // a spring pulls the pick to whichever side it is heading for
@@ -1611,12 +1868,12 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     if (!reduce && 'IntersectionObserver' in window) {
       pk.classList.add('will-toss');
       new IntersectionObserver(es => {
-        if (!room.open || !es.some(e => e.isIntersecting)) return;
+        if (room.hidden || !es.some(e => e.isIntersecting)) return;
         clearTimeout(toss);
         toss = after(Math.max(0, 500 - (performance.now() - opened)), () => {
-          if (room.open) pk.classList.add('is-in');
+          if (!room.hidden) pk.classList.add('is-in');
         });
-      }, { root: room, threshold: 0.55 }).observe(pk);
+      }, { threshold: 0.15 }).observe(pk);
     }
     return {
       room,
@@ -1624,17 +1881,35 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
         opened = performance.now();
         const no = $('#pass-no').textContent.trim(), nm = (pass && pass.name || '').trim();
         noEl.textContent = /\d/.test(no) ? no : 'Backstage';
-        forEl.textContent = nm && nm.length <= 12 ? 'for ' + nm : '';
+        forEl.textContent = nm ? 'for ' + nm : 'VIP guest';
+        const fit = (el, width) => {
+          el.removeAttribute('textLength');
+          if (el.getComputedTextLength() > width) {
+            el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+            el.setAttribute('textLength', width);
+          }
+        };
+        fit($('.pk-name', pk), 165);
+        fit($('.pk-role', pk), 134);
+        fit(forEl, 116);
+        fit(noEl, 86);
         face();
       },
       away() { clearTimeout(toss); grab = null; cancelAnimationFrame(spin); spin = 0; ang = vel = aim = 0; show(); face(); pk.classList.remove('is-in'); }
     };
   });
   // The meters follow the existing Backstage music. No new audio starts here.
-  const needles = $$('#rm-cameron .vu-pointer');
+  const cam = $('#rm-cameron'), deck = $('.cam-deck', cam);
+  const hallDeck = deck.cloneNode(true);
+  $('#cam-scale', hallDeck).id = 'hall-scale';
+  $$('use', hallDeck).forEach(use => use.setAttribute('href','#hall-scale'));
+  $('.cam-transport', hallDeck).id = 'mix-btn';
+  $('.mix-in').append(hallDeck);
+  const needles = $$('.cam-deck .vu-pointer');
+  const visibleDecks = new Set();
   let meterFrame = 0, meters = null;
   function startMeters() {
-    if (meters || reduce || mixer.paused || !audio.stereoMeters) return;
+    if (meters || reduce || mixer.paused || !audio.stereoMeters || !visibleDecks.size) return;
     meters = audio.stereoMeters();
     if (!meters) return;
     const positions = [-50, -50];
@@ -1642,11 +1917,12 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     function read(now) {
       if (now - last >= 32) {
         last = now;
-        needles.forEach((needle, i) => {
+        [0, 1].forEach(i => {
           const level = meters.channels[i]();
           const target = clamp(18 + 31 * Math.log10(Math.max(level, .001) / .2), -50, 50);
           positions[i] += (target - positions[i]) * (target > positions[i] ? .54 : .19);
-          needle.style.transform = 'rotate(' + positions[i].toFixed(1) + 'deg)';
+          const rotation = 'rotate(' + positions[i].toFixed(1) + 'deg)';
+          needles[i].style.transform = needles[i + 2].style.transform = rotation;
         });
       }
       meterFrame = requestAnimationFrame(read);
@@ -1660,144 +1936,167 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     needles.forEach(n => n.style.removeProperty('transform'));
   }
 
-  // Cameron uses the same transport as the room, including when opened from the stage.
-  const cam = $('#rm-cameron'), deck = $('.cam-deck', cam);
-  const transport = $('.cam-transport', deck), seekCam = $('.cam-seek', deck);
-  const camError = $('.cam-error', deck);
+  // Two faceplates operate one tape, including when the hall runs inside the main site.
+  const transports = [deck, hallDeck].map(unit => ({
+    unit, seek: $('.cam-seek', unit), times: $$('time', unit), play: $('.cam-transport', unit),
+    loop: $('[data-key="loop"]', unit), error: $('.cam-error', unit)
+  }));
+  if ('IntersectionObserver' in window) {
+    const meterWatch = new IntersectionObserver(entries => {
+      entries.forEach(({isIntersecting, target}) => isIntersecting ? visibleDecks.add(target) : visibleDecks.delete(target));
+      if (visibleDecks.size) startMeters(); else stopMeters();
+    });
+    transports.forEach(({unit}) => meterWatch.observe(unit));
+  } else visibleDecks.add(hallDeck);
+  let queuedSeek = null;
+  const trackLength = () => Number.isFinite(mixer.duration) && mixer.duration > 0 ? mixer.duration : 237;
   function syncCamTime() {
-    const duration = Number.isFinite(mixer.duration) && mixer.duration > 0 ? mixer.duration : 237;
-    const now = Math.min(mixer.currentTime || 0, duration);
-    seekCam.max = duration;
-    seekCam.value = now;
-    seekCam.style.setProperty('--pos', (now / duration * 100) + '%');
-    seekCam.setAttribute('aria-valuetext', fmt(now) + ' of ' + fmt(duration));
-    $('time', deck).textContent = fmt(now);
+    const duration = trackLength(), now = Math.min(queuedSeek ?? mixer.currentTime ?? 0, duration);
+    transports.forEach(({unit, seek, times}) => {
+      unit.style.setProperty('--tape-progress', String(now / duration));
+      seek.max = duration;
+      seek.value = now;
+      seek.style.setProperty('--pos', (now / duration * 100) + '%');
+      seek.setAttribute('aria-valuetext', fmt(now) + ' of ' + fmt(duration));
+      times[0].textContent = fmt(now);
+      times[1].textContent = fmt(duration);
+    });
   }
   function syncCam() {
-    if (!cam.open) return;
-    const playing = !mixer.paused;
-    transport.setAttribute('aria-pressed', String(playing));
-    transport.setAttribute('aria-label', playing ? 'Pause NTSG' : 'Play NTSG');
-    camError.hidden = !mixer.error;
+    const playing = !mixer.paused && !mixer.error && !mixer.ended;
+    transports.forEach(({unit, play, loop, error}) => {
+      unit.classList.toggle('rolling', playing);
+      play.setAttribute('aria-pressed', String(playing));
+      play.setAttribute('aria-label', playing ? 'Pause NTSG' : 'Play NTSG');
+      $('span', play).textContent = playing ? 'Pause' : 'Play';
+      loop.setAttribute('aria-pressed', String(mixer.loop));
+      error.hidden = !mixer.error;
+    });
     syncCamTime();
     if (playing) startMeters(); else stopMeters();
   }
-  transport.addEventListener('click', () => {
-    camError.hidden = true;
-    if (mixer.error) mixer.load();
-    setSound(mixer.paused);
-    if (mixer.paused && soundOn) camError.hidden = false;
+  function cueTrack(value) {
+    const position = clamp(value, 0, trackLength());
+    if (mixer.readyState >= 1) {
+      queuedSeek = null;
+      mixer.currentTime = position;
+    } else {
+      queuedSeek = position;
+      if (!mixer.networkState) mixer.load();
+    }
+    syncCamTime();
+  }
+  transports.forEach(({unit, play, seek, loop}) => {
+    play.addEventListener('click', () => {
+      if (mixer.error) mixer.load();
+      if (mixer.paused) {
+        if (reelLoud) reelHush();
+        $$('.rm-media video').forEach(video => video.pause());
+        if (mixer.ended) cueTrack(0);
+        setSound(true);
+      } else setSound(false);
+      syncCam();
+    });
+    seek.addEventListener('input', () => cueTrack(Number(seek.value)));
+    $('[data-key="start"]', unit).addEventListener('click', () => cueTrack(0));
+    $('[data-key="rewind"]', unit).addEventListener('click', () => cueTrack((queuedSeek ?? mixer.currentTime) - 10));
+    $('[data-key="forward"]', unit).addEventListener('click', () => cueTrack((queuedSeek ?? mixer.currentTime) + 10));
+    loop.addEventListener('click', () => { mixer.loop = !mixer.loop; syncCam(); });
   });
-  mixer.addEventListener('playing', syncCam);
-  mixer.addEventListener('pause', syncCam);
-  mixer.addEventListener('error', () => { if (cam.open) { stopMeters(); camError.hidden = false; } });
-  mixer.addEventListener('timeupdate', () => { if (cam.open) syncCamTime(); });
-  seekCam.addEventListener('input', () => {
-    const time = Number(seekCam.value);
-    if (mixer.readyState) { mixer.currentTime = time; syncCamTime(); }
-  });
+  ['playing', 'pause', 'ended', 'error'].forEach(event => mixer.addEventListener(event, syncCam));
+  mixer.addEventListener('timeupdate', syncCamTime);
+  mixer.addEventListener('loadedmetadata', () => queuedSeek === null ? syncCamTime() : cueTrack(queuedSeek));
+  syncCam();
 
-  mixer.addEventListener('loadedmetadata', () => { if (cam.open) syncCamTime(); });
-  const camView = $('.cam-view', cam);
   function showCam() {
     $$('img[data-src]', cam).forEach(img => {
-      const sleeve = img.closest('.cam-sleeve');
-      if (sleeve) img.addEventListener('load', () => { sleeve.hidden = false; }, { once: true });
       img.addEventListener('error', () => {
-        (sleeve || img).hidden = true;
-        if (!sleeve) $('.cam-photo-credit', cam).hidden = true;
+        const print = img.closest('.cam-sleeve');
+        if (print) {
+          const wall = print.closest('.wall');
+          print.hidden = true;
+          wall.dispatchEvent(new Event('scroll'));
+        } else {
+          img.hidden = true;
+          $('.cam-photo-credit', cam).hidden = true;
+        }
       }, { once: true });
       img.src = img.dataset.src;
       img.removeAttribute('data-src');
     });
     syncCam();
   }
-  $$('.cam-print', cam).forEach((button, i) => button.addEventListener('click', () => {
-    const src = $('img', button), full = $('img', camView);
-    if (!src.naturalWidth) return;
-    full.src = src.currentSrc;
-    full.alt = src.alt;
-    $$('p', camView).forEach((p, n) => { p.hidden = n !== i; });
-    camView.showModal();
-  }));
-  $('.rm-x', camView).addEventListener('click', () => camView.close());
-  camView.addEventListener('click', e => { if (e.target === camView) camView.close(); });
 
-  // Reserve the hall before the door moves. Only one room can own the
-  // modal, the scroll lock and the return focus, including during exit.
-  let visit = null;
-  function openRoom(door, dlg) {
-    if (visit || dlg.open || !dlg.showModal) return;
-    const current = visit = { door, dlg, closing: false, reveal: null };
-    door.classList.add('is-ajar');
-    const portrait = $('.rm-media img, .cam-print img, .rm-name .wall img', dlg);
-    if (portrait) portrait.loading = 'eager';
-    current.timer = after(reduce ? 0 : 240, () => {
-      if (visit !== current) return;
-      const r = door.getBoundingClientRect();
-      root.classList.add('dialog-open');
-      dlg.showModal();
-      dlg.scrollTop = 0;
-      if (dlg === $('#rm-deedee')) reelOn();
-      if (dlg === cam) showCam();
-      $$('.wall', dlg).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
-      picks.forEach(k => { if (k.room === dlg) k.ready(); });
-      if (!reduce && dlg.animate) {
-        current.reveal = dlg.animate({ clipPath: [hole(r), full] },
-          { duration: 540, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
-      }
-    });
-  }
-  function closeRoom(dlg) {
-    const current = visit;
-    if (!current || current.dlg !== dlg || current.closing) return;
-    current.closing = true;
-    const { door, reveal } = current;
-    clearTimeout(current.timer);
-    $('video', dlg)?.pause();
-    const done = () => {
-      if (visit !== current) return;
-      if (dlg === $('#rm-deedee')) reelOff();
-      if (dlg === cam) stopMeters();
-      picks.forEach(k => { if (k.room === dlg) k.away(); });
-      if (dlg.open) dlg.close();
-      reveal?.cancel();
-      root.classList.remove('dialog-open');
-      door.classList.remove('is-ajar');
-      door.focus({ preventScroll: true });
-      visit = null;
-    };
-    if (!reveal || !reveal.currentTime) { done(); return; }
-    // Reverse the same effect from the current frame, even on an early Escape.
-    reveal.onfinish = done;
-    reveal.oncancel = done;
-    reveal.effect.updateTiming({ fill: 'both' });
-    reveal.updatePlaybackRate(-1.4);
-    reveal.play();
-  }
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && visit && !visit.dlg.open) {
-      e.preventDefault();
-      closeRoom(visit.dlg);
-    }
+  // Doors lead to a normal section in the hall. No separate windows or scroll traps.
+  const wing = $('#artist-wing'), hallDoors = $$('.rd[data-room]');
+  const artists = hallDoors.map(door => {
+    const room = $('#rm-' + door.dataset.room);
+    door.setAttribute('aria-controls', room.id);
+    door.setAttribute('aria-expanded', 'false');
+    return { door, room, name: $('h2', room).textContent };
   });
-  $$('.rd').forEach(d => d.addEventListener('click', () => {
-    if (visit) return;
-    const dlg = d.dataset.room && $('#rm-' + d.dataset.room);
-    if (dlg) { openRoom(d, dlg); return; }
+  let activeArtist = null;
+  const nearby = step => artists[(artists.indexOf(activeArtist) + step + artists.length) % artists.length];
+  const moveTo = (el, block = 'start') => el.scrollIntoView({ block, behavior: reduce ? 'instant' : 'smooth' });
+  function leaveArtist() {
+    if (!activeArtist) return;
+    const { door, room } = activeArtist;
+    $('video', room)?.pause();
+    if (room.id === 'rm-deedee') reelOff();
+    picks.forEach(k => { if (k.room === room) k.away(); });
+    room.hidden = true;
+    door.setAttribute('aria-expanded', 'false');
+    activeArtist = null;
+  }
+  function enterArtist(artist) {
+    const { door, room } = artist;
+    if (activeArtist !== artist) {
+      leaveArtist();
+      activeArtist = artist;
+      wing.hidden = room.hidden = false;
+      door.setAttribute('aria-expanded', 'true');
+      $('#artist-count').textContent = (artists.indexOf(artist) + 1) + ' / ' + artists.length;
+      $('#artist-prev').setAttribute('aria-label', 'Previous artist, ' + nearby(-1).name);
+      $('#artist-next').setAttribute('aria-label', 'Next artist, ' + nearby(1).name);
+      $('#next-artist b').textContent = nearby(1).name;
+      if (room.id === 'rm-deedee') reelOn();
+      if (room === cam) showCam();
+      picks.forEach(k => { if (k.room === room) k.ready(); });
+      $$('.wall', room).forEach(w => { w.scrollLeft = 0; w.dispatchEvent(new Event('scroll')); });
+      if (!reduce) room.animate?.({ opacity: [.45, 1], transform: ['translateY(12px)', 'translateY(0)'] }, { duration: 380, easing: 'ease-out' });
+    }
+    room.focus({ preventScroll: true });
+    moveTo(wing);
+  }
+  function backToDoors() {
+    if (!activeArtist) return;
+    const { door } = activeArtist;
+    leaveArtist();
+    wing.hidden = true;
+    door.focus({ preventScroll: true });
+    moveTo(door, 'center');
+  }
+  $$('.wing-hall').forEach(btn => btn.addEventListener('click', backToDoors));
+  $('#artist-prev').addEventListener('click', () => enterArtist(nearby(-1)));
+  $$('#artist-next, #next-artist').forEach(btn => btn.addEventListener('click', () => enterArtist(nearby(1))));
+  artists.forEach(artist => artist.door.addEventListener('click', () => {
+    if (!reduce) {
+      artist.door.classList.add('is-ajar');
+      after(590, () => artist.door.classList.remove('is-ajar'));
+    }
+    enterArtist(artist);
+  }));
+  $$('.rd:not([data-room])').forEach(d => d.addEventListener('click', () => {
     jolt(d, 'is-locked');
     if (soundOn) { audio.thump(250, 0.32); audio.thump(220, 0.26, 0.12); }
   }));
-  $$('.rm').forEach(dlg => {
-    $('.rm-x', dlg).addEventListener('click', () => closeRoom(dlg));
-    dlg.addEventListener('cancel', e => { e.preventDefault(); closeRoom(dlg); });
-  });
+  document.addEventListener('passchange', () => picks.forEach(k => { if (!k.room.hidden) k.ready(); }));
   // Give each room's clip the floor, then bring back the Backstage music if it was on.
   $$('.rm-media video').forEach(clip => {
     const box = clip.closest('.rm-media'), button = $('.rm-play', box);
     const label = button.dataset.clip || 'the clip';
     // The two guest rooms have waveforms sampled from their individual clips.
-    const track = $('.clip-track', box.closest('dialog'));
+    const track = $('.clip-track', box.closest('.rm'));
     if (track) {
       const slider = $('input', track), counter = $('.clip-info span', track), paths = $$('path', track);
       const bars = [...track.dataset.peaks].map((v, i) => {
@@ -1835,6 +2134,7 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       else clip.pause();
     });
     clip.addEventListener('play', () => {
+      if (clip.closest('.rm').hidden) { clip.pause(); return; }
       box.classList.add('is-playing');
       button.setAttribute('aria-label', 'Pause ' + label);
       wasOn = !mixer.paused;
@@ -1848,12 +2148,31 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
     };
     clip.addEventListener('pause', stop);
     clip.addEventListener('ended', stop);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting && !clip.paused) clip.pause();
+      }).observe(clip);
+    }
   });
 
   // Photo walls respond to swipes, arrow keys and buttons.
   $$('.wall').forEach(wall => {
     const box = wall.closest('.rm-wall'), shots = $$('li', wall), nEl = $('.wall-n', box), prev = $('.wall-prev', box), next = $('.wall-next', box);
-    let at = 0, tick = 0;
+    let tick = 0;
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'wall-view';
+    view.textContent = 'View all';
+    view.setAttribute('aria-pressed', 'false');
+    const head = $('.rm-wall-head', box) || $('.name-rule', box);
+    if (head.classList.contains('name-rule')) head.after(view);
+    else $('.rm-wall-tools', box).prepend(view);
+    view.addEventListener('click', () => {
+      const all = box.classList.toggle('wall-expanded');
+      view.setAttribute('aria-pressed', String(all));
+      view.textContent = all ? 'Slide view' : 'View all';
+      if (!all) { wall.scrollLeft = 0; mark(); }
+    });
     const mid = () => wall.scrollLeft + wall.clientWidth / 2;
     const centre = li => li.offsetLeft + li.offsetWidth / 2;
     const go = li => wall.scrollTo({ left: centre(li) - wall.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
@@ -1870,25 +2189,32 @@ noscript p { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; margin:
       return button;
     }) : [];
     const mark = () => {
+      if (!wall.clientWidth || box.classList.contains('wall-expanded')) return;
       const end = wall.scrollWidth - wall.clientWidth, m = mid();
+      const total = $('.wall-total', box);
+      if (total) total.textContent = shots.filter(s => !s.hidden).length;
+      box.classList.toggle('wall-fits', end <= 2);
       let best = 0, gap = Infinity;
       shots.forEach((li, i) => { const g = Math.abs(centre(li) - m); if (g < gap) { gap = g; best = i; } });
       // on a wide screen several photos show at once: at either end of the row, count from that end
       if (wall.scrollLeft <= 2) best = 0; else if (wall.scrollLeft >= end - 2) best = shots.length - 1;
       thumbs.forEach((button, i) => button.setAttribute('aria-current', String(i === best)));
-      at = best; nEl.textContent = best + 1; prev.disabled = wall.scrollLeft <= 2; next.disabled = wall.scrollLeft >= end - 2;
+      nEl.textContent = best + 1; prev.disabled = wall.scrollLeft <= 2; next.disabled = wall.scrollLeft >= end - 2;
     };
     // step to the next photo that is not already in the middle of the screen
     const step = dir => {
       const m = mid();
       const li = dir > 0 ? shots.find(x => centre(x) > m + 8) : shots.slice().reverse().find(x => centre(x) < m - 8);
       if (li) go(li);
+      else wall.scrollTo({ left: dir > 0 ? wall.scrollWidth : 0, behavior: reduce ? 'auto' : 'smooth' });
     };
     wall.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(mark); }, { passive: true });
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
-    const keys = strip ? wall.closest('dialog') : wall;
-    keys.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+    if ('ResizeObserver' in window) new ResizeObserver(mark).observe(wall);
+    else window.addEventListener('resize', mark);
+    const keys = strip ? wall.closest('.rm') : wall;
+    keys.addEventListener('keydown', e => { if (box.classList.contains('wall-expanded')) return; if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
   });
 
   $('#hand-back').addEventListener('click', () => { location.replace(location.pathname + location.search); });

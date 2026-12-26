@@ -5,6 +5,7 @@
   const keys = [...radio.querySelectorAll('[data-fm]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const precise = matchMedia('(hover: hover) and (pointer: fine)');
+  const parked = Number(dial.defaultValue);
   let saved = dial.valueAsNumber;
   let hover = null;
   let armed = null;
@@ -15,7 +16,8 @@
   function show(mhz) {
     const pos = (mhz - Number(dial.min)) / (dial.max - dial.min);
     radio.style.setProperty('--station', (pos * 100).toFixed(2) + '%');
-    radio.style.setProperty('--sweep', ((pos - .5) * 125).toFixed(2) + 'deg');
+    // At rest both witness marks point straight up. The engraved faces stay fixed.
+    radio.style.setProperty('--sweep', ((mhz - parked) * 4).toFixed(2) + 'deg');
     for (const key of keys) key.classList.toggle('tuned', Number(key.dataset.fm) === mhz);
   }
   function tune(mhz) {
@@ -75,6 +77,7 @@
   });
   dial.addEventListener('input', () => tune(dial.valueAsNumber));
   dial.addEventListener('focus', () => show(saved));
+  show(saved);
   radio.addEventListener('pointermove', e => {
     if (!precise.matches || reduced.matches) return;
     const box = radio.getBoundingClientRect();

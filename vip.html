@@ -156,89 +156,44 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 /* ---------- inside: the pass on its lanyard ---------- */
 .hero { --side: max(0px, calc((100vw - 1310px) / 2)); position: relative; isolation: isolate; display: grid; justify-items: center; align-content: start; gap: clamp(26px, 4vh, 40px); padding: 0 calc(var(--gutter-r) + var(--side)) clamp(52px, 5vw, 64px) calc(var(--gutter-l) + var(--side)); overflow: clip; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 62% at 50% -6%, rgba(244, 221, 157, 0.17), transparent 70%), radial-gradient(120% 80% at 50% 30%, #171210 0%, #0a0807 70%); }
-/* Both copies of the pass use the same 4:5 print. The clear sleeve sits outside it. */
+/* The strap and clasp sit outside the same print used for the souvenir. */
 :root { --pass-width: clamp(300px,36.5vw,380px); }
-@media (max-width: 760px) { :root { --pass-width: min(71vw,328px); } }
+@media (max-width: 760px) {
+  :root { --pass-width: min(71vw,328px); }
+}
 .rig {
-  width: calc(var(--pass-width) / .95); container-type: inline-size; perspective: 900px;
-  touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none;
+  width: var(--pass-width); container-type: inline-size;
+  touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none;
 }
-.rig:active { cursor: grabbing; }
-.fall { transform-origin: 50% 0; }
-.lanyard { display: grid; justify-items: center; transform-origin: 50% 0; transform: rotate(var(--sw, 0rad)); will-change: transform; }
-.strap { width: 6.4cqi; height: calc(clamp(84px, 14svh, 132px) + env(safe-area-inset-top, 0px)); background: repeating-linear-gradient(180deg, #ad2018 0 3px, #8c1711 3px 6px); box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.28), inset -2px 0 0 rgba(0, 0, 0, 0.28), 0 0 18px rgba(0, 0, 0, 0.5); }
-.clip { position: relative; z-index: 2; width: 9cqi; height: 12.5cqi; margin: -1px 0 -7.6cqi; background: linear-gradient(90deg, #6b665f, #eeeae1 42%, #8a847b 62%, #56514b); clip-path: polygon(26% 0, 74% 0, 74% 34%, 100% 52%, 100% 100%, 72% 100%, 72% 66%, 28% 66%, 28% 100%, 0 100%, 0 52%, 26% 34%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
-.pass {
-  position: relative; width: 100%; aspect-ratio: 5 / 8; padding: 9.4cqi 2.5cqi 2.5cqi; border-radius: 7.1cqi;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform;
-  background: linear-gradient(152deg,#fffcf028,#fff6db08 46%,#fff6db16);
-  box-shadow: inset 0 0 0 1px #fff7e03d, inset 0 2px 2px #fff8dd15, 0 30px 64px #0009,0 6px 16px #0008;
+.rig, .encore-art { perspective: 1000px; }
+.fall, .lanyard { transform-origin: 44.55% 0; }
+.lanyard { display: grid; justify-items: center; perspective: 1000px; transform: rotate(var(--sw,0rad)); }
+.strap, .clip { position: relative; left: -5.45cqi; z-index: 2; pointer-events: none; }
+.strap {
+  width: 6.8cqi; height: calc(clamp(84px, 14svh, 132px) + env(safe-area-inset-top,0px));
+  background: linear-gradient(90deg,#21020099,#ffc39a33 10%,transparent 20% 74%,#43070566 88%,#ffc49940 94%,#280300a6),
+    repeating-linear-gradient(27deg,#ff977226 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-27deg,#460b0a44 0 1px,transparent 1px 3px),linear-gradient(#66110e,#b92721 56%,#8d1713);
+  box-shadow: 3px 0 8px #06000060;
 }
-.pass-hole {
-  position: absolute; top: 3cqi; left: 50%; width: 17cqi; height: 3.6cqi; transform: translateX(-50%);
-  border-radius: 99px; background: #060504; box-shadow: inset 0 1px 2px #000,0 0 0 1px #ffffff29;
+.strap::after {
+  content:""; position:absolute; inset:auto 0 1.5cqi; height:5.5cqi;
+  border-block:1px dashed #edb49370; background:linear-gradient(90deg,transparent 44%,#6c100f66);
 }
-.card {
-  position: relative; isolation: isolate; height: 100%; width: 100%;
-  border-radius: 4.7cqi; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr);
-  grid-template-rows: 52% 4.6% minmax(0,1fr); background: #100e0c; color: var(--ivory);
+.clip {
+  --alloy: linear-gradient(90deg,#382b21,#b8976a 7%,#fff9dd 15%,#90734f 28%,#f5d9a8 65%,#fffae0 81%,#806445 94%,#453021);
+  width: 8cqi; height: 3.7cqi; border: .53cqi solid #b19366; border-radius: 1cqi;
+  margin: -.6cqi 0 4.3cqi; box-shadow: inset 0 .24cqi .28cqi #fff4cdab,0 .2cqi .35cqi #000c;
 }
-.card::after {
-  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
-  box-shadow: inset 0 0 0 .7cqi #f3d9a8, inset 0 0 0 1.1cqi #332816;
-  background: linear-gradient(135deg,#8f6639,#fff9d8 24%,#ceae7b 40%,#fff5cf 63%,#98591e 85%,#ffeebe);
-  padding: .77cqi;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
+.clip::before, .clip::after { content: ""; position: absolute; left: 50%; transform:translateX(-50%); background:var(--alloy); }
+.clip::before { width: 2.8cqi; height: 6.7cqi; top: 1.4cqi; border-radius: .6cqi; }
+.clip::after {
+  width: 9.6cqi; height: 4.8cqi; top: 5.9cqi; border-radius: 1.1cqi 1.1cqi .65cqi .65cqi;
+  background: radial-gradient(circle at 50% 46%,#ffe6ae 0 8%,#65503b 10% 13%,transparent 15%),var(--alloy);
+  box-shadow: inset 0 1px #fff6d5b3,inset 0 -.5cqi .45cqi #33210da1,0 .4cqi .65cqi #0009;
 }
-.card-top {
-  position: relative; text-align: center;
-  background: linear-gradient(#100e0cd6,#100e0c30 41%,transparent 72%,#100e0c59),
-    url(assets/img/legacy-encore.webp) center bottom / 180% auto no-repeat, #100e0c;
-}
-.card-top img {
-  position: absolute; width: 81%; top: 18%; left: 9.5%;
-  filter: drop-shadow(0 1cqi 1.2cqi #0c0302cc); -webkit-user-drag: none;
-}
-.card-top span {
-  display: block; padding-top: 5.2cqi; font: 600 3cqi/1 var(--sans);
-  letter-spacing: .18em; text-transform: uppercase; color: #f7e5c1;
-}
-.card-foil {
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
-  background: linear-gradient(100deg,#b8873a,#fff5d6 14%,#e6d2f2 27%,#f4dd9d 40%,#cfe8e1 53%,#fff5d6 66%,#f1d2d8 79%,#cba050 92%,#b8873a) calc(var(--mx, 30%) * 1.6) 0 / 320% 100%;
-  box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #0005;
-}
-.card-foil span { font: 700 2.35cqi/1 var(--sans); letter-spacing: .28em; white-space: nowrap; color: #140d049e; }
-.card-body { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 3cqi 6cqi 4cqi; }
-.card-access {
-  font: 600 14.4cqi/1 var(--display); white-space: nowrap; letter-spacing: -.055em; color: #e6cd8e;
-  text-align: center;
-}
-.card-access em { font-weight: 400; margin-left: .13em; }
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .card-access { background: linear-gradient(104deg,#cba050,#fff5d6 16%,#ecd391 32%,#f0d3f5 46%,#ecd391 58%,#fff5d6 74%,#d2ad5e 88%,#cba050) var(--mx,30%) 0 / 260% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-}
-.card-meta, .card-foot { display: flex; justify-content: space-between; align-items: baseline; }
-.card-meta {
-  padding-block: 1.65cqi .8cqi; border-top: 1px solid #e6cca244;
-  font: 550 3.45cqi/1 var(--sans); letter-spacing: .055em; font-variant-numeric: tabular-nums; color: #e6d5bd;
-}
-.card-meta b { font-weight: 650; color: var(--ivory); }
-.card-name {
-  display: flex; justify-content: center; align-items: center; height: 14.6cqi; border-radius: .7cqi; white-space: nowrap;
-  background: linear-gradient(175deg,#fff5e1,#e4d2ad); color: #1b1410;
-  font: 400 9.6cqi/1 var(--brush); box-shadow: inset 0 1px 0 #ffffff99,0 2px 7px #0008;
-}
-.card-name span { display: block; flex: none; transform: translateY(-.6cqi) rotate(-1deg) scale(var(--fit,1)); }
-.card-name.is-blank { color: #695a49; }
-.card-foot { font: 520 3cqi/1 var(--sans); letter-spacing: .05em; color: #c9b597; }
-.card-glare {
-  position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(circle at var(--mx,30%) var(--my,22%),#fffaeb1c,#fffaeb05 34%,transparent 56%),
-    linear-gradient(112deg,transparent 34%,#fffaeb10 47%,transparent 58%) calc(var(--mx,30%) * 1.2) 0 / 220% 100%;
-}
+.pass { width: 100%; cursor: grab; transform-origin: 44.55% 0; transform: rotateX(var(--lift,0deg)) rotateY(var(--turn,0deg)); }
+.pass:active { cursor: grabbing; }
 
 .hero-copy { width: 100%; max-width: 560px; display: grid; justify-items: start; gap: 18px; }
 .hero-copy h1 { font-size: clamp(46px, 12.4vw, 76px); }
@@ -248,6 +203,23 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .sign input { width: 100%; height: 48px; padding: 0 2px 2px; border: 0; border-bottom: 1px solid rgba(239, 228, 207, 0.36); border-radius: 0; background: transparent; color: var(--ivory); font: 400 26px/1 var(--brush); outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.3s; }
 .sign input::placeholder { color: var(--dust); }
 .sign input:focus { border-bottom-color: var(--gold); }
+.pass-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px clamp(16px,2vw,28px); }
+#hero-save {
+  display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+  min-height: 46px; color: var(--gold-hi); font: 550 15px/1 var(--sans);
+}
+#hero-save svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+#hero-save:hover { color: #fffaf0; }
+#hero-save[aria-disabled="true"] { cursor: progress; }
+@media (max-width: 360px) {
+  .pass-actions .btn-red { padding-inline: 18px; }
+  #hero-save { font-size: 14px; gap: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hero-save svg { transition: transform .3s var(--ease); }
+  #hero-save:hover svg { transform: translateY(2px); }
+}
+
 @media (min-width: 761px) {
   .hero { grid-template-columns: minmax(0,1.26fr) minmax(0,1fr); column-gap: 0; align-items: start; justify-items: start; }
 
@@ -633,13 +605,13 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 #encore-title { margin: 22px 0 0 -.04em; font: 600 clamp(48px,6.75vw,94px)/1 var(--sans); letter-spacing: -.055em; word-spacing: .04em; color: #fff8ec; }
 #encore-title em { color: var(--gold); letter-spacing: -.04em; word-spacing: .02em; font: italic 400 1.13em/1 var(--display); }
 .encore-art { grid-area: 1 / 2 / -1 / 3; width: var(--pass-width); justify-self: center; perspective: 1000px; }
-.encore-print {
-  position: relative; overflow: hidden; border-radius: 5% / 4%; background: #17130e;
+.pass-print {
+  position: relative; width: 100%; overflow: hidden; border-radius: 5% / 4%; background: #17130e;
   box-shadow: 0 30px 58px #040301cf, 0 3px 5px #040201aa, 0 2px 0 1px #725134;
   transform: rotate(-5deg) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
 }
-#souvenir { width: 100%; height: auto; display: block; }
-.encore-print::after {
+.pass-print canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; display: block; }
+.pass-print::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   box-shadow: inset 0 0 0 1px #fff4bd9c, inset 0 0 2px 2px #ffe2d446;
   background: linear-gradient(118deg, transparent 34%, #decaff18 42%, #ffeaca48 46%, #b4e8ff28 50%, transparent 58%) var(--gleam,88%) 0 / 300% 100%;
@@ -831,7 +803,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
   #rm-noah .wall { grid-template-columns: 1fr 1fr; }
   :is(#rm-deedee,#rm-abizzle,#rm-noah) .wall-who { font-size: 12px; margin-top: 5px; }
 }
-.hero-copy h1 { word-spacing: .055em; }
+.hero-copy h1 { word-spacing: .07em; }
 @media (max-width: 760px) {
   .strap { height: calc(clamp(54px,9svh,80px) + env(safe-area-inset-top,0px)); }
   .hero { row-gap: 24px; }
@@ -890,18 +862,9 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           <div class="lanyard" id="lanyard">
             <i class="strap" aria-hidden="true"></i>
             <i class="clip" aria-hidden="true"></i>
-            <div class="pass" id="pass" role="img" aria-label="Your backstage pass. All access.">
-              <i class="pass-hole"></i>
-              <div class="card">
-                <div class="card-top"><img src="assets/img/wordmark-1196.webp" width="1196" height="438" alt=""><span>The legacy continues.</span></div>
-                <div class="card-foil"><span>KOOL SKOOL　 ✦　 BACKSTAGE　 ✦　 KOOL SKOOL</span></div>
-                <div class="card-body">
-                  <p class="card-access">All <em>Access</em></p>
-                  <p class="card-meta"><b id="pass-no">VIP</b><span id="pass-date"></span></p>
-                  <p class="card-name is-blank" id="pass-name"><span>Sign here</span></p>
-                  <p class="card-foot"><span>Backstage VIP</span><span>koolskoolmusic.com</span></p>
-                </div>
-                <i class="card-glare"></i>
+            <div class="pass" id="pass">
+              <div class="card pass-print">
+                <canvas id="hanging-pass" width="1200" height="1500" role="img" aria-label="Kool Skool backstage pass"></canvas>
               </div>
             </div>
           </div>
@@ -914,7 +877,13 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           <label for="name">Your name</label>
           <input id="name" name="name" type="text" maxlength="24" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Sign here">
         </form>
-        <a class="btn-red" href="#band"><span>Meet the band</span></a>
+        <div class="pass-actions">
+          <a class="btn-red" href="#band"><span>Meet the band</span></a>
+          <a id="hero-save" download="Kool-Skool-Backstage.png" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            Save pass
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1316,7 +1285,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           <h2 id="encore-title">Take the night<br><em>with you.</em></h2>
         </header>
         <div class="encore-art">
-          <div class="encore-print">
+          <div class="encore-print pass-print">
             <canvas width="1200" height="1500" id="souvenir" role="img" aria-label="Kool Skool backstage pass"></canvas>
           </div>
         </div>
@@ -1489,6 +1458,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     cue.textContent = '';
     frame.classList.remove('is-asked');
     pass = { n: kept ? kept.n : 0, name: '', at: (kept && kept.at) || Date.now() }; save();
+    drawPass();
     issue();
     if (soundOn) { audio.thump(200, 0.5, 0.12); audio.thump(140, 0.55, 0.32); }
     after(reduce ? 0 : 620, () => { alley.classList.add('is-open'); openUp(); fizz(); });
@@ -1497,71 +1467,83 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
   }
 
   /* ---------- inside ---------- */
-  const rig = $('#rig'), fall = $('#fall'), lanyard = $('#lanyard'), passEl = $('#pass'), nameEl = $('#pass-name'), nameIn = $('#name');
+  const rig = $('#rig'), fall = $('#fall'), lanyard = $('#lanyard'), passEl = $('#pass'), nameIn = $('#name');
   const pad = n => String(n).padStart(4, '0');
-  const fitSignature = () => {
-    if (!nameEl.clientWidth) return;
-    const ink = $('span',nameEl);
-    ink.style.setProperty('--fit', Math.min(1, nameEl.clientWidth * .94 / Math.max(1,ink.offsetWidth)));
-  };
-  if ('ResizeObserver' in window) {
-    const sizes = new ResizeObserver(fitSignature);
-    sizes.observe(nameEl);
-    sizes.observe($('span',nameEl));
-  } else window.addEventListener('resize',fitSignature);
+  const passNumber = () => pass?.n ? 'No. ' + pad(pass.n) : 'VIP';
+  function issued() {
+    const d = new Date(pass.at || Date.now());
+    return 'Issued ' + [d.getMonth() + 1, d.getDate(), d.getFullYear() % 100].map(x => String(x).padStart(2, '0')).join('.');
+  }
   function drawPass() {
     if (!pass) return;
-    $('#pass-no').textContent = pass.n ? 'No. ' + pad(pass.n) : 'VIP';
-    const d = new Date(pass.at || Date.now());
-    $('#pass-date').textContent = 'Issued ' + [d.getMonth() + 1, d.getDate(), d.getFullYear() % 100].map(x => String(x).padStart(2, '0')).join('.');
-    const nm = (pass.name || '').trim();
-    $('span',nameEl).textContent = nm || 'Sign here';
-    nameEl.classList.toggle('is-blank', !nm);
-    fitSignature();
-    passEl.setAttribute('aria-label', 'Your backstage pass. All access.' + (pass.n ? ' Number ' + pass.n + '.' : '') + (nm ? ' Signed ' + nm + '.' : ''));
     document.dispatchEvent(new Event('passchange'));
     $('#hi-mail').href = 'mailto:koolskoolmusic@gmail.com?subject=' + encodeURIComponent('Made it backstage' + (pass.n ? ', pass No. ' + pad(pass.n) : ''));
   }
-  nameIn.addEventListener('input', () => { if (!pass) return; pass.name = nameIn.value.slice(0, 24); drawPass(); kick((Math.random() - 0.5) * 0.5); });
+  nameIn.addEventListener('input', () => {
+    if (!pass) return;
+    pass.name = nameIn.value.slice(0,24);
+    drawPass();
+  });
   $('#sign').addEventListener('submit', e => { e.preventDefault(); nameIn.blur(); });
 
-  // the pass hangs: it swings when it drops, when the page moves and when it is dragged, and the foil follows
-  let th = 0, om = 0, pull = null, rx = 0, ry = 0, tx = 0, ty = 0, gx = 0, gy = 0, held = false, live = false, seen = true, last = 0, lastY = 0;
-  function kick(v) { om += v; }
-  function step(t) {
-    if (!live) return;
-    const dt = Math.min(0.034, (t - last) / 1000) || 0.016; last = t;
-    om += (-34 * th - 1.9 * om + (pull === null ? 0 : (pull - th) * 150 - om * 9)) * dt;
-    th = clamp(th + om * dt, -0.6, 0.6);
-    const sway = held ? 0 : 1;
-    const ax = tx + gx + Math.sin(t / 1900) * 2.4 * sway, ay = ty + gy + Math.cos(t / 2600) * 5.5 * sway;
-    rx += (ax - rx) * Math.min(1, dt * 7); ry += (ay - ry) * Math.min(1, dt * 7);
-    lanyard.style.setProperty('--sw', th.toFixed(4) + 'rad');
-    passEl.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-    passEl.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-    passEl.style.setProperty('--mx', clamp(50 + ry * 3.4 + th * 70, 0, 100).toFixed(1) + '%');
-    passEl.style.setProperty('--my', clamp(34 - rx * 4, 0, 100).toFixed(1) + '%');
-    requestAnimationFrame(step);
-  }
+  // Keep the clasp anchored. Stop drawing once the strap settles.
+  let th = 0, om = 0, pull = null, rx = 0, ry = 0, tx = 0, ty = 0;
+  let held = null, seen = true, last = 0, lastY = 0, frameId = 0;
   function hang() {
-    const want = seen && !document.hidden && !reduce && root.classList.contains('is-in');
-    if (want && !live) { live = true; last = performance.now(); requestAnimationFrame(step); }
-    else if (!want) live = false;
+    if (frameId || !seen || document.hidden || reduce || !root.classList.contains('is-in')) return;
+    last = performance.now();
+    frameId = requestAnimationFrame(step);
   }
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; hang(); }).observe(rig);
-  document.addEventListener('visibilitychange', hang);
-  rig.addEventListener('pointerdown', e => { held = true; rig._x = e.clientX; rig._th = th; try { rig.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ } });
-  rig.addEventListener('pointermove', e => {
-    const r = passEl.getBoundingClientRect();
-    ty = clamp(((e.clientX - r.left) / r.width - 0.5) * 30, -17, 17);
-    tx = clamp(-((e.clientY - r.top) / r.height - 0.5) * 20, -12, 12);
-    if (held) pull = clamp(rig._th + (e.clientX - rig._x) / 300, -0.5, 0.5);
-  });
-  const letGo = () => { held = false; pull = null; tx = 0; ty = 0; };
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => rig.addEventListener(n, letGo));
-  addEventListener('scroll', () => { const y = scrollY; kick(clamp((y - lastY) * 0.012, -0.9, 0.9)); lastY = y; }, { passive: true });
-  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
-    addEventListener('deviceorientation', e => { if (e.gamma === null || e.beta === null) return; gy = clamp(e.gamma / 2.6, -15, 15); gx = clamp((45 - e.beta) / 4, -10, 10); }, { passive: true });
+  function step(t) {
+    frameId = 0;
+    if (!seen || document.hidden) return;
+    const dt = clamp((t - last) / 1000,.001,.034);
+    last = t;
+    om += (pull === null ? -38 * th - 5.1 * om : (pull - th) * 168 - om * 17) * dt;
+    th = clamp(th + om * dt, -.24,.24);
+    rx += (tx - rx) * Math.min(1, dt * 11);
+    ry += (ty - ry) * Math.min(1, dt * 11);
+    const settled = Math.abs(om) < .002 && Math.abs(th - (pull ?? 0)) < .0006 &&
+      Math.abs(rx-tx) + Math.abs(ry-ty) < .02;
+    if (settled) { th = pull ?? 0; om = 0; rx = tx; ry = ty; }
+    lanyard.style.setProperty('--sw', th.toFixed(4) + 'rad');
+    passEl.style.setProperty('--lift', rx.toFixed(2) + 'deg');
+    passEl.style.setProperty('--turn', ry.toFixed(2) + 'deg');
+    passEl.style.setProperty('--gleam', clamp(88 + ry * 6 + th * 140, 5, 98).toFixed(1) + '%');
+    if (!settled) frameId = requestAnimationFrame(step);
+  }
+  if (!reduce) {
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      if (seen) { lastY = scrollY; hang(); }
+    }).observe(rig);
+    document.addEventListener('visibilitychange', hang);
+    passEl.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      held = { id:e.pointerId, x:e.clientX, angle:th };
+      passEl.setPointerCapture(e.pointerId);
+    });
+    passEl.addEventListener('pointermove', e => {
+      if (!e.isPrimary) return;
+      const r = passEl.getBoundingClientRect();
+      ty = clamp(((e.clientX - r.left) / r.width - .5) * 16,-8,8);
+      tx = clamp((.5 - (e.clientY - r.top) / r.height) * 12,-6,6);
+      if (held) pull = clamp(held.angle + (e.clientX - held.x) / r.height,-.21,.21);
+      hang();
+    });
+    const release = e => {
+      if (!e.isPrimary || (held && e.pointerId !== held.id)) return;
+      held = pull = null;
+      tx = ty = 0;
+      hang();
+    };
+    ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(n => passEl.addEventListener(n,release));
+    addEventListener('scroll', () => {
+      const dy = scrollY - lastY; lastY = scrollY;
+      if (!seen || held || !root.classList.contains('is-in')) return;
+      om = clamp(om + dy * .0024,-.38,.38);
+      hang();
+    }, { passive:true });
   }
 
   function enter() {
@@ -1576,7 +1558,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
 
     hang();
     after(60, () => root.classList.remove('is-through'));
-    if (!reduce && fall.animate) { fall.animate([{ transform: 'translateY(-118%)' }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'cubic-bezier(0.22, 1.2, 0.36, 1)' }); th = 0.34; om = -0.6; }
+    if (!reduce && fall.animate) { fall.animate([{ transform: 'translateY(-118%)' }, { transform: 'translateY(0)' }], { duration: 870, easing: 'cubic-bezier(.2,1.08,.34,1)' }); th = .13; om = -.38; }
     $('#hero-h').focus({ preventScroll: true });
   }
 
@@ -1805,7 +1787,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       room,
       ready() {
         opened = performance.now();
-        const no = $('#pass-no').textContent.trim(), nm = (pass && pass.name || '').trim();
+        const no = passNumber(), nm = (pass && pass.name || '').trim();
         noEl.textContent = /\d/.test(no) ? no : 'Backstage';
         forEl.textContent = nm ? 'for ' + nm : 'VIP guest';
         const fit = (el, width) => {
@@ -1827,8 +1809,11 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
   // Render the visitor's own souvenir on this device. Nothing is posted to a service.
   (() => {
     const canvas = $('#souvenir'), ctx = canvas.getContext('2d');
+    const hanging = $('#hanging-pass'), mirror = hanging.getContext('2d');
     const download = $('#save-pass'), sign = $('#sign-pass'), editor = $('#encore-sign'), field = $('#encore-name');
     const tilt = $('.encore-art'), print = $('.encore-print');
+    const saveLinks = [$('#hero-save'),download];
+    let beforeEdit = '';
     if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
       tilt.addEventListener('pointermove', e => {
         const rect = tilt.getBoundingClientRect(), x = (e.clientX - rect.left) / rect.width, y = (e.clientY - rect.top) / rect.height;
@@ -1843,7 +1828,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     function edit(open) {
       sign.setAttribute('aria-expanded', String(open));
       editor.hidden = !open;
-      if (open) { field.value = nameIn.value; field.focus(); }
+      if (open) { beforeEdit = field.value = nameIn.value; field.focus(); field.select(); }
       else sign.focus({preventScroll:true});
     }
     sign.addEventListener('click', () => edit(editor.hidden));
@@ -1853,7 +1838,13 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     });
     editor.addEventListener('submit', e => { e.preventDefault(); edit(false); });
     editor.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); edit(false); }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        field.value = beforeEdit;
+        field.dispatchEvent(new Event('input'));
+        edit(false);
+      }
     });
 
     const loadImage = file => new Promise(resolve => {
@@ -1868,8 +1859,8 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       return g;
     };
     function paint([scene,wordmark]) {
-      const nm = (pass.name || '').trim(), serial = pass.n ? 'NO. ' + pad(pass.n) : 'VIP';
-      canvas.setAttribute('aria-label', 'Kool Skool backstage pass' + (nm ? ' for ' + nm : '') + ', ' + serial + ', ' + $('#pass-date').textContent);
+      const nm = (pass.name || '').trim(), serial = passNumber().toUpperCase();
+      canvas.setAttribute('aria-label', 'Kool Skool backstage pass' + (nm ? ' for ' + nm : '') + ', ' + serial + ', ' + issued());
       const cream = '#fff0d3', amber = '#dbb47b', black = '#100e0c';
       const foil = ramp(0,1500,1200,0,[[0,'#5f4629'],[.17,'#fff6c9'],[.29,'#b39064'],[.47,'#fcf5df'],[.52,'#b5a893'],[.71,'#dba864'],[.82,'#fff8d9'],[1,'#946431']]);
       function rect(x,y,w,h,color) { ctx.fillStyle = color; ctx.fillRect(x,y,w,h); }
@@ -1896,10 +1887,29 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       else label('Kool Skool',600,444,'italic 600 198px "KS Display", serif');
       label('BACKSTAGE',600,979,'700 192px "KS Sans", sans-serif',cream,'center',1068,-7);
       rect(74,1040,1052,2,'#77654b');
-      label(nm || 'All Access',600,1208,'italic 400 146px "KS Display", serif',cream,'center',1018,-3);
+      const signature = nm || 'All Access';
+      ctx.font = 'italic 400 146px "KS Display", serif';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '-3px';
+      const measured = value => ctx.measureText(value).width;
+      const length = measured(signature);
+      const words = signature.split(/\s+/);
+      if (length > 1900 && words.length > 1) {
+        // Balance longer names across two lines, keeping each word intact.
+        let lines, widest = Infinity;
+        for (let i=1; i<words.length; i++) {
+          const pair = [words.slice(0,i).join(' '),words.slice(i).join(' ')];
+          const w = Math.max(...pair.map(measured));
+          if (w < widest) { lines = pair; widest = w; }
+        }
+        const size = Math.max(64,Math.min(94,Math.floor(146 * 1008 / widest)));
+        lines.forEach((line,i) => label(line,600,1140 + i * 100,'italic 400 ' + size + 'px "KS Display", serif',cream,'center',1018,-size/49));
+      } else {
+        const size = Math.max(70,Math.min(146,Math.floor(146 * 1008 / length)));
+        label(signature,600,1156 + Math.round(size * .355),'italic 400 ' + size + 'px "KS Display", serif',cream,'center',1018,-size/49);
+      }
       rect(74,1272,1052,2,'#77654b');
       label('VIP',75,1406,'700 108px "KS Sans", sans-serif',foil,'left',250,-6);
-      label($('#pass-date').textContent.toUpperCase(),1126,1382,small,cream,'right',487,4);
+      label(issued().toUpperCase(),1126,1382,small,cream,'right',487,4);
       // Offset grooves catch a different tint at each point across the foil.
       ctx.strokeStyle = foil; ctx.lineWidth = 2.8;
       for (let i=0;i<31;i++) {
@@ -1907,45 +1917,60 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       }
       ctx.restore();
     }
-    let resources, preparing, update, revision = 0, lastURL;
-    const prepare = () => {
-      if (!pass || !ctx) return;
-      sign.textContent = (pass.name || '').trim() ? 'Edit my name' : 'Add my name';
+    // Only encode the PNG once typing pauses. Both prints update in the same frame.
+    const assets = Promise.all([loadImage('legacy-encore.webp'), loadImage('wordmark-1196.webp'),
+      document.fonts?.load('700 192px "KS Sans"').catch(() => {}),
+      document.fonts?.load('italic 146px "KS Display"').catch(() => {})]);
+    let version = 0, lastURL, pending, captionTimer, dataKey;
+    const caption = $('span',download), status = $('#save-status');
+    async function prepare() {
+      if (!pass || !ctx || !mirror) return;
+      const nm = (pass.name || '').trim();
+      sign.textContent = nm ? 'Edit my name' : 'Add my name';
       if (field.value !== nameIn.value) field.value = nameIn.value;
-      const seq = ++revision;
-      const caption = $('span',download);
-      download.removeAttribute('href');
-      download.setAttribute('aria-disabled','true');
-      clearTimeout(update);
-      clearTimeout(preparing);
-      preparing = setTimeout(() => { caption.textContent = 'Preparing pass…'; },350);
-      update = setTimeout(async () => {
-        resources ||= Promise.all([loadImage('legacy-encore.webp'),loadImage('wordmark-1196.webp'),
-          document.fonts?.load('700 192px "KS Sans"').catch(() => {}),
-          document.fonts?.load('italic 146px "KS Display"').catch(() => {})]);
-        const art = await resources;
-        if (revision !== seq) return;
-        paint(art);
+      const key = JSON.stringify([nm,pass.n,pass.at]);
+      if (dataKey === key) return;
+      dataKey = key;
+      const seq = ++version;
+      clearTimeout(pending);
+      clearTimeout(captionTimer);
+      for (const link of saveLinks) {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled','true');
+      }
+      captionTimer = setTimeout(() => { caption.textContent = 'Preparing pass…'; },350);
+      const art = await assets;
+      if (seq !== version) return;
+      paint(art);
+      mirror.drawImage(canvas,0,0);
+      hanging.setAttribute('aria-label',canvas.getAttribute('aria-label'));
+      pending = setTimeout(() => {
         canvas.toBlob(blob => {
-          if (seq !== revision) return;
-          clearTimeout(preparing);
+          if (seq !== version) return;
+          clearTimeout(captionTimer);
           if (!blob) {
+            dataKey = null;
             caption.textContent = 'Download unavailable';
-            const status = $('#save-status');
             status.classList.remove('sr');
             status.textContent = 'The pass couldn’t be saved. Try refreshing the page.';
             return;
           }
+          status.classList.add('sr');
+          status.textContent = '';
           if (lastURL) URL.revokeObjectURL(lastURL);
           lastURL = URL.createObjectURL(blob);
-          download.href = lastURL;
+          for (const link of saveLinks) {
+            link.href = lastURL;
+            link.removeAttribute('aria-disabled');
+          }
           caption.textContent = 'Save my pass';
-          download.removeAttribute('aria-disabled');
         }, 'image/png');
-      },100);
-    };
+      }, lastURL ? 135 : 0);
+    }
     document.addEventListener('passchange', prepare);
-    addEventListener('pagehide', () => { if (lastURL) URL.revokeObjectURL(lastURL); });
+    addEventListener('pagehide', e => {
+      if (!e.persisted && lastURL) URL.revokeObjectURL(lastURL);
+    });
   })();
 
   // The same full-screen viewer works across all six photo collections.

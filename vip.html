@@ -279,7 +279,10 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
 .rm-media.is-playing .rm-play { opacity: 0; }
 .rm-media figcaption { position: absolute; left: 16px; right: 14px; bottom: 14px; font: 400 clamp(19px, 1.7vw, 24px)/1.12 var(--brush); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9)); transition: opacity 0.4s; }
 .rm-media.is-playing figcaption { opacity: 0; }
-.rm-advisory { display: block; fill: #000; box-shadow: 0 0 0 1px #000; }
+#rm-noah .rm-advisory {
+  display: block; width: 130px; height: 80px; flex: none;
+  background: #000; outline: 1px solid #ffffff25;
+}
 .rm-copy { display: grid; justify-items: start; gap: 14px; }
 .rm-copy .rd-star { position: static; transform: none; width: 22px; height: 22px; }
 .rm-copy h2 { font-size: clamp(42px, 6vw, 86px); }
@@ -807,20 +810,36 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
 .wall-who b { color: var(--ivory); font-weight: 600; }
 .wall-who a { color: #f4da9f; text-underline-offset: .2em; }
 .wall-who a:hover { text-decoration: underline; }
-/* Cameron's cover and portrait share a single, full-width column. */
+/* Keep both full prints clear of the sticky navigation and zoom controls. */
 #rm-cameron .cam-studio { align-self: start; grid-template-columns: minmax(0,1fr); }
-#rm-cameron .rm-wall { width: min(95%,500px); padding: 0; border: 0; background: none; }
+#rm-cameron .rm-wall {
+  --photo-height: max(140px, calc(100svh - 126px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
+  width: min(95%,560px); padding: 0; border: 0; background: none;
+}
 #rm-cameron .rm-wall-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #rm-cameron .wall { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(20px,2vw,32px); }
+#rm-cameron .wall li {
+  width: min(100%,500px,var(--photo-height)); justify-self: center;
+  scroll-margin-top: calc(74px + env(safe-area-inset-top,0px));
+}
+#rm-cameron .wall li:last-child {
+  width: min(100%,calc(var(--photo-height) * 2 / 3)); padding-bottom: 36px;
+}
 #rm-cameron .wall button {
-  box-shadow: 0 1px 1px #000b,0 10px 24px #05030280,0 26px 55px -18px #050302b3;
-  background: #171511;
+  background: transparent;
+  box-shadow: 0 0 0 1px #ffedd255,0 10px 24px #05030280,0 26px 55px -18px #050302b3;
 }
-#rm-cameron .wall button::after {
-  content: ""; position: absolute; pointer-events: none; inset: 0;
-  border: 1px solid #ffedd273; box-shadow: inset 0 0 0 3px #100b0840;
+#rm-cameron .wall img { display: block; width: 100%; height: auto; object-fit: contain; }
+#rm-cameron .wall svg { --size: 28px; bottom: auto; top: calc(100% + 8px); right: 0; }
+#rm-cameron .cam-sleeve svg { right: auto; left: 0; }
+#dm-zoom .dm-zoom-scroll .cam-full {
+  --space: calc(100svh - 72px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  margin-top: calc(60px + env(safe-area-inset-top,0px));
+  max-height: var(--space); width: min(100%,calc(var(--space) * var(--photo-ratio)));
 }
-#rm-cameron .wall svg { --size: clamp(34px,3vw,42px); bottom: 13px; right: 13px; }
+@media (min-aspect-ratio: 5/4) and (min-height: 560px) {
+  #dm-zoom .dm-zoom-scroll .cam-full { --space: 100svh; margin-top: 0; }
+}
 #rm-cameron .cam-sleeve { position: relative; isolation: isolate; }
 /* A sliver of grooved vinyl sits behind the square sleeve, clear of the image. */
 #rm-cameron .cam-sleeve::before {
@@ -833,7 +852,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
   box-shadow: 1px 0 0 #e7d1ac75,7px 11px 19px #000a;
 }
 #rm-cameron .wall-who {
-  display: flex; align-items: center; column-gap: clamp(8px,1vw,14px); margin-top: 14px;
+  display: flex; align-items: center; column-gap: clamp(8px,1vw,14px); margin-top: 8px; min-height: 28px; padding-left: 38px;
   color: var(--ivory); font: italic 400 clamp(22px,2.1vw,30px)/1.1 var(--display); letter-spacing: -.035em;
 }
 #rm-cameron .wall-who::before { content: ""; order: 1; flex: 1; height: 1px; background: var(--cam-rule); }
@@ -864,8 +883,12 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     linear-gradient(135deg,transparent 44%,currentColor 45% 55%,transparent 56%);
 }
 /* Craig’s two original swipe galleries, with the shared full-screen viewer. */
-#rm-craig .rm-wall { border: 0; padding: 0; padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
-#rm-craig .rm-wall-head { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+#rm-craig .rm-wall {
+  --inset: clamp(14px, 2.6vw, 48px);
+  --wall-left: max(var(--inset), env(safe-area-inset-left, 0px));
+  --wall-right: max(var(--inset), env(safe-area-inset-right, 0px));
+  border: 0; padding: 0; padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+#rm-craig .rm-wall-head { max-width: none; margin: 0; padding: 0 var(--wall-right) 0 var(--wall-left); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 #rm-craig .rm-wall-head h3 { margin: 0; font-size: clamp(34px, 4.6vw, 64px); }
 #rm-craig .rm-wall-tools { display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
 #rm-craig .rm-wall-count { margin-right: 4px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--bone); }
@@ -874,7 +897,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
 #rm-craig .rm-wall-btn:hover { box-shadow: inset 0 0 0 1px rgba(236, 211, 145, 0.8); }
 #rm-craig .rm-wall-btn:disabled { opacity: 0.32; cursor: default; box-shadow: inset 0 0 0 1px rgba(239, 228, 207, 0.3); }
 #rm-craig .rm-wall-btn svg { width: 15px; height: 15px; stroke: var(--ivory); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-#rm-craig .wall { --h: clamp(300px, 62svh, 600px); --w: min(82vw, 560px); --edge: max(var(--gutter), calc((100vw - 1180px) / 2 + var(--gutter))); position: relative; display: flex; max-width: none; flex-wrap: nowrap; align-items: center; gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(20px, 3vw, 34px); padding: 8px var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+#rm-craig .wall { --h: clamp(300px, 62svh, 600px); --w: min(82vw, 560px); position: relative; display: flex; max-width: none; flex-wrap: nowrap; align-items: center; gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(20px, 3vw, 34px); padding: 8px var(--wall-right) 8px var(--wall-left); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 #rm-craig .wall::-webkit-scrollbar { display: none; }
 #rm-craig .wall:focus-visible { outline-offset: -4px; }
 #rm-craig .wall li { flex: 0 0 auto; width: min(var(--w), calc(var(--h) * var(--ar))); height: min(var(--h), calc(var(--w) / var(--ar))); aspect-ratio: var(--ar); scroll-snap-align: center; border-radius: 12px; overflow: hidden; background: #050404; box-shadow: 0 0 0 1px rgba(236, 211, 145, 0.6), 0 0 0 4px rgba(10, 8, 7, 0.92), 0 0 0 5px rgba(236, 211, 145, 0.2), 0 18px 40px rgba(0, 0, 0, 0.5); }
@@ -898,6 +921,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
 #rm-craig .wall-expanded .rm-wall-count, #rm-craig .wall-expanded .wall-next, #rm-craig .wall-expanded .wall-prev,
 #rm-craig .wall-fits .rm-wall-tools, #rm-craig .wall-fits .wall-view { display: none; }
 
+#rm-craig .rm-wall.wall-expanded .rm-wall-head { max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
 #rm-craig .rm-wall.wall-expanded .wall {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; height: auto;
   max-width: 1180px; overflow: visible; scroll-snap-type: none; padding: 12px var(--gutter);
@@ -1272,35 +1296,12 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           <input type="range" min="0" max="42" step="0.1" value="0" aria-label="Seek in BOFETON" aria-valuetext="0:00 of 0:42">
         </label>
       </div>
-      <svg class="rm-advisory" width="78" height="48" viewBox="0 0 78 48" role="img" aria-label="Parental Advisory — Explicit Lyrics" fill-rule="evenodd">
-        <path d="M0 0H78V48H0Z"/>
-        <path fill="#fff" d="M0 12H78V38H0Z"/>
-        <path fill="#fff" d="M2 1H5Q7 1 7 3V5Q7 7 5 7H4V11H2ZM4 3V5.5H5V3Z
-          M11 11L12.8 1H15.2L17 11H15L14.7 9H13.3L13 11ZM13.45 7.4H14.55L14 3Z
-          M22 1H25Q27 1 27 3V5Q27 6 26 6.3Q27 6.4 27 8V10L27.3 11H25.2L25 10V8Q25 7 24 7V11H22ZM24 3V5.5H25V3Z
-          M32 1H36.5V3H34V5H36V7H34V9H36.5V11H32Z
-          M41 1H43L45.2 7V1H47V11H45L42.8 5V11H41Z
-          M52 1H58V3H56V11H54V3H52Z
-          M61 11L62.8 1H65.2L67 11H65L64.7 9H63.3L63 11ZM63.45 7.4H64.55L64 3Z
-          M72 1H74V9H76.5V11H72Z"/>
-        <path d="M2 36L4 14H8L10 36H7L6.7 31H5.3L5 36ZM5.4 28H6.6L6 18Z
-          M12 14H15.5Q19 14 19 18V32Q19 36 15.5 36H12ZM15 17V33H15.5Q16.2 33 16.2 32V18Q16.2 17 15.5 17Z
-          M21 14H24L25 30L26 14H29L27 36H23Z
-          M31 14H34V36H31Z
-          M43 22H40V17.5Q40 16.5 39.5 16.5T39 17.5V21C39 23.5 43 24 43 28.5V33Q43 36.4 39.5 36.4T36 33V28H39V32.5Q39 33.5 39.5 33.5T40 32.5V29C40 26.5 36 26 36 21.5V17Q36 13.6 39.5 13.6T43 17Z
-          M46 17.5Q46 13.6 49.5 13.6T53 17.5V32.5Q53 36.4 49.5 36.4T46 32.5ZM48.8 17.5V32.5Q48.8 33.5 49.5 33.5T50.2 32.5V17.5Q50.2 16.5 49.5 16.5T48.8 17.5Z
-          M56 14H60Q63 14 63 18V22Q63 24 61.2 24.7Q63 25.1 63 28V33L63.5 36H60.4L60 33V28Q60 26 59 26V36H56ZM59 17V23H59.5Q60.2 23 60.2 22V18Q60.2 17 59.5 17Z
-          M66 14H69L70.5 23L72 14H75L72 28V36H69V28Z"/>
-        <path fill="#fff" d="M2 40H5.5V41.3H3.5V43H5V44.2H3.5V45.7H5.5V47H2Z
-          M7 40H8.5L9.2 42.5L10 40H11.5L10 43.5L11.5 47H10L9.2 44.5L8.5 47H7L8.4 43.5Z
-          M13 40H15.5Q17 40 17 41.5V43Q17 44.5 15.5 44.5H14.5V47H13ZM14.5 41.2V43.2H15.5V41.2Z
-          M19 40H20.5V45.7H22.5V47H19Z M24 40H25.5V47H24Z
-          M32 43H30.5V41.7Q30.5 41 30 41T29.5 41.7V45.3Q29.5 46 30 46T30.5 45.3V44H32V45.4Q32 47.1 30 47.1T28 45.4V41.6Q28 39.9 30 39.9T32 41.6Z
-          M34 40H35.5V47H34Z M37 40H41V41.3H39.7V47H38.3V41.3H37Z
-          M46 40H47.5V45.7H49.5V47H46Z M51 40H52.5L53.3 42.7L54 40H55.5L54 44.5V47H52.5V44.5Z
-          M57 40H59.5Q61 40 61 41.5V42.5Q61 43.5 60.2 43.6Q61 43.8 61 45V46L61.2 47H59.7L59.5 46V45Q59.5 44.2 58.5 44.2V47H57ZM58.5 41.2V43H59.5V41.2Z M63 40H64.5V47H63Z
-          M71 43H69.5V41.7Q69.5 41 69 41T68.5 41.7V45.3Q68.5 46 69 46T69.5 45.3V44H71V45.4Q71 47.1 69 47.1T67 45.4V41.6Q67 39.9 69 39.9T71 41.6Z
-          M76.5 42.5H75V41.7Q75 41 74.5 41T74 41.7C74 42.8 76.5 43.2 76.5 45V45.4Q76.5 47.1 74.5 47.1T72.5 45.4V44.5H74V45.3Q74 46 74.5 46T75 45.3C75 44.2 72.5 43.8 72.5 42V41.6Q72.5 39.9 74.5 39.9T76.5 41.6Z"/>
+      <svg class="rm-advisory" xmlns="http://www.w3.org/2000/svg" width="130" height="80" viewBox="0 0 4096 2520" preserveAspectRatio="none" role="img" aria-label="Parental Advisory — Explicit Lyrics" shape-rendering="geometricPrecision">
+        <path fill="#000" d="M0 0H4096V2520H0Z"/>
+        <path fill="#fff" d="M0 662H4096V2016H0Z"/>
+        <path fill="#fff" d="M95 599L95 63L197 63Q249 63 274 97Q300 130 300 195L300 195L300 248Q300 313 274 347Q249 380 197 380L197 380L164 380L164 599L95 599ZM164 304L197 304Q214 304 222 292Q231 281 231 253L231 253L231 190Q231 162 222 151Q214 140 197 140L197 140L164 140L164 304ZM615 599L687 63L781 63L853 599L784 599L771 492L771 494L692 494L680 599L615 599ZM701 421L763 421L732 156L731 156L701 421ZM1168 599L1168 63L1271 63Q1325 63 1350 93Q1374 123 1374 186L1374 186L1374 219Q1374 302 1329 325L1329 325L1329 326Q1354 335 1365 364Q1375 392 1375 439L1375 439L1375 533Q1375 556 1376 571Q1377 585 1383 599L1383 599L1312 599Q1308 585 1307 574Q1305 563 1305 533L1305 533L1305 435Q1305 398 1296 384Q1286 369 1262 369L1262 369L1238 369L1238 599L1168 599ZM1238 292L1263 292Q1284 292 1294 279Q1305 266 1305 236L1305 236L1305 195Q1305 166 1296 153Q1288 140 1270 140L1270 140L1238 140L1238 292ZM1698 599L1698 63L1887 63L1887 140L1767 140L1767 281L1862 281L1862 358L1767 358L1767 522L1887 522L1887 599L1698 599ZM2202 599L2202 63L2289 63L2357 384L2358 384L2358 63L2420 63L2420 599L2349 599L2265 208L2264 208L2264 599L2202 599ZM2808 599L2808 140L2735 140L2735 63L2950 63L2950 140L2877 140L2877 599L2808 599ZM3265 599L3337 63L3431 63L3503 599L3433 599L3421 492L3421 494L3342 494L3329 599L3265 599ZM3350 421L3412 421L3381 156L3380 156L3350 421ZM3818 599L3818 63L3887 63L3887 522L4001 522L4001 599L3818 599Z"/>
+        <path fill="#000" d="M95 1922L211 756L363 756L479 1922L367 1922L347 1690L347 1693L219 1693L199 1922L95 1922ZM232 1535L333 1535L283 959L281 959L232 1535ZM665 1922L665 756L836 756Q920 756 962 829Q1004 903 1004 1044L1004 1044L1004 1633Q1004 1775 962 1848Q920 1922 836 1922L836 1922L665 1922ZM777 1755L834 1755Q862 1755 877 1728Q892 1702 892 1642L892 1642L892 1036Q892 976 877 949Q862 923 834 923L834 923L777 923L777 1755ZM1298 1922L1190 756L1303 756L1376 1660L1378 1660L1452 756L1555 756L1447 1922L1298 1922ZM1741 1922L1741 756L1853 756L1853 1922L1741 1922ZM2204 1938Q2123 1938 2081 1862Q2039 1787 2039 1645L2039 1645L2039 1579L2145 1579L2145 1658Q2145 1772 2203 1772L2203 1772Q2232 1772 2247 1744Q2261 1717 2261 1655L2261 1655Q2261 1582 2241 1526Q2221 1470 2165 1392L2165 1392Q2096 1292 2069 1211Q2041 1131 2041 1029L2041 1029Q2041 891 2084 815Q2127 739 2208 739L2208 739Q2289 739 2330 815Q2372 891 2372 1032L2372 1032L2372 1081L2265 1081L2265 1021Q2265 961 2251 933Q2237 906 2209 906L2209 906Q2153 906 2153 1017L2153 1017Q2153 1081 2174 1136Q2195 1191 2250 1269L2250 1269Q2321 1369 2347 1450Q2374 1532 2374 1642L2374 1642Q2374 1785 2330 1862Q2287 1938 2204 1938L2204 1938ZM2730 1938Q2647 1938 2603 1862Q2559 1785 2559 1645L2559 1645L2559 1032Q2559 893 2603 816Q2647 739 2730 739L2730 739Q2812 739 2856 816Q2900 893 2900 1032L2900 1032L2900 1645Q2900 1785 2856 1862Q2812 1938 2730 1938L2730 1938ZM2730 1772Q2788 1772 2788 1657L2788 1657L2788 1021Q2788 906 2730 906L2730 906Q2672 906 2672 1021L2672 1021L2672 1657Q2672 1772 2730 1772L2730 1772ZM3086 1922L3086 756L3252 756Q3339 756 3379 822Q3419 888 3419 1024L3419 1024L3419 1096Q3419 1277 3345 1325L3345 1325L3345 1329Q3386 1349 3403 1410Q3420 1472 3420 1575L3420 1575L3420 1780Q3420 1830 3422 1861Q3424 1892 3432 1922L3432 1922L3318 1922Q3312 1893 3310 1868Q3308 1843 3308 1778L3308 1778L3308 1565Q3308 1485 3292 1454Q3276 1422 3237 1422L3237 1422L3198 1422L3198 1922L3086 1922ZM3198 1256L3239 1256Q3273 1256 3290 1227Q3306 1199 3306 1132L3306 1132L3306 1042Q3306 979 3293 951Q3279 923 3249 923L3249 923L3198 923L3198 1256ZM3754 1922L3754 1425L3618 756L3737 756L3814 1184L3816 1184L3892 756L4001 756L3866 1425L3866 1922L3754 1922Z"/>
+        <path fill="#fff" d="M95 2441L95 2095L235 2095L235 2144L146 2144L146 2236L216 2236L216 2285L146 2285L146 2392L235 2392L235 2441L95 2441ZM381 2441L440 2264L384 2095L438 2095L473 2207L473 2207L509 2095L557 2095L501 2264L560 2441L506 2441L469 2320L468 2320L430 2441L381 2441ZM707 2441L707 2095L782 2095Q821 2095 840 2117Q859 2138 859 2180L859 2180L859 2215Q859 2257 840 2278Q821 2300 782 2300L782 2300L758 2300L758 2441L707 2441ZM758 2251L782 2251Q795 2251 801 2243Q808 2236 808 2218L808 2218L808 2177Q808 2159 801 2152Q795 2144 782 2144L782 2144L758 2144L758 2251ZM1005 2441L1005 2095L1057 2095L1057 2392L1141 2392L1141 2441L1005 2441ZM1288 2441L1288 2095L1339 2095L1339 2441L1288 2441ZM1561 2446Q1524 2446 1505 2424Q1486 2402 1486 2361L1486 2361L1486 2175Q1486 2134 1505 2112Q1524 2090 1561 2090L1561 2090Q1598 2090 1617 2112Q1637 2134 1637 2175L1637 2175L1637 2212L1588 2212L1588 2171Q1588 2139 1563 2139L1563 2139Q1537 2139 1537 2171L1537 2171L1537 2365Q1537 2397 1563 2397L1563 2397Q1588 2397 1588 2365L1588 2365L1588 2312L1637 2312L1637 2361Q1637 2402 1617 2424Q1598 2446 1561 2446L1561 2446ZM1783 2441L1783 2095L1835 2095L1835 2441L1783 2441ZM2035 2441L2035 2144L1981 2144L1981 2095L2140 2095L2140 2144L2086 2144L2086 2441L2035 2441ZM2444 2441L2444 2095L2495 2095L2495 2392L2580 2392L2580 2441L2444 2441ZM2788 2441L2788 2294L2726 2095L2781 2095L2816 2222L2817 2222L2852 2095L2902 2095L2840 2294L2840 2441L2788 2441ZM3048 2441L3048 2095L3124 2095Q3164 2095 3182 2114Q3200 2134 3200 2174L3200 2174L3200 2196Q3200 2250 3167 2264L3167 2264L3167 2265Q3185 2271 3193 2289Q3201 2308 3201 2338L3201 2338L3201 2399Q3201 2414 3202 2423Q3203 2432 3206 2441L3206 2441L3154 2441Q3151 2433 3150 2425Q3149 2418 3149 2399L3149 2399L3149 2335Q3149 2312 3142 2302Q3135 2293 3117 2293L3117 2293L3099 2293L3099 2441L3048 2441ZM3099 2243L3118 2243Q3134 2243 3141 2235Q3149 2226 3149 2207L3149 2207L3149 2180Q3149 2161 3143 2153Q3136 2144 3123 2144L3123 2144L3099 2144L3099 2243ZM3353 2441L3353 2095L3404 2095L3404 2441L3353 2441ZM3626 2446Q3589 2446 3570 2424Q3551 2402 3551 2361L3551 2361L3551 2175Q3551 2134 3570 2112Q3589 2090 3626 2090L3626 2090Q3663 2090 3683 2112Q3702 2134 3702 2175L3702 2175L3702 2212L3653 2212L3653 2171Q3653 2139 3628 2139L3628 2139Q3602 2139 3602 2171L3602 2171L3602 2365Q3602 2397 3628 2397L3628 2397Q3653 2397 3653 2365L3653 2365L3653 2312L3702 2312L3702 2361Q3702 2402 3683 2424Q3663 2446 3626 2446L3626 2446ZM3924 2446Q3887 2446 3868 2424Q3848 2401 3848 2359L3848 2359L3848 2339L3897 2339L3897 2363Q3897 2397 3924 2397L3924 2397Q3937 2397 3943 2389Q3950 2380 3950 2362L3950 2362Q3950 2340 3941 2324Q3931 2307 3906 2284L3906 2284Q3875 2254 3862 2230Q3849 2206 3849 2176L3849 2176Q3849 2135 3869 2112Q3889 2090 3926 2090L3926 2090Q3963 2090 3982 2112Q4001 2135 4001 2177L4001 2177L4001 2191L3952 2191L3952 2173Q3952 2156 3945 2147Q3939 2139 3926 2139L3926 2139Q3901 2139 3901 2172L3901 2172Q3901 2191 3910 2208Q3920 2224 3945 2247L3945 2247Q3977 2277 3989 2301Q4001 2325 4001 2358L4001 2358Q4001 2401 3982 2423Q3962 2446 3924 2446L3924 2446Z"/>
       </svg>
       <div class="pick-row is-left">
         <p class="pick-cue gold" aria-live="polite">Flip it.</p>
@@ -2241,6 +2242,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
   zoom.addEventListener('close', () => zoomArea.replaceChildren());
   $$('.dm-spread button, .wall button').forEach(button => button.addEventListener('click', () => {
     const photo = $('img', button).cloneNode();
+    if (button.closest('#rm-cameron')) photo.classList.add('cam-full');
     photo.loading = 'eager';
     zoomArea.replaceChildren(photo);
     zoom.setAttribute('aria-label', photo.alt);

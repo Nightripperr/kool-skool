@@ -781,16 +781,65 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
 .wall-who a { color: #f4da9f; text-underline-offset: .2em; }
 .wall-who a:hover { text-decoration: underline; }
 #rm-craig .wall li { flex-basis: calc(var(--row) * (100% - 5 * var(--gap))); }
-#rm-cameron .rm-wall { width: 100%; padding: 0; border: 0; background: none; }
-#rm-cameron .rm-wall-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#rm-cameron .wall { display: grid; grid-template-columns: 2fr 3fr; }
-#rm-cameron .wall-who { font-size: clamp(12px,.97vw,14px); }
-#rm-cameron .wall-who a { display: block; }
+/* Cameron's cover and portrait share a single, full-width column. */
 #rm-cameron .cam-studio { align-self: start; grid-template-columns: minmax(0,1fr); }
+#rm-cameron .rm-wall { width: min(95%,500px); padding: 0; border: 0; background: none; }
+#rm-cameron .rm-wall-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#rm-cameron .wall { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(20px,2vw,32px); }
+#rm-cameron .wall button {
+  box-shadow: 0 1px 1px #000b,0 10px 24px #05030280,0 26px 55px -18px #050302b3;
+  background: #171511;
+}
+#rm-cameron .wall button::after {
+  content: ""; position: absolute; pointer-events: none; inset: 0;
+  border: 1px solid #ffedd273; box-shadow: inset 0 0 0 3px #100b0840;
+}
+#rm-cameron .wall svg { --size: clamp(34px,3vw,42px); bottom: 13px; right: 13px; }
+#rm-cameron .cam-sleeve { position: relative; isolation: isolate; }
+/* A sliver of grooved vinyl sits behind the square sleeve, clear of the image. */
+#rm-cameron .cam-sleeve::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 97%; aspect-ratio: 1; top: 0; right: -9%; margin-top: 1.5%; border-radius: 50%;
+  background:
+    radial-gradient(circle,transparent 67%,#080706 67.25% 69%,#d9c09688 69.3%,#141110 69.7%),
+    repeating-radial-gradient(circle,transparent 0 1px,#0009 1.25px 1.9px,transparent 2.2px 2.7px),
+    conic-gradient(from 47deg,#070605,#2b2723 4%,#e0cdb3 6%,#413e3a 8%,#0c0b0a 11%,#232222 13%,#050404 17%,#766d60 20%,#0c0b0a 24%,#070605);
+  box-shadow: 1px 0 0 #e7d1ac75,7px 11px 19px #000a;
+}
+#rm-cameron .wall-who {
+  display: flex; align-items: center; column-gap: clamp(8px,1vw,14px); margin-top: 14px;
+  color: var(--ivory); font: italic 400 clamp(22px,2.1vw,30px)/1.1 var(--display); letter-spacing: -.035em;
+}
+#rm-cameron .wall-who::before { content: ""; order: 1; flex: 1; height: 1px; background: var(--cam-rule); }
+#rm-cameron .wall-who a {
+  order: 2; text-align: right; color: var(--gold);
+  font: 500 clamp(12px,1vw,14px)/1.35 var(--sans); letter-spacing: 0;
+}
+#rm-cameron .wall-who a:hover { color: var(--gold-hi); }
+@media (max-width: 365px) {
+  #rm-cameron .wall-who { flex-direction: column; align-items: start; row-gap: 5px; }
+  #rm-cameron .wall-who::before { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  #rm-cameron .cam-sleeve::before { transition: transform .6s var(--ease); }
+  #rm-cameron .cam-sleeve:has(button:is(:hover,:focus-visible))::before { transform: translateX(2.5%) rotate(10deg); }
+}
 @media (min-width: 921px) {
-  #rm-cameron .rm-in { max-width: 1440px; grid-template-columns: 1fr 1fr; column-gap: clamp(32px,4.5vw,75px); }
-  #rm-cameron .cam-studio { position: sticky; top: 92px; }
+  #rm-cameron .rm-in {
+    max-width: 1440px; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr;
+    column-gap: clamp(32px,4.5vw,75px);
+  }
   #rm-cameron h2 { font-size: clamp(48px,5.95vw,86px); }
+}
+@media (max-width: 590px) {
+  #rm-cameron .rm-wall { justify-self: start; }
+  #rm-cameron .cam-sleeve::before { right: -7%; }
+}
+#rm-cameron .wall-who a::after {
+  content: ""; display: inline-block; margin-left: .38em; width: .7em; height: .7em;
+  background: linear-gradient(currentColor,currentColor) right top / 85% 1.3px no-repeat,
+    linear-gradient(currentColor,currentColor) right top / 1.3px 85% no-repeat,
+    linear-gradient(135deg,transparent 44%,currentColor 45% 55%,transparent 56%);
 }
 @media (max-width: 820px) {
   #rm-craig .wall li { flex-basis: calc(var(--phone-row) * (100% - 3 * var(--gap))); }
@@ -1072,8 +1121,8 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           <h3 class="h"><em>Behind the mix</em></h3>
         </header>
         <ul class="wall" aria-label="Cameron Dion photos">
+          <li class="cam-sleeve has-who"><button type="button" aria-haspopup="dialog" aria-label="Enlarge photo. Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><img src="assets/img/cameron-dearly-departed.jpg" loading="lazy" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M3 15v6h6M21 3l-7 7M3 21l7-7"/></svg></button><p class="wall-who">Dearly Departed<a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a></p></li>
           <li><button type="button" aria-haspopup="dialog" aria-label="Enlarge photo. Cameron Dion smiling down at a dog on a leash."><img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiling down at a dog on a leash."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M3 15v6h6M21 3l-7 7M3 21l7-7"/></svg></button></li>
-          <li class="cam-sleeve has-who"><button type="button" aria-haspopup="dialog" aria-label="Enlarge photo. Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><img src="assets/img/cameron-dearly-departed.jpg" loading="lazy" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M3 15v6h6M21 3l-7 7M3 21l7-7"/></svg></button><p class="wall-who">Dearly Departed<a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group ↗</a></p></li>
         </ul>
       </section>
 

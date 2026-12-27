@@ -611,6 +611,33 @@ html.is-through .flood { opacity: 1; transition: opacity 0.75s ease 0.3s; }
   transform: rotate(-5deg) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
 }
 .pass-print canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; display: block; }
+/* The white space is part of the saved print and is directly editable on screen. */
+.pass-print { container-type: inline-size; }
+.pass-ink {
+  position: absolute; z-index: 2; left: 6.166667%; width: 87.666667%;
+  top: 72.666667%; height: 12.4%; box-sizing: border-box; margin: 0; padding: 0 2.4%;
+  border: 0; border-radius: 1cqi; appearance: none; -webkit-appearance: none; cursor: text;
+  font: 400 max(16px,var(--ink-size,11cqi))/1 var(--brush); text-align: center;
+  background: transparent; opacity: 0; color: #211a15; caret-color: #81150e;
+  touch-action: manipulation; user-select: text; -webkit-user-select: text;
+}
+.pass-ink:focus {
+  opacity: 1; outline: 2px solid #efcd80; outline-offset: 2px;
+  background: linear-gradient(#fffef8,#f6efe2);
+}
+.pass-ink::placeholder { color: #827361; }
+.pass-ink::selection { color: #fff; background: #8b271f; }
+/* The foil follows the same lighting as the pass. Its base colors are drawn into the PNG. */
+.pass-print::before {
+  content: ""; position: absolute; z-index: 1; inset: 66.933333% 1.75% auto; height: 4.133333%;
+  pointer-events: none; mix-blend-mode: overlay;
+  background: linear-gradient(112deg,#9c79fa38 5%,#4ad4ec9c 26%,#fff6bf85 40%,#f4bce770 43%,#fff 48%,#a1fff4ac 57%,#9485fa80 76%,#f4cd7152)
+    var(--gleam,88%) center / 260% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pass-print::before { transition: background-position .2s ease-out; }
+}
+.hero[hidden], .encore-stage[hidden] { display: none; }
 .pass-print::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   box-shadow: inset 0 0 0 1px #fff4bd9c, inset 0 0 2px 2px #ffe2d446;
@@ -816,10 +843,6 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
   font: 500 clamp(12px,1vw,14px)/1.35 var(--sans); letter-spacing: 0;
 }
 #rm-cameron .wall-who a:hover { color: var(--gold-hi); }
-@media (max-width: 365px) {
-  #rm-cameron .wall-who { flex-direction: column; align-items: start; row-gap: 5px; }
-  #rm-cameron .wall-who::before { display: none; }
-}
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   #rm-cameron .cam-sleeve::before { transition: transform .6s var(--ease); }
   #rm-cameron .cam-sleeve:has(button:is(:hover,:focus-visible))::before { transform: translateX(2.5%) rotate(10deg); }
@@ -914,6 +937,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
             <div class="pass" id="pass">
               <div class="card pass-print">
                 <canvas id="hanging-pass" width="1200" height="1500" role="img" aria-label="Kool Skool backstage pass"></canvas>
+                <input class="pass-ink" type="text" aria-label="Sign your backstage pass" placeholder="Sign here" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
               </div>
             </div>
           </div>
@@ -1121,7 +1145,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
           <h3 class="h"><em>Behind the mix</em></h3>
         </header>
         <ul class="wall" aria-label="Cameron Dion photos">
-          <li class="cam-sleeve has-who"><button type="button" aria-haspopup="dialog" aria-label="Enlarge photo. Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><img src="assets/img/cameron-dearly-departed.jpg" loading="lazy" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Dearly Departed, the black-and-white cover photo from Syndicate Music Group."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M3 15v6h6M21 3l-7 7M3 21l7-7"/></svg></button><p class="wall-who">Dearly Departed<a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a></p></li>
+          <li class="cam-sleeve has-who"><button type="button" aria-haspopup="dialog" aria-label="Enlarge photo. Cameron Dion beside a vintage car, photographed in black and white."><img src="assets/img/cameron-dearly-departed.jpg" loading="lazy" width="500" height="500" referrerpolicy="no-referrer" decoding="async" alt="Cameron Dion beside a vintage car, photographed in black and white."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M3 15v6h6M21 3l-7 7M3 21l7-7"/></svg></button><p class="wall-who"><a href="https://soundcloud.com/syndicatemusicgroup" target="_blank" rel="noopener noreferrer">Syndicate Music Group</a></p></li>
           <li><button type="button" aria-haspopup="dialog" aria-label="Enlarge photo. Cameron Dion smiling down at a dog on a leash."><img src="assets/img/cameron-dion-dog.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Cameron Dion smiling down at a dog on a leash."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M3 15v6h6M21 3l-7 7M3 21l7-7"/></svg></button></li>
         </ul>
       </section>
@@ -1327,8 +1351,8 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       </div>
     </section>
 
-    <footer class="encore" aria-labelledby="encore-title">
-      <div class="encore-stage">
+    <footer class="encore">
+      <div class="encore-stage" role="group" aria-labelledby="encore-title">
         <header class="encore-title">
           <p class="encore-kicker"><span aria-hidden="true">✦</span> The encore</p>
           <h2 id="encore-title">Take the night<br><em>with you.</em></h2>
@@ -1336,6 +1360,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
         <div class="encore-art">
           <div class="encore-print pass-print">
             <canvas width="1200" height="1500" id="souvenir" role="img" aria-label="Kool Skool backstage pass"></canvas>
+            <input class="pass-ink" type="text" aria-label="Sign your backstage pass" placeholder="Sign here" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
           </div>
         </div>
         <div class="encore-actions">
@@ -1568,12 +1593,12 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     }).observe(rig);
     document.addEventListener('visibilitychange', hang);
     passEl.addEventListener('pointerdown', e => {
-      if (!e.isPrimary || e.button !== 0) return;
+      if (e.target.matches('.pass-ink') || !e.isPrimary || e.button !== 0) return;
       held = { id:e.pointerId, x:e.clientX, angle:th };
       passEl.setPointerCapture(e.pointerId);
     });
     passEl.addEventListener('pointermove', e => {
-      if (!e.isPrimary) return;
+      if (!e.isPrimary || (!held && (e.target.matches('.pass-ink') || passEl.matches(':focus-within')))) return;
       const r = passEl.getBoundingClientRect();
       ty = clamp(((e.clientX - r.left) / r.width - .5) * 16,-8,8);
       tx = clamp((.5 - (e.clientY - r.top) / r.height) * 12,-6,6);
@@ -1862,9 +1887,29 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     const download = $('#save-pass'), sign = $('#sign-pass'), editor = $('#encore-sign'), field = $('#encore-name');
     const tilt = $('.encore-art'), print = $('.encore-print');
     const saveLinks = [$('#hero-save'),download];
+    const strips = $$('.pass-ink');
+    for (const input of strips) {
+      let initial;
+      input.addEventListener('focus', () => { initial = input.value; });
+      input.addEventListener('input', () => {
+        nameIn.value = input.value;
+        nameIn.dispatchEvent(new Event('input'));
+      });
+      input.addEventListener('keydown', e => {
+        if (e.isComposing || !['Enter','Escape'].includes(e.key)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === 'Escape') {
+          input.value = initial;
+          input.dispatchEvent(new Event('input'));
+        }
+        input.blur();
+      });
+    }
     let beforeEdit = '';
     if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
       tilt.addEventListener('pointermove', e => {
+        if (e.target.matches('.pass-ink') || print.matches(':focus-within')) return;
         const rect = tilt.getBoundingClientRect(), x = (e.clientX - rect.left) / rect.width, y = (e.clientY - rect.top) / rect.height;
         print.style.setProperty('--pitch', (0.5 - y) * 16 + 'deg');
         print.style.setProperty('--yaw', (x - 0.5) * 20 + 'deg');
@@ -1935,32 +1980,62 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
       if (wordmark) ctx.drawImage(wordmark,116,195,968,968 * wordmark.naturalHeight / wordmark.naturalWidth);
       else label('Kool Skool',600,444,'italic 600 198px "KS Display", serif');
       label('BACKSTAGE',600,979,'700 192px "KS Sans", sans-serif',cream,'center',1068,-7);
-      rect(74,1040,1052,2,'#77654b');
-      const signature = nm || 'All Access';
-      ctx.font = 'italic 400 146px "KS Display", serif';
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '-3px';
+      const spectrum = ramp(30,1040,1170,1120,[
+        [0,'#b38448'],[.09,'#ffedb5'],[.18,'#f8deb7'],[.26,'#e6cdf5'],[.33,'#c1eced'],
+        [.44,'#fcfccb'],[.52,'#ebc786'],[.61,'#fff3df'],[.7,'#d9c9f5'],[.78,'#a4dcd4'],
+        [.89,'#fff4b8'],[1,'#bc8956']
+      ]);
+      rect(21,1004,1158,62,spectrum);
+      rect(21,1004,1158,3,'#fffbe2b0');
+      rect(21,1063,1158,3,'#8c743eaa');
+      ctx.save();
+      ctx.beginPath(); ctx.rect(21,1004,1158,62); ctx.clip();
+      ctx.strokeStyle = '#855f2f3d'; ctx.lineWidth = 1.25;
+      for (let x=0; x<=1220; x+=9) {
+        ctx.beginPath(); ctx.ellipse(x,1035,20,40,.66*Math.sin(x/90),0,2*Math.PI); ctx.stroke();
+      }
+      label('KOOL SKOOL   ✦   BACKSTAGE   ✦   KOOL SKOOL',600,1045,'700 28px "KS Sans", sans-serif','#34271ed4','center',1070,5.4);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(74,1090,1052,186,12);
+      else ctx.rect(74,1090,1052,186);
+      ctx.clip();
+      rect(74,1090,1052,186,ramp(0,1090,0,1276,[[0,'#fffef8'],[1,'#f6efe2']]));
+      const ink = nm ? '#211a15' : '#827361';
+      const signature = nm || 'Sign here';
+      const font = size => '400 ' + size + 'px "KS Brush", "KS Display", serif';
+      ctx.font = font(132);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
       const measured = value => ctx.measureText(value).width;
-      const length = measured(signature);
-      const words = signature.split(/\s+/);
-      if (length > 1900 && words.length > 1) {
-        // Balance longer names across two lines, keeping each word intact.
+      const length = measured(signature), words = signature.split(/\s+/);
+      // Use actual ink bounds so long names, accents and descenders stay on the paper.
+      function line(value,center,size,limit) {
+        ctx.font = font(size);
+        const m = ctx.measureText(value);
+        const height = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+        if (height > limit) { size = Math.floor(size * limit / height); ctx.font = font(size); }
+        const fit = ctx.measureText(value);
+        const y = center + (fit.actualBoundingBoxAscent - fit.actualBoundingBoxDescent) / 2;
+        label(value,600,y,font(size),ink,'center',962);
+      }
+      const size = Math.max(60,Math.min(132,Math.floor(132 * 960 / Math.max(length,1))));
+      for (const input of strips) input.style.setProperty('--ink-size',size/12+'cqi');
+      if (size < 72 && words.length > 1) {
         let lines, widest = Infinity;
         for (let i=1; i<words.length; i++) {
           const pair = [words.slice(0,i).join(' '),words.slice(i).join(' ')];
           const w = Math.max(...pair.map(measured));
           if (w < widest) { lines = pair; widest = w; }
         }
-        const size = Math.max(64,Math.min(94,Math.floor(146 * 1008 / widest)));
-        lines.forEach((line,i) => label(line,600,1140 + i * 100,'italic 400 ' + size + 'px "KS Display", serif',cream,'center',1018,-size/49));
-      } else {
-        const size = Math.max(70,Math.min(146,Math.floor(146 * 1008 / length)));
-        label(signature,600,1156 + Math.round(size * .355),'italic 400 ' + size + 'px "KS Display", serif',cream,'center',1018,-size/49);
-      }
-      rect(74,1272,1052,2,'#77654b');
+        lines.forEach((part,i) => line(part,1142+i*82,Math.min(79,Math.floor(132*960/widest)),75));
+      } else line(signature,1183,size,152);
+      ctx.restore();
       label('VIP',75,1406,'700 108px "KS Sans", sans-serif',foil,'left',250,-6);
       label(issued().toUpperCase(),1126,1382,small,cream,'right',487,4);
       // Offset grooves catch a different tint at each point across the foil.
-      ctx.strokeStyle = foil; ctx.lineWidth = 2.8;
+      ctx.strokeStyle = ramp(315,1421,631,1318,[[0,'#fcdb94'],[.22,'#ecb8e5'],[.39,'#fffadf'],[.6,'#92dedc'],[.82,'#c4b0e9'],[1,'#ffdf8c']]); ctx.lineWidth = 2.8;
       for (let i=0;i<31;i++) {
         ctx.beginPath(); ctx.ellipse(340 + i * 8.6,1367,19,54,Math.sin(i * .20)*.44,0,Math.PI*2); ctx.stroke();
       }
@@ -1969,14 +2044,16 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     // Only encode the PNG once typing pauses. Both prints update in the same frame.
     const assets = Promise.all([loadImage('legacy-encore.webp'), loadImage('wordmark-1196.webp'),
       document.fonts?.load('700 192px "KS Sans"').catch(() => {}),
-      document.fonts?.load('italic 146px "KS Display"').catch(() => {})]);
+      document.fonts?.load('400 132px "KS Brush"').catch(() => {})]);
     let version = 0, lastURL, pending, captionTimer, dataKey;
     const caption = $('span',download), status = $('#save-status');
     async function prepare() {
       if (!pass || !ctx || !mirror) return;
       const nm = (pass.name || '').trim();
       sign.textContent = nm ? 'Edit my name' : 'Add my name';
-      if (field.value !== nameIn.value) field.value = nameIn.value;
+      for (const input of [field,...strips]) {
+        if (input.value !== nameIn.value) input.value = nameIn.value;
+      }
       const key = JSON.stringify([nm,pass.n,pass.at]);
       if (dataKey === key) return;
       dataKey = key;
@@ -2046,6 +2123,9 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     door.setAttribute('aria-expanded', 'false');
     return { door, room, name: $('h2', room).textContent };
   });
+  function showPasses(show) {
+    $('#hero').hidden = $('.encore-stage').hidden = !show;
+  }
   let activeArtist = null;
   const nearby = step => artists[(artists.indexOf(activeArtist) + step + artists.length) % artists.length];
   const moveTo = (el, block = 'start') => el.scrollIntoView({ block, behavior: reduce ? 'instant' : 'smooth' });
@@ -2064,6 +2144,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     if (activeArtist !== artist) {
       leaveArtist();
       activeArtist = artist;
+      showPasses(false);
       wing.hidden = room.hidden = false;
       door.setAttribute('aria-expanded', 'true');
       $('#artist-count').textContent = (artists.indexOf(artist) + 1) + ' / ' + artists.length;
@@ -2085,6 +2166,7 @@ html:has(#dm-zoom[open]) { overflow: hidden; }
     const { door } = activeArtist;
     leaveArtist();
     wing.hidden = true;
+    showPasses(true);
     door.focus({ preventScroll: true });
     moveTo(door, 'center');
   }

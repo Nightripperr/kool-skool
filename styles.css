@@ -1841,6 +1841,7 @@ html:not(.js) .lookbook-arrows { display: none; }
 .lab-meta {gap:1px;padding-bottom:28px}
 .lab-meta b {font-size:clamp(22px,1.95vw,34px)}
 .lab-meta small,.lab-time {font-size:clamp(13px,.9vw,15px);line-height:1.22}
+.lab-audio .lab-meta small {font-size:clamp(10.5px,.78vw,12px)}
 .lab-meter {height:32px;bottom:calc(var(--edge) - 4px);right:calc(44px + var(--gap))}
 .lab-meter::before {height:16px}
 .lab-meter:is(:hover,:focus-within)::before {height:21px}
